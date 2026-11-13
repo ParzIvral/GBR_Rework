@@ -1,0 +1,71 @@
+leader_traits = {
+	GBR_Labour_Party = {}					#工党
+
+	GBR_Liberal_Party = {}					#自由党
+
+	GBR_Conservative_Party = {}				#保守党
+
+	GBR_Social_Credit_Party = {}			#社会信用党
+
+	GBR_British_People_Party = {}			#英国人民党	
+
+	GBR_Army = {}							#英国陆军 
+
+	GBR_Navy = {}							#皇家海军
+
+	GBR_MI6 = {}							#MI6
+
+	GBR_Nonparty_Personage = {}				#无党派人士
+
+	GBR_King_Party = {}						#王党
+
+	GBR_Right_Club = {}						#右翼俱乐部
+
+	GBR_Unionist_Party = {}					#苏格兰统一党
+
+	GBR_Hawker_Siddeley = {}				#霍克·西德利
+
+	GBR_Bank_of_England = {}				#英格兰银行
+
+	GBR_Nationalist_Demagogue = {			#民族主义煽动家
+		political_power_factor = 0.03
+		war_support_weekly = 0.001
+		party_popularity_stability_factor = 0.05
+		national_populist_drift = 0.02
+	}			
+
+	GBR_Duke_of_Bedford = {					#贝德福德公爵
+		political_power_gain = 0.05
+		stability_factor = 0.05
+		consumer_goods_factor = -0.02
+	}		
+	
+	GBR_Pacifist_Fighter = {				#和平主义斗士
+		stability_factor = 0.1
+		war_support_weekly = 0.001
+		war_support_factor = -0.05
+	}	
+
+	GBR_Daring_Sceptic = {					#大胆的怀疑论者
+		stability_factor = 0.03
+		drift_defence_factor = 0.06
+		foreign_subversive_activities = -0.02
+	}	
+
+	GBR_Super_Mac = {						#超级麦克
+		political_power_gain = 0.03
+		production_factory_efficiency_gain_factor = 0.05
+		social_conservative_drift = 0.01
+	}	
+
+	GBR_White_Fox = {						#白狐
+		war_support_factor = 0.05
+		drift_defence_factor = 0.1
+	}	
+
+	GBR_Engineer = {						#工程师
+		production_factory_max_efficiency_factor = 0.05
+		industrial_capacity_factory = 0.05
+	}	
+}
+	

@@ -1,0 +1,54 @@
+﻿spriteTypes = {	
+	spriteType = {
+		name = "GFX_portrait_Portrait_GBR_Ernest_Bevin"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Ernest_Bevin.png" 
+	}
+	spriteType = {
+		name = "GFX_portrait_Portrait_GBR_Gerard_Wallop"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Gerard_Wallop.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_Portrait_GBR_Hastings_Russell"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Hastings_Russell.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_Portrait_GBR_John_Beckett"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_John_Beckett.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_Portrait_GBR_Mega_Lloyd_George"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Mega_Lloyd_George.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_Harold_Macmillan"
+		texturefile = "gfx/leaders/ENG/Portrait_Britain_Harold_MacMillan.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_Herbert_Samuel"
+		texturefile = "gfx/leaders/ENG/Portrait_England_Herbert_Samuel.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_Mega_Lloyd_George"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Mega_Lloyd_George.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_Ernest_Bevin"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Ernest_Bevin.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_John_Beckett"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_John_Beckett.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_Hastings_Russell"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Hastings_Russell.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_C_H_Douglas"
+		texturefile = "gfx/leaders/CAN/Portrait_Britain_Clifford_Hugh_Douglas.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pm_John_Gordon_Hargrave"
+		texturefile = "gfx/leaders/CAN/Portrait_Britain_John_Hargrave.png"
+	}
+}

@@ -1,0 +1,1698 @@
+﻿ideas = {
+	head_of_government = { ### Head of Government ###
+		GBR_Clement_Attlee_hog_sde = { #克莱门特·艾德礼
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Clement_Attlee_hog_sde"
+			}
+			traits = {
+				head_of_government
+				GBR_Labour_Party
+				hog_silent_workhorse
+			}
+		}
+
+		GBR_Hugh_Gaitskell_hog_sde = { #休·盖茨克尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Hugh_Gaitskell_hog_sde"
+			}
+			traits = {
+				head_of_government
+				GBR_Labour_Party
+				hog_naive_optimist
+			}
+		}
+		
+		GBR_Ernest_Bevin_hog_sde = { #欧内斯特·贝文
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			picture = GBR_Ernest_Bevin_hog_sde
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ernest_Bevin_hog_sde"
+			}
+			traits = {
+				head_of_government
+				GBR_Labour_Party
+				hog_naive_optimist
+			}
+		}
+		
+
+		GBR_Malcolm_MacDonald_hog_sde = { #马尔科姆·麦克唐纳
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Malcolm_MacDonald_hog_sde" 
+			}
+			traits = {
+				head_of_government
+				GBR_Labour_Party
+				hog_silent_workhorse
+			}
+		}
+		
+		GBR_Derwent_Hall_Caine_hog_sde = { #德文特·霍尔·凯恩
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Derwent_Hall_Caine_hog_sde" 
+			}
+			traits = {
+				head_of_government
+				GBR_Labour_Party
+				hog_happy_amateur
+			}
+		}
+
+		GBR_Richard_Acland_hog_sli = { #理查德·阿克兰
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Richard_Acland_hog_sli"
+			}
+			traits = {
+				head_of_government
+				GBR_Liberal_Party
+				hog_happy_amateur
+			}
+		}
+
+		GBR_Herbert_Samuel_hog_sli = { #赫伯特·塞缪尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Herbert_Samuel_hog_sli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Herbert_Samuel_hog_sli"
+			}
+			traits = {
+				head_of_government
+				GBR_Liberal_Party
+				GBR_Pacifist_Fighter
+			}
+		}
+
+		GBR_John_Simon_hog_mli = { #约翰·西蒙
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Simon_hog_mli"
+			}
+			traits = {
+				head_of_government
+				GBR_Liberal_Party
+				hog_naive_optimist
+			}
+		}
+
+		GBR_Mega_Lloyd_George_hog_mli = { #梅根·劳合·乔治
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Mega_Lloyd_George_hog_mli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Simon_hog_mli"
+			}
+			traits = {
+				head_of_government
+				GBR_Liberal_Party
+				GBR_Daring_Sceptic
+			}
+		}
+		
+		GBR_Archibald_Sinclair_hog_mli = { #阿奇博尔德·辛克莱
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Archibald_Sinclair_hog_mli" 
+			}
+			traits = {
+				head_of_government
+				GBR_Liberal_Party
+				hog_respected_war_hero
+			}
+		}
+
+		GBR_Anthony_Eden_hog_sco = { #安东尼·艾登
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Anthony_Eden_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_pragmatic_statesman
+			}
+		}
+
+		GBR_Edward_Halifax_hog_sco = { #爱德华·哈利法克斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Edward_Halifax_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_silent_workhorse
+			}
+		}
+		
+		GBR_Neville_Chamberlain_hog_sco = { #内维尔·张伯伦
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Neville_Chamberlain_hog_sco" 
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_political_protege
+			}
+		}
+
+		GBR_Stanley_Baldwin_hog_sco = { #斯坦利·鲍德温
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Stanley_Baldwin_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_political_survivor
+			}
+		}
+
+		GBR_Harold_Macmillan_hog_sco = { #哈罗德·麦克米伦
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			picture = GBR_Harold_Macmillan_hog_sco
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Harold_Macmillan_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				GBR_Super_Mac
+			}
+		}
+
+
+		GBR_Douglas_Hogg_hog_sco = { #道格拉斯·霍格
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Douglas_Hogg_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_silent_workhorse
+			}
+		}
+
+		GBR_Robert_Cecil_hog_sco = { #罗伯特·塞西尔，切尔伍德的塞西尔子爵
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Robert_Cecil_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_naive_optimist
+			}
+		}
+
+		GBR_Robert_Vansittart_hog_sco = { #罗伯特·范西塔特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Robert_Vansittart_hog_sco"
+			}
+			traits = {
+				head_of_government
+				GBR_Nonparty_Personage
+				hog_political_protege
+			}
+		}
+
+		GBR_Henry_Page_Croft_hog_ade = { #亨利·佩奇·克罗夫特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Henry_Page_Croft_hog_ade"
+			}
+			traits = {
+				head_of_government
+				GBR_Conservative_Party
+				hog_flamboyant_tough_guy
+			}
+		}
+		
+		GBR_Henry_Page_Croft_hog_ade_2 = { #亨利·佩奇·克罗夫特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Henry_Page_Croft_hog_ade
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Henry_Page_Croft_hog_ade"
+			}
+			traits = {
+				head_of_government
+				GBR_King_Party
+				hog_flamboyant_tough_guy
+			}
+		}
+		GBR_Ezra_Pound_hog_ade = { #埃兹拉·庞德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ezra_Pound_hog_ade" 
+			}
+			traits = {
+				head_of_government
+				GBR_Social_Credit_Party
+				hog_scholar
+			}
+		}
+
+		GBR_C_H_Douglas_hog_ade = { #C·H·道格拉斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			picture = GBR_C_H_Douglas_hog_ade
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_C_H_Douglas_hog_ade" 
+			}
+			traits = {
+				head_of_government
+				GBR_Social_Credit_Party
+				GBR_Engineer
+			}
+		}
+
+		GBR_John_Gordon_Hargrave_hog_ade = { #约翰·哈格雷夫
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			picture = GBR_John_Gordon_Hargrave_hog_ade
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Gordon_Hargrave_hog_ade" 
+			}
+			traits = {
+				head_of_government
+				GBR_Social_Credit_Party
+				GBR_White_Fox
+			}
+		}
+
+		GBR_Bernard_Montgomery_hog_pau = { #伯纳德·蒙哥马利
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Bernard_Montgomery_hog_pau"
+			}
+			traits = {
+				head_of_government
+				GBR_Army
+				hog_old_general
+			}
+		}
+
+		GBR_Louis_Mountbatten_hog_pau = { #路易斯·蒙巴顿
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Louis_Mountbatten_hog_pau"
+			}
+			traits = {
+				head_of_government
+				GBR_Army
+				hog_old_admiral
+			}
+		}
+
+		GBR_Hastings_Russell_hog_pau = { #黑斯廷斯·罗素
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Hastings_Russell_hog_pau
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Hastings_Russell_hog_pau"
+			}
+			traits = {
+				head_of_government
+				GBR_British_People_Party
+				GBR_Duke_of_Bedford
+			}
+		}
+
+		GBR_Archibald_Ramsay_hog_npo = { #阿奇博尔德·莫尔·拉姆齐
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Archibald_Ramsay_hog_npo"
+			}
+			traits = {
+				head_of_government
+				GBR_Right_Club
+				hog_flamboyant_tough_guy
+			}
+		}
+
+		GBR_Rotha_Beryl_Lintorn_Orman_hog_npo = { #罗莎·林顿-奥尔曼
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Rotha_Beryl_Lintorn_Orman_hog_npo"
+			}
+			traits = {
+				head_of_government
+				GBR_British_People_Party
+				hog_reformist_soldier
+			}
+		}
+
+		GBR_John_Beckett_hog_npo = { #约翰·贝克特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_John_Beckett_sec_npo
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Beckett_sec_npo"
+			}
+			traits = {
+				head_of_government
+				GBR_British_People_Party
+				GBR_Nationalist_Demagogue
+			}
+		}
+	}
+
+	person_of_influence = { ### Person of Influence ###
+		## Foreign Minister ##
+		GBR_Herbert_Morrison_for_sde = { #赫伯特·莫里森
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Herbert_Morrison_for_sde"
+			}
+			traits = {
+				foreign_minister
+				GBR_Labour_Party
+				for_biased_intellectual
+			}
+		}
+
+		GBR_E_H_Carr_for_sli = { #爱德华·哈利特·卡尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_E_H_Carr_for_sli"
+			}
+			traits = {
+				foreign_minister
+				GBR_Nonparty_Personage
+				for_biased_intellectual
+			}
+		}
+
+		GBR_Violet_Bonham_Carter_for_mli = { #维奥莱特·伯翰·卡特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Violet_Bonham_Carter_for_mli"
+			}
+			traits = {
+				foreign_minister
+				GBR_Liberal_Party
+				for_ideological_crusader
+			}
+		}
+
+		GBR_Walter_Runciman_for_mli = { #沃尔特·朗西曼
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Walter_Runciman_for_mli"
+			}
+			traits = {
+				foreign_minister
+				GBR_Liberal_Party
+				for_leading_diplomat
+			}
+		}
+
+		GBR_Adrian_Carton_de_Wiart_for_sco = { #阿德里安·卡顿·德·维亚特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Adrian_Carton_de_Wiart_for_sco"
+			}
+			traits = {
+				foreign_minister
+				GBR_Army
+				for_general_staffer
+			}
+		}
+
+		GBR_John_Colville_for_sco = { #约翰·科尔维尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Colville_for_sco"
+			}
+			traits = {
+				foreign_minister
+				GBR_Unionist_Party
+				for_apologetic_clerk
+			}
+		}
+
+		GBR_Robert_Boothby_for_sco = { #罗伯特·布斯比
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Robert_Boothby_for_sco"
+			}
+			traits = {
+				foreign_minister
+				GBR_Conservative_Party
+				for_ideological_crusader
+			}
+		}
+
+		GBR_Arthur_Wellesley_for_ade = { #阿瑟·韦尔斯利
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Arthur_Wellesley_for_ade"
+			}
+			traits = {
+				foreign_minister
+				GBR_Right_Club
+				for_great_compromiser
+			}
+		}
+
+		GBR_Vere_Ponsonby_for_ade = { #维尔·庞森比
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Vere_Ponsonby_for_ade"
+			}
+			traits = {
+				foreign_minister
+				GBR_Army
+				for_ideological_crusader
+			}
+		}
+		
+		GBR_Ezra_Pound_for_ade = { #埃兹拉·庞德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ezra_Pound_for_ade" 
+			}
+			traits = {
+				foreign_minister
+				GBR_Social_Credit_Party
+				for_biased_intellectual
+			}
+		}
+		
+		GBR_Ross_Nichols_for_ade = { #罗斯·尼科尔斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ross_Nichols_for_ade" 
+			}
+			traits = {
+				foreign_minister
+				GBR_Social_Credit_Party
+				for_adventurous_daredevil
+			}
+		}
+
+		GBR_John_Hugo_Russell_for_pau = { #约翰·罗素
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Hugo_Russell_for_pau"
+			}
+			traits = {
+				foreign_minister
+				GBR_Navy
+				for_iron_fisted_brute
+			}
+		}
+
+		GBR_Alexander_Raven_Thomson_for_npo = { #亚历山大·雷文·汤姆森
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Alexander_Raven_Thomson_for_npo"
+			}
+			traits = {
+				foreign_minister
+				GBR_British_People_Party
+				for_iron_fisted_brute
+			}
+		}
+
+
+		## Economy Minister ##
+		GBR_Hugh_Dalton_eco_sde = { #休·道尔顿
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Hugh_Dalton_eco_sde"
+			}
+			traits = {
+				economy_minister
+				GBR_Labour_Party
+				eco_resource_industrialist
+			}
+		}
+
+		GBR_Hugh_Gaitskell_eco_sde = { #休·盖茨克尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Hugh_Gaitskell_eco_sde"
+			}
+			traits = {
+				economy_minister
+				GBR_Labour_Party
+				eco_resource_industrialist
+			}
+		}
+
+		GBR_R_H_Tawney_eco_sli = { #理查德·亨利·托尼
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_R_H_Tawney_eco_sli"
+			}
+			traits = {
+				economy_minister
+				GBR_Labour_Party
+				eco_military_entrepreneur
+			}
+		}
+
+		GBR_Ernest_Simon_eco_mli = { #欧内斯特·西蒙
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ernest_Simon_eco_mli"
+			}
+			traits = {
+				economy_minister
+				GBR_Liberal_Party
+				eco_resource_industrialist
+			}
+		}
+
+		GBR_Isaac_Foot_eco_mli = { #艾萨克·富特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Isaac_Foot_eco_mli"
+			}
+			traits = {
+				economy_minister
+				GBR_Liberal_Party
+				eco_laissez_faire_capitalist
+			}
+		}
+
+		GBR_Joseph_Kenworthy_eco_mli = { #约瑟夫·肯沃西
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Joseph_Kenworthy_eco_mli"
+			}
+			traits = {
+				economy_minister
+				GBR_Liberal_Party
+				eco_battle_fleet_proponent
+			}
+		}
+
+		GBR_George_Lane_Fox_eco_sco = { #乔治·莱恩-福克斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_George_Lane_Fox_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Conservative_Party
+				eco_resource_industrialist
+			}
+		}
+
+		GBR_John_Siddeley_eco_sco = { #约翰·西德利
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Siddeley_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Hawker_Siddeley
+				eco_tank_proponent
+			}
+		}
+
+		GBR_Montagu_Norman_eco_sco = { #蒙塔古·诺曼 第一代诺曼男爵
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Montagu_Norman_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Bank_of_England
+				eco_laissez_faire_capitalist
+			}
+		}
+
+		GBR_Philip_Lloyd_Greame_eco_sco = { #菲利普·坎利夫-利斯特 第一代斯温顿伯爵
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Philip_Lloyd_Greame_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Conservative_Party
+				eco_air_superiority_proponent
+			}
+		}
+
+		GBR_John_Carnegie_eco_ade = { #约翰·卡内基，第十二代诺斯克伯爵
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Carnegie_eco_ade"
+			}
+			traits = {
+				economy_minister
+				GBR_Nonparty_Personage
+				eco_infantry_proponent
+			}
+		}
+		
+		GBR_Mary_Neal_eco_ade = { #玛丽·尼尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Mary_Neal_eco_ade" 
+			}
+			traits = {
+				economy_minister
+				GBR_Social_Credit_Party
+				eco_agricultural_economist
+			}
+		}
+		
+		GBR_Rolf_Gardiner_eco_ade = { #罗尔夫·加德纳
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Rolf_Gardiner_eco_ade" 
+			}
+			traits = {
+				economy_minister
+				GBR_English_Mistery
+				eco_agricultural_economist
+			}
+		}
+
+		GBR_Noel_Pemberton_Billing_eco_pau = { #诺埃尔·彭伯顿·比林
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Noel_Pemberton_Billing_eco_pau"
+			}
+			traits = {
+				economy_minister
+				GBR_Nonparty_Personage
+				eco_air_superiority_proponent
+			}
+		}
+
+		GBR_Alliott_Vernon_Roe_eco_npo = { #阿利奥特·弗登·罗
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Alliott_Vernon_Roe_eco_npo"
+			}
+			traits = {
+				economy_minister
+				GBR_British_People_Party
+				eco_battlefield_support_proponent
+			}
+		}
+
+		GBR_Rotha_Beryl_Lintorn_Orman_eco_npo = { #罗莎·林顿-奥尔曼
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Rotha_Beryl_Lintorn_Orman_eco_npo"
+			}
+			traits = {
+				economy_minister
+				GBR_British_People_Party
+				eco_military_entrepreneur
+			}
+		}
+
+
+		## Security Minister ##
+		GBR_James_Chuter_Ede_sec_sde = { #詹姆斯·丘特·埃德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_James_Chuter_Ede_sec_sde"
+			}
+			traits = {
+				security_minister
+				GBR_Labour_Party
+				sec_prince_of_terror
+			}
+		}
+
+		GBR_H_G_Wells_sec_sli = { #H·G·威尔斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_H_G_Wells_sec_sli"
+			}
+			traits = {
+				security_minister
+				GBR_Labour_Party
+				sec_man_of_the_people
+			}
+		}
+
+		GBR_Ivor_Brown_sec_mli = { #伊沃·布朗
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ivor_Brown_sec_mli"
+			}
+			traits = {
+				security_minister
+				GBR_Nonparty_Personage
+				sec_compassionate_gentleman
+			}
+		}
+
+		GBR_John_Anderson_sec_mli = { #约翰·安德森，第一代韦弗利子爵
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Anderson_sec_mli"
+			}
+			traits = {
+				security_minister
+				GBR_Nonparty_Personage
+				sec_compassionate_gentleman
+			}
+		}
+
+		GBR_Desmond_Morton_sec_sco = { #德斯蒙德·莫顿
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Desmond_Morton_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_MI6
+				sec_war_propagandist
+			}
+		}
+
+		GBR_Edward_Cavendish_sec_sco = { #爱德华·卡文迪什，第十代德文郡公爵
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Edward_Cavendish_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_Conservative_Party
+				sec_prince_of_terror
+			}
+		}
+
+		GBR_Randolph_Churchill_sec_sco = { #伦道夫·丘吉尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Randolph_Churchill_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_Conservative_Party
+				sec_man_of_the_people
+			}
+		}
+
+		GBR_Maxwell_Knight_sec_ade = { #麦克斯韦·奈特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Maxwell_Knight_sec_ade"
+			}
+			traits = {
+				security_minister
+				GBR_MI6
+				sec_secret_police_chief
+			}
+		}
+		
+		GBR_Wilfred_Townend_sec_ade = { #威尔弗雷德·汤森德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Wilfred_Townend_sec_ade" 
+			}
+			traits = {
+				security_minister
+				GBR_Social_Credit_Party
+				sec_prince_of_terror
+			}
+		}
+		
+		GBR_Gerald_Gardner_sec_ade = { #杰拉尔德·加德纳
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Gerald_Gardner_sec_ade" 
+			}
+			traits = {
+				security_minister
+				GBR_New_Forest_Coven
+				sec_great_soul
+			}
+		}
+
+		GBR_Jeffrey_Hamm_sec_pau = { #杰弗里·哈姆
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Jeffrey_Hamm_sec_pau"
+			}
+			traits = {
+				security_minister
+				GBR_British_People_Party
+				sec_crime_fighter
+			}
+		}
+
+		GBR_John_Beckett_sec_npo = { #约翰·贝克特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Beckett_sec_npo"
+			}
+			traits = {
+				security_minister
+				GBR_British_People_Party
+				sec_prince_of_terror
+			}
+		}
+	}
+
+	chief_of_staff = { ### Chief of Staff ###
+		GBR_Alan_Brooke_cos_mli = { #艾伦·布鲁克，第一代艾伦布鲁克子爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Alan_Brooke_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Alan_Brooke_cos_mli"
+			}
+			traits = {
+				chief_of_staff
+				cos_school_of_mass_combat
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_John_Dill_cos_mli = { #约翰·迪尔
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = John_Dill_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Dill_cos_mli"
+			}
+			traits = {
+				chief_of_staff
+				cos_school_of_fire_support
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_John_Vereker_cos_mli = { #约翰·维雷克，第六代戈特子爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = John_Vereker_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Vereker_cos_mli"
+			}
+			traits = {
+				chief_of_staff
+				cos_school_of_manoeuvre
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Edmund_Ironside_cos_sco = { #埃德蒙·艾恩赛德，第一代艾恩赛德男爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Edmund_Ironside_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Edmund_Ironside_cos_sco"
+			}
+			traits = {
+				chief_of_staff
+				cos_school_of_defence
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Harold_Alexander_cos_sco = { #哈罗德·亚历山大，第一代突尼斯亚历山大伯爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Harold_Alexander_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Harold_Alexander_cos_sco"
+			}
+			traits = {
+				chief_of_staff
+				cos_school_of_psychology
+			}
+			cancel_if_invalid = yes
+		}
+
+	}
+
+	chief_of_army = { ### Chief of Army ###
+		GBR_John_Dill_carm_mli = { #约翰·迪尔
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = John_Dill_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Dill_carm_mli"
+			}
+			traits = {
+				chief_of_army
+				carm_elastic_defence_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_John_Vereker_carm_mli = { #约翰·维雷克，第六代戈特子爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = John_Vereker_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Vereker_carm_mli"
+			}
+			traits = {
+				chief_of_army
+				carm_armoured_spearhead_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Miles_Dempsey_carm_mli = { #迈尔斯·邓普西
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Miles_Dempsey_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Miles_Dempsey_carm_mli"
+			}
+			traits = {
+				chief_of_army
+				carm_guns_and_butter_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Edmund_Ironside_carm_sco = { #埃德蒙·艾恩赛德，第一代艾恩赛德男爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Edmund_Ironside_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Edmund_Ironside_carm_sco"
+			}
+			traits = {
+				chief_of_army
+				carm_static_defence_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Harold_Alexander_carm_sco = { #哈罗德·亚历山大，第一代突尼斯亚历山大伯爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Harold_Alexander_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Harold_Alexander_carm_sco"
+			}
+			traits = {
+				chief_of_army
+				carm_decisive_battle_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+	}
+
+	chief_of_navy = { ### Chief of Navy ###
+		GBR_Dudley_Pound_cnav_sco = { #阿尔弗雷德·达德利·皮克曼·罗杰斯·庞德爵士
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Dudley_Pound_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Dudley_Pound_cnav_sco"
+			}
+			traits = {
+				chief_of_navy
+				cnav_open_seas_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Ernle_Chatfield_cnav_sco = { #厄恩利·查特菲尔德，第一代查特菲尔德男爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Ernle_Chatfield_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Ernle_Chatfield_cnav_sco"
+			}
+			traits = {
+				chief_of_navy
+				cnav_decisive_battle_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Louis_Mountbatten_cnav_sco = { #蒙巴顿勋爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Louis_Mountbatten_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Louis_Mountbatten_cnav_sco"
+			}
+			traits = {
+				chief_of_navy
+				cnav_indirect_approach_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Philip_Vian_cnav_sco = { #菲利普·维安
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Philip_Vian_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Philip_Vian_cnav_sco"
+			}
+			traits = {
+				chief_of_navy
+				cnav_power_projection_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Roger_Keyes_cnav_sco = { #罗杰·凯斯，第一代凯斯男爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Roger_Keyes_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Roger_Keyes_cnav_sco"
+			}
+			traits = {
+				chief_of_navy
+				cnav_base_control_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Tom_Phillips_cnav_sco = { #汤姆·菲利普斯
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Tom_Phillips_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Tom_Phillips_cnav_sco"
+			}
+			traits = {
+				chief_of_navy
+				cnav_indirect_approach_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+	}
+
+	chief_of_air_force = { ### Chief of Air Force ###
+		GBR_Arthur_Tedder_cair_mli = { #亚瑟·泰德，第一代泰德男爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Arthur_Tedder_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Arthur_Tedder_cair_mli"
+			}
+			traits = {
+				chief_of_air_force
+				cair_battlefield_support_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Charles_Portal_cair_sco = { #查尔斯·波特尔，第一代亨格福德波特尔子爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Charles_Portal_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Charles_Portal_cair_sco"
+			}
+			traits = {
+				chief_of_air_force
+				cair_carpet_bombing_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Hugh_Trenchard_cair_sco = { #休·特伦查德，第一代特伦查德子爵
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Hugh_Trenchard_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Hugh_Trenchard_cair_sco"
+			}
+			traits = {
+				chief_of_air_force
+				cair_naval_aviation_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_Trafford_Leigh_Mallory_cair_sco = { #特拉福德·利-马洛里
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = Trafford_Leigh_Mallory_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Trafford_Leigh_Mallory_cair_sco"
+			}
+			traits = {
+				chief_of_air_force
+				cair_air_superiority_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+		GBR_John_Chamier_cair_pau = { #约翰·阿德里安·查米尔
+			allowed = { original_tag = GBR }
+			available = { }
+			visible = {
+				NOT = { has_country_flag = John_Chamier_dead }
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Chamier_cair_pau"
+			}
+			traits = {
+				chief_of_air_force
+				cair_vertical_envelopment_doctrine
+			}
+			cancel_if_invalid = yes
+		}
+
+	}
+}

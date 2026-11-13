@@ -1,0 +1,423 @@
+CAN_release_uk_effect = {
+	random_state = {
+		limit = {
+			is_core_of = GBR
+			is_owned_and_controlled_by_ROOT_or_subject = yes
+		}
+		GBR = { transfer_state = PREV }
+	}
+	every_state = {
+		limit = {
+			OR = {
+				is_core_of = GBR
+				AND = {
+					is_core_of = IRE
+					is_not_claim_or_core_of_ROOT = yes
+					is_owned_by = ROOT
+				}
+			}
+			is_owned_by_ROOT_or_subject = yes
+		}
+		GBR = { transfer_state = PREV }
+	}
+	GBR = {
+		get_current_government_type = yes
+	}
+	CAN = {
+		set_autonomy = {
+			target = GBR
+			autonomy_state = kr_default_puppet
+		}
+	}
+	GBR = {
+		restore_previous_government_type = yes
+	}
+}
+CAN_transfer_king_base_effect = {
+	set_country_flag = KR_british_king_base
+	clr_country_flag = CAN_king_toured
+	clr_global_flag = CAN_king_on_tour
+	clr_global_flag = CAN_king_busy
+	set_global_flag = { flag = CAN_king_busy days = 30 value = 1 }
+	clr_country_flag = CAN_visit_cancel
+	set_variable = { king_popularity = event_target:KR_king_base.king_popularity }
+	event_target:KR_king_base = {
+		if = {
+			limit = { check_variable = { king_civ_factories > 0 } }
+			custom_effect_tooltip = CAN_remove_king_civ
+			hidden_effect = {
+				set_variable = { tempvar1 = 0 }
+				subtract_from_variable = { var = tempvar1 value = king_civ_factories }
+				add_offsite_building = { type = industrial_complex level = tempvar1 }
+				clear_variable = tempvar1
+			}
+		}
+		if = {
+			limit = { check_variable = { king_mil_factories > 0 } }
+			custom_effect_tooltip = CAN_remove_king_mil
+			hidden_effect = {
+				set_variable = { tempvar2 = 0 }
+				subtract_from_variable = { var = tempvar2 value = king_mil_factories }
+				add_offsite_building = { type = arms_factory level = tempvar2 }
+				clear_variable = tempvar2
+			}
+		}
+	}
+	set_variable = { king_civ_factories = 0 }
+	set_variable = { king_mil_factories = 0 }
+	if = {
+		limit = { NOT = { tag = GBR } }
+		set_variable = { king_influence = 1 }
+	}
+	if = {
+		limit = {
+			tag = GBR
+			check_variable = { king_popularity < 5 }
+		}
+		add_to_variable = { king_popularity = 1 }
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_home_isles }
+		}
+		set_country_flag = CAN_speech_home_isles
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_war_eng }
+		}
+		set_country_flag = CAN_speech_war_eng
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_war_ger }
+		}
+		set_country_flag = CAN_speech_war_ger
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_war_acw }
+		}
+		set_country_flag = CAN_speech_war_acw
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_france_taken }
+		}
+		set_country_flag = CAN_speech_france_taken
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_france_mainland }
+		}
+		set_country_flag = CAN_speech_france_mainland
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_india_united }
+		}
+		set_country_flag = CAN_speech_india_united
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_italy_united }
+		}
+		set_country_flag = CAN_speech_italy_united
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_india_defeated }
+		}
+		set_country_flag = CAN_speech_india_defeated
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_aus_syndicalist }
+		}
+		set_country_flag = CAN_speech_aus_syndicalist
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_caf_syndicalist }
+		}
+		set_country_flag = CAN_speech_caf_syndicalist
+	}
+	if = {
+		limit = {
+			event_target:KR_king_base = { has_country_flag = CAN_speech_acw_begins }
+		}
+		set_country_flag = CAN_speech_acw_begins
+	}
+	event_target:KR_king_base = {
+		set_country_flag = CAN_visit_cancel
+		clr_country_flag = KR_british_king_base
+		clr_country_flag = CAN_speech_home_isles
+		clr_country_flag = CAN_speech_war_eng
+		clr_country_flag = CAN_speech_war_ger
+		clr_country_flag = CAN_speech_war_acw
+		clr_country_flag = CAN_speech_france_taken
+		clr_country_flag = CAN_speech_france_mainland
+		clr_country_flag = CAN_speech_india_united
+		clr_country_flag = CAN_speech_italy_united
+		clr_country_flag = CAN_speech_india_defeated
+		clr_country_flag = CAN_speech_aus_syndicalist
+		clr_country_flag = CAN_speech_caf_syndicalist
+		clr_country_flag = CAN_speech_acw_begins
+		clr_country_flag = CAN_suppressed_exiles
+		clr_country_flag = CAN_supported_government
+		clr_country_flag = CAN_exile_inc_influence
+		clr_country_flag = CAN_exile_inc_industry
+		clr_country_flag = CAN_exile_inc_popularity
+		if = {
+			limit = { tag = CAN }
+			set_variable = { CAN_was_king_popularity = king_popularity }
+		}
+		clear_variable = king_popularity
+		clear_variable = king_influence
+		clear_variable = CAN_visit_stability
+		clear_variable = CAN_visit_war_support
+		clear_variable = CAN_visit_mobilization
+		clear_variable = CAN_visit_morale
+		clear_variable = king_civ_factories
+		clear_variable = king_mil_factories
+		clear_variable = CAN_exile_building
+		clear_variable = CAN_exile_factory
+		clear_variable = CAN_exile_power
+		clear_variable = CAN_exile_stability
+		clear_global_event_target = ENT_Prince_Albert_Target
+	}
+	save_global_event_target_as = KR_king_base
+	save_global_event_target_as = ENT_Prince_Albert_Target
+	CAN_calc_royal_visit_effects = yes
+	if = {
+		limit = { NOT = { tag = GBR } }
+		CAN_calc_exile_influence_effects = yes
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_idea = CAN_rally_the_country
+				has_idea = CAN_all_hands_on_deck_idea
+				has_idea = CAN_darkest_hour
+				has_idea = has_scripted_peace
+			}
+			has_war = yes
+			any_owned_state = {
+				is_core_of = PREV
+				NOT = { is_controlled_by = PREV }
+			}
+		}
+		add_ideas = CAN_rally_the_country
+	}
+	if = {
+		limit = { has_idea = CAN_all_hands_on_deck_idea }
+		swap_ideas = {
+			remove_idea = CAN_all_hands_on_deck_idea
+			add_idea = CAN_rally_the_country
+		}
+	}
+	else_if = {
+		limit = { has_idea = CAN_darkest_hour }
+		swap_ideas = {
+			remove_idea = CAN_darkest_hour
+			add_idea = CAN_rally_the_country
+		}
+	}
+	else_if = {
+		limit = { has_idea = has_scripted_peace }
+		swap_ideas = {
+			remove_idea = has_scripted_peace
+			add_idea = CAN_rally_the_country
+		}
+	}
+	hidden_effect = {
+		country_event = { id = entente.50 days = 90 random = 1440 } #restart random royal events
+	}
+}
+
+GBR_activate_returning_commanders = { #启用流亡将领
+	ENG = {
+		every_unit_leader = {
+			limit = {
+				OR = {
+					has_id = 254
+					has_id = 251
+					has_id = 271
+					has_id = 2590
+				}
+			}
+			set_nationality = NSW
+		}
+	}
+	CAN = {
+		every_unit_leader = {
+			limit = { has_trait = GBR_british_exile_trait }
+			set_nationality = NSW
+			remove_unit_leader_trait = GBR_british_exile_trait
+		}
+	}
+	TRM = {
+		every_unit_leader = {
+			limit = { has_unit_leader_flag = CAN_TRM_expedition_leader }
+			set_nationality = NSW
+			remove_unit_leader_trait = TRM_british_expeditionary
+		}
+	}
+
+	if = {
+		limit = { NOT = { has_character = GBR_Bernard_Montgomery } }
+		recruit_character = GBR_Bernard_Montgomery
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Edmund_Ironside } }
+		recruit_character = GBR_Edmund_Ironside
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_J_F_C_Fuller } }
+		recruit_character = GBR_J_F_C_Fuller
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Harold_Alexander } }
+		recruit_character = GBR_Harold_Alexander
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_John_Vereker } }
+		recruit_character = GBR_John_Vereker
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Claude_Auchinleck } }
+		recruit_character = GBR_Claude_Auchinleck
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Henry_Maitland_Wilson } }
+		recruit_character = GBR_Henry_Maitland_Wilson
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Adrian_Carton_de_Wiart } }
+		recruit_character = GBR_Adrian_Carton_de_Wiart
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Orde_Wingate } }
+		recruit_character = GBR_Orde_Wingate
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Robert_Brooke_Popham } }
+		recruit_character = GBR_Robert_Brooke_Popham
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Henry_Duke_of_Gloucester } }
+		recruit_character = GBR_Henry_Duke_of_Gloucester
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Philip_Neame } }
+		recruit_character = GBR_Philip_Neame
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Alan_Brooke } }
+		recruit_character = GBR_Alan_Brooke
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Richard_O_Connor } }
+		recruit_character = GBR_Richard_O_Connor
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_John_Dill } }
+		recruit_character = GBR_John_Dill
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Henry_Pownall } }
+		recruit_character = GBR_Henry_Pownall
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Frederick_Browning } }
+		recruit_character = GBR_Frederick_Browning
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Miles_Dempsey } }
+		recruit_character = GBR_Miles_Dempsey
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Eric_Charles_Hayes } }
+		recruit_character = GBR_Eric_Charles_Hayes
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Brian_Horrocks } }
+		recruit_character = GBR_Brian_Horrocks
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Ivor_Hughes } }
+		recruit_character = GBR_Ivor_Hughes
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Henry_Tandey } }
+		recruit_character = GBR_Henry_Tandey
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_John_Cunningham } }
+		recruit_character = GBR_John_Cunningham
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Louis_Mountbatten } }
+		recruit_character = GBR_Louis_Mountbatten
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Roger_Backhouse } }
+		recruit_character = GBR_Roger_Backhouse
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Tom_Phillips } }
+		recruit_character = GBR_Tom_Phillips
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Dudley_Pound } }
+		recruit_character = GBR_Dudley_Pound
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_James_Somerville } }
+		recruit_character = GBR_James_Somerville
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Andrew_Cunningham } }
+		recruit_character = GBR_Andrew_Cunningham
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_John_Tovey } }
+		recruit_character = GBR_John_Tovey
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Bernard_Rawlings } }
+		recruit_character = GBR_Bernard_Rawlings
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Charles_Forbes } }
+		recruit_character = GBR_Charles_Forbes
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Jack_Kenneth_Highton } }
+		recruit_character = GBR_Jack_Kenneth_Highton
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Barry_Domvile } }
+		recruit_character = GBR_Barry_Domvile
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Percy_Hobart } }
+		recruit_character = GBR_Percy_Hobart
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_David_Stirling } }
+		recruit_character = GBR_David_Stirling
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Ronald_Scobie } }
+		recruit_character = GBR_Ronald_Scobie
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Peter_Gerald_Dickens } }
+		recruit_character = GBR_Peter_Gerald_Dickens
+	}
+	if = {
+		limit = { NOT = { has_character = GBR_Elizabeth_II } }
+		recruit_character = GBR_Elizabeth_II
+	}
+}
