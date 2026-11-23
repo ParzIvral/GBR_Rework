@@ -1,0 +1,52 @@
+# 只以拥有政府首脑理念的人判定执政党，其他内阁成员的党籍不参与判定。
+
+GBR_westminster_ruling_conservative = {
+	OR = {
+		has_idea = GBR_Anthony_Eden_hog_sco
+		has_idea = GBR_Edward_Halifax_hog_sco
+		has_idea = GBR_Neville_Chamberlain_hog_sco
+		has_idea = GBR_Stanley_Baldwin_hog_sco
+		has_idea = GBR_Harold_Macmillan_hog_sco
+		has_idea = GBR_Douglas_Hogg_hog_sco
+		has_idea = GBR_Robert_Cecil_hog_sco
+		has_idea = GBR_Henry_Page_Croft_hog_ade
+	}
+}
+
+GBR_westminster_ruling_liberal = {
+	OR = {
+		has_idea = GBR_Richard_Acland_hog_sli
+		has_idea = GBR_Herbert_Samuel_hog_sli
+		has_idea = GBR_John_Simon_hog_mli
+		has_idea = GBR_Mega_Lloyd_George_hog_mli
+		has_idea = GBR_Archibald_Sinclair_hog_mli
+	}
+}
+
+GBR_westminster_ruling_labour = {
+	OR = {
+		has_idea = GBR_Clement_Attlee_hog_sde
+		has_idea = GBR_Hugh_Gaitskell_hog_sde
+		has_idea = GBR_Ernest_Bevin_hog_sde
+		has_idea = GBR_Malcolm_MacDonald_hog_sde
+		has_idea = GBR_Derwent_Hall_Caine_hog_sde
+	}
+}
+
+GBR_westminster_ruling_social_credit = {
+	OR = {
+		has_idea = GBR_Ezra_Pound_hog_ade
+		has_idea = GBR_C_H_Douglas_hog_ade
+		has_idea = GBR_John_Gordon_Hargrave_hog_ade
+	}
+}
+
+GBR_westminster_ruling_people = {
+	OR = {
+		has_idea = GBR_Hastings_Russell_hog_pau
+		has_idea = GBR_Rotha_Beryl_Lintorn_Orman_hog_npo
+		has_idea = GBR_John_Beckett_hog_npo
+		has_idea = GBR_Gerard_Wallop_hog_npo
+		has_idea = GBR_A_K_Chesterton_hog_npo
+	}
+}

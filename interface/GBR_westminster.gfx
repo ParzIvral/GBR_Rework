@@ -1,0 +1,229 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_GBR_commons_emblem_hitbox"
+		texturefile = "gfx/interface/GBRGUI/GBR_commons_emblem_hitbox.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_seat_shadow"
+		texturefile = "gfx/interface/GBRGUI/GBR_commons_seat_shadow.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_party_seat"
+		texturefile = "gfx/interface/GBRGUI/GBR_commons_party_seats.png"
+		noOfFrames = 6
+	}
+	spriteType = {
+		name = "GFX_GBR_house_of_commons_background"
+		texturefile = "gfx/interface/GBRGUI/House_of_Commons_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_emblem_conservative"
+		texturefile = "gfx/interface/GBRGUI/CP_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_emblem_liberal"
+		texturefile = "gfx/interface/GBRGUI/LBP_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_emblem_labour"
+		texturefile = "gfx/interface/GBRGUI/LP_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_emblem_social_credit"
+		texturefile = "gfx/interface/GBRGUI/SCP_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_commons_emblem_people"
+		texturefile = "gfx/interface/GBRGUI/BPP_Background.png"
+		noOfFrames = 1
+	}
+
+	# 下议院党徽悬浮提示的小肖像。
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_A_K_Chesterton"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/A_K_Chesterton.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Anthony_Eden"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Anthony_Eden.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Archibald_Ramsay"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Archibald_Ramsay.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Archibald_Sinclair"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Archibald_Sinclair.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Bernard_Montgomery"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Bernard_Montgomery.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_C_H_Douglas"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/C_H_Douglas.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Clement_Attlee"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Clement_Attlee.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Derwent_Hall_Caine"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Derwent_Hall_Caine.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Douglas_Hogg"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Douglas_Hogg.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Edward_Halifax"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Edward_Halifax.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Ernest_Bevin"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Ernest_Bevin.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Ezra_Pound"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Ezra_Pound.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Gerard_Wallop"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Gerard_Wallop.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Harold_Macmillan"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Harold_Macmillan.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Hastings_Russell"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Hastings_Russell.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Henry_Page_Croft"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Henry_Page_Croft.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Herbert_Samuel"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Herbert_Samuel.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Hugh_Gaitskell"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Hugh_Gaitskell.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_John_Beckett"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/John_Beckett.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_John_Gordon_Hargrave"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/John_Gordon_Hargrave.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_John_Simon"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/John_Simon.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Louis_Mountbatten"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Louis_Mountbatten.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Malcolm_MacDonald"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Malcolm_MacDonald.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Mega_Lloyd_George"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Mega_Lloyd_George.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Neville_Chamberlain"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Neville_Chamberlain.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Robert_Cecil"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Robert_Cecil.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Robert_Vansittart"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Robert_Vansittart.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Rotha_Beryl_Lintorn_Orman"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Rotha_Beryl_Lintorn_Orman.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Stanley_Baldwin"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Stanley_Baldwin.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_blank"
+		texturefile = "gfx/interface/GBRGUI/leader_tooltips/blank.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+}

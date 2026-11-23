@@ -3,6 +3,13 @@ GBR_rebuilding_empire = {
 	allowed = { tag = GBR }
 }
 
+GBR_glorious_westminster = {
+	icon = eng_imperial_conference
+	allowed = { tag = GBR }
+	visible_when_empty = yes
+	scripted_gui = GBR_westminster_decision_gui
+}
+
 GBR_reconstruction_decisions = {
 	icon = GFX_decision_cat_homeisles
 	allowed = {	

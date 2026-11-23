@@ -1,0 +1,15 @@
+on_actions = {
+	on_daily_GBR = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = GBR_westminster_commons_open
+						has_country_flag = GBR_commons_coalition_active
+					}
+				}
+				GBR_refresh_commons_seats = yes
+			}
+		}
+	}
+}

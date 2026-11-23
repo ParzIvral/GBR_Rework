@@ -1,4 +1,4 @@
-﻿capital = 126
+capital = 126
 
 oob = "empty"
 
@@ -106,3 +106,43 @@ create_country_leader = {
 	expire = "1.1.1"
 	ideology = nordicism_subtype
 }
+
+recruit_character = GBR_Bernard_Montgomery
+recruit_character = GBR_Edmund_Ironside
+recruit_character = GBR_J_F_C_Fuller
+recruit_character = GBR_Harold_Alexander
+recruit_character = GBR_John_Vereker
+recruit_character = GBR_Claude_Auchinleck
+recruit_character = GBR_Henry_Maitland_Wilson
+recruit_character = GBR_Adrian_Carton_de_Wiart
+recruit_character = GBR_Orde_Wingate
+recruit_character = GBR_Robert_Brooke_Popham
+recruit_character = GBR_Henry_Duke_of_Gloucester
+recruit_character = GBR_Philip_Neame
+recruit_character = GBR_Alan_Brooke
+recruit_character = GBR_Richard_O_Connor
+recruit_character = GBR_John_Dill
+recruit_character = GBR_Henry_Pownall
+recruit_character = GBR_Frederick_Browning
+recruit_character = GBR_Miles_Dempsey
+recruit_character = GBR_Eric_Charles_Hayes
+recruit_character = GBR_Brian_Horrocks
+recruit_character = GBR_Ivor_Hughes
+recruit_character = GBR_Henry_Tandey
+recruit_character = GBR_John_Cunningham
+recruit_character = GBR_Louis_Mountbatten
+recruit_character = GBR_Roger_Backhouse
+recruit_character = GBR_Tom_Phillips
+recruit_character = GBR_Dudley_Pound
+recruit_character = GBR_James_Somerville
+recruit_character = GBR_Andrew_Cunningham
+recruit_character = GBR_John_Tovey
+recruit_character = GBR_Bernard_Rawlings
+recruit_character = GBR_Charles_Forbes
+recruit_character = GBR_Jack_Kenneth_Highton
+recruit_character = GBR_Barry_Domvile
+recruit_character = GBR_Percy_Hobart
+recruit_character = GBR_David_Stirling
+recruit_character = GBR_Ronald_Scobie
+recruit_character = GBR_Peter_Gerald_Dickens
+recruit_character = GBR_Elizabeth_II

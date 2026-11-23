@@ -27,6 +27,10 @@ leader_traits = {
 
 	GBR_Bank_of_England = {}				#英格兰银行
 
+	GBR_English_Mistery = {}				#英格兰秘社
+
+	GBR_New_Forest_Coven = {}				#新森林女巫会
+
 	GBR_Nationalist_Demagogue = {			#民族主义煽动家
 		political_power_factor = 0.03
 		war_support_weekly = 0.001
@@ -67,5 +71,20 @@ leader_traits = {
 		production_factory_max_efficiency_factor = 0.05
 		industrial_capacity_factory = 0.05
 	}	
+
+	GBR_Agrarian_Traditionalist = { #田园英格兰守护者
+		stability_factor = 0.05
+		monthly_population = 0.10
+		supply_consumption_factor = -0.05
+		industrial_capacity_factory = -0.03
+		random = no
+	}
+
+	GBR_Imperial_Polemicist = { #帝国论战家
+		political_power_factor = 0.10
+		war_support_factor = 0.05
+		stability_factor = -0.03
+		random = no
+	}
 }
 	

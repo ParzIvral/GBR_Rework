@@ -15,4 +15,4 @@ dependencies={
 	"Kaiserredux汉化"
 	"KaiserreduX"
 }
-supported_version="1.19.4.2"
+supported_version="1.20.*"

@@ -1,30 +1,38 @@
-﻿spriteTypes = {
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_GBR_C_H_Douglas_hog_ade"
+		texturefile = "gfx/interface/ministers/GBR_C_H_Douglas_hog_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Ernest_Bevin_hog_sde"
+		texturefile = "gfx/interface/ministers/GBR_Ernest_Bevin_hog_sde.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Harold_Macmillan_hog_sco"
+		texturefile = "gfx/interface/ministers/GBR_Harold_Macmillan_hog_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Hastings_Russell_hog_pau"
+		texturefile = "gfx/interface/ministers/GBR_Hastings_Russell_hog_pau.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Herbert_Samuel_hog_sli"
+		texturefile = "gfx/interface/ministers/GBR_Herbert_Samuel_hog_sli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_John_Gordon_Hargrave_hog_ade"
+		texturefile = "gfx/interface/ministers/GBR_John_Gordon_Hargrave_hog_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Mega_Lloyd_George_hog_mli"
+		texturefile = "gfx/interface/ministers/GBR_Mega_Lloyd_George_hog_mli.png"
+	}
 	spriteType = {
-		name = "GFX_idea_GBR_C_H_Douglas_hog_ade"
-		texturefile = "gfx/interface/ministers/GBR_C_H_Douglas_hog_ade.png"
+		name = "GFX_idea_GBR_Gerard_Wallop_hog_npo"
+		texturefile = "gfx/interface/ministers/GBR_Gerard_Wallop_hog_npo.png"
 	}
 	spriteType = {
-		name = "GFX_idea_GBR_Ernest_Bevin_hog_sde"
-		texturefile = "gfx/interface/ministers/GBR_Ernest_Bevin_hog_sde.png"
+		name = "GFX_idea_GBR_A_K_Chesterton_hog_npo"
+		texturefile = "gfx/interface/ministers/GBR/GBR_Arthur_Chesterton.png"
 	}
-	spriteType = {
-		name = "GFX_idea_GBR_Harold_Macmillan_hog_sco"
-		texturefile = "gfx/interface/ministers/GBR_Harold_Macmillan_hog_sco.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Hastings_Russell_hog_pau"
-		texturefile = "gfx/interface/ministers/GBR_Hastings_Russell_hog_pau.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Herbert_Samuel_hog_sli"
-		texturefile = "gfx/interface/ministers/GBR_Herbert_Samuel_hog_sli.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_John_Gordon_Hargrave_hog_ade"
-		texturefile = "gfx/interface/ministers/GBR_John_Gordon_Hargrave_hog_ade.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Mega_Lloyd_George_hog_mli"
-		texturefile = "gfx/interface/ministers/GBR_Mega_Lloyd_George_hog_mli.png"
-	}
-}
+}

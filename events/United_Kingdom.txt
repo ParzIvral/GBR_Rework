@@ -6,286 +6,362 @@
 add_namespace = uk
 add_namespace = GBR
 
-country_event = { # Liberation of the UK
-	id = GBR.1
-	immediate = { 
-		log = "[GetDateText]: [Root.GetName]: event GBR.1" 
-		hidden_effect = {
-			random_other_country = { news_event = worldnews.185 }
-			CAN_create_uk_cores = yes
-			CAN_release_uk_effect = yes
-			remove_dynamic_modifier = {
-				modifier = CAN_brit_govt_exile_idea
-			}
-			remove_power_balance = { id = CAN_brit_exile_balance }
-			if = {
-				limit = {
-					OR = {
-						tag = ENT
-						is_in_faction_with = ENT
+#返乡事件
+	country_event = { #解放联合王国
+		id = uk.1
+		immediate = { 
+			log = "[GetDateText]: [Root.GetName]: event uk.1" 
+			hidden_effect = {
+				random_other_country = { news_event = worldnews.185 }
+				CAN_create_uk_cores = yes
+				CAN_release_uk_effect = yes
+				remove_dynamic_modifier = {
+					modifier = CAN_brit_govt_exile_idea
+				}
+				remove_power_balance = { id = CAN_brit_exile_balance }
+				if = {
+					limit = {
+						OR = {
+							tag = ENT
+							is_in_faction_with = ENT
+						}
 					}
-				}
-				ENT = { add_to_faction = GBR }
-			}
-			GBR = {
-				set_capital = { state = 126 }
-				set_major = yes
-				transfer_technology = yes
-				country_event = { id = GBR.2 days = 1 }
-				country_event = { id = uk.6 days = 1 }
-				CAN_setup_uk_government = yes
-				CAN_create_monarchy = yes
-				CAN_transfer_king_base_effect = yes
-				if = {
-					limit = { has_country_leader_with_trait = CAN_popular_figurehead }
-					remove_country_leader_trait = CAN_popular_figurehead
-					set_country_flag = GBR_remove_figurehead_trait
-				}
-				if = {
-					limit = { has_country_leader_with_trait = CAN_unpopular_monarch }
-					remove_country_leader_trait = CAN_unpopular_monarch
-					set_country_flag = GBR_remove_unpopular_monarch_trait
-				}
-				if = {
-					limit = { is_in_faction_with = ENT }
-					add_to_tech_sharing_group = entente_research
-				}
-				add_country_leader_trait = CAN_returning_king
-				set_country_flag = GBR_has_returning_king
-			}
-			if = {
-				limit = {
-					GBR = { is_in_faction_with = CAN }
-				}
-				CAN = {
-					country_event = { id = canada.302 days = 6 }
+					ENT = { add_to_faction = GBR }
 				}
 				GBR = {
-					add_timed_idea = {
-						idea = CAN_british_arrivals
-						days = 365
+					set_capital = { state = 126 }
+					set_major = yes
+					transfer_technology = yes
+					country_event = { id = uk.2 days = 1 }
+					country_event = { id = uk.6 days = 1 } #新式军队
+					CAN_setup_uk_government_effect = yes
+					CAN_create_monarchy = yes
+					CAN_transfer_king_base_effect = yes
+					if = {
+						limit = { has_country_leader_with_trait = CAN_popular_figurehead }
+						remove_country_leader_trait = CAN_popular_figurehead
+						set_country_flag = GBR_remove_figurehead_trait
+					}
+					if = {
+						limit = { has_country_leader_with_trait = CAN_unpopular_monarch }
+						remove_country_leader_trait = CAN_unpopular_monarch
+						set_country_flag = GBR_remove_unpopular_monarch_trait
+					}
+					if = {
+						limit = { is_in_faction_with = ENT }
+						add_to_tech_sharing_group = entente_research
+					}
+					add_country_leader_trait = CAN_returning_king
+					set_country_flag = GBR_has_returning_king
+				}
+				if = {
+					limit = {
+						GBR = { is_in_faction_with = CAN }
+					}
+					CAN = {
+						country_event = { id = canada.302 days = 6 }
+					}
+					GBR = {
+						add_timed_idea = {
+							idea = CAN_british_arrivals
+							days = 365
+						}
+					}
+					CAN = {
+						country_event = { id = canada.300 days = 1 }
 					}
 				}
-				CAN = {
-					country_event = { id = canada.300 days = 1 }
-				}
 			}
 		}
-	}
 
-	title = GBR.1.t
-	desc = GBR.1.d
-	picture = GFX_report_event_GBR_country_parliament
+		title = uk.1.t
+		desc = uk.1.d
+		picture = GFX_report_event_GBR_country_parliament
 
-	is_triggered_only = yes
+		is_triggered_only = yes
 
-	fire_only_once = yes
+		fire_only_once = yes
 
-	option = { #重建联合王国！
-		name = GBR.1.a
-		trigger = {
-			tag = CAN
-			is_ai = no
+		option = { #重建联合王国！
+			name = uk.1.a
+			trigger = {
+				tag = CAN
+				is_ai = no
+			}
+			set_global_flag = UK_restoration
+			add_political_power = 200
+			custom_effect_tooltip = CAN_release_GBR_tt
+			hidden_effect = {
+				GBR = { change_tag_from = ROOT }
+			}
 		}
-		set_global_flag = UK_restoration
-		add_political_power = 200
-		custom_effect_tooltip = CAN_release_GBR_tt
-		GBR = { change_tag_from = ROOT }
-	}
-	option = { #重建联合王国！
-		name = GBR.1.b
-		set_global_flag = UK_restoration
-		add_political_power = 200
-		custom_effect_tooltip = CAN_release_GBR
-	}
-}
-
-country_event = { # The Royal Restoration
-	id = GBR.2
-	title = GBR.2.t
-	desc = GBR.2.d
-	picture = GFX_report_event_GBR_abbey2
-
-	is_triggered_only = yes
-
-	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event GBR.2"
-		hidden_effect = {
-			GBR_recalculate_postwar_devastation = yes
-			GBR_recalculate_legacy_revolution = yes
+		option = { #重建联合王国！
+			name = uk.1.b
+			set_global_flag = UK_restoration
+			add_political_power = 200
+			custom_effect_tooltip = CAN_release_GBR
 		}
 	}
 
-	option = {
-		name = GBR.2.a
-		add_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		add_dynamic_modifier = { modifier = GBR_legacy_revolution }
-		add_ideas = GBR_postwar_devastation_idea
-		add_ideas = GBR_legacy_revolution_idea
-		add_ideas = GBR_military_chaos_1
-		hidden_effect = {
-			every_possible_country = {
+	country_event = { #王朝复辟
+		id = uk.2
+		title = uk.2.t
+		desc = uk.2.d
+		picture = GFX_report_event_GBR_abbey2
+
+		is_triggered_only = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.2"
+			hidden_effect = {
+				GBR_recalculate_postwar_devastation = yes
+				GBR_recalculate_legacy_revolution = yes
+			}
+		}
+
+		option = {
+			name = uk.2.a
+			add_dynamic_modifier = { modifier = GBR_postwar_devastation } #战后创伤
+			add_dynamic_modifier = { modifier = GBR_legacy_revolution } #革命遗留问题
+			add_ideas = GBR_postwar_devastation_idea
+			add_ideas = GBR_legacy_revolution_idea
+			add_ideas = GBR_military_chaos_1
+			hidden_effect = {
+				every_possible_country = {
+					limit = {
+						has_socialist_government = yes
+						is_dynamic_country = no
+					}
+					ROOT = { embargo_PREV = yes }
+				}
+				country_event = { id = uk.3 days = 1 }
+				country_event = { id = uk.4 days = 3 } #自由日
+			}
+			if = {
 				limit = {
-					has_socialist_government = yes
-					is_dynamic_country = no
+					has_country_leader = {
+						name = "Edward VIII"
+						ruling_only = yes
+					}
 				}
-				ROOT = { embargo_PREV = yes }
-			}
-			country_event = { id = uk.4 days = 3 } #first Liberty Day
-		}
-		if = {
-			limit = {
-				has_country_leader = {
-					name = "Edward VIII"
-					ruling_only = yes
+				set_country_leader_description = {
+					desc = "POLITICS_EDWARD_GBR_DESC"
 				}
 			}
-			set_country_leader_description = {
-				desc = "POLITICS_EDWARD_GBR_DESC"
-			}
-		}
-		if = {
-			limit = {
-				has_country_leader = {
-					name = "George V"
-					ruling_only = yes
+			if = {
+				limit = {
+					has_country_leader = {
+						name = "George V"
+						ruling_only = yes
+					}
+				}
+				set_country_leader_description = {
+					desc = "POLITICS_GEORGE_GBR_DESC"
 				}
 			}
-			set_country_leader_description = {
-				desc = "POLITICS_GEORGE_GBR_DESC"
-			}
-		}
-		if = {
-			limit = {
-				has_country_leader = {
-					name = "Albert I"
-					ruling_only = yes
+			if = {
+				limit = {
+					has_country_leader = {
+						name = "Albert I"
+						ruling_only = yes
+					}
+				}
+				set_country_leader_description = {
+					desc = "POLITICS_ALBERT_GBR_DESC"
 				}
 			}
-			set_country_leader_description = {
-				desc = "POLITICS_ALBERT_GBR_DESC"
-			}
-		}
-		if = {
-			limit = {
-				has_country_leader = {
-					name = "Henry IX"
-					ruling_only = yes
+			if = {
+				limit = {
+					has_country_leader = {
+						name = "Henry IX"
+						ruling_only = yes
+					}
+				}
+				set_country_leader_description = {
+					desc = "POLITICS_KING_HENRY_GBR_DESC"
 				}
 			}
-			set_country_leader_description = {
-				desc = "POLITICS_KING_HENRY_GBR_DESC"
-			}
-		}
-		if = {
-			limit = {
-				has_country_leader = {
-					name = "George VI"
-					ruling_only = yes
+			if = {
+				limit = {
+					has_country_leader = {
+						name = "George VI"
+						ruling_only = yes
+					}
 				}
-			}
-			set_country_leader_description = {
-				desc = "POLITICS_KING_GEORGE_GBR_DESC"
+				set_country_leader_description = {
+					desc = "POLITICS_KING_GEORGE_GBR_DESC"
+				}
 			}
 		}
 	}
-}
 
-country_event = { # Liberty Day!
-	id = uk.4
-	title = uk.4.t
-	desc = uk.4.d
-	picture = GFX_report_event_GBR_abbey1
+	country_event = { # 首相返乡演说
+		id = uk.3
+		title = uk.3.t
+		picture = GFX_report_event_GBR_country_parliament
 
-	is_triggered_only = yes
+		is_triggered_only = yes
+		fire_only_once = yes
 
-	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.4"
-		hidden_effect = {
-			news_event = { id = uk.5 days = 365 }
-		}
-	}
-
-	option = {
-		name = uk.4.a
-		add_political_power = 10
-	}
-}
-
-news_event = { # Liberty Day! (after the first)
-	id = uk.5
-	title = uk.5.t
-	desc = uk.5.d
-	picture = GFX_news_event_royal_visit
-
-	is_triggered_only = yes
-
-	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.5"
-		hidden_effect = {
-			news_event = { id = uk.5 days = 365 }
-		}
-	}
-
-	option = {
-		name = uk.5.a
-		add_political_power = 10
-	}
-}
-
-country_event = { # The British Army
-	id = uk.6
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.6" }
-	title = uk.6.t
-	picture = GFX_report_event_CAN_army3
-
-	desc = {
-		text = uk.6.d.canada
 		trigger = {
-			is_in_faction_with = CAN
+			tag = GBR
+			has_idea_with_trait = head_of_government
+		}
+
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.3" }
+
+		desc = {
+			text = uk.3.d.army
+			trigger = {
+				has_idea = CAN_JFC_Fuller_hog_npo
+			}
+		}
+
+		desc = {
+			text = uk.3.d.socialcredit
+			trigger = {
+				OR = {
+					has_idea = CAN_CH_Douglas_hog_ade
+					has_idea = GBR_Ezra_Pound_hog_ade
+					has_idea = GBR_John_Gordon_Hargrave_hog_ade
+				}
+			}
+		}
+
+		desc = {
+			text = uk.3.mistery
+			trigger = {
+				has_idea = CAN_Anthony_Ludovici_hog_npo
+			}
+		}
+
+		desc = {
+			text = uk.3.antisyndicalism
+			trigger = {
+				OR = {
+					has_idea = GBR_Henry_Page_Croft_hog_ade
+					has_idea = CAN_Lord_Beaverbrook_hog_pau
+					has_idea = CAN_Harold_Harmsworth_hog_pau
+				}
+			}
+		}
+
+		desc = {
+			text = uk.3.d.normal
+			trigger = {
+				NOR = {
+					has_idea = CAN_JFC_Fuller_hog_npo
+					has_idea = CAN_CH_Douglas_hog_ade
+					has_idea = GBR_Ezra_Pound_hog_ade
+					has_idea = GBR_John_Gordon_Hargrave_hog_ade
+					has_idea = CAN_Anthony_Ludovici_hog_npo
+					has_idea = GBR_Henry_Page_Croft_hog_ade
+					has_idea = CAN_Lord_Beaverbrook_hog_pau
+					has_idea = CAN_Harold_Harmsworth_hog_pau
+				}
+			}
+		}
+
+		option = {
+			name = uk.3.a
 		}
 	}
-	desc = {
-		text = uk.6.d.other
-		trigger = {
-			NOT = {
+
+	country_event = { #自由日
+		id = uk.4
+		title = uk.4.t
+		desc = uk.4.d
+		picture = GFX_report_event_GBR_abbey1
+
+		is_triggered_only = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.4"
+			hidden_effect = {
+				news_event = { id = uk.5 days = 365 }
+			}
+		}
+
+		option = {
+			name = uk.4.a
+			add_political_power = 10
+		}
+	}
+
+	news_event = { #自由日
+		id = uk.5
+		title = uk.5.t
+		desc = uk.5.d
+		picture = GFX_news_event_royal_visit
+
+		is_triggered_only = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.5"
+			hidden_effect = {
+				news_event = { id = uk.5 days = 365 }
+			}
+		}
+
+		option = {
+			name = uk.5.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #新式军队
+		id = uk.6
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.6" }
+		title = uk.6.t
+		picture = GFX_report_event_CAN_army3
+
+		desc = {
+			text = uk.6.d.canada
+			trigger = {
 				is_in_faction_with = CAN
 			}
 		}
-	}
-
-	is_triggered_only = yes
-
-	option = {
-		name = uk.6.a
-		custom_effect_tooltip = UK_loyaloob_tt
-		hidden_effect = { load_oob = UK_loyal }
-
-		if = {
-			limit = { has_war = yes }
-			add_ideas = service_by_requirement
-		}
-		else = {
-			add_ideas = limited_conscription
-		}
-
-		if = {
-			limit = { is_in_faction_with = CAN }
-			add_manpower = 200000
-			CAN = {
-				add_manpower = -100000
-				send_equipment = {
-					target = GBR
-					type = infantry_equipment
-					amount = 2500
+		desc = {
+			text = uk.6.d.other
+			trigger = {
+				NOT = {
+					is_in_faction_with = CAN
 				}
 			}
 		}
-		hidden_effect = {
-			GBR_activate_returning_commanders = yes
+
+		is_triggered_only = yes
+
+		option = {
+			name = uk.6.a
+			custom_effect_tooltip = UK_loyaloob_tt
+			hidden_effect = { load_oob = UK_loyal }
+
+			if = {
+				limit = { has_war = yes }
+				add_ideas = service_by_requirement
+			}
+			else = {
+				add_ideas = limited_conscription
+			}
+
+			if = {
+				limit = { is_in_faction_with = CAN }
+				add_manpower = 200000
+				CAN = {
+					add_manpower = -100000
+					send_equipment = {
+						target = GBR
+						type = infantry_equipment
+						amount = 2500
+					}
+				}
+			}
+			hidden_effect = {
+				GBR_activate_returning_commanders = yes
+			}
 		}
 	}
-}
 
 country_event = { # Ally helping UK out
 	id = uk.7
@@ -574,7 +650,6 @@ country_event = {
 		add_popularity = { ideology = paternal_autocrat popularity = 0.10 }
 		hidden_effect = {
 			country_event = { id = uk.17 days = 3 }
-			country_event = { id = uk.18 days = 12 random = 72 }
 			country_event = { id = uk.19 days = 45 }
 		}
 	}
@@ -596,21 +671,6 @@ country_event = {
 	}
 }
 
-# Arthur Horner surrenders to police
-country_event = {
-	id = uk.18
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.18" }
-	title = uk.18.t
-	desc = uk.18.d
-	picture = GFX_report_event_generic_reporters
-
-	is_triggered_only = yes
-
-	option = {
-		name = uk.18.a
-		add_popularity = { ideology = syndicalist popularity = 0.05 }
-	}
-}
 
 # Wartime Rationing ends
 country_event = {

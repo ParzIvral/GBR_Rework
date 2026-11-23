@@ -1,0 +1,819 @@
+# 党魁显示顺序：事件指定的党魁、在任首相、已有选举标记、预设党魁。
+
+defined_text = {
+	name = GetGBRWestminsterLeader_conservative
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Anthony_Eden }
+		localization_key = GBR_westminster_leader_info_Anthony_Eden
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Neville_Chamberlain }
+		localization_key = GBR_westminster_leader_info_Neville_Chamberlain
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Stanley_Baldwin }
+		localization_key = GBR_westminster_leader_info_Stanley_Baldwin
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Harold_Macmillan }
+		localization_key = GBR_westminster_leader_info_Harold_Macmillan
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Henry_Page_Croft }
+		localization_key = GBR_westminster_leader_info_Henry_Page_Croft
+	}
+	text = {
+		trigger = { has_idea = GBR_Anthony_Eden_hog_sco }
+		localization_key = GBR_westminster_leader_info_Anthony_Eden
+	}
+	text = {
+		trigger = { has_idea = GBR_Neville_Chamberlain_hog_sco }
+		localization_key = GBR_westminster_leader_info_Neville_Chamberlain
+	}
+	text = {
+		trigger = { has_idea = GBR_Stanley_Baldwin_hog_sco }
+		localization_key = GBR_westminster_leader_info_Stanley_Baldwin
+	}
+	text = {
+		trigger = { has_idea = GBR_Harold_Macmillan_hog_sco }
+		localization_key = GBR_westminster_leader_info_Harold_Macmillan
+	}
+	text = {
+		trigger = { OR = { has_idea = GBR_Henry_Page_Croft_hog_ade has_idea = GBR_Henry_Page_Croft_hog_ade_2 } }
+		localization_key = GBR_westminster_leader_info_Henry_Page_Croft
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Eden_Flag }
+		localization_key = GBR_westminster_leader_info_Anthony_Eden
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag }
+		localization_key = GBR_westminster_leader_info_Neville_Chamberlain
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag }
+		localization_key = GBR_westminster_leader_info_Stanley_Baldwin
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag }
+		localization_key = GBR_westminster_leader_info_Harold_Macmillan
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Croft_Flag }
+		localization_key = GBR_westminster_leader_info_Henry_Page_Croft
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_conservative = yes }
+		localization_key = GBR_westminster_current_pm_info
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_leader_info_Anthony_Eden
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeader_liberal
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Herbert_Samuel }
+		localization_key = GBR_westminster_leader_info_Herbert_Samuel
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_John_Simon }
+		localization_key = GBR_westminster_leader_info_John_Simon
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Mega_Lloyd_George }
+		localization_key = GBR_westminster_leader_info_Mega_Lloyd_George
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Archibald_Sinclair }
+		localization_key = GBR_westminster_leader_info_Archibald_Sinclair
+	}
+	text = {
+		trigger = { has_idea = GBR_Herbert_Samuel_hog_sli }
+		localization_key = GBR_westminster_leader_info_Herbert_Samuel
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Simon_hog_mli }
+		localization_key = GBR_westminster_leader_info_John_Simon
+	}
+	text = {
+		trigger = { has_idea = GBR_Mega_Lloyd_George_hog_mli }
+		localization_key = GBR_westminster_leader_info_Mega_Lloyd_George
+	}
+	text = {
+		trigger = { has_idea = GBR_Archibald_Sinclair_hog_mli }
+		localization_key = GBR_westminster_leader_info_Archibald_Sinclair
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Samuel_Flag }
+		localization_key = GBR_westminster_leader_info_Herbert_Samuel
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Simon_Flag }
+		localization_key = GBR_westminster_leader_info_John_Simon
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Mega_Flag }
+		localization_key = GBR_westminster_leader_info_Mega_Lloyd_George
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag }
+		localization_key = GBR_westminster_leader_info_Archibald_Sinclair
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_liberal = yes }
+		localization_key = GBR_westminster_current_pm_info
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_leader_info_Archibald_Sinclair
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeader_labour
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Clement_Attlee }
+		localization_key = GBR_westminster_leader_info_Clement_Attlee
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Ernest_Bevin }
+		localization_key = GBR_westminster_leader_info_Ernest_Bevin
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Malcolm_MacDonald }
+		localization_key = GBR_westminster_leader_info_Malcolm_MacDonald
+	}
+	text = {
+		trigger = { has_idea = GBR_Clement_Attlee_hog_sde }
+		localization_key = GBR_westminster_leader_info_Clement_Attlee
+	}
+	text = {
+		trigger = { has_idea = GBR_Ernest_Bevin_hog_sde }
+		localization_key = GBR_westminster_leader_info_Ernest_Bevin
+	}
+	text = {
+		trigger = { has_idea = GBR_Malcolm_MacDonald_hog_sde }
+		localization_key = GBR_westminster_leader_info_Malcolm_MacDonald
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_labour = yes }
+		localization_key = GBR_westminster_current_pm_info
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_leader_info_Clement_Attlee
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeader_social_credit
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Ezra_Pound }
+		localization_key = GBR_westminster_leader_info_Ezra_Pound
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_C_H_Douglas }
+		localization_key = GBR_westminster_leader_info_C_H_Douglas
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_John_Gordon_Hargrave }
+		localization_key = GBR_westminster_leader_info_John_Gordon_Hargrave
+	}
+	text = {
+		trigger = { has_idea = GBR_Ezra_Pound_hog_ade }
+		localization_key = GBR_westminster_leader_info_Ezra_Pound
+	}
+	text = {
+		trigger = { has_idea = GBR_C_H_Douglas_hog_ade }
+		localization_key = GBR_westminster_leader_info_C_H_Douglas
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+		localization_key = GBR_westminster_leader_info_John_Gordon_Hargrave
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_social_credit = yes }
+		localization_key = GBR_westminster_current_pm_info
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_leader_info_C_H_Douglas
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeader_people
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Hastings_Russell }
+		localization_key = GBR_westminster_leader_info_Hastings_Russell
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_John_Beckett }
+		localization_key = GBR_westminster_leader_info_John_Beckett
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Gerard_Wallop }
+		localization_key = GBR_westminster_leader_info_Gerard_Wallop
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_A_K_Chesterton }
+		localization_key = GBR_westminster_leader_info_A_K_Chesterton
+	}
+	text = {
+		trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
+		localization_key = GBR_westminster_leader_info_Hastings_Russell
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Beckett_hog_npo }
+		localization_key = GBR_westminster_leader_info_John_Beckett
+	}
+	text = {
+		trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
+		localization_key = GBR_westminster_leader_info_Gerard_Wallop
+	}
+	text = {
+		trigger = { has_idea = GBR_A_K_Chesterton_hog_npo }
+		localization_key = GBR_westminster_leader_info_A_K_Chesterton
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_people = yes }
+		localization_key = GBR_westminster_current_pm_info
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_leader_info_John_Beckett
+	}
+}
+
+# 传记直接返回原有描述条目，各分支与党魁姓名、肖像使用同一判定顺序。
+defined_text = {
+	name = GetGBRWestminsterLeaderBio_conservative
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Anthony_Eden }
+		localization_key = GBR_Anthony_Eden_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Neville_Chamberlain }
+		localization_key = GBR_Neville_Chamberlain_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Stanley_Baldwin }
+		localization_key = GBR_Stanley_Baldwin_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Harold_Macmillan }
+		localization_key = GBR_Harold_Macmillan_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Henry_Page_Croft }
+		localization_key = GBR_Henry_Page_Croft_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Anthony_Eden_hog_sco }
+		localization_key = GBR_Anthony_Eden_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Neville_Chamberlain_hog_sco }
+		localization_key = GBR_Neville_Chamberlain_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Stanley_Baldwin_hog_sco }
+		localization_key = GBR_Stanley_Baldwin_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Harold_Macmillan_hog_sco }
+		localization_key = GBR_Harold_Macmillan_desc
+	}
+	text = {
+		trigger = { OR = { has_idea = GBR_Henry_Page_Croft_hog_ade has_idea = GBR_Henry_Page_Croft_hog_ade_2 } }
+		localization_key = GBR_Henry_Page_Croft_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Eden_Flag }
+		localization_key = GBR_Anthony_Eden_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag }
+		localization_key = GBR_Neville_Chamberlain_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag }
+		localization_key = GBR_Stanley_Baldwin_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag }
+		localization_key = GBR_Harold_Macmillan_desc
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Croft_Flag }
+		localization_key = GBR_Henry_Page_Croft_desc
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_conservative = yes }
+		localization_key = GBR_westminster_current_pm_bio
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_Anthony_Eden_desc
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeaderBio_liberal
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Herbert_Samuel }
+		localization_key = POLITICS_HERBERT_SAMUEL_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_John_Simon }
+		localization_key = POLITICS_JOHN_SIMON_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Mega_Lloyd_George }
+		localization_key = POLITICS_MEGAN_LLOYD_GEORGE_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Archibald_Sinclair }
+		localization_key = POLITICS_ARCHIBALD_SINCLAIR_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Herbert_Samuel_hog_sli }
+		localization_key = POLITICS_HERBERT_SAMUEL_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Simon_hog_mli }
+		localization_key = POLITICS_JOHN_SIMON_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Mega_Lloyd_George_hog_mli }
+		localization_key = POLITICS_MEGAN_LLOYD_GEORGE_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Archibald_Sinclair_hog_mli }
+		localization_key = POLITICS_ARCHIBALD_SINCLAIR_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Samuel_Flag }
+		localization_key = POLITICS_HERBERT_SAMUEL_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Simon_Flag }
+		localization_key = POLITICS_JOHN_SIMON_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Mega_Flag }
+		localization_key = POLITICS_MEGAN_LLOYD_GEORGE_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag }
+		localization_key = POLITICS_ARCHIBALD_SINCLAIR_DESC
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_liberal = yes }
+		localization_key = GBR_westminster_current_pm_bio
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = POLITICS_ARCHIBALD_SINCLAIR_DESC
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeaderBio_labour
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Clement_Attlee }
+		localization_key = POLITICS_CLEMENT_ATTLEE_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Ernest_Bevin }
+		localization_key = POLITICS_ERNEST_BEVIN_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Malcolm_MacDonald }
+		localization_key = POLITICS_MALCOLM_MACDONALD_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Clement_Attlee_hog_sde }
+		localization_key = POLITICS_CLEMENT_ATTLEE_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Ernest_Bevin_hog_sde }
+		localization_key = POLITICS_ERNEST_BEVIN_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Malcolm_MacDonald_hog_sde }
+		localization_key = POLITICS_MALCOLM_MACDONALD_DESC
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_labour = yes }
+		localization_key = GBR_westminster_current_pm_bio
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = POLITICS_CLEMENT_ATTLEE_DESC
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeaderBio_social_credit
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Ezra_Pound }
+		localization_key = POLITICS_EZRA_POUND_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_C_H_Douglas }
+		localization_key = POLITICS_CH_DOUGLAS_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_John_Gordon_Hargrave }
+		localization_key = POLITICS_JOHN_HARGRAVE_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Ezra_Pound_hog_ade }
+		localization_key = POLITICS_EZRA_POUND_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_C_H_Douglas_hog_ade }
+		localization_key = POLITICS_CH_DOUGLAS_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+		localization_key = POLITICS_JOHN_HARGRAVE_DESC
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_social_credit = yes }
+		localization_key = GBR_westminster_current_pm_bio
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = POLITICS_CH_DOUGLAS_DESC
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterLeaderBio_people
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Hastings_Russell }
+		localization_key = POLITICS_HASTINGS_RUSSELL_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_John_Beckett }
+		localization_key = POLITICS_JOHN_BECKETT_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Gerard_Wallop }
+		localization_key = POLITICS_GERARD_WALLOP_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_A_K_Chesterton }
+		localization_key = POLITICS_AK_CHESTERTON_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
+		localization_key = POLITICS_HASTINGS_RUSSELL_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Beckett_hog_npo }
+		localization_key = POLITICS_JOHN_BECKETT_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
+		localization_key = POLITICS_GERARD_WALLOP_DESC
+	}
+	text = {
+		trigger = { has_idea = GBR_A_K_Chesterton_hog_npo }
+		localization_key = POLITICS_AK_CHESTERTON_DESC
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_people = yes }
+		localization_key = GBR_westminster_current_pm_bio
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = POLITICS_JOHN_BECKETT_DESC
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterRulingParty
+	text = {
+		trigger = { GBR_westminster_ruling_conservative = yes }
+		localization_key = GBR_Conservative_Party
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_liberal = yes }
+		localization_key = GBR_Liberal_Party
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_labour = yes }
+		localization_key = GBR_Labour_Party
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_social_credit = yes }
+		localization_key = GBR_Social_Credit_Party
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_people = yes }
+		localization_key = GBR_British_People_Party
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_unassigned
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterGovernmentMode
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active }
+		localization_key = GBR_westminster_coalition
+	}
+	text = {
+		trigger = { NOT = { OR = { GBR_westminster_ruling_conservative = yes GBR_westminster_ruling_liberal = yes GBR_westminster_ruling_labour = yes GBR_westminster_ruling_social_credit = yes GBR_westminster_ruling_people = yes } } }
+		localization_key = GBR_westminster_unassigned
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_independent
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterGovernmentMajority
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active has_country_flag = GBR_commons_coalition_majority }
+		localization_key = GBR_westminster_majority
+	}
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active }
+		localization_key = GBR_westminster_minority
+	}
+	text = {
+		trigger = { NOT = { OR = { GBR_westminster_ruling_conservative = yes GBR_westminster_ruling_liberal = yes GBR_westminster_ruling_labour = yes GBR_westminster_ruling_social_credit = yes GBR_westminster_ruling_people = yes } } }
+		localization_key = GBR_westminster_unassigned
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_conservative = yes check_variable = { var = GBR_commons_conservative_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_majority
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_liberal = yes check_variable = { var = GBR_commons_liberal_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_majority
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_labour = yes check_variable = { var = GBR_commons_labour_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_majority
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_social_credit = yes check_variable = { var = GBR_commons_social_credit_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_majority
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_people = yes check_variable = { var = GBR_commons_people_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_majority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_minority
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterGovernmentSeats
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active }
+		localization_key = GBR_westminster_coalition_seat_count
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_conservative = yes }
+		localization_key = GBR_westminster_government_seats_conservative
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_liberal = yes }
+		localization_key = GBR_westminster_government_seats_liberal
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_labour = yes }
+		localization_key = GBR_westminster_government_seats_labour
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_social_credit = yes }
+		localization_key = GBR_westminster_government_seats_social_credit
+	}
+	text = {
+		trigger = { GBR_westminster_ruling_people = yes }
+		localization_key = GBR_westminster_government_seats_people
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_no_government_seats
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartyRole_conservative
+	text = {
+		trigger = { GBR_westminster_ruling_conservative = yes }
+		localization_key = GBR_westminster_role_governing
+	}
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_conservative_diehard has_country_flag = GBR_commons_support_conservative_reform has_country_flag = GBR_commons_support_conservative_establishment } }
+		localization_key = GBR_westminster_role_coalition
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_role_opposition
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartyRole_liberal
+	text = {
+		trigger = { GBR_westminster_ruling_liberal = yes }
+		localization_key = GBR_westminster_role_governing
+	}
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_liberal_simon has_country_flag = GBR_commons_support_liberal_lloyd_george has_country_flag = GBR_commons_support_liberal_establishment } }
+		localization_key = GBR_westminster_role_coalition
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_role_opposition
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartyRole_labour
+	text = {
+		trigger = { GBR_westminster_ruling_labour = yes }
+		localization_key = GBR_westminster_role_governing
+	}
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_labour_parliamentary has_country_flag = GBR_commons_support_labour_national has_country_flag = GBR_commons_support_labour_unions } }
+		localization_key = GBR_westminster_role_coalition
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_role_opposition
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartyRole_social_credit
+	text = {
+		trigger = { GBR_westminster_ruling_social_credit = yes }
+		localization_key = GBR_westminster_role_governing
+	}
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_social_credit_orthodox has_country_flag = GBR_commons_support_social_credit_radical } }
+		localization_key = GBR_westminster_role_coalition
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_role_opposition
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartyRole_people
+	text = {
+		trigger = { GBR_westminster_ruling_people = yes }
+		localization_key = GBR_westminster_role_governing
+	}
+	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_people_populist has_country_flag = GBR_commons_support_people_nationalist has_country_flag = GBR_commons_support_people_old_guard } }
+		localization_key = GBR_westminster_role_coalition
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_role_opposition
+	}
+}
+
+# 下议院使用现任英国首相的小肖像，按双领导人 GUI 的肖像顺序匹配。
+defined_text = {
+	name = GetGBRWestminsterCurrentPMPortrait
+	text = {
+		trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
+		localization_key = GFX_GBR_westminster_portrait_Gerard_Wallop
+	}
+	text = {
+		trigger = { has_idea = GBR_A_K_Chesterton_hog_npo }
+		localization_key = GFX_GBR_westminster_portrait_A_K_Chesterton
+	}
+	text = {
+		trigger = { has_idea = GBR_Harold_Macmillan_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Harold_Macmillan
+	}
+	text = {
+		trigger = { has_idea = GBR_Herbert_Samuel_hog_sli }
+		localization_key = GFX_GBR_westminster_portrait_Herbert_Samuel
+	}
+	text = {
+		trigger = { has_idea = GBR_Mega_Lloyd_George_hog_mli }
+		localization_key = GFX_GBR_westminster_portrait_Mega_Lloyd_George
+	}
+	text = {
+		trigger = { has_idea = GBR_Ernest_Bevin_hog_sde }
+		localization_key = GFX_GBR_westminster_portrait_Ernest_Bevin
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Beckett_hog_npo }
+		localization_key = GFX_GBR_westminster_portrait_John_Beckett
+	}
+	text = {
+		trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
+		localization_key = GFX_GBR_westminster_portrait_Hastings_Russell
+	}
+	text = {
+		trigger = { has_idea = GBR_C_H_Douglas_hog_ade }
+		localization_key = GFX_GBR_westminster_portrait_C_H_Douglas
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+		localization_key = GFX_GBR_westminster_portrait_John_Gordon_Hargrave
+	}
+	text = {
+		trigger = { OR = { has_idea = GBR_Henry_Page_Croft_hog_ade has_idea = GBR_Henry_Page_Croft_hog_ade_2 } }
+		localization_key = GFX_GBR_westminster_portrait_Henry_Page_Croft
+	}
+	text = {
+		trigger = { has_idea = GBR_Ezra_Pound_hog_ade }
+		localization_key = GFX_GBR_westminster_portrait_Ezra_Pound
+	}
+	text = {
+		trigger = { has_idea = GBR_Robert_Cecil_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Robert_Cecil
+	}
+	text = {
+		trigger = { has_idea = GBR_Robert_Vansittart_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Robert_Vansittart
+	}
+	text = {
+		trigger = { has_idea = GBR_Anthony_Eden_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Anthony_Eden
+	}
+	text = {
+		trigger = { has_idea = GBR_Edward_Halifax_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Edward_Halifax
+	}
+	text = {
+		trigger = { has_idea = GBR_Stanley_Baldwin_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Stanley_Baldwin
+	}
+	text = {
+		trigger = { has_idea = GBR_Neville_Chamberlain_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Neville_Chamberlain
+	}
+	text = {
+		trigger = { has_idea = GBR_Douglas_Hogg_hog_sco }
+		localization_key = GFX_GBR_westminster_portrait_Douglas_Hogg
+	}
+	text = {
+		trigger = { has_idea = GBR_Hugh_Gaitskell_hog_sde }
+		localization_key = GFX_GBR_westminster_portrait_Hugh_Gaitskell
+	}
+	text = {
+		trigger = { has_idea = GBR_Clement_Attlee_hog_sde }
+		localization_key = GFX_GBR_westminster_portrait_Clement_Attlee
+	}
+	text = {
+		trigger = { has_idea = GBR_Malcolm_MacDonald_hog_sde }
+		localization_key = GFX_GBR_westminster_portrait_Malcolm_MacDonald
+	}
+	text = {
+		trigger = { has_idea = GBR_Derwent_Hall_Caine_hog_sde }
+		localization_key = GFX_GBR_westminster_portrait_Derwent_Hall_Caine
+	}
+	text = {
+		trigger = { has_idea = GBR_John_Simon_hog_mli }
+		localization_key = GFX_GBR_westminster_portrait_John_Simon
+	}
+	text = {
+		trigger = { has_idea = GBR_Archibald_Sinclair_hog_mli }
+		localization_key = GFX_GBR_westminster_portrait_Archibald_Sinclair
+	}
+	text = {
+		trigger = { has_idea = GBR_Bernard_Montgomery_hog_pau }
+		localization_key = GFX_GBR_westminster_portrait_Bernard_Montgomery
+	}
+	text = {
+		trigger = { has_idea = GBR_Louis_Mountbatten_hog_pau }
+		localization_key = GFX_GBR_westminster_portrait_Louis_Mountbatten
+	}
+	text = {
+		trigger = { has_idea = GBR_Archibald_Ramsay_hog_npo }
+		localization_key = GFX_GBR_westminster_portrait_Archibald_Ramsay
+	}
+	text = {
+		trigger = { has_idea = GBR_Rotha_Beryl_Lintorn_Orman_hog_npo }
+		localization_key = GFX_GBR_westminster_portrait_Rotha_Beryl_Lintorn_Orman
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}

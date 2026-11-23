@@ -1,0 +1,389 @@
+guiTypes = {
+	containerWindowType = {
+		name = "GBR_westminster_buttons"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 60 }
+
+		buttonType = {
+			name = "open_lords"
+			position = { x = 12 y = 6 }
+			quadTextureSprite = "GFX_icon_button_46x46"
+			buttonFont = "hoi_18mbs"
+			buttonText = "GBR_westminster_lords_button"
+			pdx_tooltip = "GBR_westminster_lords"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "open_commons"
+			position = { x = 68 y = 6 }
+			quadTextureSprite = "GFX_icon_button_46x46"
+			buttonFont = "hoi_18mbs"
+			buttonText = "GBR_westminster_commons_button"
+			pdx_tooltip = "GBR_westminster_commons"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "GBR_westminster_lords_window"
+		position = { x = 500 y = 95 }
+		size = { width = 460 height = 270 }
+		moveable = yes
+
+		background = {
+			name = "background"
+			spriteType = "GFX_tiled_bg"
+		}
+		buttonType = {
+			name = "close_lords"
+			position = { x = -45 y = 14 }
+			orientation = upper_right
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+		instantTextBoxType = {
+			name = "chamber_title"
+			position = { x = 26 y = 24 }
+			font = "hoi_24header"
+			text = "GBR_westminster_lords"
+			maxWidth = 372
+			maxHeight = 36
+		}
+		instantTextBoxType = {
+			name = "chamber_description"
+			position = { x = 26 y = 85 }
+			font = "hoi_18mbs"
+			text = "GBR_westminster_lords_desc"
+			maxWidth = 408
+			maxHeight = 125
+		}
+	}
+
+	containerWindowType = {
+		name = "GBR_westminster_commons_window"
+		position = { x = -525 y = -452 }
+		size = { width = 1050 height = 904 }
+		orientation = center
+		moveable = yes
+
+		# 透明底层接收窗口拖动，装饰图层继续让鼠标穿透。
+		background = {
+			name = "commons_drag_background"
+			spriteType = "GFX_tiled_window_transparent"
+		}
+
+		# 1400 × 1205 原图等比缩放为 1050 × 904，自带标题、状态栏和政党卡边框。
+		iconType = {
+			name = "commons_background"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_house_of_commons_background"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "close_commons"
+			position = { x = -42 y = 10 }
+			orientation = upper_right
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+		instantTextBoxType = {
+			name = "seat_total"
+			position = { x = 125 y = 141 }
+			font = "hoi_20bs"
+			text = "GBR_commons_seat_total_text"
+			maxWidth = 800
+			maxHeight = 35
+			format = center
+		}
+		gridBoxType = {
+			name = "commons_diagram"
+			position = { x = 162 y = 178 }
+			size = { width = 740 height = 370 }
+			slotsize = { width = 740 height = 0 }
+			max_slots_horizontal = 1
+			add_horizontal = no
+		}
+		instantTextBoxType = {
+			name = "government_summary"
+			position = { x = 32 y = 585 }
+			font = "hoi_24header"
+			text = "GBR_westminster_government_summary"
+			maxWidth = 986
+			maxHeight = 45
+			format = center
+			fixedsize = yes
+			vertical_alignment = center
+		}
+
+		# 党徽原图是透明画布，保留显示位置。各政党卡上的按钮负责党徽悬浮。
+		iconType = {
+			name = "commons_emblem_conservative"
+			position = { x = 36 y = 203 }
+			spriteType = "GFX_GBR_commons_emblem_conservative"
+			scale = 0.52
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "commons_emblem_liberal"
+			position = { x = 98 y = 202 }
+			spriteType = "GFX_GBR_commons_emblem_liberal"
+			scale = 0.52
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "commons_emblem_labour"
+			position = { x = 160 y = 203 }
+			spriteType = "GFX_GBR_commons_emblem_labour"
+			scale = 0.52
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "commons_emblem_social_credit"
+			position = { x = 224 y = 205 }
+			spriteType = "GFX_GBR_commons_emblem_social_credit"
+			scale = 0.52
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "commons_emblem_people"
+			position = { x = 286 y = 203 }
+			spriteType = "GFX_GBR_commons_emblem_people"
+			scale = 0.52
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "GBR_westminster_card_conservative"
+			position = { x = 15 y = 651 }
+			size = { width = 193 height = 241 }
+
+			buttonType = {
+				name = "card_emblem_conservative"
+				position = { x = 30 y = 3 }
+				quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+				pdx_tooltip = "GBR_westminster_party_card_conservative"
+			}
+
+			# 上半部留给党徽，下方三行对准底图的灰色文字区。
+			instantTextBoxType = {
+				name = "card_name_conservative"
+				position = { x = 5 y = 140 }
+				font = "hoi_24header"
+				text = "GBR_Conservative_Party"
+				maxWidth = 183
+				maxHeight = 31
+				format = center
+			}
+			instantTextBoxType = {
+				name = "card_seats_conservative"
+				position = { x = 5 y = 178 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_seats_conservative"
+				maxWidth = 183
+				maxHeight = 31
+				format = center
+				pdx_tooltip = "GBR_commons_factions_1"
+			}
+			instantTextBoxType = {
+				name = "card_role_conservative"
+				position = { x = 5 y = 209 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_role_conservative"
+				maxWidth = 183
+				maxHeight = 31
+				format = center
+			}
+		}
+
+		containerWindowType = {
+			name = "GBR_westminster_card_liberal"
+			position = { x = 219 y = 651 }
+			size = { width = 196 height = 241 }
+
+			buttonType = {
+				name = "card_emblem_liberal"
+				position = { x = 32 y = 3 }
+				quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+				pdx_tooltip = "GBR_westminster_party_card_liberal"
+			}
+
+			# 上半部留给党徽，下方三行对准底图的灰色文字区。
+			instantTextBoxType = {
+				name = "card_name_liberal"
+				position = { x = 5 y = 140 }
+				font = "hoi_24header"
+				text = "GBR_Liberal_Party"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+			}
+			instantTextBoxType = {
+				name = "card_seats_liberal"
+				position = { x = 5 y = 178 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_seats_liberal"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+				pdx_tooltip = "GBR_commons_factions_2"
+			}
+			instantTextBoxType = {
+				name = "card_role_liberal"
+				position = { x = 5 y = 209 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_role_liberal"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+			}
+		}
+
+		containerWindowType = {
+			name = "GBR_westminster_card_labour"
+			position = { x = 425 y = 651 }
+			size = { width = 196 height = 241 }
+
+			buttonType = {
+				name = "card_emblem_labour"
+				position = { x = 32 y = 3 }
+				quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+				pdx_tooltip = "GBR_westminster_party_card_labour"
+			}
+
+			# 上半部留给党徽，下方三行对准底图的灰色文字区。
+			instantTextBoxType = {
+				name = "card_name_labour"
+				position = { x = 5 y = 140 }
+				font = "hoi_24header"
+				text = "GBR_Labour_Party"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+			}
+			instantTextBoxType = {
+				name = "card_seats_labour"
+				position = { x = 5 y = 178 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_seats_labour"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+				pdx_tooltip = "GBR_commons_factions_3"
+			}
+			instantTextBoxType = {
+				name = "card_role_labour"
+				position = { x = 5 y = 209 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_role_labour"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+			}
+		}
+
+		containerWindowType = {
+			name = "GBR_westminster_card_social_credit"
+			position = { x = 634 y = 651 }
+			size = { width = 196 height = 241 }
+
+			buttonType = {
+				name = "card_emblem_social_credit"
+				position = { x = 30 y = 6 }
+				quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+				pdx_tooltip = "GBR_westminster_party_card_social_credit"
+			}
+
+			# 上半部留给党徽，下方三行对准底图的灰色文字区。
+			instantTextBoxType = {
+				name = "card_name_social_credit"
+				position = { x = 5 y = 140 }
+				font = "hoi_24header"
+				text = "GBR_Social_Credit_Party"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+			}
+			instantTextBoxType = {
+				name = "card_seats_social_credit"
+				position = { x = 5 y = 178 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_seats_social_credit"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+				pdx_tooltip = "GBR_commons_factions_4"
+			}
+			instantTextBoxType = {
+				name = "card_role_social_credit"
+				position = { x = 5 y = 209 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_role_social_credit"
+				maxWidth = 186
+				maxHeight = 31
+				format = center
+			}
+		}
+
+		containerWindowType = {
+			name = "GBR_westminster_card_people"
+			position = { x = 841 y = 651 }
+			size = { width = 194 height = 241 }
+
+			buttonType = {
+				name = "card_emblem_people"
+				position = { x = 31 y = 3 }
+				quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+				pdx_tooltip = "GBR_westminster_party_card_people"
+			}
+
+			# 上半部留给党徽，下方三行对准底图的灰色文字区。
+			instantTextBoxType = {
+				name = "card_name_people"
+				position = { x = 5 y = 140 }
+				font = "hoi_24header"
+				text = "GBR_British_People_Party"
+				maxWidth = 184
+				maxHeight = 31
+				format = center
+			}
+			instantTextBoxType = {
+				name = "card_seats_people"
+				position = { x = 5 y = 178 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_seats_people"
+				maxWidth = 184
+				maxHeight = 31
+				format = center
+				pdx_tooltip = "GBR_commons_factions_5"
+			}
+			instantTextBoxType = {
+				name = "card_role_people"
+				position = { x = 5 y = 209 }
+				font = "hoi_18mbs"
+				text = "GBR_westminster_card_role_people"
+				maxWidth = 184
+				maxHeight = 31
+				format = center
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "GBR_commons_seat_entry"
+		position = { x = 0 y = 0 }
+
+		iconType = {
+			name = "commons_seat_shadow"
+			quadTextureSprite = "GFX_GBR_commons_seat_shadow"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "commons_seat_dot"
+			quadTextureSprite = "GFX_GBR_commons_party_seat"
+			scale = 1.3333
+		}
+	}
+}
