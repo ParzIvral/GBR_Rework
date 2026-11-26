@@ -10725,7 +10725,14 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CAN_from_london_to_ottawa"
-			country_event = { id = uk.10 days = 1 } # PM announces Reconstruction Authority creation
+			if = {
+				limit = { has_idea = CAN_reconstruction_postwar_devastation }
+				remove_ideas = CAN_reconstruction_postwar_devastation
+				add_timed_idea = {
+					idea = CAN_reconstruction_postwar_devastation
+					days = 365
+				}
+			}
 			swap_ideas = {
 				remove_idea = CAN_canadian_resistance
 				add_idea = CAN_canadian_resistance2
@@ -10773,6 +10780,10 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CAN_trial_of_syndicalists"
+			swap_ideas = {
+				remove_idea = CAN_reconstruction_legacy_revolution_1
+				add_idea = CAN_reconstruction_legacy_revolution_2
+			}
 			country_event = uk.15
 		}
 	}
@@ -10801,14 +10812,9 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CAN_cleanse_syndicalist_parasites"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
-			if = {
-				limit = {
-					has_dynamic_modifier = { modifier = GBR_syndicalist_resistance }
-				}
-				unlock_decision_tooltip = GBR_fight_syndicalists
+			swap_ideas = {
+				remove_idea = CAN_reconstruction_legacy_revolution_2
+				add_idea = CAN_reconstruction_legacy_revolution_3
 			}
 			add_popularity = {
 				ideology = syndicalist
@@ -10951,7 +10957,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CAN_the_returning_aristocracy"
-			country_event = uk.60
+			country_event = uk.1008
 			add_political_power = 50
 		}
 	}
@@ -11005,13 +11011,6 @@ focus_tree = {
 		x = 0
 		y = 3
 
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = GBR_resist_20_or_lower
-				check_variable = { GBR_synd_unrest < 21 }
-			}
-		}
-
 		ai_will_do = {
 			factor = 1
 		}
@@ -11022,6 +11021,15 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus CAN_britannia_rules_again"
 			add_political_power = 200
 			remove_ideas = GBR_military_chaos_1
+			remove_ideas = CAN_reconstruction_legacy_revolution_3
+			if = {
+				limit = { has_idea = CAN_reconstruction_postwar_devastation }
+				remove_ideas = CAN_reconstruction_postwar_devastation
+				add_timed_idea = {
+					idea = CAN_reconstruction_postwar_devastation
+					days = 60
+				}
+			}
 		}
 	}
 	
@@ -12210,7 +12218,7 @@ focus_tree = {
 						    NOT = { tag = CAN }
 						    }
 						}
-						country_event = uk.90
+						country_event = uk.1021
 					}
 				}
 			}

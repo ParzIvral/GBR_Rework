@@ -1,6 +1,195 @@
 ##
 characters = {
 
+	# 三大党党魁
+	GBR_Stanley_Baldwin = {
+		name = GBR_Stanley_Baldwin
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Stanley_Baldwin.png" }
+		}
+		country_leader = {
+			desc = GBR_Stanley_Baldwin_desc
+			ideology = toryism_subtype
+		}
+	}
+
+	GBR_Anthony_Eden = {
+		name = GBR_Anthony_Eden
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Anthony_Eden.png" }
+		}
+		country_leader = {
+			desc = GBR_Anthony_Eden_desc
+			ideology = soccon_liberal_conservative_subtype
+		}
+	}
+
+	GBR_Henry_Page_Croft = {
+		name = GBR_Henry_Page_Croft
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Henry_Page_Croft.png" }
+		}
+		country_leader = {
+			desc = GBR_Henry_Page_Croft_desc
+			ideology = national_conservative_subtype
+		}
+	}
+
+	GBR_Neville_Chamberlain = {
+		name = GBR_Neville_Chamberlain
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Neville_Chamberlain.png" }
+		}
+		country_leader = {
+			desc = GBR_Neville_Chamberlain_desc
+			ideology = soccon_liberal_conservative_subtype
+		}
+	}
+
+	GBR_Harold_Macmillan = {
+		name = GBR_Harold_Macmillan
+		portraits = {
+			civilian = { large = "gfx/leaders/ENG/Portrait_Britain_Harold_MacMillan.png" }
+		}
+		country_leader = {
+			desc = GBR_Harold_Macmillan_desc
+			ideology = progressive_conservatism_subtype
+		}
+	}
+
+	GBR_Douglas_Hogg = {
+		name = GBR_Douglas_Hogg
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Douglas_Hogg.png" }
+		}
+		country_leader = {
+			desc = GBR_Douglas_Hogg_desc
+			ideology = toryism_subtype
+		}
+	}
+
+	GBR_Robert_Cecil = {
+		name = GBR_Robert_Cecil
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Robert_Cecil.png" }
+		}
+		country_leader = {
+			desc = GBR_Robert_Cecil_desc
+			ideology = soccon_liberal_conservative_subtype
+		}
+	}
+
+	GBR_Edward_Halifax = {
+		name = GBR_Edward_Halifax
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Lord_Halifax.png" }
+		}
+		country_leader = {
+			desc = GBR_Edward_Halifax_desc
+			ideology = toryism_subtype
+		}
+	}
+
+	GBR_Robert_Vansittart = {
+		name = GBR_Robert_Vansittart
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Robert_Vansittart.png" }
+		}
+		country_leader = {
+			desc = GBR_Robert_Vansittart_desc
+			ideology = national_conservative_subtype
+		}
+	}
+
+	GBR_Archibald_Sinclair = {
+		name = GBR_Archibald_Sinclair
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Archibald_Sinclair.png" }
+		}
+		country_leader = {
+			desc = POLITICS_ARCHIBALD_SINCLAIR_DESC
+			ideology = marlib_classical_liberalism_subtype
+		}
+	}
+
+	GBR_John_Simon = {
+		name = GBR_John_Simon
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_John_Simon.png" }
+		}
+		country_leader = {
+			desc = POLITICS_JOHN_SIMON_DESC
+			ideology = marlib_national_liberalism_subtype
+		}
+	}
+
+	GBR_Mega_Lloyd_George = {
+		name = GBR_Mega_Lloyd_George
+		gender = female
+		portraits = {
+			civilian = { large = "gfx/leaders/GBR/Portrait_GBR_Mega_Lloyd_George.png" }
+		}
+		country_leader = {
+			desc = POLITICS_MEGAN_LLOYD_GEORGE_DESC
+			ideology = marlib_radical_liberalism_subtype
+		}
+	}
+
+	GBR_Herbert_Samuel = {
+		name = GBR_Herbert_Samuel
+		portraits = {
+			civilian = { large = "gfx/leaders/ENG/Portrait_England_Herbert_Samuel.png" }
+		}
+		country_leader = {
+			desc = POLITICS_HERBERT_SAMUEL_DESC
+			ideology = social_liberal_subtype
+		}
+	}
+
+	GBR_Clement_Attlee = {
+		name = GBR_Clement_Attlee
+		portraits = {
+			civilian = { large = "gfx/leaders/ENG/Portrait_England_Clem_Attlee.png" }
+		}
+		country_leader = {
+			desc = POLITICS_CLEMENT_ATTLEE_DESC
+			ideology = social_democrat_subtype
+		}
+	}
+
+	GBR_Malcolm_MacDonald = {
+		name = GBR_Malcolm_MacDonald
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Malcolm_MacDonald.png" }
+		}
+		country_leader = {
+			desc = POLITICS_MALCOLM_MACDONALD_DESC
+			ideology = socdem_centrist_subtype
+		}
+	}
+
+	GBR_Ernest_Bevin = {
+		name = GBR_Ernest_Bevin
+		portraits = {
+			civilian = { large = "gfx/leaders/GBR/Portrait_GBR_Ernest_Bevin.png" }
+		}
+		country_leader = {
+			desc = POLITICS_ERNEST_BEVIN_DESC
+			ideology = social_democrat_subtype
+		}
+	}
+
+	GBR_Hugh_Gaitskell = {
+		name = GBR_Hugh_Gaitskell
+		portraits = {
+			civilian = { large = "gfx/leaders/ENG/Portrait_Britain_Hugh_Gaitskell.png" }
+		}
+		country_leader = {
+			desc = GBR_Hugh_Gaitskell_desc
+			ideology = liberal_socialism_subtype
+		}
+	}
+
 	GBR_Bernard_Montgomery = {
 		name = "Bernard Montgomery"
 		portraits = {

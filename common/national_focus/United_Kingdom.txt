@@ -4526,5 +4526,166 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_For_Free_Britain"
 		}
 	}
+
+	focus = { #工党的第二次机会
+		id = GBR_The_Labour_Party_second_chance
+		icon = GFX_GBR_The_Labour_Party_second_chance
+
+		cost = 1
+		x = 28
+		y = 20
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Labour_Party_second_chance"
+		}
+	}
+
+	focus = { #克莱门特·艾德礼首相
+		id = GBR_PM_Clement_Attlee
+		icon = GFX_GBR_PM_Clement_Attlee
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_The_Labour_Party_second_chance
+		}
+		relative_position_id = GBR_The_Labour_Party_second_chance
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Clement_Attlee"
+		}
+	}
+
+	focus = { #工党的观点
+		id = GBR_The_Labour_Party_in_Perspective
+		icon = GFX_GBR_The_Labour_Party_in_Perspective
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Clement_Attlee
+		}
+		relative_position_id = GBR_PM_Clement_Attlee
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Labour_Party_in_Perspective"
+		}
+	}
+
+	focus = { #擦拭费边主义
+		id = GBR_Wipe_away_Fabianism
+		icon = GFX_GBR_Wipe_away_Fabianism
+
+		cost = 1
+		x = 2
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Clement_Attlee
+		}
+		relative_position_id = GBR_PM_Clement_Attlee
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Wipe_away_Fabianism"
+		}
+	}
+
+	focus = { #马尔科姆·麦克唐纳首相
+		id = GBR_PM_Malcolm_MacDonald
+		icon = GFX_GBR_PM_Malcolm_MacDonald
+
+		cost = 1
+		x = 7
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_The_Labour_Party_second_chance
+		}
+		relative_position_id = GBR_The_Labour_Party_second_chance
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Malcolm_MacDonald"
+		}
+	}
+
+	focus = { #欧内斯特·贝文首相
+		id = GBR_PM_Ernest_Bevin
+		icon = GFX_GBR_PM_Ernest_Bevin
+
+		cost = 1
+		x = -7
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_The_Labour_Party_second_chance
+		}
+		relative_position_id = GBR_The_Labour_Party_second_chance
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Ernest_Bevin"
+		}
+	}
 }
 

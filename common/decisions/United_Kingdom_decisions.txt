@@ -36,7 +36,7 @@ political_actions = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_invite_five_eyes target: [From.GetName]"
 			FROM = {
 				set_country_flag = GBR_asked_five_eyes
-				country_event = uk.91
+				country_event = uk.1022
 			}
 		}
 
@@ -90,7 +90,7 @@ political_actions = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_invite_imperial_preference target: [From.GetName]"
 			FROM = {
 				set_country_flag = GBR_asked_imperial_preference
-				country_event = uk.93
+				country_event = uk.1024
 			}
 		}
 
@@ -131,7 +131,7 @@ KR_foreign_support = {
 			is_in_faction_with = ENT
 		}
 
-		targets = { GBR CAN }
+		targets = { CAN }
 
 		target_trigger = {
 			FROM = {
@@ -237,7 +237,7 @@ GBR_rebuilding_empire = {
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_demand_england target: [From.GetName]"
 			FROM = {
-				country_event = { id = uk.135 days = 3 }
+				country_event = { id = uk.1065 days = 3 }
 			}
 		}
 
@@ -333,7 +333,7 @@ GBR_rebuilding_empire = {
 				FROM = {
 					save_event_target_as = colony_country
 					overlord = {
-						country_event = { id = uk.118 days = 3 }
+						country_event = { id = uk.1048 days = 3 }
 					}
 				}
 			}
@@ -344,7 +344,7 @@ GBR_rebuilding_empire = {
 				FROM = {
 					save_event_target_as = return_country
 					overlord = {
-						country_event = { id = uk.132 days = 3 }
+						country_event = { id = uk.1062 days = 3 }
 					}
 				}
 			}
@@ -354,7 +354,7 @@ GBR_rebuilding_empire = {
 				}
 				FROM = {
 					save_event_target_as = return_country
-					country_event = { id = uk.132 days = 3 }
+					country_event = { id = uk.1062 days = 3 }
 				}
 			}
 		}
@@ -598,7 +598,7 @@ highlight_state_targets = {
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_demand_ulster target: [From.GetName]"
 			FROM = {
-				country_event = { id = uk.100 days = 3 }
+				country_event = { id = uk.1031 days = 3 }
 			}
 		}
 
@@ -661,7 +661,7 @@ highlight_state_targets = {
 			118 = { save_event_target_as = demand_state }
 			var:118.owner = {
 				set_country_flag = GBR_asked_gibraltar
-				country_event = { id = uk.115 days = 3 }
+				country_event = { id = uk.1045 days = 3 }
 			}
 		}
 
@@ -732,7 +732,7 @@ highlight_state_targets = {
 			299 = { save_event_target_as = demand_state }
 			var:299.owner = {
 				set_country_flag = GBR_asked_falklands
-				country_event = { id = uk.115 days = 3 }
+				country_event = { id = uk.1045 days = 3 }
 			}
 		}
 
@@ -987,7 +987,7 @@ highlight_state_targets = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_decide_wif_fate target: [From.GetName]"
-			country_event = uk.124
+			country_event = uk.1054
 		}
 
 		ai_will_do = {
@@ -1043,7 +1043,7 @@ highlight_state_targets = {
 				add_core_of = GBR
 			}
 			FROM = {
-				country_event = uk.131
+				country_event = uk.1061
 			}
 		}
 
@@ -1110,7 +1110,7 @@ highlight_state_targets = {
 				save_event_target_as = colony_country
 				set_country_flag = GBR_requested_control
 				overlord = {
-					country_event = { id = uk.118 days = 3 }
+					country_event = { id = uk.1048 days = 3 }
 				}
 			}
 		}
@@ -1189,7 +1189,7 @@ highlight_state_targets = {
 				save_event_target_as = colony_country
 				set_country_flag = GBR_requested_control
 				overlord = {
-					country_event = { id = uk.118 days = 3 }
+					country_event = { id = uk.1048 days = 3 }
 				}
 			}
 		}
@@ -1260,7 +1260,7 @@ highlight_state_targets = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_ask_for_colonies target: [From.GetName]"
 			FROM = {
 				set_country_flag = GBR_refused_colony_transfer
-				country_event = { id = uk.121 days = 3 }
+				country_event = { id = uk.1051 days = 3 }
 			}
 		}
 
@@ -1483,7 +1483,7 @@ highlight_state_targets = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_demand_colonies target: [From.GetName]"
 			FROM = {
 				set_country_flag = GBR_refused_colony_transfer
-				country_event = { id = uk.121 days = 3 }
+				country_event = { id = uk.1051 days = 3 }
 			}
 		}
 
@@ -1535,9 +1535,6 @@ GBR_reconstruction_decisions = {
 		}
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_fight_syndicalists"
-			custom_effect_tooltip = GBR_improve_resistance_effect
-			subtract_from_variable = { GBR_synd_unrest = 3 }
-			GBR_recalculate_syndicalist_resistance = yes
 		}
 
 		ai_will_do = {
@@ -1580,9 +1577,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_land_settlement_act"
-			custom_effect_tooltip = GBR_improve_devastation_small
-			subtract_from_variable = { GBR_pw_dev = 1 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1616,9 +1610,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_abercrombie_plan"
-			custom_effect_tooltip = GBR_improve_devastation_small
-			subtract_from_variable = { GBR_pw_dev = 1 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1652,9 +1643,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_create_relief_council"
-			custom_effect_tooltip = GBR_improve_devastation_small
-			subtract_from_variable = { GBR_pw_dev = 1 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1688,9 +1676,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_expand_power_system"
-			custom_effect_tooltip = GBR_improve_devastation_med
-			subtract_from_variable = { GBR_pw_dev = 2 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1728,9 +1713,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reduce_taxation"
-			custom_effect_tooltip = GBR_improve_devastation_med
-			subtract_from_variable = { GBR_pw_dev = 2 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1764,9 +1746,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_new_towns_act"
-			custom_effect_tooltip = GBR_improve_devastation_med
-			subtract_from_variable = { GBR_pw_dev = 2 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1800,9 +1779,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_national_housing_project"
-			custom_effect_tooltip = GBR_improve_devastation_med
-			subtract_from_variable = { GBR_pw_dev = 2 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1836,9 +1812,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_farming_subsidies"
-			custom_effect_tooltip = GBR_improve_devastation_large
-			subtract_from_variable = { GBR_pw_dev = 3 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1872,9 +1845,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_business_subsidies"
-			custom_effect_tooltip = GBR_improve_devastation_large
-			subtract_from_variable = { GBR_pw_dev = 3 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1908,9 +1878,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_new_employment_act"
-			custom_effect_tooltip = GBR_improve_devastation_large
-			subtract_from_variable = { GBR_pw_dev = 3 }
-			GBR_recalculate_postwar_devastation = yes
 		}
 
 		ai_will_do = {
@@ -1944,14 +1911,11 @@ GBR_reconstruction_decisions = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_pigou_report"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_pigou_report"
-			country_event = uk.67
+			country_event = uk.1014
 		}
 
 		ai_will_do = {
@@ -1989,9 +1953,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_desyndicalization"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 			set_country_flag = GBR_has_desyndicalized
 		}
 
@@ -2032,9 +1993,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_pass_insurance_act"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		ai_will_do = {
@@ -2075,9 +2033,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_central_banking_act"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 			set_country_flag = GBR_central_banking_complete
 		}
 
@@ -2114,9 +2069,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_national_health_service"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		ai_will_do = {
@@ -2162,9 +2114,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_privatization_act"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 			clr_country_flag = GBR_has_desyndicalized
 			clr_country_flag = GBR_central_banking_complete
 		}
@@ -2206,9 +2155,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_rent_control_act"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		ai_will_do = {
@@ -2246,9 +2192,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_progressive_reconciliation"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		ai_will_do = {
@@ -2289,9 +2232,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_parliamentary_reform"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		ai_will_do = {
@@ -2332,9 +2272,6 @@ GBR_reconstruction_decisions = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_female_equality"
-			custom_effect_tooltip = GBR_improve_legacy_effect
-			subtract_from_variable = { GBR_legacy_rev = 1 }
-			GBR_recalculate_legacy_revolution = yes
 		}
 
 		ai_will_do = {

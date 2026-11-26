@@ -53,6 +53,69 @@ add_namespace = GBR
 					}
 					add_country_leader_trait = CAN_returning_king
 					set_country_flag = GBR_has_returning_king
+					# 流亡首相接掌本党，其余党派使用默认党魁。
+					if = {
+						limit = { has_idea = GBR_Henry_Page_Croft_hog_ade }
+						promote_character = GBR_Henry_Page_Croft
+					}
+					else_if = {
+						limit = { has_idea = GBR_Robert_Cecil_hog_sco }
+						promote_character = GBR_Robert_Cecil
+					}
+					else_if = {
+						limit = { has_idea = GBR_Anthony_Eden_hog_sco }
+						promote_character = GBR_Anthony_Eden
+					}
+					else_if = {
+						limit = { has_idea = GBR_Douglas_Hogg_hog_sco }
+						promote_character = GBR_Douglas_Hogg
+					}
+					else_if = {
+						limit = { has_idea = GBR_Edward_Halifax_hog_sco }
+						promote_character = GBR_Edward_Halifax
+					}
+					else_if = {
+						limit = { has_idea = GBR_Neville_Chamberlain_hog_sco }
+						promote_character = GBR_Neville_Chamberlain
+					}
+					else_if = {
+						limit = { has_idea = GBR_Robert_Vansittart_hog_sco }
+						promote_character = GBR_Robert_Vansittart
+					}
+					else_if = {
+						limit = { has_idea = GBR_Harold_Macmillan_hog_sco }
+						promote_character = GBR_Harold_Macmillan
+					}
+					else = {
+						promote_character = GBR_Stanley_Baldwin
+					}
+					if = {
+						limit = { has_idea = GBR_John_Simon_hog_mli }
+						promote_character = GBR_John_Simon
+					}
+					else_if = {
+						limit = { has_idea = GBR_Mega_Lloyd_George_hog_mli }
+						promote_character = GBR_Mega_Lloyd_George
+					}
+					else = {
+						promote_character = GBR_Archibald_Sinclair
+					}
+					promote_character = GBR_Herbert_Samuel
+					if = {
+						limit = { has_idea = GBR_Malcolm_MacDonald_hog_sde }
+						promote_character = GBR_Malcolm_MacDonald
+					}
+					else_if = {
+						limit = { has_idea = GBR_Ernest_Bevin_hog_sde }
+						promote_character = GBR_Ernest_Bevin
+					}
+					else_if = {
+						limit = { has_idea = GBR_Hugh_Gaitskell_hog_sde }
+						promote_character = GBR_Hugh_Gaitskell
+					}
+					else = {
+						promote_character = GBR_Clement_Attlee
+					}
 				}
 				if = {
 					limit = {
@@ -113,21 +176,12 @@ add_namespace = GBR
 
 		immediate = {
 			log = "[GetDateText]: [Root.GetName]: event uk.2"
-			hidden_effect = {
-				GBR_recalculate_postwar_devastation = yes
-				GBR_recalculate_legacy_revolution = yes
-			}
 		}
 
 		option = {
 			name = uk.2.a
 			set_temp_variable = { GBR_reconstruction_step = 0 }
 			GBR_update_reconstruction_progress = yes
-			add_dynamic_modifier = { modifier = GBR_postwar_devastation } #战后创伤
-			add_dynamic_modifier = { modifier = GBR_legacy_revolution } #革命遗留问题
-			add_ideas = GBR_postwar_devastation_idea
-			add_ideas = GBR_legacy_revolution_idea
-			add_ideas = GBR_military_chaos_1
 			hidden_effect = {
 				every_possible_country = {
 					limit = {
@@ -443,24 +497,27 @@ add_namespace = GBR
 				}
 			}
 			GBR_returning_king_check = yes
-			set_country_flag = GBR_Start_Reconstruction
-			hidden_effect = {
-				if = {
-					limit = {
-						NOT = { has_government = paternal_autocrat }
+			if = {
+				limit = { tag = GBR }
+				set_country_flag = GBR_Start_Reconstruction
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_government = paternal_autocrat }
+						}
+						set_politics = {
+							ruling_party = paternal_autocrat
+							elections_allowed = no
+						}
 					}
-					set_politics = {
-						ruling_party = paternal_autocrat
-						elections_allowed = no
+					country_event = { 
+						id = uk.14 
+						days = 3 
 					}
-				}
-				country_event = { 
-					id = uk.14 
-					days = 3 
-				}
-				country_event = {
-					id = uk.26
-					days = 9
+					country_event = {
+						id = uk.26
+						days = 9
+					}
 				}
 			}
 		}
@@ -584,6 +641,10 @@ add_namespace = GBR
 
 		option = {
 			name = uk.13.a
+			if = {
+				limit = { tag = CAN }
+				add_stability = -0.05
+			}
 		}
 	}
 
@@ -599,12 +660,6 @@ add_namespace = GBR
 
 		option = {
 			name = uk.14.a
-			hidden_effect = {
-				set_variable = { GBR_synd_unrest = 1 }
-				GBR_recalculate_syndicalist_resistance = yes
-			}
-			add_dynamic_modifier = { modifier = GBR_syndicalist_resistance }
-			add_ideas = GBR_syndicalist_resistance_idea
 		}
 	}
 
@@ -993,20 +1048,40 @@ add_namespace = GBR
 		}
 	}
 
+	country_event = { #古朴信徒
+		id = uk.29
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.29" }
+		title = uk.29.t
+		desc = uk.29.d
+		picture = GFX_GBR_11
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #尘土是你的报酬，苦命人...
+			name = uk.29.a
+			custom_effect_tooltip = GBR_britain_people_party_power_up_small
+			add_popularity = {
+				ideology = national_populist
+				popularity = 0.01
+			}
+		}
+	}
+
 
 # Union soldiers asking for help
 country_event = {
-	id = uk.42
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.42" }
-	title = uk.42.t
-	desc = uk.42.d
+	id = uk.1000
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1000" }
+	title = uk.1000.t
+	desc = uk.1000.d
 	picture = GFX_report_event_NOR_black_monday_2
 	
 	fire_only_once = yes
 	is_triggered_only = yes
 
 	option = {
-		name = uk.42.a #We won't support traitors
+		name = uk.1000.a #We won't support traitors
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -1032,14 +1107,12 @@ country_event = {
 			}
 		}
 		add_political_power = 50
-		add_to_variable = { GBR_synd_unrest = 2 }
 		hidden_effect = {
-			GBR_recalculate_syndicalist_resistance = yes
-			country_event = { id = uk.43 days = 5 }
+			country_event = { id = uk.1001 days = 5 }
 		}
 	}
 	option = {
-		name = uk.42.b #They'll receive limited help, but no stipend
+		name = uk.1000.b #They'll receive limited help, but no stipend
 		ai_chance = {
 			factor = 35
 			modifier = {
@@ -1069,14 +1142,12 @@ country_event = {
 			}
 		}
 		add_political_power = -50
-		add_to_variable = { GBR_synd_unrest = 1 }
 		hidden_effect = {
-			GBR_recalculate_syndicalist_resistance = yes
-			country_event = { id = uk.43 days = 5 }
+			country_event = { id = uk.1001 days = 5 }
 		}
 	}
 	option = {
-		name = uk.42.c #They were only doing as they were told - give them full support
+		name = uk.1000.c #They were only doing as they were told - give them full support
 		ai_chance = {
 			factor = 15
 			modifier = {
@@ -1090,58 +1161,58 @@ country_event = {
 		add_political_power = -100
 		add_manpower = 25000
 		hidden_effect = {
-			country_event = { id = uk.43 days = 5 }
+			country_event = { id = uk.1001 days = 5 }
 		}
 	}
 }
 
 # Mountbatten's relief efforts
 country_event = {
-	id = uk.43
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.43" }
-	title = uk.43.t
-	desc = uk.43.d
+	id = uk.1001
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1001" }
+	title = uk.1001.t
+	desc = uk.1001.d
 	picture = GFX_report_event_HOL_black_monday
 
 	fire_only_once = yes
 	is_triggered_only = yes
 
 	option = {
-		name = uk.43.a
+		name = uk.1001.a
 		hidden_effect = {
-			country_event = { id = uk.44 days = 3 random = 72 }
+			country_event = { id = uk.1002 days = 3 random = 72 }
 		}
 	}
 }
 
 # Third bankruptcy declared
 country_event = {
-	id = uk.44
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.44" }
-	title = uk.44.t
-	desc = uk.44.d
+	id = uk.1002
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1002" }
+	title = uk.1002.t
+	desc = uk.1002.d
 	picture = GFX_report_event_generic_economic_policy
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.44.a
+		name = uk.1002.a
 	}
 }
 
 
 # Fate of the unions (fired by focus)
 country_event = {
-	id = uk.50
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.50" }
-	title = uk.50.t
-	desc = uk.50.d
+	id = uk.1003
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1003" }
+	title = uk.1003.t
+	desc = uk.1003.d
 	picture = GFX_report_event_AST_parliament1
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.50.a #Allow the unions to continue
+		name = uk.1003.a #Allow the unions to continue
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -1160,12 +1231,12 @@ country_event = {
 		add_political_power = -100
 		add_popularity = { ideology = social_democrat popularity = 0.05 }
 		hidden_effect = {
-			country_event = { id = uk.51 days = 3 }
-			country_event = { id = uk.53 days = 13 }
+			country_event = { id = uk.1004 days = 3 }
+			country_event = { id = uk.1006 days = 13 }
 		}
 	}
 	option = {
-		name = uk.50.b #Set up government-controlled unions, ban the rest
+		name = uk.1003.b #Set up government-controlled unions, ban the rest
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -1205,14 +1276,12 @@ country_event = {
 		}
 		set_country_flag = GBR_unions_controlled
 		add_political_power = -50
-		add_to_variable = { GBR_synd_unrest = 3 }
 		hidden_effect = {
-			GBR_recalculate_syndicalist_resistance = yes
-			country_event = { id = uk.52 days = 3 }
+			country_event = { id = uk.1005 days = 3 }
 		}
 	}
 	option = {
-		name = uk.50.c #We'll have no unions in Britain - ban them all!
+		name = uk.1003.c #We'll have no unions in Britain - ban them all!
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -1249,26 +1318,24 @@ country_event = {
 		add_political_power = 50
 		add_popularity = { ideology = syndicalist popularity = -0.05 }
 		add_popularity = { ideology = social_democrat popularity = -0.03 }
-		add_to_variable = { GBR_synd_unrest = 5 }
 		hidden_effect = {
-			GBR_recalculate_syndicalist_resistance = yes
-			country_event = { id = uk.52 days = 3 }
+			country_event = { id = uk.1005 days = 3 }
 		}
 	}
 }
 
 # Objections to unions continuing
 country_event = {
-	id = uk.51
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.51" }
-	title = uk.51.t
-	desc = uk.51.d
+	id = uk.1004
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1004" }
+	title = uk.1004.t
+	desc = uk.1004.d
 	picture = GFX_report_event_CAN_commission
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.51.a
+		name = uk.1004.a
 		add_political_power = -50
 		add_popularity = { ideology = paternal_autocrat popularity = -0.05 }
 	}
@@ -1276,24 +1343,24 @@ country_event = {
 
 # Protests against banning/controlling unions
 country_event = {
-	id = uk.52
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.52" }
-	title = uk.52.t
+	id = uk.1005
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1005" }
+	title = uk.1005.t
 	picture = GFX_report_event_AST_protest1
 
 	desc = {
-		text = uk.52.d.control
+		text = uk.1005.d.control
 		trigger = { has_country_flag = GBR_unions_controlled }
 	}
 	desc = {
-		text = uk.52.d.ban
+		text = uk.1005.d.ban
 		trigger = { has_country_flag = GBR_unions_banned }
 	}
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.52.a #Give them their unions, before this escalates
+		name = uk.1005.a #Give them their unions, before this escalates
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -1308,27 +1375,23 @@ country_event = {
 				has_idea = GBR_Henry_Page_Croft_hog_ade
 			}
 		}
-		custom_effect_tooltip = GBR_protests_will_fade
 		if = {
 			limit = { has_country_flag = GBR_unions_controlled }
 			clr_country_flag = GBR_unions_controlled
 			set_country_flag = GBR_unions_allowed
-			subtract_from_variable = { GBR_synd_unrest = 2 }
 			add_political_power = -100
 		}
 		else = {
 			clr_country_flag = GBR_unions_banned
 			set_country_flag = GBR_unions_allowed
-			subtract_from_variable = { GBR_synd_unrest = 4 }
 			add_political_power = -250
 		}
 		hidden_effect = {
-			GBR_recalculate_syndicalist_resistance = yes
-			country_event = { id = uk.53 days = 10 }
+			country_event = { id = uk.1006 days = 10 }
 		}
 	}
 	option = {
-		name = uk.52.b #We're not backing down
+		name = uk.1005.b #We're not backing down
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -1373,11 +1436,11 @@ country_event = {
 		add_political_power = -50
 		add_stability = -0.05
 		hidden_effect = {
-			country_event = { id = uk.54 days = 10 }
+			country_event = { id = uk.1007 days = 10 }
 		}
 	}
 	option = {
-		name = uk.52.c #Suppress the protest immediately
+		name = uk.1005.c #Suppress the protest immediately
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -1406,28 +1469,23 @@ country_event = {
 				NOT = { has_idea = GBR_Henry_Page_Croft_hog_ade }
 			}
 		}
-		custom_effect_tooltip = GBR_protests_will_increase
-		add_to_variable = { GBR_synd_unrest = 5 }
 		add_stability = -0.10
-		GBR_recalculate_syndicalist_resistance = yes
 	}
 }
 
 # Protests over new union leadership
 country_event = {
-	id = uk.53
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.53" }
-	title = uk.53.t
-	desc = uk.53.d
+	id = uk.1006
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1006" }
+	title = uk.1006.t
+	desc = uk.1006.d
 	picture = GFX_report_event_AST_protest2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.53.a
+		name = uk.1006.a
 		add_stability = -0.02
-		add_to_variable = { GBR_synd_unrest = 1 }
-		GBR_recalculate_syndicalist_resistance = yes
 	}
 }
 
@@ -1435,18 +1493,34 @@ country_event = {
 
 
 
+# More protests over union bans
+country_event = {
+	id = uk.1007
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1007" }
+	title = uk.1007.t
+	desc = uk.1007.d
+	picture = GFX_report_event_AST_protest2
+
+	is_triggered_only = yes
+
+	option = {
+		name = uk.1007.a
+		add_stability = -0.04
+	}
+}
+
 # The Returning Aritocracy (fired by focus)
 country_event = {
-	id = uk.60
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.60" }
-	title = uk.60.t
-	desc = uk.60.d
+	id = uk.1008
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1008" }
+	title = uk.1008.t
+	desc = uk.1008.d
 	picture = GFX_report_event_WLL_Ardenne_Castle
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.60.a #What was theirs should be restored, as it was illegally taken
+		name = uk.1008.a #What was theirs should be restored, as it was illegally taken
 		ai_chance = {
 			factor = 20
 			modifier = {
@@ -1486,11 +1560,9 @@ country_event = {
 		}
 		add_popularity = { ideology = paternal_autocrat popularity = 0.05 }
 		add_stability = -0.05
-		add_to_variable = { GBR_synd_unrest = 5 }
-		GBR_recalculate_syndicalist_resistance = yes
 	}
 	option = {
-		name = uk.60.b #They current owners should be compensated, but they must still give it up
+		name = uk.1008.b #They current owners should be compensated, but they must still give it up
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -1529,11 +1601,9 @@ country_event = {
 			}
 		}
 		add_political_power = -50
-		add_to_variable = { GBR_synd_unrest = 2 }
-		GBR_recalculate_syndicalist_resistance = yes
 	}
 	option = {
-		name = uk.60.c #The aristocracy will be compensated for their losses
+		name = uk.1008.c #The aristocracy will be compensated for their losses
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -1555,31 +1625,31 @@ country_event = {
 
 # New elections announced (fired by focus) 
 country_event = {
-	id = uk.61
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.61" }
-	title = uk.61.t
-	desc = uk.61.d
+	id = uk.1009
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1009" }
+	title = uk.1009.t
+	desc = uk.1009.d
 	picture = GFX_report_event_generic_happy_crowd
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.61.a
+		name = uk.1009.a
 		add_stability = 0.10
 	}
 }
 
 # Free Elections held (fired by focus)
 country_event = {
-	id = uk.62
-	title = uk.62.t
-	desc = uk.62.d
+	id = uk.1010
+	title = uk.1010.t
+	desc = uk.1010.d
 	picture = GFX_report_event_election_vote
 
 	is_triggered_only = yes
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.62"
+		log = "[GetDateText]: [Root.GetName]: event uk.1010"
 		remove_all_ministers = yes
 		hidden_effect = {
 			clr_country_flag = GBR_Croft_PM
@@ -1619,7 +1689,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.62.a #Conservatives
+		name = uk.1010.a #Conservatives
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -1739,7 +1809,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.62.e #Social Credit
+		name = uk.1010.e #Social Credit
 		trigger = {
 			has_country_flag = GBR_soccreds_exist
 		}
@@ -1811,7 +1881,7 @@ country_event = {
 				}
 				hidden_effect = {
 					country_event = {
-						id = uk.143
+						id = uk.1071
 						days = 44
 						random_days = 17
 					}
@@ -1820,7 +1890,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.62.b #Liberals
+		name = uk.1010.b #Liberals
 		ai_chance = {
 			factor = 20
 			modifier = {
@@ -1878,7 +1948,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.62.c #Labour
+		name = uk.1010.c #Labour
 		trigger = {
 			NOT = { has_country_flag = GBR_labour_banned }
 		}
@@ -1918,9 +1988,6 @@ country_event = {
 			CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 		}
 		GBR_returning_king_check = yes
-		custom_effect_tooltip = GBR_improve_resistance_effect_5
-		subtract_from_variable = { GBR_synd_unrest = 5 }
-		GBR_recalculate_syndicalist_resistance = yes
 		set_country_leader_ideology = social_democrat_subtype
 		custom_effect_tooltip = socdem_social_democrat_subtype_swap_tt
 		hidden_effect = {
@@ -1957,15 +2024,15 @@ country_event = {
 
 # Future elections (fired by on_new_election)
 country_event = {
-	id = uk.63
-	title = uk.63.t
-	desc = uk.63.d
+	id = uk.1011
+	title = uk.1011.t
+	desc = uk.1011.d
 	picture = GFX_report_event_election_vote
 
 	is_triggered_only = yes
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.63"
+		log = "[GetDateText]: [Root.GetName]: event uk.1011"
 		remove_all_ministers = yes
 		hidden_effect = {
 			if = {
@@ -1983,7 +2050,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.62.a #Conservatives
+		name = uk.1010.a #Conservatives
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -2082,7 +2149,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.62.b #Liberals
+		name = uk.1010.b #Liberals
 		ai_chance = {
 			factor = 20
 		}
@@ -2113,7 +2180,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.62.c #Labour
+		name = uk.1010.c #Labour
 		trigger = {
 			NOT = { has_country_flag = GBR_labour_banned }
 		}
@@ -2131,12 +2198,6 @@ country_event = {
 			elections_allowed = yes
 		}
 		GBR_returning_king_check = yes
-		if = {
-			limit = { has_dynamic_modifier = { modifier = GBR_syndicalist_resistance } }
-			custom_effect_tooltip = GBR_improve_resistance_effect_5
-			subtract_from_variable = { GBR_synd_unrest = 5 }
-			GBR_recalculate_syndicalist_resistance = yes
-		}
 		set_country_leader_ideology = social_democrat_subtype
 		custom_effect_tooltip = socdem_social_democrat_subtype_swap_tt
 		hidden_effect = {
@@ -2162,7 +2223,7 @@ country_event = {
 	}
 	
 	option = {
-		name = uk.62.e #Social Credit
+		name = uk.1010.e #Social Credit
 		trigger = {
 			has_country_flag = GBR_soccreds_exist
 		}
@@ -2208,7 +2269,7 @@ country_event = {
 				}
 				hidden_effect = {
 					country_event = {
-						id = uk.143
+						id = uk.1071
 						days = 44
 						random_days = 17
 					}
@@ -2220,29 +2281,29 @@ country_event = {
 
 # Free elections cancelled (fired by focus)
 country_event = {
-	id = uk.64
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.64" }
-	title = uk.64.t
-	desc = uk.64.d
+	id = uk.1012
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1012" }
+	title = uk.1012.t
+	desc = uk.1012.d
 	picture = GFX_report_event_AST_riot1
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.61.a
+		name = uk.1009.a
 		add_stability = -0.10
 		hidden_effect = {
-			country_event = { id = uk.65 days = 7 }
+			country_event = { id = uk.1013 days = 7 }
 		}
 	}
 }
 
 # New Revolt barely put down
 country_event = {
-	id = uk.65
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.65" }
-	title = uk.65.t
-	desc = uk.65.d
+	id = uk.1013
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1013" }
+	title = uk.1013.t
+	desc = uk.1013.d
 	picture = GFX_report_event_USA_Riots
 
 	is_triggered_only = yes
@@ -2256,9 +2317,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.65.a
-		add_to_variable = { GBR_synd_unrest = 5 }
-		GBR_recalculate_syndicalist_resistance = yes
+		name = uk.1013.a
 		decrease_ruling_party_popularity_by_10 = yes
 		add_timed_idea = {
 			idea = GBR_under_suppression
@@ -2270,16 +2329,16 @@ country_event = {
 
 # Pigou Report completed
 country_event = {
-	id = uk.67
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.67" }
-	title = uk.67.t
-	desc = uk.67.d
+	id = uk.1014
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1014" }
+	title = uk.1014.t
+	desc = uk.1014.d
 	picture = GFX_report_event_CAN_cabinet2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.67.a
+		name = uk.1014.a
 		set_country_flag = GBR_pigou_report_received
 		decrease_ruling_party_popularity_by_5 = yes
 	}
@@ -2290,10 +2349,10 @@ country_event = {
 
 # Picking Chief of Staff (fired by focus)
 country_event = {
-	id = uk.79
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.79" }
-	title = uk.79.t
-	desc = uk.79.d
+	id = uk.1015
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1015" }
+	title = uk.1015.t
+	desc = uk.1015.d
 	picture = GFX_report_event_CAN_army3
 
 	is_triggered_only = yes
@@ -2303,28 +2362,28 @@ country_event = {
 	}
 
 	option = {
-		name = uk.79.a #Sir Edmund Ironside
+		name = uk.1015.a #Sir Edmund Ironside
 		ai_chance = {
 			factor = 40
 		}
 		add_ideas = GBR_Edmund_Ironside_cos_sco
 	}
 	option = {
-		name = uk.79.b #Harold Alexander
+		name = uk.1015.b #Harold Alexander
 		ai_chance = {
 			factor = 30
 		}
 		add_ideas = GBR_Harold_Alexander_cos_sco
 	}
 	option = {
-		name = uk.79.c #Alan Brooke
+		name = uk.1015.c #Alan Brooke
 		ai_chance = {
 			factor = 20
 		}
 		add_ideas = GBR_Alan_Brooke_cos_mli
 	}
 	option = {
-		name = uk.79.e #John Dill
+		name = uk.1015.e #John Dill
 		ai_chance = {
 			factor = 10
 		}
@@ -2334,10 +2393,10 @@ country_event = {
 
 # Picking Chief of Army (fired by focus)
 country_event = {
-	id = uk.80
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.80" }
-	title = uk.80.t
-	desc = uk.80.d
+	id = uk.1016
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1016" }
+	title = uk.1016.t
+	desc = uk.1016.d
 	picture = GFX_report_event_CAN_army3
 
 	is_triggered_only = yes
@@ -2347,7 +2406,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.80.a #Sir Edmund Ironside
+		name = uk.1016.a #Sir Edmund Ironside
 		trigger = { NOT = { has_idea = GBR_Edmund_Ironside_cos_sco } }
 		ai_chance = {
 			factor = 40
@@ -2355,7 +2414,7 @@ country_event = {
 		add_ideas = GBR_Edmund_Ironside_carm_sco
 	}
 	option = {
-		name = uk.80.b #Harold Alexander
+		name = uk.1016.b #Harold Alexander
 		trigger = { NOT = { has_idea = GBR_Harold_Alexander_cos_sco } }
 		ai_chance = {
 			factor = 30
@@ -2363,14 +2422,14 @@ country_event = {
 		add_ideas = GBR_Harold_Alexander_carm_sco
 	}
 	option = {
-		name = uk.80.c #Miles Dempsey
+		name = uk.1016.c #Miles Dempsey
 		ai_chance = {
 			factor = 10
 		}
 		add_ideas = GBR_Miles_Dempsey_carm_mli
 	}
 	option = {
-		name = uk.80.e #John Dill
+		name = uk.1016.e #John Dill
 		trigger = { NOT = { has_idea = GBR_John_Dill_cos_mli } }
 		ai_chance = {
 			factor = 20
@@ -2381,10 +2440,10 @@ country_event = {
 
 # Picking Chief of Navy (fired by focus)
 country_event = {
-	id = uk.81
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.81" }
-	title = uk.81.t
-	desc = uk.81.d
+	id = uk.1017
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1017" }
+	title = uk.1017.t
+	desc = uk.1017.d
 	picture = GFX_report_event_ast_navy
 
 	is_triggered_only = yes
@@ -2394,28 +2453,28 @@ country_event = {
 	}
 
 	option = {
-		name = uk.81.a #Louis Mountbatten
+		name = uk.1017.a #Louis Mountbatten
 		ai_chance = {
 			factor = 40
 		}
 		add_ideas = GBR_Louis_Mountbatten_cnav_sco
 	}
 	option = {
-		name = uk.81.b #Dudley Pound
+		name = uk.1017.b #Dudley Pound
 		ai_chance = {
 			factor = 30
 		}
 		add_ideas = GBR_Dudley_Pound_cnav_sco
 	}
 	option = {
-		name = uk.81.c #Roger Keyes
+		name = uk.1017.c #Roger Keyes
 		ai_chance = {
 			factor = 20
 		}
 		add_ideas = GBR_Roger_Keyes_cnav_sco
 	}
 	option = {
-		name = uk.81.e #Philip Vian
+		name = uk.1017.e #Philip Vian
 		ai_chance = {
 			factor = 10
 		}
@@ -2425,10 +2484,10 @@ country_event = {
 
 # Picking Chief of Air Force (fired by focus)
 country_event = {
-	id = uk.82
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.82" }
-	title = uk.82.t
-	desc = uk.82.d
+	id = uk.1018
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1018" }
+	title = uk.1018.t
+	desc = uk.1018.d
 	picture = GFX_report_event_SWE_aircraft
 
 	is_triggered_only = yes
@@ -2438,28 +2497,28 @@ country_event = {
 	}
 
 	option = {
-		name = uk.82.a #Hugh Trenchard
+		name = uk.1018.a #Hugh Trenchard
 		ai_chance = {
 			factor = 40
 		}
 		add_ideas = GBR_Hugh_Trenchard_cair_sco
 	}
 	option = {
-		name = uk.82.b #Trafford Leigh Mallory
+		name = uk.1018.b #Trafford Leigh Mallory
 		ai_chance = {
 			factor = 20
 		}
 		add_ideas = GBR_Trafford_Leigh_Mallory_cair_sco
 	}
 	option = {
-		name = uk.82.c #John Chamier
+		name = uk.1018.c #John Chamier
 		ai_chance = {
 			factor = 20
 		}
 		add_ideas = GBR_John_Chamier_cair_pau
 	}
 	option = {
-		name = uk.82.e #Arthur Teddar
+		name = uk.1018.e #Arthur Teddar
 		ai_chance = {
 			factor = 20
 		}
@@ -2471,16 +2530,16 @@ country_event = {
 
 # National Arms Deal (fired by focus)
 country_event = {
-	id = uk.84
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.84" }
-	title = uk.84.t
-	desc = uk.84.d
+	id = uk.1019
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1019" }
+	title = uk.1019.t
+	desc = uk.1019.d
 	picture = GFX_report_event_generic_lend_lease
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.84.a #Webley & Scott
+		name = uk.1019.a #Webley & Scott
 		if = {
 			limit = { has_dlc_aat = no }
 			add_ideas = UK_webley_scott
@@ -2499,7 +2558,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.84.b #Birmingham Small Arms
+		name = uk.1019.b #Birmingham Small Arms
 		if = {
 			limit = { has_dlc_aat = no }
 			add_ideas = UK_bsa
@@ -2518,7 +2577,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.84.c #Morris Motors
+		name = uk.1019.c #Morris Motors
 		if = {
 			limit = { has_dlc_aat = no }
 			add_ideas = UK_morris
@@ -2537,7 +2596,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.84.e #Sterling Armaments Company
+		name = uk.1019.e #Sterling Armaments Company
 		trigger = { has_dlc_aat = no }
 		add_ideas = UK_sterling
 	}
@@ -2545,34 +2604,34 @@ country_event = {
 
 # National Shipbuilding Deal (fired by focus)
 country_event = {
-	id = uk.85
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.85" }
-	title = uk.85.t
-	desc = uk.85.d
+	id = uk.1020
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1020" }
+	title = uk.1020.t
+	desc = uk.1020.d
 	picture = GFX_report_event_ast_navy
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.85.a #Cammell Laird
+		name = uk.1020.a #Cammell Laird
 		add_ideas = UK_cammell_laird
 	}
 	option = {
-		name = uk.85.b #John Brown Company
+		name = uk.1020.b #John Brown Company
 		add_ideas = UK_john_brown_company
 	}
 	option = {
-		name = uk.85.c #Swan Hunter
+		name = uk.1020.c #Swan Hunter
 		add_ideas = UK_swan_hunter
 	}
 }
 
 # UK reclaims leadership of the Entente (fired by focus)
 country_event = {
-	id = uk.90
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.90" }
-	title = uk.90.t
-	desc = uk.90.d
+	id = uk.1021
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1021" }
+	title = uk.1021.t
+	desc = uk.1021.d
 	picture = GFX_report_event_ast_navy
 
 	is_triggered_only = yes
@@ -2580,22 +2639,22 @@ country_event = {
 	trigger = { is_ai = no }
 
 	option = {
-		name = uk.90.a
+		name = uk.1021.a
 	}
 }
 
 # UK begins Five Eyes Programme (fired by focus/decision)
 country_event = {
-	id = uk.91
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.91" }
-	title = uk.91.t
-	desc = uk.91.d
+	id = uk.1022
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1022" }
+	title = uk.1022.t
+	desc = uk.1022.d
 	picture = GFX_report_event_generic_conference1
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.91.a #Agree
+		name = uk.1022.a #Agree
 		ai_chance = {
 			factor = 95
 		}
@@ -2627,7 +2686,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.91.b #Refuse
+		name = uk.1022.b #Refuse
 		ai_chance = {
 			factor = 5
 			modifier = {
@@ -2645,16 +2704,16 @@ country_event = {
 
 # UK begins Imperial Preference (fired by focus)
 country_event = {
-	id = uk.92
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.92" }
-	title = uk.92.t
-	desc = uk.92.d
+	id = uk.1023
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1023" }
+	title = uk.1023.t
+	desc = uk.1023.d
 	picture = GFX_report_event_generic_conference2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.92.a
+		name = uk.1023.a
 		add_political_power = 50
 		add_ideas = GBR_imperial_preference_idea
 		every_country = {
@@ -2668,7 +2727,7 @@ country_event = {
 				NOT = { has_country_flag = GBR_asked_imperial_preference }
 			}
 			set_country_flag = GBR_asked_imperial_preference
-			country_event = uk.93
+			country_event = uk.1024
 		}
 		hidden_effect = {
 			every_country = {
@@ -2688,16 +2747,16 @@ country_event = {
 
 # UK invites a Commonwealth Country into Imperial Preference
 country_event = {
-	id = uk.93
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.93" }
-	title = uk.93.t
-	desc = uk.93.d
+	id = uk.1024
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1024" }
+	title = uk.1024.t
+	desc = uk.1024.d
 	picture = GFX_report_event_generic_conference2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.93.a #Agree
+		name = uk.1024.a #Agree
 		add_political_power = 50
 		FROM = { add_political_power = 25 }
 		add_ideas = GBR_imperial_preference_idea
@@ -2716,7 +2775,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.93.b #Refuse
+		name = uk.1024.b #Refuse
 		trigger = { is_ai = no }
 		add_political_power = 25
 		FROM = {
@@ -2728,16 +2787,16 @@ country_event = {
 
 # The British-French Relationship (fired by focus)
 country_event = {
-	id = uk.94
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.94" }
-	title = uk.94.t
-	desc = uk.94.d
+	id = uk.1025
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1025" }
+	title = uk.1025.t
+	desc = uk.1025.d
 	picture = GFX_report_event_generic_conference2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.94.a #Naturally
+		name = uk.1025.a #Naturally
 		trigger = { tag = GBR }
 		effect_tooltip = {
 			add_political_power = 50
@@ -2768,12 +2827,12 @@ country_event = {
 					}
 				}
 				save_event_target_as = return_state
-				state_event = { id = uk.96 trigger_for = controller }
+				state_event = { id = uk.1027 trigger_for = controller }
 			}
 		}
 	}
 	option = {
-		name = uk.94.b #Of course we agree!
+		name = uk.1025.b #Of course we agree!
 		trigger = { tag = NFA }
 		add_political_power = 50
 		hidden_effect = { GBR = { add_political_power = 50 } }
@@ -2803,32 +2862,32 @@ country_event = {
 					}
 				}
 				save_event_target_as = return_state
-				state_event = { id = uk.96 trigger_for = controller }
+				state_event = { id = uk.1027 trigger_for = controller }
 			}
 		}
 	}
 	option = {
-		name = uk.94.c #We're not interested in this
+		name = uk.1025.c #We're not interested in this
 		trigger = {
 			tag = NFA
 			is_ai = no
 		}
-		GBR = { country_event = uk.95 }
+		GBR = { country_event = uk.1026 }
 	}
 }
 
 # The French refuse
 country_event = {
-	id = uk.95
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.95" }
-	title = uk.95.t
-	desc = uk.95.d
+	id = uk.1026
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1026" }
+	title = uk.1026.t
+	desc = uk.1026.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.95.a
+		name = uk.1026.a
 		add_political_power = -25
 		add_opinion_modifier = { target = NFA modifier = KR_disapproves_of_govt }
 		reverse_add_opinion_modifier = { target = NFA modifier = KR_disapproves_of_govt }
@@ -2837,30 +2896,30 @@ country_event = {
 
 # State event: returning British/French territory
 state_event = {
-	id = uk.96
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.96" }
-	title = uk.96.t
-	desc = uk.96.d
+	id = uk.1027
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1027" }
+	title = uk.1027.t
+	desc = uk.1027.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.96.a #Agree
+		name = uk.1027.a #Agree
 		FROM = { transfer_state = event_target:return_state }
 	}
 	option = {
-		name = uk.96.b #Refuse
+		name = uk.1027.b #Refuse
 		trigger = { owner = { is_ai = no } }
 	}
 }
 
 # UK builds Victoria status in Canada
 country_event = {
-	id = uk.97
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.97" }
-	title = uk.97.t
-	desc = uk.97.d
+	id = uk.1028
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1028" }
+	title = uk.1028.t
+	desc = uk.1028.d
 	picture = GFX_report_event_CAN_statue
 
 	is_triggered_only = yes
@@ -2875,19 +2934,19 @@ country_event = {
 	}
 
 	option = {
-		name = uk.97.a
+		name = uk.1028.a
 		trigger = { tag = CAN }
 		add_political_power = 100
 		add_ideas = GBR_victoria_idea
 		add_opinion_modifier = { target = GBR modifier = KR_close_allies }
 	}
 	option = {
-		name = uk.97.b
+		name = uk.1028.b
 		trigger = { tag = GBR }
 		add_opinion_modifier = { target = CAN modifier = KR_close_allies }
 	}
 	option = {
-		name = uk.97.c
+		name = uk.1028.c
 		trigger = {
 			NOT = {
 				tag = CAN
@@ -2900,13 +2959,13 @@ country_event = {
 
 # Westminster Declaration
 news_event = {
-	id = uk.98
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.98" }
-	title = uk.98.t
+	id = uk.1029
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1029" }
+	title = uk.1029.t
 	picture = GFX_news_event_canadian_soldiers
 
 	desc = {
-		text = uk.98.d.allthree
+		text = uk.1029.d.allthree
 		trigger = {
 			CAN = {
 				is_subject = no
@@ -2923,7 +2982,7 @@ news_event = {
 		}
 	}
 	desc = {
-		text = uk.98.d.canast
+		text = uk.1029.d.canast
 		trigger = {
 			CAN = {
 				is_subject = no
@@ -2942,7 +3001,7 @@ news_event = {
 		}
 	}
 	desc = {
-		text = uk.98.d.cansaf
+		text = uk.1029.d.cansaf
 		trigger = {
 			CAN = {
 				is_subject = no
@@ -2961,7 +3020,7 @@ news_event = {
 		}
 	}
 	desc = {
-		text = uk.98.d.astsaf
+		text = uk.1029.d.astsaf
 		trigger = {
 			AST = {
 				is_subject = no
@@ -2980,7 +3039,7 @@ news_event = {
 		}
 	}
 	desc = {
-		text = uk.98.d.can
+		text = uk.1029.d.can
 		trigger = {
 			CAN = {
 				is_subject = no
@@ -2999,7 +3058,7 @@ news_event = {
 		}
 	}
 	desc = {
-		text = uk.98.d.ast
+		text = uk.1029.d.ast
 		trigger = {
 			AST = {
 				is_subject = no
@@ -3018,7 +3077,7 @@ news_event = {
 		}
 	}
 	desc = {
-		text = uk.98.d.saf
+		text = uk.1029.d.saf
 		trigger = {
 			SAF = {
 				is_subject = no
@@ -3053,11 +3112,11 @@ news_event = {
 	}
 
 	option = {
-		name = uk.98.a
+		name = uk.1029.a
 		trigger = { tag = GBR }
 	}
 	option = {
-		name = uk.98.b
+		name = uk.1029.b
 		trigger = {
 			CAN_is_commonwealth_tag = yes
 			NOT = { tag = GBR }
@@ -3067,7 +3126,7 @@ news_event = {
 		effect_tooltip = { add_political_power = 50 }
 	}
 	option = {
-		name = uk.98.c
+		name = uk.1029.c
 		trigger = {
 			NOT = {
 				tag = GBR
@@ -3087,13 +3146,13 @@ news_event = {
 
 # Do we claim Northern Ireland?
 country_event = {
-	id = uk.99
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.99" }
-	title = uk.99.t
+	id = uk.1030
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1030" }
+	title = uk.1030.t
 	picture = GFX_report_event_IRE_unionist_rally
 
 	desc = {
-		text = uk.99.d.promise
+		text = uk.1030.d.promise
 		trigger = {
 			OR = {
 				has_country_flag = CAN_promised_ireland_ind
@@ -3102,7 +3161,7 @@ country_event = {
 		}
 	}
 	desc = {
-		text = uk.99.d
+		text = uk.1030.d
 		trigger = {
 			NOT = {
 				has_country_flag = CAN_promised_ireland_ind
@@ -3114,7 +3173,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		name = uk.99.a #Yes
+		name = uk.1030.a #Yes
 		trigger = {
 			NOT = {
 				has_country_flag = CAN_promised_ireland_ind
@@ -3147,7 +3206,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.99.a #Abandon promise
+		name = uk.1030.a #Abandon promise
 		trigger = {
 			OR = {
 				has_country_flag = CAN_promised_ireland_ind
@@ -3203,7 +3262,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.99.b #No
+		name = uk.1030.b #No
 		trigger = {
 			NOT = {
 				has_country_flag = CAN_promised_ireland_ind
@@ -3232,11 +3291,11 @@ country_event = {
 		add_stability = -0.05
 		set_cosmetic_tag = GBR_britain
 		hidden_effect = {
-			news_event = uk.104
+			news_event = uk.1035
 		}
 	}
 	option = {
-		name = uk.99.c #Keep our promises
+		name = uk.1030.c #Keep our promises
 		trigger = {
 			OR = {
 				has_country_flag = CAN_promised_ireland_ind
@@ -3263,16 +3322,16 @@ country_event = {
 		add_stability = -0.05
 		set_cosmetic_tag = GBR_britain
 		hidden_effect = {
-			news_event = uk.104
+			news_event = uk.1035
 		}
 	}
 }
 
 # Approaching Ireland over Northern Ireland
 country_event = {
-	id = uk.100
-	title = uk.100.t
-	desc = uk.100.d
+	id = uk.1031
+	title = uk.1031.t
+	desc = uk.1031.d
 	picture = GFX_report_event_IRE_unionist_rally
 
 	is_triggered_only = yes
@@ -3283,12 +3342,12 @@ country_event = {
 	}
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.100"
+		log = "[GetDateText]: [Root.GetName]: event uk.1031"
 		set_country_flag = GBR_asked_northern_ireland
 	}
 
 	option = {
-		name = uk.100.a #Absolutely not!
+		name = uk.1031.a #Absolutely not!
 		trigger = {
 			NOT = {
 				is_subject_of = GBR
@@ -3315,7 +3374,7 @@ country_event = {
 						is_in_faction_with = ROOT
 						NOT = { tag = FROM }
 					}
-					country_event = uk.102
+					country_event = uk.1033
 				}
 			}
 			leave_faction = yes
@@ -3323,11 +3382,11 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_outraged }
-			country_event = uk.103
+			country_event = uk.1034
 		}
 	}
 	option = {
-		name = uk.100.b #If this will keep the peace, so be it
+		name = uk.1031.b #If this will keep the peace, so be it
 		ai_chance = {
 			factor = 25
 		}
@@ -3336,33 +3395,33 @@ country_event = {
 		FROM = {
 			effect_tooltip = { transfer_state = 119 }
 			add_opinion_modifier = { target = ROOT modifier = KR_returned_land }
-			country_event = uk.101
+			country_event = uk.1032
 		}
 	}
 }
 
 # Northern Ireland returned
 country_event = {
-	id = uk.101
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.101" }
-	title = uk.101.t
-	desc = uk.101.d
+	id = uk.1032
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1032" }
+	title = uk.1032.t
+	desc = uk.1032.d
 	picture = GFX_report_event_generic_diplomacy3
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.101.a
+		name = uk.1032.a
 		transfer_state = 119
 	}
 }
 
 # Notice to faction members: Ireland left faction due to conflict with GBR
 country_event = {
-	id = uk.102
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.102" }
-	title = uk.102.t
-	desc = uk.102.d
+	id = uk.1033
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1033" }
+	title = uk.1033.t
+	desc = uk.1033.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
@@ -3370,18 +3429,18 @@ country_event = {
 	trigger = { is_ai = no }
 
 	option = {
-		name = uk.102.a
+		name = uk.1033.a
 	}
 }
 
 # Ireland refuses
 country_event = {
-	id = uk.103
-	title = uk.103.t
+	id = uk.1034
+	title = uk.1034.t
 	picture = GFX_report_event_generic_diplomacy4
 
 	desc = {
-		text = uk.103.d.faction
+		text = uk.1034.d.faction
 		trigger = {
 			IRE = {
 				is_in_faction = yes
@@ -3390,7 +3449,7 @@ country_event = {
 		}
 	}
 	desc = {
-		text = uk.103.d.nofaction
+		text = uk.1034.d.nofaction
 		trigger = {
 			IRE = {
 				OR = {
@@ -3404,7 +3463,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.103"
+		log = "[GetDateText]: [Root.GetName]: event uk.1034"
 		hidden_effect = {
 			if = {
 				limit = {
@@ -3422,7 +3481,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.103.a #Appeal to their faction leader
+		name = uk.1034.a #Appeal to their faction leader
 		trigger = {
 			IRE = {
 				is_in_faction = yes
@@ -3433,11 +3492,11 @@ country_event = {
 			factor = 100
 		}
 		event_target:irish_leader = {
-			country_event = { id = uk.105 days = 3 }
+			country_event = { id = uk.1036 days = 3 }
 		}
 	}
 	option = {
-		name = uk.103.b #Drop our claim
+		name = uk.1034.b #Drop our claim
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -3461,11 +3520,11 @@ country_event = {
 		add_stability = -0.05
 		set_cosmetic_tag = GBR_britain
 		hidden_effect = {
-			news_event = uk.104
+			news_event = uk.1035
 		}
 	}
 	option = {
-		name = uk.103.c #It is time to take matters into our own hands
+		name = uk.1034.c #It is time to take matters into our own hands
 		trigger = {
 			IRE = {
 				OR = {
@@ -3489,10 +3548,10 @@ country_event = {
 
 # News: Britain abandons claim to Northern Ireland
 news_event = {
-	id = uk.104
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.104" }
-	title = uk.104.t
-	desc = uk.104.d
+	id = uk.1035
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1035" }
+	title = uk.1035.t
+	desc = uk.1035.d
 	picture = GFX_news_event_GBR_parliament
 
 	is_triggered_only = yes
@@ -3512,15 +3571,15 @@ news_event = {
 	}
 
 	option = {
-		name = uk.104.a
+		name = uk.1035.a
 		trigger = { tag = GBR }
 	}
 	option = {
-		name = uk.104.b
+		name = uk.1035.b
 		trigger = { tag = IRE }
 	}
 	option = {
-		name = uk.104.c
+		name = uk.1035.c
 		trigger = {
 			NOT = {
 				tag = GBR
@@ -3532,10 +3591,10 @@ news_event = {
 
 # Britain appeals to Ireland's faction leader
 country_event = {
-	id = uk.105
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.105" }
-	title = uk.105.t
-	desc = uk.105.d
+	id = uk.1036
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1036" }
+	title = uk.1036.t
+	desc = uk.1036.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
@@ -3548,7 +3607,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.105.a #We support Ireland unreservedly
+		name = uk.1036.a #We support Ireland unreservedly
 		ai_chance = {
 			factor = 75
 		}
@@ -3557,11 +3616,11 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_hates_govt }
-			country_event = { id = uk.109 days = 3 }
+			country_event = { id = uk.1040 days = 3 }
 		}
 	}
 	option = {
-		name = uk.105.b #Pressure the Irish to give in
+		name = uk.1036.b #Pressure the Irish to give in
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -3584,17 +3643,17 @@ country_event = {
 		}
 		IRE = {
 			add_opinion_modifier = { target = ROOT modifier = KR_hates_govt }
-			country_event = { id = uk.106 days = 3 }
+			country_event = { id = uk.1037 days = 3 }
 		}
 	}
 }
 
 # Faction leader attempts to pressure Ireland
 country_event = {
-	id = uk.106
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.106" }
-	title = uk.106.t
-	desc = uk.106.d
+	id = uk.1037
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1037" }
+	title = uk.1037.t
+	desc = uk.1037.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
@@ -3607,7 +3666,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.100.a #Absolutely not!
+		name = uk.1031.a #Absolutely not!
 		trigger = {
 			NOT = {
 				is_subject_of = FROM
@@ -3629,14 +3688,14 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_outraged }
-			country_event = uk.107
+			country_event = uk.1038
 		}
 		GBR = {
-			country_event = uk.108
+			country_event = uk.1039
 		}
 	}
 	option = {
-		name = uk.100.b #If this will keep the peace, so be it
+		name = uk.1031.b #If this will keep the peace, so be it
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -3649,38 +3708,38 @@ country_event = {
 		GBR = {
 			effect_tooltip = { transfer_state = 119 }
 			add_opinion_modifier = { target = ROOT modifier = KR_returned_land }
-			country_event = uk.101
+			country_event = uk.1032
 		}
 	}
 }
 
 # Ireland refuses to be pressured - drops out of faction
 country_event = {
-	id = uk.107
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.107" }
-	title = uk.107.t
-	desc = uk.107.d
+	id = uk.1038
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1038" }
+	title = uk.1038.t
+	desc = uk.1038.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.107.a
+		name = uk.1038.a
 	}
 }
 
 # Appealing to faction leader didn't help
 country_event = {
-	id = uk.108
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.108" }
-	title = uk.108.t
-	desc = uk.108.d
+	id = uk.1039
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1039" }
+	title = uk.1039.t
+	desc = uk.1039.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.108.b #Drop our claim
+		name = uk.1039.b #Drop our claim
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -3700,11 +3759,11 @@ country_event = {
 		add_stability = -0.05
 		set_cosmetic_tag = GBR_britain
 		hidden_effect = {
-			news_event = uk.104
+			news_event = uk.1035
 		}
 	}
 	option = {
-		name = uk.108.c #It is time to take matters into our own hands
+		name = uk.1039.c #It is time to take matters into our own hands
 		ai_chance = {
 			factor = 75
 			modifier = {
@@ -3720,10 +3779,10 @@ country_event = {
 
 # Faction leader supports Ireland
 country_event = {
-	id = uk.109
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.109" }
-	title = uk.109.t
-	desc = uk.109.d
+	id = uk.1040
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1040" }
+	title = uk.1040.t
+	desc = uk.1040.d
 	picture = GFX_report_event_generic_diplomacy4
 
 	is_triggered_only = yes
@@ -3738,7 +3797,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.109.b #Drop our claim
+		name = uk.1040.b #Drop our claim
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -3758,11 +3817,11 @@ country_event = {
 		add_stability = -0.05
 		set_cosmetic_tag = GBR_britain
 		hidden_effect = {
-			news_event = uk.104
+			news_event = uk.1035
 		}
 	}
 	option = {
-		name = uk.109.c #It is time to take matters into our own hands
+		name = uk.1040.c #It is time to take matters into our own hands
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -3777,15 +3836,15 @@ country_event = {
 
 # Ireland annexation event (fired by decision)
 country_event = {
-	id = uk.110
-	title = uk.110.t
-	desc = uk.110.d
+	id = uk.1041
+	title = uk.1041.t
+	desc = uk.1041.d
 	picture = GFX_report_event_IRE_unionist_rally
 
 	is_triggered_only = yes
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.110"
+		log = "[GetDateText]: [Root.GetName]: event uk.1041"
 		hidden_effect = {
 			if = {
 				limit = {
@@ -3800,7 +3859,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.110.a #Direct Rule
+		name = uk.1041.a #Direct Rule
 		ai_chance = {
 			factor = 0
 		}
@@ -3815,7 +3874,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.110.b #Puppet the south
+		name = uk.1041.b #Puppet the south
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -3900,7 +3959,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.110.c #Ireland independent
+		name = uk.1041.c #Ireland independent
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -3992,16 +4051,16 @@ country_event = {
 
 # Ulster wishes to rejoin the UK (fired by decision)
 country_event = {
-	id = uk.111
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.111" }
-	title = uk.111.t
-	desc = uk.111.d
+	id = uk.1042
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1042" }
+	title = uk.1042.t
+	desc = uk.1042.d
 	picture = GFX_report_event_IRE_unionist_rally
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.111.a
+		name = uk.1042.a
 		add_political_power = 50
 		if = {
 			limit = {
@@ -4018,18 +4077,18 @@ country_event = {
 
 # Do we claim Gibraltar?
 country_event = {
-	id = uk.112
-	title = uk.112.t
+	id = uk.1043
+	title = uk.1043.t
 	picture = GFX_report_event_generic_diplomacy2
 
 	desc = {
-		text = uk.112.d.spanish
+		text = uk.1043.d.spanish
 		trigger = {
 			event_target:gibraltar_owner = { is_spanish_tag = yes }
 		}
 	}
 	desc = {
-		text = uk.112.d
+		text = uk.1043.d
 		trigger = {
 			event_target:gibraltar_owner = { is_spanish_tag = no }
 		}
@@ -4038,7 +4097,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.112"
+		log = "[GetDateText]: [Root.GetName]: event uk.1043"
 		hidden_effect = {
 			random_country = {
 				limit = { owns_state = 118 }
@@ -4048,7 +4107,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.112.a #Gibraltar is ours by right
+		name = uk.1043.a #Gibraltar is ours by right
 		ai_chance = {
 			factor = 70
 			modifier = {
@@ -4065,7 +4124,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.112.b #It's a pointless claim
+		name = uk.1043.b #It's a pointless claim
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -4087,12 +4146,12 @@ country_event = {
 
 # Do we claim the Falkland Islands?
 country_event = {
-	id = uk.113
-	title = uk.113.t
+	id = uk.1044
+	title = uk.1044.t
 	picture = GFX_report_event_generic_diplomacy2
 
 	desc = {
-		text = uk.113.d.arg
+		text = uk.1044.d.arg
 		trigger = {
 			event_target:falklands_owner = {
 				OR = {
@@ -4103,7 +4162,7 @@ country_event = {
 		}
 	}
 	desc = {
-		text = uk.113.d.ally
+		text = uk.1044.d.ally
 		trigger = {
 			event_target:falklands_owner = {
 				is_in_faction_with = ROOT
@@ -4115,7 +4174,7 @@ country_event = {
 		}
 	}
 	desc = {
-		text = uk.113.d
+		text = uk.1044.d
 		trigger = {
 			event_target:falklands_owner = {
 				NOT = {
@@ -4130,7 +4189,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.113"
+		log = "[GetDateText]: [Root.GetName]: event uk.1044"
 		hidden_effect = {
 			random_country = {
 				limit = { owns_state = 299 }
@@ -4140,7 +4199,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.113.a #The Falklands are ours by right
+		name = uk.1044.a #The Falklands are ours by right
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -4168,7 +4227,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.113.b #It's a pointless claim
+		name = uk.1044.b #It's a pointless claim
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -4200,24 +4259,24 @@ country_event = {
 
 # Sending demand for territory
 country_event = {
-	id = uk.115
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.115" }
+	id = uk.1045
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1045" }
 	picture = GFX_report_event_generic_diplomacy2
 
 	title = {
-		text = uk.115.t
+		text = uk.1045.t
 		trigger = { NOT = { is_in_faction_with = FROM } }
 	}
 	title = {
-		text = uk.115.t.ally
+		text = uk.1045.t.ally
 		trigger = { is_in_faction_with = FROM }
 	}
 	desc = {
-		text = uk.115.d
+		text = uk.1045.d
 		trigger = { NOT = { is_in_faction_with = FROM } }
 	}
 	desc = {
-		text = uk.115.d.ally
+		text = uk.1045.d.ally
 		trigger = { is_in_faction_with = FROM }
 	}
 
@@ -4229,7 +4288,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.115.a #Agree
+		name = uk.1045.a #Agree
 		ai_chance = {
 			factor = 10
 			modifier = {
@@ -4259,11 +4318,11 @@ country_event = {
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_pleased }
 			effect_tooltip = { transfer_state = event_target:demand_state }
-			country_event = uk.116
+			country_event = uk.1046
 		}
 	}
 	option = {
-		name = uk.115.b #Refuse
+		name = uk.1045.b #Refuse
 		ai_chance = {
 			factor = 90
 			modifier = {
@@ -4286,31 +4345,31 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_disapproves_of_govt }
-			country_event = uk.117
+			country_event = uk.1047
 		}
 	}
 }
 
 # They Agreed
 country_event = {
-	id = uk.116
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.116" }
-	title = uk.116.t
+	id = uk.1046
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1046" }
+	title = uk.1046.t
 	picture = GFX_report_event_generic_diplomacy2
 
 	desc = {
-		text = uk.116.d
+		text = uk.1046.d
 		trigger = { NOT = { is_in_faction_with = FROM } }
 	}
 	desc = {
-		text = uk.116.d.ally
+		text = uk.1046.d.ally
 		trigger = { is_in_faction_with = FROM }
 	}
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.116.a
+		name = uk.1046.a
 		add_political_power = 25
 		transfer_state = event_target:demand_state
 	}
@@ -4318,23 +4377,23 @@ country_event = {
 
 # They Refused
 country_event = {
-	id = uk.117
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.117" }
-	title = uk.117.t
-	desc = uk.117.d
+	id = uk.1047
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1047" }
+	title = uk.1047.t
+	desc = uk.1047.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.117.a #We are not amused
+		name = uk.1047.a #We are not amused
 		ai_chance = {
 			factor = 70
 		}
 		add_war_support = 0.05
 	}
 	option = {
-		name = uk.117.b #Then we are left with no alternative
+		name = uk.1047.b #Then we are left with no alternative
 		trigger = {
 			can_declare_war_on = FROM
 		}
@@ -4360,10 +4419,10 @@ country_event = {
 
 # Asking for control over subject
 country_event = {
-	id = uk.118
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.118" }
-	title = uk.118.t
-	desc = uk.118.d
+	id = uk.1048
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1048" }
+	title = uk.1048.t
+	desc = uk.1048.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
@@ -4374,7 +4433,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.118.a #Agree
+		name = uk.1048.a #Agree
 		ai_chance = {
 			factor = 90
 			modifier = {
@@ -4397,11 +4456,11 @@ country_event = {
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_pleased }
 			effect_tooltip = { puppet = event_target:colony_country }
-			country_event = uk.119
+			country_event = uk.1049
 		}
 	}
 	option = {
-		name = uk.118.b #Refuse
+		name = uk.1048.b #Refuse
 		ai_chance = {
 			factor = 10
 			modifier = {
@@ -4429,23 +4488,23 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_disapproves_of_govt }
-			country_event = uk.120
+			country_event = uk.1050
 		}
 	}
 }
 
 # They Agreed
 country_event = {
-	id = uk.119
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.119" }
-	title = uk.119.t
-	desc = uk.119.d
+	id = uk.1049
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1049" }
+	title = uk.1049.t
+	desc = uk.1049.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.119.a
+		name = uk.1049.a
 		add_political_power = 25
 		event_target:colony_country = { get_current_government_type = yes }
 		puppet = event_target:colony_country
@@ -4455,16 +4514,16 @@ country_event = {
 
 # They Refused
 country_event = {
-	id = uk.120
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.120" }
-	title = uk.120.t
-	desc = uk.120.d
+	id = uk.1050
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1050" }
+	title = uk.1050.t
+	desc = uk.1050.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.120.a
+		name = uk.1050.a
 		add_political_power = -25
 		if = {
 			limit = {
@@ -4485,24 +4544,24 @@ country_event = {
 
 # Asking for return of colonies
 country_event = {
-	id = uk.121
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.121" }
+	id = uk.1051
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1051" }
 	picture = GFX_report_event_generic_diplomacy2
 
 	title = {
-		text = uk.121.t.ally
+		text = uk.1051.t.ally
 		trigger = { is_in_faction_with = FROM }
 	}
 	title = {
-		text = uk.121.t
+		text = uk.1051.t
 		trigger = { NOT = { is_in_faction_with = FROM } }
 	}
 	desc = {
-		text = uk.121.d.ally
+		text = uk.1051.d.ally
 		trigger = { is_in_faction_with = FROM }
 	}
 	desc = {
-		text = uk.121.d
+		text = uk.1051.d
 		trigger = { NOT = { is_in_faction_with = FROM } }
 	}
 
@@ -4517,7 +4576,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.121.a #Agree
+		name = uk.1051.a #Agree
 		trigger = { is_subject = no }
 		ai_chance = {
 			factor = 90
@@ -4567,11 +4626,11 @@ country_event = {
 			else = {
 				add_opinion_modifier = { target = ROOT modifier = KR_returned_land }
 			}
-			country_event = uk.122
+			country_event = uk.1052
 		}
 	}
 	option = {
-		name = uk.121.b #Refuse
+		name = uk.1051.b #Refuse
 		trigger = { is_subject = no }
 		ai_chance = {
 			factor = 10
@@ -4601,28 +4660,28 @@ country_event = {
 			else = {
 				add_opinion_modifier = { target = ROOT modifier = KR_outraged }
 			}
-			country_event = uk.123
+			country_event = uk.1053
 		}
 	}
 	option = {
-		name = uk.121.c #Inform overlord
+		name = uk.1051.c #Inform overlord
 		trigger = { is_subject = yes }
-		overlord = { country_event = uk.140 }
+		overlord = { country_event = uk.1068 }
 	}
 }
 
 # They Agreed
 country_event = {
-	id = uk.122
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.122" }
-	title = uk.122.t
-	desc = uk.122.d
+	id = uk.1052
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1052" }
+	title = uk.1052.t
+	desc = uk.1052.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.122.a
+		name = uk.1052.a
 		every_state = {
 			limit = {
 				has_variable = ambition_area_@ROOT
@@ -4642,23 +4701,23 @@ country_event = {
 
 # They Refused
 country_event = {
-	id = uk.123
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.123" }
-	title = uk.123.t
-	desc = uk.123.d
+	id = uk.1053
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1053" }
+	title = uk.1053.t
+	desc = uk.1053.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.123.a #How disappointing
+		name = uk.1053.a #How disappointing
 		ai_chance = {
 			factor = 50
 		}
 		add_political_power = -25
 	}
 	option = {
-		name = uk.123.b #They leave us with little choice
+		name = uk.1053.b #They leave us with little choice
 		trigger = {
 			can_declare_war_on = FROM
 		}
@@ -4685,16 +4744,16 @@ country_event = {
 
 # UK decides the fate of WIF
 country_event = {
-	id = uk.124
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.124" }
-	title = uk.124.t
-	desc = uk.124.d
+	id = uk.1054
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1054" }
+	title = uk.1054.t
+	desc = uk.1054.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.124.a #Time to dissolve the federation
+		name = uk.1054.a #Time to dissolve the federation
 		trigger = {
 			CAF = { is_ai = yes }
 		}
@@ -4732,7 +4791,7 @@ country_event = {
 			}
 			NFA = {
 				add_opinion_modifier = { target = ROOT modifier = KR_returned_land }
-				hidden_effect = { country_event = uk.125 }
+				hidden_effect = { country_event = uk.1055 }
 			}
 		}
 		annex_country = { target = CAF transfer_troops = yes }
@@ -4741,7 +4800,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.124.b #It can remain under our control
+		name = uk.1054.b #It can remain under our control
 		trigger = {
 			CAF = { is_subject_of = ROOT }
 		}
@@ -4749,11 +4808,11 @@ country_event = {
 			factor = 20
 		}
 		CAF = {
-			country_event = uk.126
+			country_event = uk.1056
 		}
 	}
 	option = {
-		name = uk.124.c #It should be placed under our control
+		name = uk.1054.c #It should be placed under our control
 		trigger = {
 			CAF = { is_subject = no }
 		}
@@ -4761,11 +4820,11 @@ country_event = {
 			factor = 20
 		}
 		CAF = {
-			country_event = uk.127
+			country_event = uk.1057
 		}
 	}
 	option = {
-		name = uk.124.e #Leave it independent
+		name = uk.1054.e #Leave it independent
 		trigger = {
 			CAF = { is_subject = no }
 		}
@@ -4778,11 +4837,11 @@ country_event = {
 		}
 		CAF = {
 			add_opinion_modifier = { target = ROOT modifier = KR_close_allies }
-			country_event = uk.128
+			country_event = uk.1058
 		}
 	}
 	option = {
-		name = uk.124.f #Grant it independence
+		name = uk.1054.f #Grant it independence
 		trigger = {
 			CAF = { is_subject_of = ROOT }
 		}
@@ -4801,23 +4860,23 @@ country_event = {
 		}
 		CAF = {
 			add_opinion_modifier = { target = ROOT modifier = KR_close_allies }
-			country_event = uk.129
+			country_event = uk.1059
 		}
 	}
 }
 
 # French Caribbean returned to NFA
 country_event = {
-	id = uk.125
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.125" }
-	title = uk.125.t
-	desc = uk.125.d
+	id = uk.1055
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1055" }
+	title = uk.1055.t
+	desc = uk.1055.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.125.a
+		name = uk.1055.a
 		every_state = {
 			limit = {
 				OR = {
@@ -4838,37 +4897,37 @@ country_event = {
 
 # WIF to remain UK puppet
 country_event = {
-	id = uk.126
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.126" }
-	title = uk.126.t
-	desc = uk.126.d
+	id = uk.1056
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1056" }
+	title = uk.1056.t
+	desc = uk.1056.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.126.a
+		name = uk.1056.a
 	}
 }
 
 # WIF to become UK puppet
 country_event = {
-	id = uk.127
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.127" }
-	title = uk.127.t
-	desc = uk.127.d
+	id = uk.1057
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1057" }
+	title = uk.1057.t
+	desc = uk.1057.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.127.a #Agreed
+		name = uk.1057.a #Agreed
 		get_current_government_type = yes
 		FROM = { puppet = ROOT }
 		restore_previous_government_type = yes
 	}
 	option = {
-		name = uk.127.b #Refuse
+		name = uk.1057.b #Refuse
 		trigger = { is_ai = no }
 		separate_peace_all_wars = yes
 		leave_faction = yes
@@ -4883,31 +4942,31 @@ country_event = {
 
 # WIF to remain independent
 country_event = {
-	id = uk.128
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.128" }
-	title = uk.128.t
-	desc = uk.128.d
+	id = uk.1058
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1058" }
+	title = uk.1058.t
+	desc = uk.1058.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.128.a
+		name = uk.1058.a
 	}
 }
 
 # WIF granted independence
 country_event = {
-	id = uk.129
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.129" }
-	title = uk.129.t
-	desc = uk.129.d
+	id = uk.1059
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1059" }
+	title = uk.1059.t
+	desc = uk.1059.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.129.a
+		name = uk.1059.a
 		add_political_power = 100
 		FROM = {
 			set_autonomy = {
@@ -4920,24 +4979,24 @@ country_event = {
 
 # The Imperial Argument (fired by focus)
 country_event = {
-	id = uk.130
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.130" }
-	title = uk.130.t
+	id = uk.1060
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1060" }
+	title = uk.1060.t
 	picture = GFX_report_event_GBR_country_parliament
 
 	desc = {
-		text = uk.130.d.promise
+		text = uk.1060.d.promise
 		trigger = { has_global_flag = ENT_agree_colonies }
 	}
 	desc = {
-		text = uk.130.d.nopromise
+		text = uk.1060.d.nopromise
 		trigger = { NOT = { has_global_flag = ENT_agree_colonies } }
 	}
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.130.a #It is time to decolonize
+		name = uk.1060.a #It is time to decolonize
 		ai_chance = {
 			factor = 80
 		}
@@ -4956,7 +5015,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = uk.130.b #We will restore the empire - but not German lands
+		name = uk.1060.b #We will restore the empire - but not German lands
 		trigger = { has_global_flag = ENT_agree_colonies }
 		ai_chance = {
 			factor = 20
@@ -4972,7 +5031,7 @@ country_event = {
 		custom_effect_tooltip = GBR_regain_colonies_no_ger
 	}
 	option = {
-		name = uk.130.c #We will restore the ENTIRE empire
+		name = uk.1060.c #We will restore the ENTIRE empire
 		trigger = { has_global_flag = ENT_agree_colonies }
 		ai_chance = {
 			factor = 0
@@ -4997,7 +5056,7 @@ country_event = {
 		custom_effect_tooltip = GBR_regain_colonies
 	}
 	option = {
-		name = uk.130.e #We shall rebuild the British Empire
+		name = uk.1060.e #We shall rebuild the British Empire
 		trigger = { NOT = { has_global_flag = ENT_agree_colonies } }
 		ai_chance = {
 			factor = 20
@@ -5016,10 +5075,10 @@ country_event = {
 
 # UK asks for Malta's return
 country_event = {
-	id = uk.131
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.131" }
-	title = uk.131.t
-	desc = uk.131.d
+	id = uk.1061
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1061" }
+	title = uk.1061.t
+	desc = uk.1061.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
@@ -5030,39 +5089,39 @@ country_event = {
 	}
 
 	option = {
-		name = uk.115.a #Agree
+		name = uk.1045.a #Agree
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_pleased }
 			effect_tooltip = { transfer_state = event_target:demand_state }
-			country_event = uk.116
+			country_event = uk.1046
 		}
 	}
 	option = {
-		name = uk.115.b #Refuse
+		name = uk.1045.b #Refuse
 		trigger = { is_ai = no }
 		116 = { add_claim_by = ROOT }
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_disapproves_of_govt }
-			country_event = uk.117
+			country_event = uk.1047
 		}
 	}
 }
 
 # Asking for return of integral state
 country_event = {
-	id = uk.132
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.132" }
-	title = uk.132.t
+	id = uk.1062
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1062" }
+	title = uk.1062.t
 	picture = GFX_report_event_generic_diplomacy2
 
 	desc = {
-		text = uk.132.d.puppet
+		text = uk.1062.d.puppet
 		trigger = {
 			has_subject = event_target:return_country
 		}
 	}
 	desc = {
-		text = uk.132.d
+		text = uk.1062.d
 		trigger = {
 			tag = event_target:return_country
 		}
@@ -5080,7 +5139,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.132.a #Agree
+		name = uk.1062.a #Agree
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -5095,11 +5154,11 @@ country_event = {
 		}
 		FROM = {
 			effect_tooltip = { annex_country = { target = event_target:return_country } }
-			country_event = uk.133
+			country_event = uk.1063
 		}
 	}
 	option = {
-		name = uk.132.b #Refuse
+		name = uk.1062.b #Refuse
 		ai_chance = {
 			factor = 60
 			modifier = {
@@ -5119,39 +5178,39 @@ country_event = {
 			}
 		}
 		FROM = {
-			country_event = uk.134
+			country_event = uk.1064
 		}
 	}
 }
 
 # They Agreed
 country_event = {
-	id = uk.133
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.133" }
-	title = uk.133.t
-	desc = uk.133.d
+	id = uk.1063
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1063" }
+	title = uk.1063.t
+	desc = uk.1063.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.133.a
+		name = uk.1063.a
 		annex_country = { target = event_target:return_country }
 	}
 }
 
 # They Refused
 country_event = {
-	id = uk.134
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.134" }
-	title = uk.134.t
-	desc = uk.134.d
+	id = uk.1064
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1064" }
+	title = uk.1064.t
+	desc = uk.1064.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.134.a #Damn you!
+		name = uk.1064.a #Damn you!
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -5166,7 +5225,7 @@ country_event = {
 		add_opinion_modifier = { target = FROM modifier = KR_outraged }
 	}
 	option = {
-		name = uk.134.b #War it is
+		name = uk.1064.b #War it is
 		trigger = {
 			can_declare_war_on = event_target:return_country
 		}
@@ -5190,10 +5249,10 @@ country_event = {
 
 # Asking for return of British states
 country_event = {
-	id = uk.135
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.135" }
-	title = uk.135.t
-	desc = uk.135.d
+	id = uk.1065
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1065" }
+	title = uk.1065.t
+	desc = uk.1065.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
@@ -5212,7 +5271,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.135.a #Agree
+		name = uk.1065.a #Agree
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -5234,11 +5293,11 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_returned_land }
-			country_event = uk.136
+			country_event = uk.1066
 		}
 	}
 	option = {
-		name = uk.135.b #Refuse
+		name = uk.1065.b #Refuse
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -5248,23 +5307,23 @@ country_event = {
 		}
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = KR_outraged }
-			country_event = uk.137
+			country_event = uk.1067
 		}
 	}
 }
 
 # They Agreed
 country_event = {
-	id = uk.136
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.136" }
-	title = uk.136.t
-	desc = uk.136.d
+	id = uk.1066
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1066" }
+	title = uk.1066.t
+	desc = uk.1066.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.136.a
+		name = uk.1066.a
 		FROM = {
 			every_owned_state = {
 				limit = {
@@ -5282,23 +5341,23 @@ country_event = {
 
 # They Refused
 country_event = {
-	id = uk.137
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.137" }
-	title = uk.137.t
-	desc = uk.137.d
+	id = uk.1067
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1067" }
+	title = uk.1067.t
+	desc = uk.1067.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.137.a #How disappointing
+		name = uk.1067.a #How disappointing
 		ai_chance = {
 			factor = 10
 		}
 		add_opinion_modifier = { target = FROM modifier = KR_outraged }
 	}
 	option = {
-		name = uk.137.b #They leave us with little choice
+		name = uk.1067.b #They leave us with little choice
 		trigger = {
 			can_declare_war_on = FROM
 		}
@@ -5318,16 +5377,16 @@ country_event = {
 
 # Overlord informed of UK's demand
 country_event = {
-	id = uk.140
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.140" }
-	title = uk.140.t
-	desc = uk.140.d
+	id = uk.1068
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1068" }
+	title = uk.1068.t
+	desc = uk.1068.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.140.a #Tell them to refuse
+		name = uk.1068.a #Tell them to refuse
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -5343,10 +5402,10 @@ country_event = {
 				NOT = { alliance_strength_ratio < 1.0 }
 			}
 		}
-		FROM = { country_event = uk.141 }
+		FROM = { country_event = uk.1069 }
 	}
 	option = {
-		name = uk.140.b #Tell them to agree
+		name = uk.1068.b #Tell them to agree
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -5363,22 +5422,22 @@ country_event = {
 				alliance_strength_ratio < 1.0
 			}
 		}
-		FROM = { country_event = uk.142 }
+		FROM = { country_event = uk.1070 }
 	}
 }
 
 # Puppet told to refuse
 country_event = {
-	id = uk.141
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.141" }
-	title = uk.141.t
-	desc = uk.141.d
+	id = uk.1069
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1069" }
+	title = uk.1069.t
+	desc = uk.1069.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.141.a
+		name = uk.1069.a
 		GBR = {
 			if = {
 				limit = { is_in_faction_with = ROOT }
@@ -5387,23 +5446,23 @@ country_event = {
 			else = {
 				add_opinion_modifier = { target = ROOT modifier = KR_outraged }
 			}
-			country_event = uk.123
+			country_event = uk.1053
 		}
 	}
 }
 
 # Puppet told to agree
 country_event = {
-	id = uk.142
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.142" }
-	title = uk.142.t
-	desc = uk.142.d
+	id = uk.1070
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1070" }
+	title = uk.1070.t
+	desc = uk.1070.d
 	picture = GFX_report_event_generic_diplomacy2
 
 	is_triggered_only = yes
 
 	option = {
-		name = uk.142.a
+		name = uk.1070.a
 		clr_country_flag = GBR_refused_colony_transfer
 		effect_tooltip = {
 			every_owned_state = {
@@ -5425,17 +5484,17 @@ country_event = {
 			else = {
 				add_opinion_modifier = { target = ROOT modifier = KR_returned_land }
 			}
-			country_event = uk.122
+			country_event = uk.1052
 		}
 	}
 }
 
 # Hargrave people
 country_event = {
-	id = uk.143
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.143" }
-	title = uk.143.t
-	desc = uk.143.d
+	id = uk.1071
+	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1071" }
+	title = uk.1071.t
+	desc = uk.1071.d
 	picture = GFX_report_event_CAN_hargrave
 
 	is_triggered_only = yes
@@ -5445,7 +5504,7 @@ country_event = {
 	}
 
 	option = {
-		name = uk.143.a
+		name = uk.1071.a
 		remove_ideas_with_trait = foreign_minister
 		remove_ideas_with_trait = security_minister
 		add_ideas = GBR_Ross_Nichols_for_ade

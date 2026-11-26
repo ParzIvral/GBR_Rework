@@ -63,12 +63,28 @@ defined_text = {
 		localization_key = GBR_westminster_leader_info_Henry_Page_Croft
 	}
 	text = {
+		trigger = { has_idea = GBR_Robert_Cecil_hog_sco }
+		localization_key = GBR_westminster_leader_info_Robert_Cecil
+	}
+	text = {
+		trigger = { has_idea = GBR_Douglas_Hogg_hog_sco }
+		localization_key = GBR_westminster_leader_info_Douglas_Hogg
+	}
+	text = {
+		trigger = { has_idea = GBR_Edward_Halifax_hog_sco }
+		localization_key = GBR_westminster_leader_info_Edward_Halifax
+	}
+	text = {
+		trigger = { has_idea = GBR_Robert_Vansittart_hog_sco }
+		localization_key = GBR_westminster_leader_info_Robert_Vansittart
+	}
+	text = {
 		trigger = { GBR_westminster_ruling_conservative = yes }
 		localization_key = GBR_westminster_current_pm_info
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = GBR_westminster_leader_info_Anthony_Eden
+		localization_key = GBR_westminster_leader_info_Stanley_Baldwin
 	}
 }
 
@@ -312,12 +328,28 @@ defined_text = {
 		localization_key = GBR_Henry_Page_Croft_desc
 	}
 	text = {
+		trigger = { has_idea = GBR_Robert_Cecil_hog_sco }
+		localization_key = GBR_Robert_Cecil_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Douglas_Hogg_hog_sco }
+		localization_key = GBR_Douglas_Hogg_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Edward_Halifax_hog_sco }
+		localization_key = GBR_Edward_Halifax_desc
+	}
+	text = {
+		trigger = { has_idea = GBR_Robert_Vansittart_hog_sco }
+		localization_key = GBR_Robert_Vansittart_desc
+	}
+	text = {
 		trigger = { GBR_westminster_ruling_conservative = yes }
 		localization_key = GBR_westminster_current_pm_bio
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = GBR_Anthony_Eden_desc
+		localization_key = GBR_Stanley_Baldwin_desc
 	}
 }
 
@@ -939,6 +971,54 @@ defined_text = {
 		localization_key = GFX_GBR_westminster_royal_elizabeth_ii
 	}
 	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_george_V
+		}
+		localization_key = GFX_GBR_westminster_royal_george_v
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_edward_VIII
+		}
+		localization_key = GFX_GBR_westminster_royal_edward_viii
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_albert_I
+		}
+		localization_key = GFX_GBR_westminster_royal_albert_i
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_henry_IX
+		}
+		localization_key = GFX_GBR_westminster_royal_henry_ix
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_george_VI
+		}
+		localization_key = GFX_GBR_westminster_royal_george_vi
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_queen_elizabeth_II
+		}
+		localization_key = GFX_GBR_westminster_royal_elizabeth_ii
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = GFX_GBR_westminster_portrait_blank
 	}
@@ -971,6 +1051,54 @@ defined_text = {
 		localization_key = GBR_westminster_royal_name_elizabeth_ii
 	}
 	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_george_V
+		}
+		localization_key = GBR_westminster_royal_name_george_v
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_edward_VIII
+		}
+		localization_key = GBR_westminster_royal_name_edward_viii
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_albert_I
+		}
+		localization_key = GBR_westminster_royal_name_albert_i
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_henry_IX
+		}
+		localization_key = GBR_westminster_royal_name_henry_ix
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_george_VI
+		}
+		localization_key = GBR_westminster_royal_name_george_vi
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_queen_elizabeth_II
+		}
+		localization_key = GBR_westminster_royal_name_elizabeth_ii
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = GBR_westminster_royal_title_blank
 	}
@@ -1000,6 +1128,54 @@ defined_text = {
 	}
 	text = {
 		trigger = { has_country_leader = { name = "Elizabeth II" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_elizabeth_ii
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_george_V
+		}
+		localization_key = GBR_westminster_royal_title_george_v
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_edward_VIII
+		}
+		localization_key = GBR_westminster_royal_title_edward_viii
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_albert_I
+		}
+		localization_key = GBR_westminster_royal_title_albert_i
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_henry_IX
+		}
+		localization_key = GBR_westminster_royal_title_henry_ix
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_king_george_VI
+		}
+		localization_key = GBR_westminster_royal_title_george_vi
+	}
+	text = {
+		trigger = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+			has_global_flag = CAN_queen_elizabeth_II
+		}
 		localization_key = GBR_westminster_royal_title_elizabeth_ii
 	}
 	text = {

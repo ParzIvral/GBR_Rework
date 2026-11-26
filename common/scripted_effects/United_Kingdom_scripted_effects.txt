@@ -1,3 +1,46 @@
+GBR_returning_king_check = {
+	if = {
+		limit = {
+			has_country_flag = GBR_has_returning_king
+			NOT = { has_country_leader_with_trait = CAN_returning_king }
+			NOT = { has_country_flag = CAN_is_republic }
+		}
+		hidden_effect = { add_country_leader_trait = CAN_returning_king }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_remove_returning_king_trait
+			has_country_leader_with_trait = CAN_returning_king
+			NOT = { has_country_flag = CAN_is_republic }
+		}
+		hidden_effect = { remove_country_leader_trait = CAN_returning_king }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_has_unpopular_monarch
+			NOT = { has_country_leader_with_trait = CAN_unpopular_monarch }
+			NOT = { has_country_flag = CAN_is_republic }
+		}
+		hidden_effect = { add_country_leader_trait = CAN_unpopular_monarch }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_remove_unpopular_monarch_trait
+			has_country_leader_with_trait = CAN_unpopular_monarch
+			NOT = { has_country_flag = CAN_is_republic }
+		}
+		hidden_effect = { remove_country_leader_trait = CAN_unpopular_monarch }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_remove_figurehead_trait
+			has_country_leader_with_trait = CAN_popular_figurehead
+			NOT = { has_country_flag = CAN_is_republic }
+		}
+		hidden_effect = { remove_country_leader_trait = CAN_popular_figurehead }
+	}
+}
+
 CAN_release_uk_effect = {
 	random_state = {
 		limit = {
@@ -778,3 +821,4 @@ GBR_north_ireland_reconstruction_click_effect = { # 北爱尔兰
 		set_country_flag = GBR_open_north_ireland_reconstruction_decision
 	}
 }
+
