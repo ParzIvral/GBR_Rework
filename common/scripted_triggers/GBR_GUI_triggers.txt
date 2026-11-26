@@ -1,0 +1,68 @@
+# 地块互动和重建结算共用这些领土条件。
+
+GBR_reconstruction_owns_scotland = { # 苏格兰
+	OR = {
+		owns_state = 120
+		owns_state = 121
+		owns_state = 133
+		owns_state = 136
+	}
+}
+
+GBR_reconstruction_owns_north_england = { # 英格兰北部
+	owns_state = 131
+}
+
+GBR_reconstruction_owns_yorkshire = { # 约克郡
+	owns_state = 130
+}
+
+GBR_reconstruction_owns_cheshire = { # 兰开夏／柴郡
+	owns_state = 132
+}
+
+GBR_reconstruction_owns_east_midlands = { # 东米德兰兹
+	owns_state = 129
+}
+
+GBR_reconstruction_owns_west_midlands = { # 西米德兰兹
+	owns_state = 128
+}
+
+GBR_reconstruction_owns_east_england = { # 东英格兰
+	owns_state = 125
+}
+
+GBR_reconstruction_owns_wales = { # 威尔士
+	OR = {
+		owns_state = 122
+		owns_state = 1225
+	}
+}
+
+GBR_reconstruction_owns_southwest_england = { # 英格兰西南
+	OR = {
+		owns_state = 123
+		owns_state = 338
+	}
+}
+
+GBR_reconstruction_owns_southeast_england = { # 英格兰东南
+	owns_state = 127
+}
+
+GBR_reconstruction_owns_london = { # 伦敦
+	owns_state = 126
+}
+
+GBR_reconstruction_owns_ireland = { # 爱尔兰
+	OR = {
+		owns_state = 113
+		owns_state = 134
+		owns_state = 135
+	}
+}
+
+GBR_reconstruction_owns_north_ireland = { # 北爱尔兰
+	owns_state = 119
+}

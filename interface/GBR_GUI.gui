@@ -2,25 +2,117 @@ guiTypes = {
 	containerWindowType = {
 		name = "GBR_westminster_buttons"
 		position = { x = 0 y = 0 }
-		size = { width = 100% height = 60 }
+		size = { width = 100% height = 470 }
 
+		# 绘制顺序为背景、肖像、相框，框饰遮住肖像边缘。
+		iconType = {
+			name = "westminster_background"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_westminster_decision_background"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "royal_portrait"
+			position = { x = 188 y = 85 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.79
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "royal_frame"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_westminster_royal_frame"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "royal_name"
+			position = { x = 147 y = 274 }
+			font = "hoi_18mbs"
+			text = "GBR_westminster_royal_name"
+			maxWidth = 206
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "royal_title"
+			position = { x = 147 y = 300 }
+			font = "hoi_16mbs"
+			text = "GBR_westminster_royal_title"
+			maxWidth = 206
+			maxHeight = 132
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "monarchy_support"
+			position = { x = 128 y = 380 }
+			font = "hoi_16mbs"
+			text = "GBR_westminster_monarchy_support"
+			maxWidth = 244
+			maxHeight = 42
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "lords_emblem"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_westminster_lords_emblem"
+			scale = 0.66
+			alwaystransparent = yes
+		}
 		buttonType = {
 			name = "open_lords"
-			position = { x = 12 y = 6 }
-			quadTextureSprite = "GFX_icon_button_46x46"
-			buttonFont = "hoi_18mbs"
-			buttonText = "GBR_westminster_lords_button"
+			position = { x = 51 y = 298 }
+			quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+			scale = 0.82
 			pdx_tooltip = "GBR_westminster_lords"
 			clicksound = click_default
 		}
+		instantTextBoxType = {
+			name = "lords_label"
+			position = { x = 33 y = 414 }
+			font = "hoi_20bs"
+			text = "GBR_westminster_lords_button"
+			maxWidth = 145
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "commons_emblem"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_westminster_commons_emblem"
+			scale = 0.66
+			alwaystransparent = yes
+		}
 		buttonType = {
 			name = "open_commons"
-			position = { x = 68 y = 6 }
-			quadTextureSprite = "GFX_icon_button_46x46"
-			buttonFont = "hoi_18mbs"
-			buttonText = "GBR_westminster_commons_button"
+			position = { x = 352 y = 298 }
+			quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
+			scale = 0.82
 			pdx_tooltip = "GBR_westminster_commons"
 			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "commons_label"
+			position = { x = 334 y = 414 }
+			font = "hoi_20bs"
+			text = "GBR_westminster_commons_button"
+			maxWidth = 145
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
 		}
 	}
 
@@ -384,6 +476,137 @@ guiTypes = {
 			name = "commons_seat_dot"
 			quadTextureSprite = "GFX_GBR_commons_party_seat"
 			scale = 1.3333
+		}
+	}
+
+	containerWindowType = {
+		name = "GBR_reconstruction_map_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 650 }
+
+		iconType = {
+			name = "reconstruction_background"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_background"
+			scale = 0.54
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "reconstruction_scotland"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_scotland"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_scotland"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_scotland_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_north_england"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_north_england"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_north_england"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_north_england_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_yorkshire"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_yorkshire"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_yorkshire"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_yorkshire_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_cheshire"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_cheshire"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_cheshire"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_cheshire_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_east_midlands"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_east_midlands"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_east_midlands"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_east_midlands_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_west_midlands"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_west_midlands"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_west_midlands"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_west_midlands_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_east_england"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_east_england"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_east_england"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_east_england_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_wales"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_wales"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_wales"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_wales_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_southwest_england"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_southwest_england"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_southwest_england"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_southwest_england_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_southeast_england"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_southeast_england"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_southeast_england"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_southeast_england_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_london"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_london"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_london"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_london_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_ireland"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_ireland"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_ireland"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_ireland_tooltip"
+		}
+
+		buttonType = {
+			name = "reconstruction_north_ireland"
+			position = { x = 11 y = 4 }
+			spriteType = "GFX_GBR_reconstruction_map_region_north_ireland"
+			scale = 0.54
+			pdx_tooltip = "GBR_reconstruction_map_region_north_ireland"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_north_ireland_tooltip"
 		}
 	}
 }

@@ -1,6 +1,27 @@
 on_actions = {
+	on_weekly_GBR = {
+		effect = {
+			if = {
+				limit = { has_country_flag = GBR_Start_Reconstruction }
+				set_temp_variable = { GBR_reconstruction_step = 2 }
+				GBR_update_reconstruction_progress = yes
+			}
+		}
+	}
 	on_daily_GBR = {
 		effect = {
+			if = {
+				limit = { NOT = { has_variable = GBR_monarchy_support } }
+				set_variable = { GBR_monarchy_support = 10 }
+			}
+			clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+
+			if = {
+				limit = { NOT = { has_variable = GBR_local_population_anger } }
+				set_variable = { GBR_local_population_anger = 10 }
+			}
+			clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+
 			if = {
 				limit = {
 					OR = {

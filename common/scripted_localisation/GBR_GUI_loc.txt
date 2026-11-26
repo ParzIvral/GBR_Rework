@@ -584,8 +584,12 @@ defined_text = {
 defined_text = {
 	name = GetGBRWestminsterGovernmentSeats
 	text = {
+		trigger = { has_country_flag = GBR_commons_coalition_active has_country_flag = GBR_commons_coalition_majority }
+		localization_key = GBR_westminster_coalition_seat_count_majority
+	}
+	text = {
 		trigger = { has_country_flag = GBR_commons_coalition_active }
-		localization_key = GBR_westminster_coalition_seat_count
+		localization_key = GBR_westminster_coalition_seat_count_minority
 	}
 	text = {
 		trigger = { GBR_westminster_ruling_conservative = yes }
@@ -610,6 +614,66 @@ defined_text = {
 	text = {
 		trigger = { always = yes }
 		localization_key = GBR_westminster_no_government_seats
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartySeats_conservative
+	text = {
+		trigger = { check_variable = { var = GBR_commons_conservative_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_government_seats_conservative_majority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_government_seats_conservative_minority
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartySeats_liberal
+	text = {
+		trigger = { check_variable = { var = GBR_commons_liberal_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_government_seats_liberal_majority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_government_seats_liberal_minority
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartySeats_labour
+	text = {
+		trigger = { check_variable = { var = GBR_commons_labour_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_government_seats_labour_majority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_government_seats_labour_minority
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartySeats_social_credit
+	text = {
+		trigger = { check_variable = { var = GBR_commons_social_credit_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_government_seats_social_credit_majority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_government_seats_social_credit_minority
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterPartySeats_people
+	text = {
+		trigger = { check_variable = { var = GBR_commons_people_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_government_seats_people_majority
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_government_seats_people_minority
 	}
 }
 
@@ -815,5 +879,583 @@ defined_text = {
 	text = {
 		trigger = { always = yes }
 		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+# 决议面板以当前执政的国家领袖为准，继位后同时更换肖像与王室全衔。
+# 按 0–100 的君主制认同度显示五档；旧存档在首个每日更新前使用初始值。
+defined_text = {
+	name = GetGBRWestminsterMonarchySupport
+	text = {
+		trigger = { NOT = { has_variable = GBR_monarchy_support } }
+		localization_key = GBR_westminster_monarchy_support_initial
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_monarchy_support value = 80 compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_monarchy_support_enthusiastic
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_monarchy_support value = 60 compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_monarchy_support_strong
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_monarchy_support value = 40 compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_monarchy_support_mixed
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_monarchy_support value = 20 compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_monarchy_support_weak
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_monarchy_support_lowest
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterRoyalPortrait
+	text = {
+		trigger = { has_country_leader = { name = "George V" ruling_only = yes } }
+		localization_key = GFX_GBR_westminster_royal_george_v
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Edward VIII" ruling_only = yes } }
+		localization_key = GFX_GBR_westminster_royal_edward_viii
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Albert I" ruling_only = yes } }
+		localization_key = GFX_GBR_westminster_royal_albert_i
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Henry IX" ruling_only = yes } }
+		localization_key = GFX_GBR_westminster_royal_henry_ix
+	}
+	text = {
+		trigger = { has_country_leader = { name = "George VI" ruling_only = yes } }
+		localization_key = GFX_GBR_westminster_royal_george_vi
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Elizabeth II" ruling_only = yes } }
+		localization_key = GFX_GBR_westminster_royal_elizabeth_ii
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterRoyalName
+	text = {
+		trigger = { has_country_leader = { name = "George V" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_name_george_v
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Edward VIII" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_name_edward_viii
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Albert I" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_name_albert_i
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Henry IX" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_name_henry_ix
+	}
+	text = {
+		trigger = { has_country_leader = { name = "George VI" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_name_george_vi
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Elizabeth II" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_name_elizabeth_ii
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_royal_title_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterRoyalTitle
+	text = {
+		trigger = { has_country_leader = { name = "George V" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_george_v
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Edward VIII" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_edward_viii
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Albert I" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_albert_i
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Henry IX" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_henry_ix
+	}
+	text = {
+		trigger = { has_country_leader = { name = "George VI" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_george_vi
+	}
+	text = {
+		trigger = { has_country_leader = { name = "Elizabeth II" ruling_only = yes } }
+		localization_key = GBR_westminster_royal_title_elizabeth_ii
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_royal_title_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterRoyalRealms
+	text = {
+		trigger = {
+			NOT = { country_exists = IRE }
+			owns_state = 113 # Leinster
+			owns_state = 119 # Ulster
+			owns_state = 134 # Connacht
+			owns_state = 135 # Munster
+		}
+		localization_key = GBR_westminster_royal_realms_with_ireland
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_royal_realms
+	}
+}
+
+defined_text = {
+	name = GetGBRWestminsterRoyalIndiaTitle
+	text = {
+		trigger = {
+			country_exists = DEH
+			has_country_leader = { name = "Elizabeth II" ruling_only = yes }
+		}
+		localization_key = GBR_westminster_royal_india_empress
+	}
+	text = {
+		trigger = { country_exists = DEH }
+		localization_key = GBR_westminster_royal_india_emperor
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_royal_title_blank
+	}
+}
+
+# 重建进度越高越有利，本土居民愤怒则相反。
+defined_text = {
+	name = GetGBRReconstructionAverageStage
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_average value = 80 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_average_stage_very_high
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_average value = 60 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_average_stage_high
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_average value = 40 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_average_stage_medium
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_average value = 20 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_average_stage_low
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_average_stage_very_low
+	}
+}
+
+defined_text = {
+	name = GetGBRLocalPopulationAngerStage
+	text = {
+		trigger = { check_variable = { var = GBR_local_population_anger value = 80 compare = greater_than_or_equals } }
+		localization_key = GBR_local_population_anger_stage_very_high
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_local_population_anger value = 60 compare = greater_than_or_equals } }
+		localization_key = GBR_local_population_anger_stage_high
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_local_population_anger value = 40 compare = greater_than_or_equals } }
+		localization_key = GBR_local_population_anger_stage_medium
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_local_population_anger value = 20 compare = greater_than_or_equals } }
+		localization_key = GBR_local_population_anger_stage_low
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_local_population_anger_stage_very_low
+	}
+}
+
+# 未拥有的重建地块只显示基本提示里的地名。
+
+defined_text = {
+	name = GetGBRReconstructionScotlandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_scotland = yes }
+		localization_key = GBR_reconstruction_map_region_scotland_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionScotlandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_scotland value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_scotland_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_scotland value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_scotland_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_scotland_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionNorthEnglandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_north_england = yes }
+		localization_key = GBR_reconstruction_map_region_north_england_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionNorthEnglandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_north_england value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_north_england_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_north_england value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_north_england_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_north_england_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionYorkshireTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_yorkshire = yes }
+		localization_key = GBR_reconstruction_map_region_yorkshire_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionYorkshireProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_yorkshire value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_yorkshire_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_yorkshire value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_yorkshire_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_yorkshire_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionCheshireTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_cheshire = yes }
+		localization_key = GBR_reconstruction_map_region_cheshire_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionCheshireProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_cheshire value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_cheshire_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_cheshire value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_cheshire_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_cheshire_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionEastMidlandsTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_east_midlands = yes }
+		localization_key = GBR_reconstruction_map_region_east_midlands_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionEastMidlandsProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_east_midlands value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_east_midlands_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_east_midlands value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_east_midlands_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_east_midlands_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionWestMidlandsTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_west_midlands = yes }
+		localization_key = GBR_reconstruction_map_region_west_midlands_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionWestMidlandsProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_west_midlands value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_west_midlands_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_west_midlands value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_west_midlands_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_west_midlands_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionEastEnglandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_east_england = yes }
+		localization_key = GBR_reconstruction_map_region_east_england_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionEastEnglandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_east_england value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_east_england_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_east_england value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_east_england_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_east_england_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionWalesTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_wales = yes }
+		localization_key = GBR_reconstruction_map_region_wales_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionWalesProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_wales value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_wales_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_wales value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_wales_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_wales_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionSouthwestEnglandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_southwest_england = yes }
+		localization_key = GBR_reconstruction_map_region_southwest_england_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionSouthwestEnglandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_southwest_england value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_southwest_england_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_southwest_england value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_southwest_england_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_southwest_england_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionSoutheastEnglandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_southeast_england = yes }
+		localization_key = GBR_reconstruction_map_region_southeast_england_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionSoutheastEnglandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_southeast_england value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_southeast_england_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_southeast_england value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_southeast_england_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_southeast_england_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionLondonTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_london = yes }
+		localization_key = GBR_reconstruction_map_region_london_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionLondonProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_london value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_london_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_london value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_london_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_london_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionIrelandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_ireland = yes }
+		localization_key = GBR_reconstruction_map_region_ireland_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionIrelandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_ireland value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_ireland_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_ireland value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_ireland_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_ireland_red
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionNorthIrelandTooltip
+	text = {
+		trigger = { GBR_reconstruction_owns_north_ireland = yes }
+		localization_key = GBR_reconstruction_map_region_north_ireland_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_map_empty_tooltip
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionNorthIrelandProgress
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_north_ireland value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_north_ireland_green
+	}
+	text = {
+		trigger = { check_variable = { var = GBR_reconstruction_progress_north_ireland value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_north_ireland_yellow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_progress_north_ireland_red
 	}
 }

@@ -1,0 +1,125 @@
+scripted_gui = {
+	GBR_westminster_decision_gui = {
+		context_type = decision_category
+		window_name = "GBR_westminster_buttons"
+		ai_enabled = { always = no }
+
+		properties = {
+			royal_portrait = {
+				image = "[GetGBRWestminsterRoyalPortrait]"
+			}
+		}
+
+		effects = {
+			open_lords_click = {
+				clr_country_flag = GBR_westminster_commons_open
+				set_country_flag = GBR_westminster_lords_open
+			}
+			open_commons_click = {
+				clr_country_flag = GBR_westminster_lords_open
+				GBR_refresh_commons_seats = yes
+				set_country_flag = GBR_westminster_commons_open
+			}
+		}
+	}
+
+	GBR_westminster_lords_gui = {
+		context_type = player_context
+		window_name = "GBR_westminster_lords_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			tag = GBR
+			has_country_flag = GBR_westminster_lords_open
+		}
+		effects = {
+			close_lords_click = {
+				clr_country_flag = GBR_westminster_lords_open
+			}
+		}
+	}
+
+	GBR_westminster_commons_gui = {
+		context_type = player_context
+		window_name = "GBR_westminster_commons_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			tag = GBR
+			has_country_flag = GBR_westminster_commons_open
+		}
+		dynamic_lists = {
+			commons_diagram = {
+				array = GBR_commons_seat_frames
+				change_scope = no
+				entry_container = GBR_commons_seat_entry
+				index = seat_index
+			}
+		}
+		properties = {
+			commons_seat_shadow = {
+				x = GBR_commons_seat_x^seat_index
+				y = GBR_commons_seat_y^seat_index
+			}
+			commons_seat_dot = {
+				x = GBR_commons_seat_x^seat_index
+				y = GBR_commons_seat_y^seat_index
+				frame = GBR_commons_seat_frames^seat_index
+			}
+		}
+		effects = {
+			close_commons_click = {
+				clr_country_flag = GBR_westminster_commons_open
+			}
+		}
+	}
+
+	GBR_reconstruction_map_gui = {
+		context_type = decision_category
+		window_name = "GBR_reconstruction_map_window"
+		ai_enabled = { always = no }
+
+		# 点击只调用对应地块的效果，地区决议在 visible 中检查 GBR_open_<地区>_reconstruction_decision。
+		effects = {
+			reconstruction_scotland_click = { # 苏格兰
+				GBR_scotland_reconstruction_click_effect = yes
+			}
+			reconstruction_north_england_click = { # 英格兰北部
+				GBR_north_england_reconstruction_click_effect = yes
+			}
+			reconstruction_yorkshire_click = { # 约克郡
+				GBR_yorkshire_reconstruction_click_effect = yes
+			}
+			reconstruction_cheshire_click = { # 兰开夏／柴郡
+				GBR_cheshire_reconstruction_click_effect = yes
+			}
+			reconstruction_east_midlands_click = { # 东米德兰兹
+				GBR_east_midlands_reconstruction_click_effect = yes
+			}
+			reconstruction_west_midlands_click = { # 西米德兰兹
+				GBR_west_midlands_reconstruction_click_effect = yes
+			}
+			reconstruction_east_england_click = { # 东英格兰
+				GBR_east_england_reconstruction_click_effect = yes
+			}
+			reconstruction_wales_click = { # 威尔士
+				GBR_wales_reconstruction_click_effect = yes
+			}
+			reconstruction_southwest_england_click = { # 英格兰西南
+				GBR_southwest_england_reconstruction_click_effect = yes
+			}
+			reconstruction_southeast_england_click = { # 英格兰东南
+				GBR_southeast_england_reconstruction_click_effect = yes
+			}
+			reconstruction_london_click = { # 伦敦
+				GBR_london_reconstruction_click_effect = yes
+			}
+			reconstruction_ireland_click = { # 爱尔兰
+				GBR_ireland_reconstruction_click_effect = yes
+			}
+			reconstruction_north_ireland_click = { # 北爱尔兰
+				GBR_north_ireland_reconstruction_click_effect = yes
+			}
+		}
+	}
+}

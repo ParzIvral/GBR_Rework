@@ -1,4 +1,95 @@
 spriteTypes = {
+	# 国策调整重建与王室变量时使用的文字图标。
+	spriteType = {
+		name = "GFX_GBR_texticon_anger"
+		texturefile = "gfx/interface/GBRGUI/anger.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_crown"
+		texturefile = "gfx/interface/GBRGUI/crown.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_reconstruction"
+		texturefile = "gfx/interface/GBRGUI/reconstruction.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_cp"
+		texturefile = "gfx/interface/GBRGUI/cp.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_lp"
+		texturefile = "gfx/interface/GBRGUI/lp.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_lbp"
+		texturefile = "gfx/interface/GBRGUI/lbp.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_scp"
+		texturefile = "gfx/interface/GBRGUI/scp.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_texticon_bpp"
+		texturefile = "gfx/interface/GBRGUI/bpp.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_frame"
+		texturefile = "gfx/interface/GBRGUI/Westminster_Background_2.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_decision_background"
+		texturefile = "gfx/interface/GBRGUI/Westminster_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_lords_emblem"
+		texturefile = "gfx/interface/GBRGUI/Hol.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_commons_emblem"
+		texturefile = "gfx/interface/GBRGUI/Hoc.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_george_v"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_King_George.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_edward_viii"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_King_Edward_VIII.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_albert_i"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_King_Albert.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_henry_ix"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_King_Henry.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_george_vi"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_King_GeorgeVI.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_royal_elizabeth_ii"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_Elizabeth_II.png"
+		noOfFrames = 1
+	}
 	spriteType = {
 		name = "GFX_GBR_commons_emblem_hitbox"
 		texturefile = "gfx/interface/GBRGUI/GBR_commons_emblem_hitbox.png"
@@ -225,5 +316,75 @@ spriteTypes = {
 		texturefile = "gfx/interface/GBRGUI/leader_tooltips/blank.png"
 		noOfFrames = 1
 		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_background"
+		texturefile = "gfx/interface/GBRGUI/GBR_Reconstruction_Background.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_scotland"
+		texturefile = "gfx/interface/GBRGUI/Scotland.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_north_england"
+		texturefile = "gfx/interface/GBRGUI/North_England.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_yorkshire"
+		texturefile = "gfx/interface/GBRGUI/Yorkshire.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_cheshire"
+		texturefile = "gfx/interface/GBRGUI/Cheshire.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_east_midlands"
+		texturefile = "gfx/interface/GBRGUI/East_Midlands.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_west_midlands"
+		texturefile = "gfx/interface/GBRGUI/West_Midlands.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_east_england"
+		texturefile = "gfx/interface/GBRGUI/East_England.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_wales"
+		texturefile = "gfx/interface/GBRGUI/Wales.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_southwest_england"
+		texturefile = "gfx/interface/GBRGUI/Southwest_England.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_southeast_england"
+		texturefile = "gfx/interface/GBRGUI/Southeast_England.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_london"
+		texturefile = "gfx/interface/GBRGUI/London.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_ireland"
+		texturefile = "gfx/interface/GBRGUI/Ireland.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_reconstruction_map_region_north_ireland"
+		texturefile = "gfx/interface/GBRGUI/North_Ireland.png"
+		transparencecheck = yes
 	}
 }

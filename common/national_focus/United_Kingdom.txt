@@ -60,7 +60,14 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Dispelling_the_nightmare_of_Syndicalism"
-
+			custom_effect_tooltip = GBR_Dispelling_the_nightmare_of_Syndicalism_tt
+			hidden_effect = {
+				country_event = { 
+					id = uk.32 
+					days = 14
+					random = 5
+				}
+			}
 		}
 	}
 
@@ -86,7 +93,9 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_evil_of_Judas"
-
+			country_event = {
+				id = uk.23
+			}
 		}
 	}
 
@@ -112,7 +121,9 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Century_Trial"
-
+			country_event = {
+				id = uk.15
+			}
 		}
 	}
 
@@ -120,7 +131,7 @@ focus_tree = {
 		id = GBR_Unforgivable_crime
 		icon = GFX_GBR_Unforgivable_crime
 
-		cost = 1
+		cost = 2
 		x = 0
 		y = 1
 
@@ -150,7 +161,7 @@ focus_tree = {
 		id = GBR_The_red_and_black_sides_of_the_card
 		icon = GFX_GBR_The_red_and_black_sides_of_the_card
 
-		cost = 1
+		cost = 2
 		x = 0
 		y = 1
 
@@ -180,7 +191,7 @@ focus_tree = {
 		id = GBR_The_embers_have_not_yet_cooled_down
 		icon = GFX_GBR_The_embers_have_not_yet_cooled_down
 
-		cost = 1
+		cost = 4
 		x = -1
 		y = 1
 
@@ -225,7 +236,11 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Lost_traveler"
-
+			country_event = {
+				id = uk.13
+				days = 2
+			}
+			custom_effect_tooltip = GBR_Lost_traveler_tt
 		}
 	}
 
@@ -251,7 +266,11 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_birthright"
-
+			custom_effect_tooltip = GBR_birthright_tt
+			hidden_effect = {
+				add_to_variable = { GBR_monarchy_support = 5 }
+				clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+			}
 		}
 	}
 
@@ -285,7 +304,7 @@ focus_tree = {
 		id = GBR_Respect_a_written_contract
 		icon = GFX_GBR_Respect_a_written_contract
 
-		cost = 1
+		cost = 2
 		x = 0
 		y = 1
 
@@ -314,7 +333,7 @@ focus_tree = {
 		id = GBR_Old_residence_new_owner
 		icon = GFX_GBR_Old_residence_new_owner
 
-		cost = 1
+		cost = 2
 		x = 0
 		y = 1
 
@@ -334,7 +353,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Old_residence_new_owner"
-
+			custom_effect_tooltip = GBR_Old_residence_new_owner_tt
+			hidden_effect = {
+				add_to_variable = { GBR_local_population_anger = 10 }
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+				set_temp_variable = { GBR_reconstruction_step = 5 }
+				GBR_update_reconstruction_progress = yes
+			}
 		}
 	}
 
@@ -342,7 +367,7 @@ focus_tree = {
 		id = GBR_The_Future_of_the_Patriots
 		icon = GFX_GBR_The_Future_of_the_Patriots
 
-		cost = 1
+		cost = 4
 		x = -1
 		y = 1
 
@@ -369,7 +394,7 @@ focus_tree = {
 		id = GBR_Entering_the_reconstruction_period
 		icon = GFX_GBR_Entering_the_reconstruction_period
 
-		cost = 1
+		cost = 5
 		x = 0
 		y = 1
 
@@ -378,7 +403,10 @@ focus_tree = {
 		}
 
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
+		}
+		bypass = {
+			has_country_flag = GBR_Start_Reconstruction			
 		}
 		prerequisite = {
 			focus = GBR_Eventually_have_to_return 
@@ -387,7 +415,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Entering_the_reconstruction_period"
-			country_event = { id = uk.10 days = 1 }
+			custom_effect_tooltip = GBR_Entering_the_reconstruction_period_tt
 		}
 	}
 
@@ -395,7 +423,7 @@ focus_tree = {
 		id = GBR_Keynes_proposal
 		icon = GFX_GBR_Keynes_proposal
 
-		cost = 1
+		cost = 3
 		x = 0
 		y = 1
 
@@ -421,7 +449,7 @@ focus_tree = {
 		id = GBR_Restart_social_public_services
 		icon = GFX_GBR_Restart_social_public_services
 
-		cost = 1
+		cost = 3
 		x = 2
 		y = 1
 
@@ -446,7 +474,7 @@ focus_tree = {
 		id = GBR_The_return_of_the_common_people_class
 		icon = GFX_GBR_The_return_of_the_common_people_class
 
-		cost = 1
+		cost = 3
 		x = -2
 		y = 1
 
@@ -471,7 +499,7 @@ focus_tree = {
 		id = GBR_The_New_City_is_growing
 		icon = GFX_GBR_The_New_City_is_growing
 
-		cost = 1
+		cost = 3
 		x = 0
 		y = 1
 
@@ -496,7 +524,7 @@ focus_tree = {
 		id = GBR_The_uncontrolled_expansion_of_the_City_of_London
 		icon = GFX_GBR_The_uncontrolled_expansion_of_the_City_of_London
 
-		cost = 1
+		cost = 3
 		x = 0
 		y = 1
 
@@ -521,7 +549,7 @@ focus_tree = {
 		id = GBR_Recalling_the_friendship_forged_during_the_alliance_war
 		icon = GFX_GBR_Recalling_the_friendship_forged_during_the_alliance_war
 
-		cost = 1
+		cost = 3
 		x = 0
 		y = 1
 
@@ -546,7 +574,7 @@ focus_tree = {
 		id = GBR_Examine_state_owned_enterprises
 		icon = GFX_GBR_Examine_state_owned_enterprises
 
-		cost = 1
+		cost = 4
 		x = -1
 		y = 1
 
@@ -577,7 +605,7 @@ focus_tree = {
 		id = GBR_Rural_Estate_Scenery
 		icon = GFX_GBR_Rural_Estate_Scenery
 
-		cost = 1
+		cost = 4
 		x = 1
 		y = 1
 
@@ -608,7 +636,7 @@ focus_tree = {
 		id = GBR_Guests_from_all_directions
 		icon = GFX_GBR_Guests_from_all_directions
 
-		cost = 1
+		cost = 4
 		x = 0
 		y = 1
 
@@ -639,7 +667,7 @@ focus_tree = {
 		id = GBR_The_end_of_the_hard_times
 		icon = GFX_GBR_The_end_of_the_hard_times
 
-		cost = 1
+		cost = 4
 		x = -2
 		y = 1
 
@@ -667,7 +695,7 @@ focus_tree = {
 		id = GBR_Relax_the_restrictions_for_patriotic_enterprises
 		icon = GFX_GBR_Relax_the_restrictions_for_patriotic_enterprises
 
-		cost = 1
+		cost = 4
 		x = 2
 		y = 1
 
@@ -695,7 +723,7 @@ focus_tree = {
 		id = GBR_Voice_of_the_Radio
 		icon = GFX_GBR_Voice_of_the_Radio
 
-		cost = 1
+		cost = 4
 		x = 0
 		y = 1
 
@@ -726,7 +754,7 @@ focus_tree = {
 		id = GBR_Yesterday_England
 		icon = GFX_GBR_Yesterday_England
 
-		cost = 1
+		cost = 5
 		x = -1
 		y = 1
 
@@ -753,6 +781,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Yesterday_England"
+			custom_effect_tooltip = GBR_Yesterday_England_tt
 		}
 	}
 
@@ -760,7 +789,7 @@ focus_tree = {
 		id = GBR_Tomorrow_Britain
 		icon = GFX_GBR_Tomorrow_Britain
 
-		cost = 1
+		cost = 5
 		x = 1
 		y = 1
 
@@ -787,6 +816,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Tomorrow_Britain"
+			custom_effect_tooltip = GBR_Tomorrow_Britain_tt
 		}
 	}
 
