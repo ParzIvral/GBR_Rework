@@ -1,39 +1,3 @@
-GBR_postwar_devastation = {
-	icon = GFX_idea_GBR_devastation
-	enable = { always = yes }
-	remove_trigger = {
-		has_socialist_government = yes
-	}
-
-	consumer_goods_factor = GBR_consumer_goods_adj
-	industrial_capacity_factory = GBR_factory_adj
-	industrial_capacity_dockyard = GBR_dockyards_adj
-	local_resources_factor = GBR_resources_adj
-	production_speed_buildings_factor = GBR_construction_adj
-}
-
-GBR_legacy_revolution = {
-	icon = GFX_idea_GBR_legacy_revolution
-	enable = { always = yes }
-	remove_trigger = {
-		has_socialist_government = yes
-	}
-
-	stability_weekly = GBR_weekly_stab_adj
-	political_power_cost = GBR_pp_cost_adj
-	conscription_factor = GBR_consc_adj
-}
-
-GBR_syndicalist_resistance = {
-	icon = GFX_idea_syndicalist_resistance
-	enable = { always = yes }
-	remove_trigger = {
-		has_socialist_government = yes
-	}
-
-	stability_factor = GBR_stab_factor_adj
-}
-
 GBR_pw_dev = {
 	icon = GFX_idea_GBR_devastation
 	enable = { always = yes }
@@ -42,9 +6,40 @@ GBR_pw_dev = {
 GBR_legacy_rev = {
 	icon = GFX_idea_GBR_legacy_revolution
 	enable = { always = yes }
+
+	totalist_drift = GBR_legacy_socialist_drift
+	syndicalist_drift = GBR_legacy_socialist_drift
+	radical_socialist_drift = GBR_legacy_socialist_drift
+	production_speed_buildings_factor = GBR_legacy_construction_speed
+	drift_defence_factor = GBR_legacy_drift_defence
+	stability_weekly = GBR_legacy_weekly_stability
+	local_resources_factor = GBR_legacy_resource_gain
 }
 
 GBR_synd_unrest = {
 	icon = GFX_idea_syndicalist_resistance
 	enable = { always = yes }
+
+	stability_factor = GBR_resistance_stability
+	war_support_factor = GBR_resistance_war_support
+	political_power_factor = GBR_resistance_political_power
+	conscription_factor = GBR_resistance_conscription
+	production_factory_max_efficiency_factor = GBR_resistance_efficiency_cap
+	production_factory_efficiency_gain_factor = GBR_resistance_efficiency_gain
+}
+
+GBR_city_of_london_modifier = {
+	icon = GFX_idea_generic_economic_liberalism
+	enable = { always = yes }
+
+	state_production_speed_buildings_factor = 0.075
+	local_factory_energy_consumption = -0.10
+	local_supply_impact_factor = 0.10
+}
+
+GBR_west_midlands_municipal_investment = {
+	icon = GFX_idea_generic_economic_liberalism
+	enable = { always = yes }
+
+	state_production_speed_buildings_factor = 0.08
 }

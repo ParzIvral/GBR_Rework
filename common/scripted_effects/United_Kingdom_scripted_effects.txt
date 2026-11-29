@@ -484,119 +484,134 @@ GBR_activate_returning_commanders = { #启用流亡将领
 	set_country_flag = GBR_returning_commanders_activated
 }
 
-# 兼容缺少重建初值的旧存档；新局由 GBR 国家历史登记初值。
-GBR_initialize_reconstruction_progress = {
+# 地块归属与地图互动使用同一套判定。多州地块拥有任一组成州即可参与结算。
+# 工团分子抵抗加重一档，最多十档；从零档上升时重新添加修正。
+GBR_increase_syndicalist_resistance = {
 	if = {
-		limit = { NOT = { has_country_flag = GBR_reconstruction_progress_initialized } }
-		set_country_flag = GBR_reconstruction_progress_initialized
-		set_variable = { GBR_reconstruction_progress_scotland = 20 } # 苏格兰
-		set_variable = { GBR_reconstruction_progress_north_england = 10 } # 英格兰北部
-		set_variable = { GBR_reconstruction_progress_yorkshire = 15 } # 约克郡
-		set_variable = { GBR_reconstruction_progress_cheshire = 10 } # 兰开夏／柴郡
-		set_variable = { GBR_reconstruction_progress_east_midlands = 17 } # 东米德兰兹
-		set_variable = { GBR_reconstruction_progress_west_midlands = 13 } # 西米德兰兹
-		set_variable = { GBR_reconstruction_progress_east_england = 20 } # 东英格兰
-		set_variable = { GBR_reconstruction_progress_wales = 15 } # 威尔士
-		set_variable = { GBR_reconstruction_progress_southwest_england = 20 } # 英格兰西南
-		set_variable = { GBR_reconstruction_progress_southeast_england = 20 } # 英格兰东南
-		set_variable = { GBR_reconstruction_progress_london = 10 } # 伦敦
-		set_variable = { GBR_reconstruction_progress_ireland = 25 } # 爱尔兰
-		set_variable = { GBR_reconstruction_progress_north_ireland = 20 } # 北爱尔兰
+		limit = { check_variable = { GBR_syndicalist_resistance_level < 10 } }
+		add_to_variable = { GBR_syndicalist_resistance_level = 1 }
+		subtract_from_variable = { GBR_resistance_stability = 0.03 }
+		subtract_from_variable = { GBR_resistance_war_support = 0.02 }
+		subtract_from_variable = { GBR_resistance_political_power = 0.02 }
+		subtract_from_variable = { GBR_resistance_conscription = 0.025 }
+		subtract_from_variable = { GBR_resistance_efficiency_cap = 0.01 }
+		subtract_from_variable = { GBR_resistance_efficiency_gain = 0.02 }
+		if = {
+			limit = { check_variable = { GBR_syndicalist_resistance_level = 1 } }
+			add_dynamic_modifier = { modifier = GBR_synd_unrest }
+		}
+		force_update_dynamic_modifier = yes
 	}
 }
 
-# 地块归属与地图互动使用同一套判定。多州地块拥有任一组成州即可参与结算。
+# 工团分子抵抗降低一档，恢复初始惩罚的 10%。
+GBR_reduce_syndicalist_resistance = {
+	if = {
+		limit = { check_variable = { GBR_syndicalist_resistance_level > 0 } }
+		subtract_from_variable = { GBR_syndicalist_resistance_level = 1 }
+		add_to_variable = { GBR_resistance_stability = 0.03 }
+		add_to_variable = { GBR_resistance_war_support = 0.02 }
+		add_to_variable = { GBR_resistance_political_power = 0.02 }
+		add_to_variable = { GBR_resistance_conscription = 0.025 }
+		add_to_variable = { GBR_resistance_efficiency_cap = 0.01 }
+		add_to_variable = { GBR_resistance_efficiency_gain = 0.02 }
+		if = {
+			limit = { check_variable = { GBR_syndicalist_resistance_level = 0 } }
+			remove_dynamic_modifier = { modifier = GBR_synd_unrest }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+# 革命遗留问题降低一档，恢复初始惩罚的 20%。
+GBR_reduce_revolution_legacy = {
+	if = {
+		limit = { check_variable = { GBR_revolution_legacy_level > 0 } }
+		subtract_from_variable = { GBR_revolution_legacy_level = 1 }
+		subtract_from_variable = { GBR_legacy_socialist_drift = 0.01 }
+		add_to_variable = { GBR_legacy_construction_speed = 0.02 }
+		add_to_variable = { GBR_legacy_drift_defence = 0.04 }
+		add_to_variable = { GBR_legacy_weekly_stability = 0.001 }
+		add_to_variable = { GBR_legacy_resource_gain = 0.02 }
+		if = {
+			limit = { check_variable = { GBR_revolution_legacy_level = 0 } }
+			remove_dynamic_modifier = { modifier = GBR_legacy_rev }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
 GBR_update_reconstruction_progress = {
-	GBR_initialize_reconstruction_progress = yes
+	set_temp_variable = { GBR_reconstruction_gain = GBR_reconstruction_step }
+	if = {
+		limit = {
+			has_country_flag = GBR_reconstruction_corps_completed
+			NOT = { has_country_flag = GBR_skip_reconstruction_corps_bonus }
+			check_variable = { GBR_reconstruction_gain > 0 }
+		}
+		add_to_temp_variable = { GBR_reconstruction_gain = 2 }
+	}
 	set_temp_variable = { GBR_reconstruction_sum = 0 }
 	set_temp_variable = { GBR_reconstruction_regions_owned = 0 }
 	if = { # 苏格兰
 		limit = { GBR_reconstruction_owns_scotland = yes }
-		add_to_variable = { GBR_reconstruction_progress_scotland = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_scotland = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_scotland min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_scotland }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
 	if = { # 英格兰北部
 		limit = { GBR_reconstruction_owns_north_england = yes }
-		add_to_variable = { GBR_reconstruction_progress_north_england = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_north_england = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_north_england min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_north_england }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
-	if = { # 约克郡
-		limit = { GBR_reconstruction_owns_yorkshire = yes }
-		add_to_variable = { GBR_reconstruction_progress_yorkshire = GBR_reconstruction_step }
-		clamp_variable = { var = GBR_reconstruction_progress_yorkshire min = 0 max = 100 }
-		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_yorkshire }
+	if = { # 中英格兰
+		limit = { GBR_reconstruction_owns_central_england = yes }
+		add_to_variable = { GBR_reconstruction_progress_central_england = GBR_reconstruction_gain }
+		clamp_variable = { var = GBR_reconstruction_progress_central_england min = 0 max = 100 }
+		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_central_england }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
-	if = { # 兰开夏／柴郡
-		limit = { GBR_reconstruction_owns_cheshire = yes }
-		add_to_variable = { GBR_reconstruction_progress_cheshire = GBR_reconstruction_step }
-		clamp_variable = { var = GBR_reconstruction_progress_cheshire min = 0 max = 100 }
-		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_cheshire }
-		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
-	}
-	if = { # 东米德兰兹
-		limit = { GBR_reconstruction_owns_east_midlands = yes }
-		add_to_variable = { GBR_reconstruction_progress_east_midlands = GBR_reconstruction_step }
-		clamp_variable = { var = GBR_reconstruction_progress_east_midlands min = 0 max = 100 }
-		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_east_midlands }
-		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
-	}
-	if = { # 西米德兰兹
-		limit = { GBR_reconstruction_owns_west_midlands = yes }
-		add_to_variable = { GBR_reconstruction_progress_west_midlands = GBR_reconstruction_step }
-		clamp_variable = { var = GBR_reconstruction_progress_west_midlands min = 0 max = 100 }
-		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_west_midlands }
-		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
-	}
-	if = { # 东英格兰
-		limit = { GBR_reconstruction_owns_east_england = yes }
-		add_to_variable = { GBR_reconstruction_progress_east_england = GBR_reconstruction_step }
-		clamp_variable = { var = GBR_reconstruction_progress_east_england min = 0 max = 100 }
-		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_east_england }
+	if = { # 东英格兰与英格兰东南
+		limit = { GBR_reconstruction_owns_east_and_southeast_england = yes }
+		add_to_variable = { GBR_reconstruction_progress_east_and_southeast_england = GBR_reconstruction_gain }
+		clamp_variable = { var = GBR_reconstruction_progress_east_and_southeast_england min = 0 max = 100 }
+		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_east_and_southeast_england }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
 	if = { # 威尔士
 		limit = { GBR_reconstruction_owns_wales = yes }
-		add_to_variable = { GBR_reconstruction_progress_wales = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_wales = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_wales min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_wales }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
 	if = { # 英格兰西南
 		limit = { GBR_reconstruction_owns_southwest_england = yes }
-		add_to_variable = { GBR_reconstruction_progress_southwest_england = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_southwest_england = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_southwest_england min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_southwest_england }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
-	if = { # 英格兰东南
-		limit = { GBR_reconstruction_owns_southeast_england = yes }
-		add_to_variable = { GBR_reconstruction_progress_southeast_england = GBR_reconstruction_step }
-		clamp_variable = { var = GBR_reconstruction_progress_southeast_england min = 0 max = 100 }
-		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_southeast_england }
-		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
-	}
 	if = { # 伦敦
 		limit = { GBR_reconstruction_owns_london = yes }
-		add_to_variable = { GBR_reconstruction_progress_london = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_london = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_london min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_london }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
 	if = { # 爱尔兰
 		limit = { GBR_reconstruction_owns_ireland = yes }
-		add_to_variable = { GBR_reconstruction_progress_ireland = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_ireland = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_ireland min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_ireland }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
 	}
 	if = { # 北爱尔兰
 		limit = { GBR_reconstruction_owns_north_ireland = yes }
-		add_to_variable = { GBR_reconstruction_progress_north_ireland = GBR_reconstruction_step }
+		add_to_variable = { GBR_reconstruction_progress_north_ireland = GBR_reconstruction_gain }
 		clamp_variable = { var = GBR_reconstruction_progress_north_ireland min = 0 max = 100 }
 		add_to_temp_variable = { GBR_reconstruction_sum = GBR_reconstruction_progress_north_ireland }
 		add_to_temp_variable = { GBR_reconstruction_regions_owned = 1 }
@@ -606,6 +621,14 @@ GBR_update_reconstruction_progress = {
 		limit = { check_variable = { GBR_reconstruction_regions_owned > 0 } }
 		set_variable = { GBR_reconstruction_average = GBR_reconstruction_sum }
 		divide_variable = { GBR_reconstruction_average = GBR_reconstruction_regions_owned }
+		if = {
+			limit = {
+				has_country_flag = GBR_Start_Reconstruction
+				NOT = { has_country_flag = GBR_Reconstruction_Completed }
+				check_variable = { var = GBR_reconstruction_average value = 100 compare = greater_than_or_equals }
+			}
+			set_country_flag = GBR_Reconstruction_Completed
+		}
 	}
 }
 
@@ -614,14 +637,10 @@ GBR_update_reconstruction_progress = {
 GBR_close_reconstruction_region_decisions = {
 	clr_country_flag = GBR_open_scotland_reconstruction_decision
 	clr_country_flag = GBR_open_north_england_reconstruction_decision
-	clr_country_flag = GBR_open_yorkshire_reconstruction_decision
-	clr_country_flag = GBR_open_cheshire_reconstruction_decision
-	clr_country_flag = GBR_open_east_midlands_reconstruction_decision
-	clr_country_flag = GBR_open_west_midlands_reconstruction_decision
-	clr_country_flag = GBR_open_east_england_reconstruction_decision
+	clr_country_flag = GBR_open_central_england_reconstruction_decision
+	clr_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
 	clr_country_flag = GBR_open_wales_reconstruction_decision
 	clr_country_flag = GBR_open_southwest_england_reconstruction_decision
-	clr_country_flag = GBR_open_southeast_england_reconstruction_decision
 	clr_country_flag = GBR_open_london_reconstruction_decision
 	clr_country_flag = GBR_open_ireland_reconstruction_decision
 	clr_country_flag = GBR_open_north_ireland_reconstruction_decision
@@ -657,78 +676,33 @@ GBR_north_england_reconstruction_click_effect = { # 英格兰北部
 	}
 }
 
-GBR_yorkshire_reconstruction_click_effect = { # 约克郡
+GBR_central_england_reconstruction_click_effect = { # 中英格兰
 	if = {
 		limit = {
-			GBR_reconstruction_owns_yorkshire = yes
-			has_country_flag = GBR_open_yorkshire_reconstruction_decision
+			GBR_reconstruction_owns_central_england = yes
+			has_country_flag = GBR_open_central_england_reconstruction_decision
 		}
-		clr_country_flag = GBR_open_yorkshire_reconstruction_decision
+		clr_country_flag = GBR_open_central_england_reconstruction_decision
 	}
 	else_if = {
-		limit = { GBR_reconstruction_owns_yorkshire = yes }
+		limit = { GBR_reconstruction_owns_central_england = yes }
 		GBR_close_reconstruction_region_decisions = yes
-		set_country_flag = GBR_open_yorkshire_reconstruction_decision
+		set_country_flag = GBR_open_central_england_reconstruction_decision
 	}
 }
 
-GBR_cheshire_reconstruction_click_effect = { # 兰开夏／柴郡
+GBR_east_and_southeast_england_reconstruction_click_effect = { # 东英格兰与英格兰东南
 	if = {
 		limit = {
-			GBR_reconstruction_owns_cheshire = yes
-			has_country_flag = GBR_open_cheshire_reconstruction_decision
+			GBR_reconstruction_owns_east_and_southeast_england = yes
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
 		}
-		clr_country_flag = GBR_open_cheshire_reconstruction_decision
+		clr_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
 	}
 	else_if = {
-		limit = { GBR_reconstruction_owns_cheshire = yes }
+		limit = { GBR_reconstruction_owns_east_and_southeast_england = yes }
 		GBR_close_reconstruction_region_decisions = yes
-		set_country_flag = GBR_open_cheshire_reconstruction_decision
-	}
-}
-
-GBR_east_midlands_reconstruction_click_effect = { # 东米德兰兹
-	if = {
-		limit = {
-			GBR_reconstruction_owns_east_midlands = yes
-			has_country_flag = GBR_open_east_midlands_reconstruction_decision
-		}
-		clr_country_flag = GBR_open_east_midlands_reconstruction_decision
-	}
-	else_if = {
-		limit = { GBR_reconstruction_owns_east_midlands = yes }
-		GBR_close_reconstruction_region_decisions = yes
-		set_country_flag = GBR_open_east_midlands_reconstruction_decision
-	}
-}
-
-GBR_west_midlands_reconstruction_click_effect = { # 西米德兰兹
-	if = {
-		limit = {
-			GBR_reconstruction_owns_west_midlands = yes
-			has_country_flag = GBR_open_west_midlands_reconstruction_decision
-		}
-		clr_country_flag = GBR_open_west_midlands_reconstruction_decision
-	}
-	else_if = {
-		limit = { GBR_reconstruction_owns_west_midlands = yes }
-		GBR_close_reconstruction_region_decisions = yes
-		set_country_flag = GBR_open_west_midlands_reconstruction_decision
-	}
-}
-
-GBR_east_england_reconstruction_click_effect = { # 东英格兰
-	if = {
-		limit = {
-			GBR_reconstruction_owns_east_england = yes
-			has_country_flag = GBR_open_east_england_reconstruction_decision
-		}
-		clr_country_flag = GBR_open_east_england_reconstruction_decision
-	}
-	else_if = {
-		limit = { GBR_reconstruction_owns_east_england = yes }
-		GBR_close_reconstruction_region_decisions = yes
-		set_country_flag = GBR_open_east_england_reconstruction_decision
+		set_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
 	}
 }
 
@@ -759,21 +733,6 @@ GBR_southwest_england_reconstruction_click_effect = { # 英格兰西南
 		limit = { GBR_reconstruction_owns_southwest_england = yes }
 		GBR_close_reconstruction_region_decisions = yes
 		set_country_flag = GBR_open_southwest_england_reconstruction_decision
-	}
-}
-
-GBR_southeast_england_reconstruction_click_effect = { # 英格兰东南
-	if = {
-		limit = {
-			GBR_reconstruction_owns_southeast_england = yes
-			has_country_flag = GBR_open_southeast_england_reconstruction_decision
-		}
-		clr_country_flag = GBR_open_southeast_england_reconstruction_decision
-	}
-	else_if = {
-		limit = { GBR_reconstruction_owns_southeast_england = yes }
-		GBR_close_reconstruction_region_decisions = yes
-		set_country_flag = GBR_open_southeast_england_reconstruction_decision
 	}
 }
 

@@ -511,48 +511,21 @@ guiTypes = {
 		}
 
 		buttonType = {
-			name = "reconstruction_yorkshire"
+			name = "reconstruction_central_england"
 			position = { x = 11 y = 4 }
-			spriteType = "GFX_GBR_reconstruction_map_region_yorkshire"
+			spriteType = "GFX_GBR_reconstruction_map_region_central_england"
 			scale = 0.54
-			pdx_tooltip = "GBR_reconstruction_map_region_yorkshire"
-			pdx_tooltip_delayed = "GBR_reconstruction_map_region_yorkshire_tooltip"
+			pdx_tooltip = "GBR_reconstruction_map_region_central_england"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_central_england_tooltip"
 		}
 
 		buttonType = {
-			name = "reconstruction_cheshire"
+			name = "reconstruction_east_and_southeast_england"
 			position = { x = 11 y = 4 }
-			spriteType = "GFX_GBR_reconstruction_map_region_cheshire"
+			spriteType = "GFX_GBR_reconstruction_map_region_east_and_southeast_england"
 			scale = 0.54
-			pdx_tooltip = "GBR_reconstruction_map_region_cheshire"
-			pdx_tooltip_delayed = "GBR_reconstruction_map_region_cheshire_tooltip"
-		}
-
-		buttonType = {
-			name = "reconstruction_east_midlands"
-			position = { x = 11 y = 4 }
-			spriteType = "GFX_GBR_reconstruction_map_region_east_midlands"
-			scale = 0.54
-			pdx_tooltip = "GBR_reconstruction_map_region_east_midlands"
-			pdx_tooltip_delayed = "GBR_reconstruction_map_region_east_midlands_tooltip"
-		}
-
-		buttonType = {
-			name = "reconstruction_west_midlands"
-			position = { x = 11 y = 4 }
-			spriteType = "GFX_GBR_reconstruction_map_region_west_midlands"
-			scale = 0.54
-			pdx_tooltip = "GBR_reconstruction_map_region_west_midlands"
-			pdx_tooltip_delayed = "GBR_reconstruction_map_region_west_midlands_tooltip"
-		}
-
-		buttonType = {
-			name = "reconstruction_east_england"
-			position = { x = 11 y = 4 }
-			spriteType = "GFX_GBR_reconstruction_map_region_east_england"
-			scale = 0.54
-			pdx_tooltip = "GBR_reconstruction_map_region_east_england"
-			pdx_tooltip_delayed = "GBR_reconstruction_map_region_east_england_tooltip"
+			pdx_tooltip = "GBR_reconstruction_map_region_east_and_southeast_england"
+			pdx_tooltip_delayed = "GBR_reconstruction_map_region_east_and_southeast_england_tooltip"
 		}
 
 		buttonType = {
@@ -571,15 +544,6 @@ guiTypes = {
 			scale = 0.54
 			pdx_tooltip = "GBR_reconstruction_map_region_southwest_england"
 			pdx_tooltip_delayed = "GBR_reconstruction_map_region_southwest_england_tooltip"
-		}
-
-		buttonType = {
-			name = "reconstruction_southeast_england"
-			position = { x = 11 y = 4 }
-			spriteType = "GFX_GBR_reconstruction_map_region_southeast_england"
-			scale = 0.54
-			pdx_tooltip = "GBR_reconstruction_map_region_southeast_england"
-			pdx_tooltip_delayed = "GBR_reconstruction_map_region_southeast_england_tooltip"
 		}
 
 		buttonType = {

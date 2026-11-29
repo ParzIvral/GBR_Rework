@@ -1329,10 +1329,10 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRReconstructionYorkshireTooltip
+	name = GetGBRReconstructionCentralEnglandTooltip
 	text = {
-		trigger = { GBR_reconstruction_owns_yorkshire = yes }
-		localization_key = GBR_reconstruction_map_region_yorkshire_desc
+		trigger = { GBR_reconstruction_owns_central_england = yes }
+		localization_key = GBR_reconstruction_map_region_central_england_desc
 	}
 	text = {
 		trigger = { always = yes }
@@ -1341,26 +1341,26 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRReconstructionYorkshireProgress
+	name = GetGBRReconstructionCentralEnglandProgress
 	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_yorkshire value = 67 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_yorkshire_green
+		trigger = { check_variable = { var = GBR_reconstruction_progress_central_england value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_central_england_green
 	}
 	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_yorkshire value = 34 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_yorkshire_yellow
+		trigger = { check_variable = { var = GBR_reconstruction_progress_central_england value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_central_england_yellow
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = GBR_reconstruction_progress_yorkshire_red
+		localization_key = GBR_reconstruction_progress_central_england_red
 	}
 }
 
 defined_text = {
-	name = GetGBRReconstructionCheshireTooltip
+	name = GetGBRReconstructionEastAndSoutheastEnglandTooltip
 	text = {
-		trigger = { GBR_reconstruction_owns_cheshire = yes }
-		localization_key = GBR_reconstruction_map_region_cheshire_desc
+		trigger = { GBR_reconstruction_owns_east_and_southeast_england = yes }
+		localization_key = GBR_reconstruction_map_region_east_and_southeast_england_desc
 	}
 	text = {
 		trigger = { always = yes }
@@ -1369,102 +1369,18 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRReconstructionCheshireProgress
+	name = GetGBRReconstructionEastAndSoutheastEnglandProgress
 	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_cheshire value = 67 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_cheshire_green
+		trigger = { check_variable = { var = GBR_reconstruction_progress_east_and_southeast_england value = 67 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_east_and_southeast_england_green
 	}
 	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_cheshire value = 34 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_cheshire_yellow
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_progress_cheshire_red
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionEastMidlandsTooltip
-	text = {
-		trigger = { GBR_reconstruction_owns_east_midlands = yes }
-		localization_key = GBR_reconstruction_map_region_east_midlands_desc
+		trigger = { check_variable = { var = GBR_reconstruction_progress_east_and_southeast_england value = 34 compare = greater_than_or_equals } }
+		localization_key = GBR_reconstruction_progress_east_and_southeast_england_yellow
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = GBR_reconstruction_map_empty_tooltip
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionEastMidlandsProgress
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_east_midlands value = 67 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_east_midlands_green
-	}
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_east_midlands value = 34 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_east_midlands_yellow
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_progress_east_midlands_red
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionWestMidlandsTooltip
-	text = {
-		trigger = { GBR_reconstruction_owns_west_midlands = yes }
-		localization_key = GBR_reconstruction_map_region_west_midlands_desc
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_map_empty_tooltip
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionWestMidlandsProgress
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_west_midlands value = 67 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_west_midlands_green
-	}
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_west_midlands value = 34 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_west_midlands_yellow
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_progress_west_midlands_red
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionEastEnglandTooltip
-	text = {
-		trigger = { GBR_reconstruction_owns_east_england = yes }
-		localization_key = GBR_reconstruction_map_region_east_england_desc
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_map_empty_tooltip
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionEastEnglandProgress
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_east_england value = 67 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_east_england_green
-	}
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_east_england value = 34 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_east_england_yellow
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_progress_east_england_red
+		localization_key = GBR_reconstruction_progress_east_and_southeast_england_red
 	}
 }
 
@@ -1521,34 +1437,6 @@ defined_text = {
 	text = {
 		trigger = { always = yes }
 		localization_key = GBR_reconstruction_progress_southwest_england_red
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionSoutheastEnglandTooltip
-	text = {
-		trigger = { GBR_reconstruction_owns_southeast_england = yes }
-		localization_key = GBR_reconstruction_map_region_southeast_england_desc
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_map_empty_tooltip
-	}
-}
-
-defined_text = {
-	name = GetGBRReconstructionSoutheastEnglandProgress
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_southeast_england value = 67 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_southeast_england_green
-	}
-	text = {
-		trigger = { check_variable = { var = GBR_reconstruction_progress_southeast_england value = 34 compare = greater_than_or_equals } }
-		localization_key = GBR_reconstruction_progress_southeast_england_yellow
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = GBR_reconstruction_progress_southeast_england_red
 	}
 }
 

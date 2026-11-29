@@ -87,29 +87,17 @@ scripted_gui = {
 			reconstruction_north_england_click = { # 英格兰北部
 				GBR_north_england_reconstruction_click_effect = yes
 			}
-			reconstruction_yorkshire_click = { # 约克郡
-				GBR_yorkshire_reconstruction_click_effect = yes
+			reconstruction_central_england_click = { # 中英格兰
+				GBR_central_england_reconstruction_click_effect = yes
 			}
-			reconstruction_cheshire_click = { # 兰开夏／柴郡
-				GBR_cheshire_reconstruction_click_effect = yes
-			}
-			reconstruction_east_midlands_click = { # 东米德兰兹
-				GBR_east_midlands_reconstruction_click_effect = yes
-			}
-			reconstruction_west_midlands_click = { # 西米德兰兹
-				GBR_west_midlands_reconstruction_click_effect = yes
-			}
-			reconstruction_east_england_click = { # 东英格兰
-				GBR_east_england_reconstruction_click_effect = yes
+			reconstruction_east_and_southeast_england_click = { # 东英格兰与英格兰东南
+				GBR_east_and_southeast_england_reconstruction_click_effect = yes
 			}
 			reconstruction_wales_click = { # 威尔士
 				GBR_wales_reconstruction_click_effect = yes
 			}
 			reconstruction_southwest_england_click = { # 英格兰西南
 				GBR_southwest_england_reconstruction_click_effect = yes
-			}
-			reconstruction_southeast_england_click = { # 英格兰东南
-				GBR_southeast_england_reconstruction_click_effect = yes
 			}
 			reconstruction_london_click = { # 伦敦
 				GBR_london_reconstruction_click_effect = yes

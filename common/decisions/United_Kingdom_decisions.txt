@@ -100,71 +100,6 @@ political_actions = {
 	}
 }
 
-KR_foreign_support = {
-	GBR_support_britain = {
-		icon = generic_agreement
-
-		available = {
-			ROOT = {
-				controls_all_owned_states = yes
-			}
-		}
-
-		visible = {
-			is_subject = no
-			is_in_faction_with = ENT
-			FROM = {
-				exists = yes
-				is_in_faction_with = ROOT
-				OR = {
-					has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-					has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-				}
-			}
-		}
-
-		cost = 50
-		days_re_enable = 120
-		fire_only_once = no
-
-		target_root_trigger = {
-			is_in_faction_with = ENT
-		}
-
-		targets = { CAN }
-
-		target_trigger = {
-			FROM = {
-				is_in_faction_with = ROOT
-				OR = {
-					has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-					has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-				}
-			}
-		}
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_support_britain target: [From.GetName]"
-			set_variable = { GBR_help = 50 }
-			country_event = uk.7
-		}
-
-		ai_will_do = {
-			factor = 10
-			modifier = {
-				factor = 0
-				tag = NFA
-				has_political_power < 200
-			}
-			modifier = {
-				factor = 0
-				has_political_power < 100
-				CAN_is_commonwealth_tag = no
-			}
-		}
-	}
-}
-
 GBR_rebuilding_empire = {
 	GBR_demand_england = {
 		icon = generic_nationalism
@@ -1497,785 +1432,2598 @@ highlight_state_targets = {
 	}
 }
 
-GBR_reconstruction_decisions = {
-	GBR_fight_syndicalists = {
-		icon = oppression
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			ROOT = {
-				controls_all_owned_states = yes
-			}
-		}
+GBR_glorious_westminster = {
+	GBR_royal_national_address = { # 向全国发表广播讲话
+		icon = radio
+		allowed = { tag = GBR }
 
 		visible = {
-			has_dynamic_modifier = { modifier = GBR_syndicalist_resistance }
-			OR = {
-				has_completed_focus = GBR_end_of_bra
-				has_completed_focus = CAN_britannia_rules_again
-			}
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			NOT = { has_country_flag = GBR_general_election_held }
 		}
 
-		cost = 100
-		days_remove = 90
+		cost = 20
+		days_re_enable = 90
 		fire_only_once = no
 
-		cancel_trigger = {
-			NOT = { has_dynamic_modifier = { modifier = GBR_syndicalist_resistance } }
-		}
-
-		modifier = {
-			political_power_cost = 0.1
-			industrial_capacity_factory = -0.10
-			industrial_capacity_dockyard = -0.10
-		}
-
 		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_fight_syndicalists"
-		}
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_fight_syndicalists"
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_royal_national_address"
+			add_stability = 0.03
+			add_to_variable = {
+				GBR_monarchy_support = 3
+				tooltip = GBR_monarchy_support_increase_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+			}
+			if = {
+				limit = { NOT = { has_country_flag = GBR_royal_national_address_held } }
+				hidden_effect = { set_country_flag = GBR_royal_national_address_held }
+				country_event = { id = uk.45 }
+			}
 		}
 
-		ai_will_do = {
-			factor = 100
-			modifier = {
-				factor = 2
-				has_stability < 0.40
-			}
-			modifier = {
-				factor = 0.5
-				has_stability > 0.50
-			}
-		}
+		ai_will_do = { factor = 10 }
 	}
+}
 
-	GBR_land_settlement_act = {
+GBR_reconstruction_map = {
+	# 全国重建
+	GBR_land_settlement_act = { #通过《土地定居法》
 		icon = soldierly_discipline
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
+		allowed = { tag = GBR }
 
 		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
 		}
 
-		cost = 100
-		days_remove = 60
+		ai_will_do = { factor = 40 }
+
+		cost = 40
+		days_remove = 21
 		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_land_settlement_act"
-			add_war_support = 0.05
-		}
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_land_settlement_act"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_abercrombie_plan = {
-		icon = construction
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			126 = { is_owned_and_controlled_by = ROOT }
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
+			add_ideas = GBR_land_settlement_act_idea
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 131 # 英格兰北部
+						state = 130 # 约克郡
+						state = 129 # 东米德兰兹
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 10000
 			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 100
-		days_remove = 90
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_abercrombie_plan"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_abercrombie_plan"
-		}
-
-		ai_will_do = {
-			factor = 100
+			set_temp_variable = {
+				var = GBR_reconstruction_step
+				value = 5
+				tooltip = GBR_national_reconstruction_progress_change_tt
+			}
+			hidden_effect = {
+				set_country_flag = GBR_skip_reconstruction_corps_bonus
+				GBR_update_reconstruction_progress = yes
+				clr_country_flag = GBR_skip_reconstruction_corps_bonus
+			}
+			add_to_variable = {
+				GBR_local_population_anger = -2
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
 		}
 	}
 
-	GBR_create_relief_council = {
+	GBR_create_relief_council = { #设立救济机构理事会
 		icon = generic_healthcare
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
+		allowed = { tag = GBR }
 
 		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
 		}
 
-		cost = 100
-		days_remove = 60
+		cost = 30
+		days_remove = 14
 		fire_only_once = yes
+
+		ai_will_do = { factor = 100 }
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision GBR_create_relief_council"
+			add_stability = 0.05
+			increase_ruling_party_popularity_by_3 = yes
 		}
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_create_relief_council"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_expand_power_system = {
-		icon = electrify
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
+			add_ideas = GBR_Relief_Council
+			set_temp_variable = {
+				var = GBR_reconstruction_step
+				value = 5
+				tooltip = GBR_national_reconstruction_progress_change_tt
 			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 150
-		days_remove = 120
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_expand_power_system"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_expand_power_system"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_reduce_taxation = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
+			hidden_effect = {
+				set_country_flag = GBR_skip_reconstruction_corps_bonus
+				GBR_update_reconstruction_progress = yes
+				clr_country_flag = GBR_skip_reconstruction_corps_bonus
 			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 150
-		days_remove = 90
-		fire_only_once = yes
-
-		modifier = {
-			political_power_cost = 0.25
-		}
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_reduce_taxation"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reduce_taxation"
-		}
-
-		ai_will_do = {
-			factor = 100
+			add_to_variable = {
+				GBR_local_population_anger = -8
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
 		}
 	}
 
-	GBR_new_towns_act = {
+	GBR_reopen_national_railways = { #修复全国铁路干线
 		icon = construction
-		allowed = { OR = { tag = GBR tag = CAN }}
+		allowed = { tag = GBR }
 
 		available = {
-			controls_all_owned_states = yes
+			126 = { is_owned_and_controlled_by = ROOT }
+			OR = {
+				AND = {
+					121 = { is_owned_and_controlled_by = ROOT }
+					can_build_railway = {
+						start_province = 9392
+						target_province = 6103
+						controller_priority = {
+							base = -1
+							modifier = {
+								tag = GBR
+								add = 2
+							}
+						}
+					}
+				}
+				AND = {
+					131 = { is_owned_and_controlled_by = ROOT }
+					can_build_railway = {
+						start_province = 351
+						target_province = 6103
+						controller_priority = {
+							base = -1
+							modifier = {
+								tag = GBR
+								add = 2
+							}
+						}
+					}
+				}
+			}
 		}
 
 		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
 		}
 
-		cost = 200
-		days_remove = 180
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_new_towns_act"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_new_towns_act"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_national_housing_project = {
-		icon = construction
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 200
+		cost = 50
 		days_remove = 120
 		fire_only_once = yes
 
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_national_housing_project"
-		}
+		ai_will_do = { factor = 40 }
 
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_national_housing_project"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_farming_subsidies = {
-		icon = generic_agriculture
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reopen_national_railways"
+			if = {
+				limit = {
+					121 = { is_owned_and_controlled_by = ROOT }
+					126 = { is_owned_and_controlled_by = ROOT }
+					can_build_railway = {
+						start_province = 9392
+						target_province = 6103
+						controller_priority = {
+							base = -1
+							modifier = {
+								tag = GBR
+								add = 2
+							}
+						}
+					}
+				}
+				build_railway = {
+					level = 2
+					start_province = 9392
+					target_province = 6103
+					controller_priority = {
+						base = -1
+						modifier = {
+							tag = GBR
+							add = 2
+						}
+					}
+				}
 			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 300
-		days_remove = 90
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_farming_subsidies"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_farming_subsidies"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_business_subsidies = {
-		icon = hol_attract_foreign_investors
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
+			else_if = {
+				limit = {
+					131 = { is_owned_and_controlled_by = ROOT }
+					126 = { is_owned_and_controlled_by = ROOT }
+					can_build_railway = {
+						start_province = 351
+						target_province = 6103
+						controller_priority = {
+							base = -1
+							modifier = {
+								tag = GBR
+								add = 2
+							}
+						}
+					}
+				}
+				build_railway = {
+					level = 2
+					start_province = 351
+					target_province = 6103
+					controller_priority = {
+						base = -1
+						modifier = {
+							tag = GBR
+							add = 2
+						}
+					}
+				}
 			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 300
-		days_remove = 90
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_business_subsidies"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_business_subsidies"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_new_employment_act = {
-		icon = eng_blackshirt_march
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
+			set_temp_variable = {
+				var = GBR_reconstruction_step
+				value = 5
+				tooltip = GBR_national_reconstruction_progress_change_tt
 			}
-			has_dynamic_modifier = { modifier = GBR_postwar_devastation }
-		}
-
-		cost = 300
-		days_remove = 90
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_new_employment_act"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_new_employment_act"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_pigou_report = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			NOT = {
-				has_decision = GBR_beveridge_report
-				has_country_flag = GBR_unions_allowed
-			}
-		}
-
-		cost = 100
-		days_remove = 120
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_pigou_report"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_pigou_report"
-			country_event = uk.1014
-		}
-
-		ai_will_do = {
-			factor = 100
-			modifier = {
-				factor = 0.1
-				has_government = social_democrat
+			hidden_effect = {
+				set_country_flag = GBR_skip_reconstruction_corps_bonus
+				GBR_update_reconstruction_progress = yes
+				clr_country_flag = GBR_skip_reconstruction_corps_bonus
 			}
 		}
 	}
 
-	GBR_desyndicalization = {
+	GBR_form_national_reconstruction_corps = { #组建全国重建工程队
 		icon = generic_industry
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
+		allowed = { tag = GBR }
 
 		visible = {
-			OR = {
-				has_completed_focus = GBR_british_reconstruction_authority
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
 		}
 
-		cost = 200
-		days_remove = 120
+		ai_will_do = { factor = 100 }
+
+		cost = 70
+		days_remove = 30
 		fire_only_once = yes
 
 		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_desyndicalization"
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_form_national_reconstruction_corps"
+			custom_effect_tooltip = GBR_form_national_reconstruction_corps_tt
 		}
 
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_desyndicalization"
-			set_country_flag = GBR_has_desyndicalized
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_form_national_reconstruction_corps"
+			add_ideas = GBR_national_reconstruction_corps
+			set_country_flag = GBR_reconstruction_corps_completed
+			set_variable = { GBR_local_reconstruction_days = 14 }
+			set_variable = { GBR_major_reconstruction_days = 28 }
 		}
 
-		ai_will_do = {
-			factor = 100
-		}
 	}
 
-	GBR_pass_insurance_act = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
+	# 苏格兰
+	GBR_reconstruct_scotland_repair_highland_roads = { #修通高地公路
+		icon = construction
+		allowed = { tag = GBR }
 
 		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_scotland_reconstruction_decision
+			GBR_reconstruction_owns_scotland = yes
+			check_variable = { GBR_reconstruction_progress_scotland < 100 }
 		}
 
-		cost = 200
-		days_remove = 90
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
 		fire_only_once = yes
 
-		modifier = {
-			political_power_cost = 0.25
-		}
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_pass_insurance_act"
-		}
-
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_pass_insurance_act"
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_central_banking_act = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			has_country_flag = GBR_pigou_report_received
-		}
-
-		cost = 200
-		days_remove = 90
-		fire_only_once = yes
-
-		modifier = {
-			political_power_cost = 0.25
-		}
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_central_banking_act"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_central_banking_act"
-			set_country_flag = GBR_central_banking_complete
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	GBR_national_health_service = {
-		icon = generic_healthcare
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
-		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-		}
-
-		cost = 200
-		days_remove = 90
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_national_health_service"
-		}
-
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_national_health_service"
-		}
-
-		ai_will_do = {
-			factor = 100
-			modifier = {
-				factor = 0
-				OR = {
-					has_government = social_liberal
-					has_government = market_liberal
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_scotland_repair_highland_roads"
+			if = {
+				limit = { GBR_reconstruction_owns_scotland = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 120 state = 121 state = 133 state = 136 }
+					}
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_scotland = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_scotland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
 				}
 			}
 		}
 	}
 
-	GBR_privatization_act = {
+	GBR_reconstruct_scotland_restore_clyde_shipyards = { #恢复克莱德船厂
+		icon = generic_industry
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_scotland_reconstruction_decision
+			GBR_reconstruction_owns_scotland = yes
+			check_variable = { GBR_reconstruction_progress_scotland < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_scotland_restore_clyde_shipyards"
+			if = {
+				limit = { GBR_reconstruction_owns_scotland = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 120 state = 121 state = 133 state = 136 }
+						is_coastal = yes
+					}
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_scotland = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_scotland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_keynes_scotland_hydroelectric_works = { #苏格兰水电工程
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_scotland_reconstruction_decision
+			GBR_reconstruction_owns_scotland = yes
+			check_variable = { GBR_reconstruction_progress_scotland < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = CP_10
+		custom_cost_trigger = {
+			command_power > 9.99
+		}
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_scotland_hydroelectric_works"
+			if = {
+				limit = { GBR_reconstruction_owns_scotland = yes }
+				random_owned_state = {
+					limit = { OR = { state = 120 state = 121 state = 133 state = 136 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_scotland = 6
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_scotland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+				add_to_variable = {
+					GBR_monarchy_support = 2
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+				}
+			}
+		}
+	}
+
+	GBR_birthright_register_highland_heirs = { #核验高地家族继承权
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_birthright
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_scotland_reconstruction_decision
+			GBR_reconstruction_owns_scotland = yes
+			check_variable = { GBR_reconstruction_progress_scotland < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = CP_10
+		custom_cost_trigger = {
+			command_power > 9.99
+		}
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -10 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_birthright_register_highland_heirs"
+			if = {
+				limit = { GBR_reconstruction_owns_scotland = yes }
+				add_to_variable = {
+					GBR_monarchy_support = 6
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_scotland = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_scotland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 英格兰北部
+	GBR_reconstruct_north_england_repair_tyne_quays = { #修整泰恩河码头
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_north_england_reconstruction_decision
+			GBR_reconstruction_owns_north_england = yes
+			check_variable = { GBR_reconstruction_progress_north_england < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_north_england_repair_tyne_quays"
+			if = {
+				limit = { GBR_reconstruction_owns_north_england = yes }
+				random_owned_state = {
+					limit = {
+						state = 131
+						is_coastal = yes
+					}
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_north_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_north_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_north_england_reopen_northern_collieries = { #复开北方煤矿
+		icon = generic_industry
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_north_england_reconstruction_decision
+			GBR_reconstruction_owns_north_england = yes
+			check_variable = { GBR_reconstruction_progress_north_england < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_north_england_reopen_northern_collieries"
+			if = {
+				limit = { GBR_reconstruction_owns_north_england = yes }
+				131 = {
+					add_resource = { type = coal amount = 60 }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_north_england = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_north_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_keynes_north_england_public_works_brigades = { #组建北方公共工程队
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_north_england_reconstruction_decision
+			GBR_reconstruction_owns_north_england = yes
+			check_variable = { GBR_reconstruction_progress_north_england < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = GBR_MP_2000
+		custom_cost_trigger = {
+			has_manpower > 1999
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_manpower = -2000
+			}
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_north_england_public_works_brigades"
+			if = {
+				limit = { GBR_reconstruction_owns_north_england = yes }
+				131 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_north_england = 7
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_north_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+				add_to_variable = {
+					GBR_local_population_anger = -3
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+				}
+			}
+		}
+	}
+
+	GBR_birthright_register_returning_exiles = { #在泰恩河畔设立返乡登记处
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_birthright
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_north_england_reconstruction_decision
+			GBR_reconstruction_owns_north_england = yes
+			check_variable = { GBR_reconstruction_progress_north_england < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = GBR_MP_2000
+		custom_cost_trigger = {
+			has_manpower > 1999
+		}
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_manpower = -2000 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_birthright_register_returning_exiles"
+			if = {
+				limit = { GBR_reconstruction_owns_north_england = yes }
+				add_manpower = 4000
+				add_to_variable = {
+					GBR_reconstruction_progress_north_england = 9
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_north_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 中英格兰
+	GBR_reconstruct_yorkshire_repair_textile_towns = { #修缮纺织城镇
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_yorkshire = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_yorkshire_repair_textile_towns"
+			if = {
+				limit = { GBR_reconstruction_owns_yorkshire = yes }
+				130 = {
+					increase_state_category_by_one_level = yes
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_yorkshire_restore_yorkshire_mills = { #恢复约克郡纺织厂
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_yorkshire = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_yorkshire_restore_yorkshire_mills"
+			if = {
+				limit = { GBR_reconstruction_owns_yorkshire = yes }
+				130 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_cheshire_restore_mill_housing = { #修复工厂区住房
+		icon = construction
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_cheshire = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_cheshire_restore_mill_housing"
+			if = {
+				limit = { GBR_reconstruction_owns_cheshire = yes }
+				132 = {
+					add_extra_state_shared_building_slots = 2
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_east_midlands_repair_market_town_roads = { #修复集镇道路
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_east_midlands = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_east_midlands_repair_market_town_roads"
+			if = {
+				limit = { GBR_reconstruction_owns_east_midlands = yes }
+				129 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_west_midlands_restore_black_country_furnaces = { #复产黑乡高炉
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_west_midlands = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_west_midlands_restore_black_country_furnaces"
+			if = {
+				limit = { GBR_reconstruction_owns_west_midlands = yes }
+				128 = {
+					add_resource = { type = steel amount = 20 }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_keynes_yorkshire_textile_credit = { #约克郡纺织设备信贷
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_yorkshire = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 15
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_yorkshire_textile_credit"
+			if = {
+				limit = { GBR_reconstruction_owns_yorkshire = yes }
+				130 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 7
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+				add_to_variable = {
+					GBR_local_population_anger = 2
+					tooltip = GBR_local_population_anger_increase_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+				}
+			}
+		}
+	}
+
+	GBR_keynes_west_midlands_municipal_bonds = { #西米德兰兹市政公债
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_west_midlands = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = CP_20
+		custom_cost_trigger = {
+			command_power > 19.99
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_keynes_west_midlands_municipal_bonds"
+			hidden_effect = { add_command_power = -20 }
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.03
+			}
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_west_midlands_municipal_bonds"
+			if = {
+				limit = { GBR_reconstruction_owns_west_midlands = yes }
+				128 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_manpower = 2000
+					add_dynamic_modifier = { modifier = GBR_west_midlands_municipal_investment days = 60 scope = ROOT }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_east_midlands_reopen_public_clinics = { #恢复工人区公共诊疗所
 		icon = generic_healthcare
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
+		allowed = { tag = GBR }
 		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			has_country_flag = GBR_pigou_report_received
-			has_country_flag = GBR_has_desyndicalized
-			has_country_flag = GBR_central_banking_complete
+			has_completed_focus = GBR_Restart_social_public_services
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_east_midlands = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
 		}
 
-		cost = 200
-		days_remove = 90
+		cost = 30
+		days_remove = 40
 		fire_only_once = yes
 
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_privatization_act"
-		}
-
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_privatization_act"
-			clr_country_flag = GBR_has_desyndicalized
-			clr_country_flag = GBR_central_banking_complete
-		}
-
-		ai_will_do = {
-			factor = 100
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_east_midlands_reopen_public_clinics"
+			if = {
+				limit = { GBR_reconstruction_owns_east_midlands = yes }
+				add_stability = 0.05
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				add_to_variable = {
+					GBR_local_population_anger = -7
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
 		}
 	}
 
-	GBR_rent_control_act = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
+	GBR_old_residence_seize_confiscated_mills = { #强制交还米德兰兹厂房
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
 		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			OR = {
-				has_government = social_conservative
-				has_government = authoritarian_democrat
-			}
+			has_completed_focus = GBR_Old_residence_new_owner
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_central_england_reconstruction_decision
+			GBR_reconstruction_owns_central_england = yes
+			check_variable = { GBR_reconstruction_progress_central_england < 100 }
 		}
 
-		cost = 200
-		days_remove = 90
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
 		fire_only_once = yes
 
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_rent_control_act"
-		}
-
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_rent_control_act"
-		}
-
-		ai_will_do = {
-			factor = 100
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_old_residence_seize_confiscated_mills"
+			if = {
+				limit = { GBR_reconstruction_owns_central_england = yes }
+				random_owned_state = {
+					limit = { OR = { state = 128 state = 129 state = 130 state = 132 } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_local_population_anger = 9
+					tooltip = GBR_local_population_anger_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_central_england = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_central_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
 		}
 	}
 
-	GBR_progressive_reconciliation = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
+	# 英格兰东部与东南部
+	GBR_reconstruct_east_england_repair_fenland_drainage = { #修复沼泽地排水网
+		icon = construction
+		allowed = { tag = GBR }
 		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			has_government = social_democrat
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_east_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
 		}
 
-		cost = 200
-		days_remove = 90
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
 		fire_only_once = yes
 
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_progressive_reconciliation"
-			add_stability = -0.05
-		}
-
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_progressive_reconciliation"
-		}
-
-		ai_will_do = {
-			factor = 100
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_east_england_repair_fenland_drainage"
+			if = {
+				limit = { GBR_reconstruction_owns_east_england = yes }
+				125 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
 		}
 	}
 
-	GBR_parliamentary_reform = {
-		icon = eng_install_government
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
+	GBR_reconstruct_east_england_rebuild_eastern_grain_depots = { #重建东部粮食仓储
+		icon = generic_industry
+		allowed = { tag = GBR }
 		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			OR = {
-				has_government = social_liberal
-				has_government = market_liberal
-			}
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_east_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
 		}
 
-		cost = 200
-		days_remove = 90
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
 		fire_only_once = yes
 
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_parliamentary_reform"
-			add_stability = -0.05
-		}
-
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_parliamentary_reform"
-		}
-
-		ai_will_do = {
-			factor = 100
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_east_england_rebuild_eastern_grain_depots"
+			if = {
+				limit = { GBR_reconstruction_owns_east_england = yes }
+				125 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
 		}
 	}
 
-	GBR_female_equality = {
-		icon = eng_trade_unions_support
-		allowed = { OR = { tag = GBR tag = CAN }}
-
-		available = {
-			controls_all_owned_states = yes
-		}
-
+	GBR_reconstruct_southeast_england_repair_coastal_housing = { #修复东南沿海住房
+		icon = construction
+		allowed = { tag = GBR }
 		visible = {
-			OR = {
-				has_completed_focus = GBR_hold_elections
-				has_completed_focus = GBR_guided_parliament
-				has_completed_focus = GBR_absolute_monarchy
-				has_completed_focus = CAN_from_london_to_ottawa
-			}
-			has_dynamic_modifier = { modifier = GBR_legacy_revolution }
-			OR = {
-				has_government = social_liberal
-				has_government = market_liberal
-			}
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_southeast_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
 		}
 
-		cost = 100
-		days_remove = 90
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southeast_england_repair_coastal_housing"
+			if = {
+				limit = { GBR_reconstruction_owns_southeast_england = yes }
+				127 = {
+					add_manpower = 10000
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_southeast_england_restore_channel_ports = { #恢复海峡港口
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_southeast_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southeast_england_restore_channel_ports"
+			if = {
+				limit = { GBR_reconstruction_owns_southeast_england = yes }
+				127 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_keynes_southeast_england_port_priority = { #海峡港口优先通航
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_southeast_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = CP_10
+		custom_cost_trigger = {
+			command_power > 9.99
+		}
+		days_remove = GBR_local_reconstruction_days
 		fire_only_once = yes
 
 		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision GBR_female_equality"
-			add_stability = -0.05
+			hidden_effect = {
+				add_command_power = -10
+			}
 		}
 
 		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_female_equality"
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_southeast_england_port_priority"
+			if = {
+				limit = { GBR_reconstruction_owns_southeast_england = yes }
+				127 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 6
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+				add_to_variable = {
+					GBR_local_population_anger = 2
+					tooltip = GBR_local_population_anger_increase_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+				}
+			}
+		}
+	}
+
+	GBR_old_residence_repossess_eastern_estates = { #收回东盎格利亚旧庄园
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Old_residence_new_owner
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_east_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
 		}
 
-		ai_will_do = {
-			factor = 100
+		cost = 0
+		custom_cost_text = CP_20
+		custom_cost_trigger = {
+			command_power > 19.99
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -20 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_old_residence_repossess_eastern_estates"
+			if = {
+				limit = { GBR_reconstruction_owns_east_england = yes }
+				125 = { add_extra_state_shared_building_slots = 2 }
+				add_to_variable = {
+					GBR_local_population_anger = 7
+					tooltip = GBR_local_population_anger_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_east_england_build_east_anglian_garden_towns = { #建设东盎格利亚田园
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Rural_Estate_Scenery
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_east_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
+		}
+
+		cost = 40
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_east_england_build_east_anglian_garden_towns"
+			if = {
+				limit = { GBR_reconstruction_owns_east_england = yes }
+				125 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+				add_stability = 0.05
+				add_to_variable = {
+					GBR_local_population_anger = -8
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 20
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_eastern_power_grid = { #整修东部与东南部电网
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_east_and_southeast_england_reconstruction_decision
+			GBR_reconstruction_owns_east_and_southeast_england = yes
+			check_variable = { GBR_reconstruction_progress_east_and_southeast_england < 100 }
+		}
+
+		available = { num_of_civilian_factories_available_for_projects > 0 }
+
+		cost = 0
+		custom_cost_text = CP_20
+		custom_cost_trigger = {
+			command_power > 19.99
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		modifier = { civilian_factory_use = 1 }
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -20 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_eastern_power_grid"
+			if = {
+				limit = { GBR_reconstruction_owns_east_and_southeast_england = yes }
+				if = {
+					limit = { GBR_reconstruction_owns_east_england = yes }
+					125 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+				}
+				if = {
+					limit = { GBR_reconstruction_owns_southeast_england = yes }
+					127 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_east_and_southeast_england = 14
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_east_and_southeast_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 威尔士
+	GBR_reconstruct_wales_reconnect_welsh_valleys = { #修通威尔士河谷道路
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_wales_reconstruction_decision
+			GBR_reconstruction_owns_wales = yes
+			check_variable = { GBR_reconstruction_progress_wales < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_wales_reconnect_welsh_valleys"
+			if = {
+				limit = { GBR_reconstruction_owns_wales = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 122 state = 1225 }
+					}
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_wales = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_wales = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_wales_restore_south_wales_coal_exports = { #恢复南威尔士煤运
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_wales_reconstruction_decision
+			GBR_reconstruction_owns_wales = yes
+			check_variable = { GBR_reconstruction_progress_wales < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_wales_restore_south_wales_coal_exports"
+			if = {
+				limit = { GBR_reconstruction_owns_wales = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 122 state = 1225 }
+					}
+					add_resource = { type = coal amount = 24 }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_wales = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_wales = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_keynes_wales_valley_employment = { #威尔士河谷就业计划
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_wales_reconstruction_decision
+			GBR_reconstruction_owns_wales = yes
+			check_variable = { GBR_reconstruction_progress_wales < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = GBR_MP_1500
+		custom_cost_trigger = {
+			has_manpower > 1499
+		}
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_manpower = -1500
+			}
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_wales_valley_employment"
+			if = {
+				limit = { GBR_reconstruction_owns_wales = yes }
+				add_to_variable = {
+					GBR_reconstruction_progress_wales = 6
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_wales = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+				add_to_variable = {
+					GBR_local_population_anger = -5
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+				}
+				add_to_variable = {
+					GBR_monarchy_support = 2
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+				}
+			}
+		}
+	}
+
+	GBR_birthright_hear_welsh_inheritance_disputes = { #调解威尔士继承纠纷
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_birthright
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_wales_reconstruction_decision
+			GBR_reconstruction_owns_wales = yes
+			check_variable = { GBR_reconstruction_progress_wales < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_birthright_hear_welsh_inheritance_disputes"
+			if = {
+				limit = { GBR_reconstruction_owns_wales = yes }
+				add_stability = 0.04
+				add_to_variable = {
+					GBR_local_population_anger = -6
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_wales = 9
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_wales = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 英格兰西南
+	GBR_reconstruct_southwest_england_repair_west_country_harbours = { #修缕西南渔港
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_southwest_england_reconstruction_decision
+			GBR_reconstruction_owns_southwest_england = yes
+			check_variable = { GBR_reconstruction_progress_southwest_england < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southwest_england_repair_west_country_harbours"
+			if = {
+				limit = { GBR_reconstruction_owns_southwest_england = yes }
+				add_stability = 0.01
+				add_to_variable = {
+					GBR_reconstruction_progress_southwest_england = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_southwest_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_southwest_england_restore_bristol_docks = { #恢复布里斯托尔港区
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_southwest_england_reconstruction_decision
+			GBR_reconstruction_owns_southwest_england = yes
+			check_variable = { GBR_reconstruction_progress_southwest_england < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southwest_england_restore_bristol_docks"
+			if = {
+				limit = { GBR_reconstruction_owns_southwest_england = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 338 state = 123 }
+						is_coastal = yes
+					}
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_southwest_england = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_southwest_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_birthright_open_estates_for_resettlement = { #筹办乡绅返乡安置计划
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_birthright
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_southwest_england_reconstruction_decision
+			GBR_reconstruction_owns_southwest_england = yes
+			check_variable = { GBR_reconstruction_progress_southwest_england < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = GBR_MP_1500
+		custom_cost_trigger = {
+			has_manpower > 1499
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_manpower = -1500 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_birthright_open_estates_for_resettlement"
+			if = {
+				limit = { GBR_reconstruction_owns_southwest_england = yes }
+				add_to_variable = {
+					GBR_monarchy_support = 5
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_southwest_england = 12
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_southwest_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_southwest_england_reopen_village_schools = { #重开西南乡村学校
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Restart_social_public_services
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_southwest_england_reconstruction_decision
+			GBR_reconstruction_owns_southwest_england = yes
+			check_variable = { GBR_reconstruction_progress_southwest_england < 100 }
+		}
+
+		cost = 15
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southwest_england_reopen_village_schools"
+			if = {
+				limit = { GBR_reconstruction_owns_southwest_england = yes }
+				add_stability = 0.05
+				add_to_variable = {
+					GBR_local_population_anger = -6
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_southwest_england = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_southwest_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_southwest_england_restore_estate_drainage = { #整修西南庄园排水渠
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Rural_Estate_Scenery
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_southwest_england_reconstruction_decision
+			GBR_reconstruction_owns_southwest_england = yes
+			check_variable = { GBR_reconstruction_progress_southwest_england < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = GBR_MP_1500
+		custom_cost_trigger = {
+			has_manpower > 1499
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_manpower = -1500 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southwest_england_restore_estate_drainage"
+			if = {
+				limit = { GBR_reconstruction_owns_southwest_england = yes }
+				random_owned_state = {
+					limit = { OR = { state = 123 state = 338 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_monarchy_support = 5
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_southwest_england = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_southwest_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_southwest_england_open_overseas_trade_depots = { #开设西南外贸货栈
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Guests_from_all_directions
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_southwest_england_reconstruction_decision
+			GBR_reconstruction_owns_southwest_england = yes
+			check_variable = { GBR_reconstruction_progress_southwest_england < 100 }
+		}
+
+		available = { num_of_civilian_factories_available_for_projects > 0 }
+
+		cost = 0
+		custom_cost_text = CP_20
+		custom_cost_trigger = {
+			command_power > 19.99
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		modifier = { civilian_factory_use = 1 }
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -20 }
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_southwest_england_open_overseas_trade_depots"
+			if = {
+				limit = { GBR_reconstruction_owns_southwest_england = yes }
+				random_owned_state = {
+					limit = { OR = { state = 123 state = 338 } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_local_population_anger = 2
+					tooltip = GBR_local_population_anger_increase_tt
+				}
+				add_to_variable = {
+					GBR_monarchy_support = 5
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_southwest_england = 15
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_southwest_england = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 伦敦
+	GBR_reconstruct_london_rebuild_london_neighbourhoods = { #修缮伦敦受损街区
+		icon = construction
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_london_rebuild_london_neighbourhoods"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				126 = {
+					if = {
+						limit = { has_state_category = twelve }
+						set_state_category = GBR_rebuilt_metropolis
+					}
+					else_if = {
+						limit = { NOT = { has_state_category = GBR_rebuilt_metropolis } }
+						increase_state_category_by_one_level = yes
+					}
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_london_restore_thames_docklands = { #恢复泰晤士河港区
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_london_restore_thames_docklands"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				126 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_london_reopen_underground = { #恢复伦敦地铁
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_london_reopen_underground"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				126 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_keynes_london_treasury_credit = { #为伦敦重建担保
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Keynes_proposal
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 0
+		custom_cost_text = GBR_ruling_party_3
+		custom_cost_trigger = {
+			NOT = { check_variable = { party_popularity@ruling_party < 0.03 } }
+		}
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				decrease_ruling_party_popularity_by_3 = yes
+			}
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_keynes_london_treasury_credit"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				126 = { add_extra_state_shared_building_slots = 1 }
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+				add_to_variable = {
+					GBR_monarchy_support = -5
+					tooltip = GBR_monarchy_support_decrease_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+				}
+			}
+		}
+	}
+
+	GBR_city_of_london_reopen_stock_exchange = { #重开伦敦证券交易所
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_The_uncontrolled_expansion_of_the_City_of_London
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_city_of_london_reopen_stock_exchange"
+			add_political_power = 50
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 10
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_city_of_london_issue_reconstruction_bonds = { #发行金融城重建债券
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_The_uncontrolled_expansion_of_the_City_of_London
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 15
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_city_of_london_issue_reconstruction_bonds"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				if = {
+					limit = { has_country_flag = GBR_city_of_london_expansion_backed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 20
+						tooltip = GBR_regional_reconstruction_progress_change_tt
+					}
+					add_to_variable = {
+						GBR_local_population_anger = 9
+						tooltip = GBR_local_population_anger_increase_tt
+					}
+				}
+				else = {
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 15
+						tooltip = GBR_regional_reconstruction_progress_change_tt
+					}
+					add_to_variable = {
+						GBR_local_population_anger = 6
+						tooltip = GBR_local_population_anger_increase_tt
+					}
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_city_of_london_grant_rebuilding_concessions = { #出让市政重建特许权
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_The_uncontrolled_expansion_of_the_City_of_London
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_city_of_london_grant_rebuilding_concessions"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				126 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				if = {
+					limit = { has_country_flag = GBR_city_of_london_expansion_backed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 25
+						tooltip = GBR_regional_reconstruction_progress_change_tt
+					}
+					add_to_variable = {
+						GBR_local_population_anger = 15
+						tooltip = GBR_local_population_anger_increase_tt
+					}
+				}
+				else = {
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 20
+						tooltip = GBR_regional_reconstruction_progress_change_tt
+					}
+					add_to_variable = {
+						GBR_local_population_anger = 10
+						tooltip = GBR_local_population_anger_increase_tt
+					}
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_old_residence_evict_occupants_from_london_townhouses = { #强制腾退伦敦旧宅
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Old_residence_new_owner
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_london_reconstruction_decision
+			GBR_reconstruction_owns_london = yes
+			check_variable = { GBR_reconstruction_progress_london < 100 }
+		}
+
+		cost = 15
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_old_residence_evict_occupants_from_london_townhouses"
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				add_to_variable = {
+					GBR_monarchy_support = 10
+					tooltip = GBR_monarchy_support_increase_tt
+				}
+				add_to_variable = {
+					GBR_local_population_anger = 10
+					tooltip = GBR_local_population_anger_increase_tt
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 6
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_london = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 爱尔兰
+	GBR_reconstruct_ireland_repair_irish_rural_roads = { #修缮爱尔兰乡村道路
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_ireland_reconstruction_decision
+			GBR_reconstruction_owns_ireland = yes
+			check_variable = { GBR_reconstruction_progress_ireland < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_ireland_repair_irish_rural_roads"
+			if = {
+				limit = { GBR_reconstruction_owns_ireland = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 113 state = 134 state = 135 }
+					}
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_ireland = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_ireland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_ireland_restore_irish_harbour_trade = { #恢复爱尔兰港口贸易
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_ireland_reconstruction_decision
+			GBR_reconstruction_owns_ireland = yes
+			check_variable = { GBR_reconstruction_progress_ireland < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_ireland_restore_irish_harbour_trade"
+			if = {
+				limit = { GBR_reconstruction_owns_ireland = yes }
+				random_owned_state = {
+					limit = {
+						OR = { state = 113 state = 134 state = 135 }
+						is_coastal = yes
+					}
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_ireland = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_ireland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	# 北爱尔兰
+	GBR_reconstruct_north_ireland_repair_belfast_housing = { #修缮贝尔法斯特住房
+		icon = construction
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_north_ireland_reconstruction_decision
+			GBR_reconstruction_owns_north_ireland = yes
+			check_variable = { GBR_reconstruction_progress_north_ireland < 100 }
+		}
+
+		cost = 10
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_north_ireland_repair_belfast_housing"
+			if = {
+				limit = { GBR_reconstruction_owns_north_ireland = yes }
+				119 = {
+					add_extra_state_shared_building_slots = 1
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_north_ireland = 5
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_north_ireland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
+	GBR_reconstruct_north_ireland_restore_belfast_shipyards = { #恢复贝尔法斯特船厂
+		icon = generic_industry
+		allowed = { tag = GBR }
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_north_ireland_reconstruction_decision
+			GBR_reconstruction_owns_north_ireland = yes
+			check_variable = { GBR_reconstruction_progress_north_ireland < 100 }
+		}
+
+		cost = 20
+		days_remove = GBR_major_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_north_ireland_restore_belfast_shipyards"
+			if = {
+				limit = { GBR_reconstruction_owns_north_ireland = yes }
+				119 = {
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_to_variable = {
+					GBR_reconstruction_progress_north_ireland = 8
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_north_ireland = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
 		}
 	}
 }

@@ -1,0 +1,6 @@
+state_categories = {
+	GBR_rebuilt_metropolis = {
+		local_building_slots = 13
+		color = { 95 140 240 }
+	}
+}

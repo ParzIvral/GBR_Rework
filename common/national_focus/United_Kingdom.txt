@@ -1,6 +1,6 @@
 ###########################
 # United Kingdom Focus Tree
-# By Gwener
+# By Gwener  kx小团体阿米诺斯一得阁拉米
 ###########################
 
 focus_tree = {
@@ -153,7 +153,25 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Unforgivable_crime"
-
+			add_political_power = 30
+			add_manpower = -200
+			add_to_variable = {
+				GBR_local_population_anger = 8
+				tooltip = GBR_local_population_anger_increase_tt
+			}
+			custom_effect_tooltip = GBR_trial_reduce_revolution_legacy_tt
+			hidden_effect = {
+				GBR_reduce_revolution_legacy = yes
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
+			swap_ideas = {
+				remove_idea = GBR_British_Reconstruction_Bureau
+				add_idea = GBR_British_Reconstruction_Bureau_2
+			}
+			country_event = {
+				id = uk.49
+				days = 1
+			}	
 		}
 	}
 
@@ -183,7 +201,20 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_red_and_black_sides_of_the_card"
-
+			decrease_ruling_party_popularity_by_3 = yes
+			add_to_variable = {
+				GBR_local_population_anger = -5
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = {
+				GBR_reduce_syndicalist_resistance = yes
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
+			swap_ideas = {
+				remove_idea = GBR_British_Reconstruction_Bureau
+				add_idea = GBR_British_Reconstruction_Bureau_3
+			}
 		}
 	}
 
@@ -266,9 +297,15 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_birthright"
-			custom_effect_tooltip = GBR_birthright_tt
+			unlock_decision_tooltip = GBR_birthright_register_highland_heirs
+			unlock_decision_tooltip = GBR_birthright_register_returning_exiles
+			unlock_decision_tooltip = GBR_birthright_hear_welsh_inheritance_disputes
+			unlock_decision_tooltip = GBR_birthright_open_estates_for_resettlement
+			add_to_variable = {
+				GBR_monarchy_support = 5
+				tooltip = GBR_monarchy_support_increase_tt
+			}
 			hidden_effect = {
-				add_to_variable = { GBR_monarchy_support = 5 }
 				clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
 			}
 		}
@@ -296,7 +333,36 @@ focus_tree = {
 		
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Hometown_and_Foreign_Land"
-
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = 0.03
+			}
+			add_war_support = 0.03
+			add_to_variable = {
+				GBR_local_population_anger = 8
+				tooltip = GBR_local_population_anger_increase_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
+			set_temp_variable = {
+				var = GBR_reconstruction_step
+				value = 3
+				tooltip = GBR_national_reconstruction_progress_change_tt
+			}
+			hidden_effect = {
+				set_country_flag = GBR_skip_reconstruction_corps_bonus
+				GBR_update_reconstruction_progress = yes
+				clr_country_flag = GBR_skip_reconstruction_corps_bonus
+				country_event = {
+					id = uk.46
+					days = 7
+				}
+			}
 		}
 	}
 
@@ -324,7 +390,48 @@ focus_tree = {
 			focus = GBR_Old_residence_new_owner
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus GBR_Hometown_and_Foreign_Land"
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Respect_a_written_contract"
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { GBR_reduce_syndicalist_resistance = yes }
+			add_stability = -0.05
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = -0.04
+			}
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = {
+				GBR_local_population_anger = -10
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
 
 		}
 	}
@@ -353,12 +460,29 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Old_residence_new_owner"
-			custom_effect_tooltip = GBR_Old_residence_new_owner_tt
+			custom_effect_tooltip = GBR_increase_syndicalist_resistance_tt
+			hidden_effect = { GBR_increase_syndicalist_resistance = yes }
+			unlock_decision_tooltip = GBR_old_residence_seize_confiscated_mills
+			unlock_decision_tooltip = GBR_old_residence_repossess_eastern_estates
+			unlock_decision_tooltip = GBR_old_residence_evict_occupants_from_london_townhouses
+			add_political_power = 100
+			decrease_ruling_party_popularity_by_5 = yes
+			add_to_variable = {
+				GBR_local_population_anger = 10
+				tooltip = GBR_local_population_anger_increase_tt
+			}
 			hidden_effect = {
-				add_to_variable = { GBR_local_population_anger = 10 }
 				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
-				set_temp_variable = { GBR_reconstruction_step = 5 }
+			}
+			set_temp_variable = {
+				var = GBR_reconstruction_step
+				value = 5
+				tooltip = GBR_national_reconstruction_progress_change_tt
+			}
+			hidden_effect = {
+				set_country_flag = GBR_skip_reconstruction_corps_bonus
 				GBR_update_reconstruction_progress = yes
+				clr_country_flag = GBR_skip_reconstruction_corps_bonus
 			}
 		}
 	}
@@ -394,19 +518,12 @@ focus_tree = {
 		id = GBR_Entering_the_reconstruction_period
 		icon = GFX_GBR_Entering_the_reconstruction_period
 
-		cost = 5
+		cost = 1
 		x = 0
 		y = 1
 
 		ai_will_do = {
 			factor = 10
-		}
-
-		available = {
-			has_country_flag = GBR_Start_Reconstruction
-		}
-		bypass = {
-			has_country_flag = GBR_Start_Reconstruction			
 		}
 		prerequisite = {
 			focus = GBR_Eventually_have_to_return 
@@ -416,6 +533,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Entering_the_reconstruction_period"
 			custom_effect_tooltip = GBR_Entering_the_reconstruction_period_tt
+			country_event = uk.9
 		}
 	}
 
@@ -432,7 +550,7 @@ focus_tree = {
 		}
 
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Entering_the_reconstruction_period
@@ -441,7 +559,18 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Keynes_proposal"
-
+			add_stability = 0.04
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.04
+			}
+			unlock_decision_tooltip = GBR_keynes_scotland_hydroelectric_works
+			unlock_decision_tooltip = GBR_keynes_north_england_public_works_brigades
+			unlock_decision_tooltip = GBR_keynes_yorkshire_textile_credit
+			unlock_decision_tooltip = GBR_keynes_west_midlands_municipal_bonds
+			unlock_decision_tooltip = GBR_keynes_wales_valley_employment
+			unlock_decision_tooltip = GBR_keynes_southeast_england_port_priority
+			unlock_decision_tooltip = GBR_keynes_london_treasury_credit
 		}
 	}
 
@@ -456,17 +585,23 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Entering_the_reconstruction_period
 		}
 		relative_position_id = GBR_Entering_the_reconstruction_period
-
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Restart_social_public_services"
+			unlock_decision_tooltip = GBR_reconstruct_southwest_england_reopen_village_schools
+			unlock_decision_tooltip = GBR_reconstruct_east_midlands_reopen_public_clinics
+			hidden_effect = {
+				country_event = {
+					id = uk.47
+					days = 5
+				}
+			}
 		}
 	}
 
@@ -483,7 +618,7 @@ focus_tree = {
 		}
 
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Entering_the_reconstruction_period
@@ -492,6 +627,44 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_return_of_the_common_people_class"
+			add_manpower = 4000
+			add_stability = 0.08
+			add_political_power = 30
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = {
+				GBR_local_population_anger = -5
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
+			set_temp_variable = {
+				var = GBR_reconstruction_step
+				value = 5
+				tooltip = GBR_national_reconstruction_progress_change_tt
+			}
+			hidden_effect = {
+				set_country_flag = GBR_skip_reconstruction_corps_bonus
+				GBR_update_reconstruction_progress = yes
+				clr_country_flag = GBR_skip_reconstruction_corps_bonus
+			}
 		}
 	}
 
@@ -506,9 +679,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Keynes_proposal
@@ -517,6 +689,63 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_New_City_is_growing"
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = { NOT = { has_state_flag = GBR_new_city_selected } }
+				hidden_effect = { set_state_flag = GBR_new_city_selected }
+				if = {
+					limit = { NOT = { has_state_category = twelve } }
+					increase_state_category_by_one_level = yes
+				}
+			}
+			random_owned_state = {
+				limit = { NOT = { has_state_flag = GBR_new_city_selected } }
+				hidden_effect = { set_state_flag = GBR_new_city_selected }
+				if = {
+					limit = { NOT = { has_state_category = twelve } }
+					increase_state_category_by_one_level = yes
+				}
+			}
+			random_owned_state = {
+				limit = { NOT = { has_state_flag = GBR_new_city_selected } }
+				hidden_effect = { set_state_flag = GBR_new_city_selected }
+				if = {
+					limit = { NOT = { has_state_category = twelve } }
+					increase_state_category_by_one_level = yes
+				}
+			}
+			random_owned_state = {
+				limit = { NOT = { has_state_flag = GBR_new_city_selected } }
+				hidden_effect = { set_state_flag = GBR_new_city_selected }
+				if = {
+					limit = { NOT = { has_state_category = twelve } }
+					increase_state_category_by_one_level = yes
+				}
+			}
+			hidden_effect = {
+				every_owned_state = { clr_state_flag = GBR_new_city_selected }
+			}
+			random_owned_state = {
+				limit = { NOT = { has_state_flag = GBR_new_city_selected } }
+				hidden_effect = { set_state_flag = GBR_new_city_selected }
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_state = {
+				limit = { NOT = { has_state_flag = GBR_new_city_selected } }
+				hidden_effect = { set_state_flag = GBR_new_city_selected }
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				every_owned_state = { clr_state_flag = GBR_new_city_selected }
+			}
 		}
 	}
 
@@ -533,7 +762,7 @@ focus_tree = {
 		}
 
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_The_return_of_the_common_people_class
@@ -542,6 +771,27 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_uncontrolled_expansion_of_the_City_of_London"
+			add_stability = 0.04
+			unlock_decision_tooltip = GBR_city_of_london_reopen_stock_exchange
+			unlock_decision_tooltip = GBR_city_of_london_issue_reconstruction_bonds
+			unlock_decision_tooltip = GBR_city_of_london_grant_rebuilding_concessions
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				add_to_variable = {
+					GBR_reconstruction_progress_london = 20
+					tooltip = GBR_london_reconstruction_progress_change_tt
+				}
+				126 = { add_dynamic_modifier = { modifier = GBR_city_of_london_modifier } }
+				add_manpower = 2000
+				hidden_effect = {
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+			country_event = {
+				id = uk.48
+				days = 5
+			}			
 		}
 	}
 
@@ -556,9 +806,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Restart_social_public_services
@@ -567,6 +816,19 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Recalling_the_friendship_forged_during_the_alliance_war"
+			add_political_power = 50
+			every_country = {
+				limit = {
+					is_major = yes
+					NOT = { tag = GBR }
+					OR = {
+						tag = ENT
+						is_in_faction_with = ENT
+					}
+				}
+				add_opinion_modifier = { target = ROOT modifier = KR_pleased }
+				country_event = uk.7
+			}
 		}
 	}
 
@@ -581,9 +843,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_The_red_and_black_sides_of_the_card
@@ -598,6 +859,48 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Examine_state_owned_enterprises"
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes }
+				hidden_effect = { set_state_flag = GBR_state_enterprise_civilian_site }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					NOT = { has_state_flag = GBR_state_enterprise_civilian_site }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = GBR_Examine_state_owned_enterprises_tt
+			show_ideas_tooltip = UK_imperial_chemical_industries_upgraded
+			show_ideas_tooltip = UK_english_electric_upgraded
+			show_ideas_tooltip = UK_marconi_upgraded
+			hidden_effect = {
+				every_owned_state = { clr_state_flag = GBR_state_enterprise_civilian_site }
+				if = {
+					limit = { has_idea = UK_imperial_chemical_industries }
+					swap_ideas = {
+						remove_idea = UK_imperial_chemical_industries
+						add_idea = UK_imperial_chemical_industries_upgraded
+					}
+				}
+				if = {
+					limit = { has_idea = UK_english_electric }
+					swap_ideas = {
+						remove_idea = UK_english_electric
+						add_idea = UK_english_electric_upgraded
+					}
+				}
+				if = {
+					limit = { has_idea = UK_marconi }
+					swap_ideas = {
+						remove_idea = UK_marconi
+						add_idea = UK_marconi_upgraded
+					}
+				}
+			}
 		}
 	}
 
@@ -612,9 +915,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Old_residence_new_owner
@@ -629,6 +931,8 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Rural_Estate_Scenery"
+			unlock_decision_tooltip = GBR_reconstruct_east_england_build_east_anglian_garden_towns
+			unlock_decision_tooltip = GBR_reconstruct_southwest_england_restore_estate_drainage
 		}
 	}
 
@@ -643,9 +947,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_The_New_City_is_growing
@@ -660,6 +963,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Guests_from_all_directions"
+			unlock_decision_tooltip = GBR_reconstruct_southwest_england_open_overseas_trade_depots
 		}
 	}
 
@@ -674,9 +978,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Examine_state_owned_enterprises
@@ -702,9 +1005,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Rural_Estate_Scenery
@@ -730,9 +1032,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
-
 		available = {
-			
+			has_country_flag = GBR_Start_Reconstruction
 		}
 		prerequisite = {
 			focus = GBR_Rural_Estate_Scenery
@@ -4524,6 +4825,7 @@ focus_tree = {
 		relative_position_id = GBR_Jointly_defend_with_blood
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_For_Free_Britain"
+			
 		}
 	}
 
@@ -4547,6 +4849,941 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Labour_Party_second_chance"
+		}
+	}
+	focus = { #马尔科姆·麦克唐纳首相
+		id = GBR_PM_Malcolm_MacDonald
+		icon = GFX_GBR_PM_Malcolm_MacDonald
+
+		cost = 1
+		x = 7
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_The_Labour_Party_second_chance
+		}
+		relative_position_id = GBR_The_Labour_Party_second_chance
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Malcolm_MacDonald"
+		}
+	}
+
+	focus = { #培育社会有机体
+		id = GBR_Cultivating_the_social_organism
+		icon = GFX_GBR_Cultivating_the_social_organism
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Malcolm_MacDonald
+		}
+		relative_position_id = GBR_PM_Malcolm_MacDonald
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Cultivating_the_social_organism"
+		}
+	}
+
+	focus = { #重拾流亡精神
+		id = GBR_Rekindle_the_spirit_of_exile
+		icon = GFX_GBR_Rekindle_the_spirit_of_exile
+
+		cost = 1
+		x = -2
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Malcolm_MacDonald
+		}
+		relative_position_id = GBR_PM_Malcolm_MacDonald
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Rekindle_the_spirit_of_exile"
+		}
+	}
+
+	focus = { #保护不列颠康健
+		id = GBR_Protect_the_health_of_Britain
+		icon = GFX_GBR_Protect_the_health_of_Britain
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_Rekindle_the_spirit_of_exile
+		}
+		relative_position_id = GBR_Rekindle_the_spirit_of_exile
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Protect_the_health_of_Britain"
+		}
+	}
+
+	focus = { #追忆老麦克唐纳
+		id = GBR_Recalling_Old_MacDonald
+		icon = GFX_GBR_Recalling_Old_MacDonald
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Malcolm_MacDonald
+		}
+		relative_position_id = GBR_PM_Malcolm_MacDonald
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Recalling_Old_MacDonald"
+		}
+	}
+
+	focus = { #超越阶级界限
+		id = GBR_Beyond_Class_Boundaries
+		icon = GFX_GBR_Beyond_Class_Boundaries
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Cultivating_the_social_organism
+		}
+		prerequisite = {
+			focus = GBR_Recalling_Old_MacDonald
+		}
+		relative_position_id = GBR_Recalling_Old_MacDonald
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Beyond_Class_Boundaries"
+		}
+	}
+
+	focus = { #渐进改良
+		id = GBR_Gradual_improvement
+		icon = GFX_GBR_Gradual_improvement
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Beyond_Class_Boundaries
+		}
+		relative_position_id = GBR_Beyond_Class_Boundaries
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Gradual_improvement"
+		}
+	}
+
+	focus = { #与旧日之罪割席
+		id = GBR_Breaking_off_relations_with_past_sins
+		icon = GFX_GBR_Breaking_off_relations_with_past_sins
+
+		cost = 1
+		x = -4
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+			NOT = {
+				has_completed_focus = GBR_Settle_old_grudges_from_the_past
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Malcolm_MacDonald
+		}
+		relative_position_id = GBR_PM_Malcolm_MacDonald
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Breaking_off_relations_with_past_sins"
+		}
+	}
+
+	focus = { #凸显地区发展主义
+		id = GBR_Highlight_regional_developmentism
+		icon = GFX_GBR_Highlight_regional_developmentism
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_Breaking_off_relations_with_past_sins
+		}
+		relative_position_id = GBR_Breaking_off_relations_with_past_sins
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Highlight_regional_developmentism"
+		}
+	}
+
+	focus = { #人人津贴
+		id = GBR_Universal_Allowance
+		icon = GFX_GBR_Universal_Allowance
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Gradual_improvement
+		}
+		prerequisite = {
+			focus = GBR_Protect_the_health_of_Britain
+		}
+		relative_position_id = GBR_Protect_the_health_of_Britain
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Universal_Allowance"
+		}
+	}
+
+	focus = { #革新基金
+		id = GBR_Innovation_Fund
+		icon = GFX_GBR_Innovation_Fund
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Highlight_regional_developmentism
+		}
+		prerequisite = {
+			focus = GBR_Protect_the_health_of_Britain
+		}
+		relative_position_id = GBR_Protect_the_health_of_Britain
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Innovation_Fund"
+		}
+	}
+
+	focus = { #有限国有化的尝试
+		id = GBR_Attempts_at_limited_nationalization
+		icon = GFX_GBR_Attempts_at_limited_nationalization
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Universal_Allowance
+		}
+		prerequisite = {
+			focus = GBR_Innovation_Fund
+		}
+		relative_position_id = GBR_Innovation_Fund
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Attempts_at_limited_nationalization"
+		}
+	}
+
+	focus = { #托管帝国殖民地
+		id = GBR_Imperial_Trusteeship
+		icon = GFX_GBR_Imperial_Trusteeship
+
+		cost = 1
+		x = 3
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Universal_Allowance
+		}
+		relative_position_id = GBR_Innovation_Fund
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Imperial_Trusteeship"
+		}
+	}
+
+	focus = { #殖民地发展与福利法
+		id = GBR_Colonial_Development_and_Welfare_Laws
+		icon = GFX_GBR_Colonial_Development_and_Welfare_Laws
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Gradual_improvement
+		}
+		prerequisite = {
+			focus = GBR_Imperial_Trusteeship
+			focus = GBR_Attempts_at_limited_nationalization
+		}
+		relative_position_id = GBR_Imperial_Trusteeship
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Colonial_Development_and_Welfare_Laws"
+		}
+	}
+
+	focus = { #英联邦转型
+		id = GBR_Commonwealth_Transformation
+		icon = GFX_GBR_Commonwealth_Transformation
+
+		cost = 1
+		x = 0
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Universal_Allowance
+		}
+		relative_position_id = GBR_Universal_Allowance
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Commonwealth_Transformation"
+		}
+	}
+
+	focus = { #论发展与救济
+		id = GBR_On_Development_and_Relief
+		icon = GFX_GBR_On_Development_and_Relief
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Innovation_Fund
+		}
+		prerequisite = {
+			focus = GBR_Attempts_at_limited_nationalization
+		}
+		relative_position_id = GBR_Attempts_at_limited_nationalization
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_On_Development_and_Relief"
+		}
+	}
+
+	focus = { #自由民族的共同体
+		id = GBR_A_Commonwealth_of_Free_Nations
+		icon = GFX_GBR_A_Commonwealth_of_Free_Nations
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+		}
+		prerequisite = {
+			focus = GBR_Colonial_Development_and_Welfare_Laws
+		}
+		prerequisite = {
+			focus = GBR_Commonwealth_Transformation
+		}
+		prerequisite = {
+			focus = GBR_On_Development_and_Relief
+		}
+		relative_position_id = GBR_Commonwealth_Transformation
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_A_Commonwealth_of_Free_Nations"
+		}
+	}
+
+
+	focus = { #欧内斯特·贝文首相
+		id = GBR_PM_Ernest_Bevin
+		icon = GFX_GBR_PM_Ernest_Bevin
+
+		cost = 1
+		x = -7
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_The_Labour_Party_second_chance
+		}
+		relative_position_id = GBR_The_Labour_Party_second_chance
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Ernest_Bevin"
+		}
+	}
+
+	focus = { #新公会主义胜出
+		id = GBR_New_Unionism
+		icon = GFX_GBR_New_Unionism
+
+		cost = 1
+		x = 2
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Ernest_Bevin
+		}
+		relative_position_id = GBR_PM_Ernest_Bevin
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_New_Unionism"
+		}
+	}
+
+	focus = { #发扬纪律与团结的工会斗争
+		id = GBR_A_disciplined_and_united_trade_union_struggle
+		icon = GFX_GBR_A_disciplined_and_united_trade_union_struggle
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Ernest_Bevin
+		}
+		relative_position_id = GBR_PM_Ernest_Bevin
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_A_disciplined_and_united_trade_union_struggle"
+		}
+	}
+
+	focus = { #我们高呼产业民主
+		id = GBR_We_shout_for_industrial_democracy
+		icon = GFX_GBR_We_shout_for_industrial_democracy
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Ernest_Bevin
+		}
+		relative_position_id = GBR_PM_Ernest_Bevin
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_We_shout_for_industrial_democracy"
+		}
+	}
+
+	focus = { #非工团，不革命
+		id = GBR_Non_synlicalism_no_revolution
+		icon = GFX_GBR_Non_synlicalism_no_revolution
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+		prerequisite = {
+			focus = GBR_We_shout_for_industrial_democracy
+		}
+		prerequisite = {
+			focus = GBR_A_disciplined_and_united_trade_union_struggle
+		}
+		relative_position_id = GBR_A_disciplined_and_united_trade_union_struggle
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Non_synlicalism_no_revolution"
+		}
+	}
+
+	focus = { #万众瞩目之会
+		id = GBR_The_event_that_attracts_the_attention_of_all
+		icon = GFX_GBR_The_event_that_attracts_the_attention_of_all
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+		prerequisite = {
+			focus = GBR_Non_synlicalism_no_revolution
+		}
+		relative_position_id = GBR_Non_synlicalism_no_revolution
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_event_that_attracts_the_attention_of_all"
+		}
+	}
+
+	focus = { #合众工会为一
+		id = GBR_Merge_Several_unions_into_one
+		icon = GFX_GBR_Merge_Several_unions_into_one
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_New_Unionism
+		}
+		relative_position_id = GBR_New_Unionism
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Merge_Several_unions_into_one"
+		}
+	}
+
+	focus = { #百万就业计划
+		id = GBR_Million_Jobs_Program
+		icon = GFX_GBR_Million_Jobs_Program
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+		prerequisite = {
+			focus = GBR_The_event_that_attracts_the_attention_of_all
+		}
+		prerequisite = {
+			focus = GBR_Merge_Several_unions_into_one
+		}
+		relative_position_id = GBR_Merge_Several_unions_into_one
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Million_Jobs_Program"
+		}
+	}
+
+	focus = { #和解往昔宿怨
+		id = GBR_Settle_old_grudges_from_the_past
+		icon = GFX_GBR_Settle_old_grudges_from_the_past
+
+		cost = 1
+		x = 4
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Bevin_Flag
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+			NOT = {
+				has_completed_focus = GBR_Breaking_off_relations_with_past_sins
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_PM_Ernest_Bevin
+			focus = GBR_PM_Clement_Attlee
+		}
+		relative_position_id = GBR_PM_Ernest_Bevin
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Settle_old_grudges_from_the_past"
+		}
+	}
+
+	focus = { #终结临时雇佣制
+		id = GBR_Eliminating_the_temporary_employment_system
+		icon = GFX_GBR_Eliminating_the_temporary_employment_system
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Bevin_Flag
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+		}
+
+		prerequisite = {
+			focus = GBR_Settle_old_grudges_from_the_past
+		}
+		relative_position_id = GBR_Settle_old_grudges_from_the_past
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Eliminating_the_temporary_employment_system"
+		}
+	}
+
+	focus = { #不列颠的勤劳双手
+		id = GBR_The_industrious_hands_of_Britain
+		icon = GFX_GBR_The_industrious_hands_of_Britain
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Merge_Several_unions_into_one
+		}
+		prerequisite = {
+			focus = GBR_Eliminating_the_temporary_employment_system
+		}
+		relative_position_id = GBR_Eliminating_the_temporary_employment_system
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_industrious_hands_of_Britain"
+		}
+	}
+
+	focus = { #再叙劳工法团主义
+		id = GBR_Revisiting_Labor_Syndicalism
+		icon = GFX_GBR_Revisiting_Labor_Syndicalism
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Million_Jobs_Program
+		}
+		prerequisite = {
+			focus = GBR_The_industrious_hands_of_Britain
+		}
+		relative_position_id = GBR_The_industrious_hands_of_Britain
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Revisiting_Labor_Syndicalism"
+		}
+	}
+
+	focus = { #属于劳动者的和平宪章
+		id = GBR_The_Peace_Charter_for_Workers
+		icon = GFX_GBR_The_Peace_Charter_for_Workers
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Million_Jobs_Program
+		}
+		relative_position_id = GBR_Million_Jobs_Program
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Peace_Charter_for_Workers"
+		}
+	}
+
+	focus = { #倾听工业合理化
+		id = GBR_Listen_to_industrial_rationalization
+		icon = GFX_GBR_Listen_to_industrial_rationalization
+
+		cost = 1
+		x = 0
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Revisiting_Labor_Syndicalism
+		}
+		prerequisite = {
+			focus = GBR_The_industrious_hands_of_Britain
+		}
+		relative_position_id = GBR_The_industrious_hands_of_Britain
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Listen_to_industrial_rationalization"
+		}
+	}
+
+	focus = { #庇护工人购买力
+		id = GBR_Protection_of_workers_purchasing_power
+		icon = GFX_GBR_Protection_of_workers_purchasing_power
+
+		cost = 1
+		x = 0
+		y = 3
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Revisiting_Labor_Syndicalism
+			focus = GBR_The_Peace_Charter_for_Workers
+		}
+		prerequisite = {
+			focus = GBR_The_event_that_attracts_the_attention_of_all
+		}
+		relative_position_id = GBR_The_event_that_attracts_the_attention_of_all
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Protection_of_workers_purchasing_power"
+		}
+	}
+
+	focus = { #爱国立场优先
+		id = GBR_Patriotic_stance_takes_precedence
+		icon = GFX_GBR_Patriotic_stance_takes_precedence
+
+		cost = 1
+		x = 0
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Million_Jobs_Program
+		}
+		relative_position_id = GBR_Million_Jobs_Program
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Patriotic_stance_takes_precedence"
+		}
+	}
+
+	focus = { #世界的工人不列颠
+		id = GBR_Worker_Britain_of_the_world
+		icon = GFX_GBR_Worker_Britain_of_the_world
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}	
+		prerequisite = {
+			focus = GBR_Protection_of_workers_purchasing_power
+		}
+		prerequisite = {
+			focus = GBR_Patriotic_stance_takes_precedence
+		}
+		prerequisite = {
+			focus = GBR_Listen_to_industrial_rationalization
+		}
+		relative_position_id = GBR_Patriotic_stance_takes_precedence
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Worker_Britain_of_the_world"
 		}
 	}
 
@@ -4589,9 +5826,7 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-				has_country_flag = GBR_Prime_Minister_Attlee_Flag
-			}
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
 		}
 
 		prerequisite = {
@@ -4602,6 +5837,33 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Labour_Party_in_Perspective"
 		}
+	}
+
+	focus = { #世袭财富之终？
+		id = GBR_The_End_of_Hereditary_Wealth
+		icon = GFX_GBR_The_End_of_Hereditary_Wealth
+
+		cost = 1
+		x = 0
+		y = 1 
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+
+		prerequisite = {
+			focus = GBR_The_Labour_Party_in_Perspective
+		}
+		relative_position_id = GBR_The_Labour_Party_in_Perspective
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_End_of_Hereditary_Wealth"
+		}
+
 	}
 
 	focus = { #擦拭费边主义
@@ -4617,9 +5879,7 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-				has_country_flag = GBR_Prime_Minister_Attlee_Flag
-			}
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
 		}
 
 		prerequisite = {
@@ -4632,12 +5892,12 @@ focus_tree = {
 		}
 	}
 
-	focus = { #马尔科姆·麦克唐纳首相
-		id = GBR_PM_Malcolm_MacDonald
-		icon = GFX_GBR_PM_Malcolm_MacDonald
+	focus = { #飞扬舞动的国家大手
+		id = GBR_The_soaring_and_dancing_national_flag
+		icon = GFX_GBR_The_soaring_and_dancing_national_flag
 
 		cost = 1
-		x = 7
+		x = -2
 		y = 1
 
 		ai_will_do = {
@@ -4645,27 +5905,83 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-
-			}
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
 		}
 
 		prerequisite = {
-			focus = GBR_The_Labour_Party_second_chance
+			focus = GBR_PM_Clement_Attlee
 		}
-		relative_position_id = GBR_The_Labour_Party_second_chance
+		relative_position_id = GBR_PM_Clement_Attlee
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Malcolm_MacDonald"
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_soaring_and_dancing_national_flag"
 		}
 	}
 
-	focus = { #欧内斯特·贝文首相
-		id = GBR_PM_Ernest_Bevin
-		icon = GFX_GBR_PM_Ernest_Bevin
+	focus = { #市政社会主义实践
+		id = GBR_Municipal_socialist_practice
+		icon = GFX_GBR_Municipal_socialist_practice
 
 		cost = 1
-		x = -7
+		x = 1
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Wipe_away_Fabianism
+		}
+		prerequisite = {
+			focus = GBR_The_End_of_Hereditary_Wealth
+			focus = GBR_Breaking_off_relations_with_past_sins
+		}
+		relative_position_id = GBR_The_Labour_Party_in_Perspective
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Municipal_socialist_practice"
+		}
+	}
+
+	focus = { #继承旧有遗产
+		id = GBR_Inherit_the_old_legacy
+		icon = GFX_GBR_Inherit_the_old_legacy
+
+		cost = 1
+		x = -1
+		y = 2
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_The_soaring_and_dancing_national_flag
+		}
+		prerequisite = {
+			focus = GBR_The_End_of_Hereditary_Wealth
+			focus = GBR_Settle_old_grudges_from_the_past
+		}
+		relative_position_id = GBR_The_Labour_Party_in_Perspective
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Inherit_the_old_legacy"
+		}
+	}
+
+	focus = { #空洞救济无用
+		id = GBR_Empty_relief_is_useless
+		icon = GFX_GBR_Empty_relief_is_useless
+
+		cost = 1
+		x = 1
 		y = 1
 
 		ai_will_do = {
@@ -4673,18 +5989,246 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-
-			}
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
 		}
-
 		prerequisite = {
-			focus = GBR_The_Labour_Party_second_chance
+			focus = GBR_Municipal_socialist_practice
 		}
-		relative_position_id = GBR_The_Labour_Party_second_chance
+		prerequisite = {
+			focus = GBR_Inherit_the_old_legacy
+		}
+		relative_position_id = GBR_Inherit_the_old_legacy
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Ernest_Bevin"
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Empty_relief_is_useless"
+		}
+	}
+
+	focus = { #社会公民权责任
+		id = GBR_Social_citizenship_responsibilities
+		icon = GFX_GBR_Social_citizenship_responsibilities
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Municipal_socialist_practice
+		}
+		prerequisite = {
+			focus = GBR_Inherit_the_old_legacy
+		}
+		relative_position_id = GBR_Inherit_the_old_legacy
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Social_citizenship_responsibilities"
+		}
+	}
+
+	focus = { #以充分就业引领
+		id = GBR_Leading_with_full_employment
+		icon = GFX_GBR_Leading_with_full_employment
+
+		cost = 1
+		x = 3
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Municipal_socialist_practice
+		}
+		prerequisite = {
+			focus = GBR_Inherit_the_old_legacy
+		}
+		relative_position_id = GBR_Inherit_the_old_legacy
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Leading_with_full_employment"
+		}
+	}
+
+	focus = { #社会主义亦不列颠
+		id = GBR_Socialism_also_Britain
+		icon = GFX_GBR_Socialism_also_Britain
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Social_citizenship_responsibilities
+		}
+		prerequisite = {
+			focus = GBR_Empty_relief_is_useless
+		}
+		relative_position_id = GBR_Empty_relief_is_useless
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Socialism_also_Britain"
+		}
+	}
+
+	focus = { #合作而非隶属
+		id = GBR_Cooperation_rather_than_subordination
+		icon = GFX_GBR_Cooperation_rather_than_subordination
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Leading_with_full_employment
+		}
+		prerequisite = {
+			focus = GBR_Empty_relief_is_useless
+		}
+		relative_position_id = GBR_Empty_relief_is_useless
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Cooperation_rather_than_subordination"
+		}
+	}
+
+	focus = { #牢筑协约高墙
+		id = GBR_Build_a_strong_alliance_barrier
+		icon = GFX_GBR_Build_a_strong_alliance_barrier
+
+		cost = 1
+		x = -1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Socialism_also_Britain
+		}
+		prerequisite = {
+			focus = GBR_Empty_relief_is_useless
+		}
+		relative_position_id = GBR_Socialism_also_Britain
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Build_a_strong_alliance_barrier"
+		}
+	}
+
+	focus = { #新不列颠城乡
+		id = GBR_New_British_Urban_and_Rural_Areas
+		icon = GFX_GBR_New_British_Urban_and_Rural_Areas
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Leading_with_full_employment
+		}
+		prerequisite = {
+			focus = GBR_Cooperation_rather_than_subordination
+		}
+		relative_position_id = GBR_Cooperation_rather_than_subordination
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Cooperation_rather_than_subordination"
+		}
+	}
+
+	focus = { #输出自由理念
+		id = GBR_The_concept_of_outputting_freedom
+		icon = GFX_GBR_The_concept_of_outputting_freedom
+
+		cost = 1
+		x = 1
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Socialism_also_Britain
+		}
+		prerequisite = {
+			focus = GBR_Cooperation_rather_than_subordination
+		}
+		relative_position_id = GBR_Socialism_also_Britain
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_concept_of_outputting_freedom"
+		}
+	}
+
+	focus = { #自由与社会主义的耶路撒冷
+		id = GBR_Liberty_and_Socialism_Jerusalem
+		icon = GFX_GBR_Liberty_and_Socialism_Jerusalem
+
+		cost = 1
+		x = 0
+		y = 1
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+		}
+		prerequisite = {
+			focus = GBR_Build_a_strong_alliance_barrier
+		}
+		prerequisite = {
+			focus = GBR_New_British_Urban_and_Rural_Areas
+		}
+		prerequisite = {
+			focus = GBR_The_concept_of_outputting_freedom
+		}
+		relative_position_id = GBR_The_concept_of_outputting_freedom
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Liberty_and_Socialism_Jerusalem"
+			custom_effect_tooltip = GBR_Liberty_and_Socialism_Jerusalem_tt
 		}
 	}
 }

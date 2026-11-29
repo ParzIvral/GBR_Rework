@@ -333,27 +333,12 @@ spriteTypes = {
 		transparencecheck = yes
 	}
 	spriteType = {
-		name = "GFX_GBR_reconstruction_map_region_yorkshire"
+		name = "GFX_GBR_reconstruction_map_region_central_england"
 		texturefile = "gfx/interface/GBRGUI/Yorkshire.png"
 		transparencecheck = yes
 	}
 	spriteType = {
-		name = "GFX_GBR_reconstruction_map_region_cheshire"
-		texturefile = "gfx/interface/GBRGUI/Cheshire.png"
-		transparencecheck = yes
-	}
-	spriteType = {
-		name = "GFX_GBR_reconstruction_map_region_east_midlands"
-		texturefile = "gfx/interface/GBRGUI/East_Midlands.png"
-		transparencecheck = yes
-	}
-	spriteType = {
-		name = "GFX_GBR_reconstruction_map_region_west_midlands"
-		texturefile = "gfx/interface/GBRGUI/West_Midlands.png"
-		transparencecheck = yes
-	}
-	spriteType = {
-		name = "GFX_GBR_reconstruction_map_region_east_england"
+		name = "GFX_GBR_reconstruction_map_region_east_and_southeast_england"
 		texturefile = "gfx/interface/GBRGUI/East_England.png"
 		transparencecheck = yes
 	}
@@ -365,11 +350,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_GBR_reconstruction_map_region_southwest_england"
 		texturefile = "gfx/interface/GBRGUI/Southwest_England.png"
-		transparencecheck = yes
-	}
-	spriteType = {
-		name = "GFX_GBR_reconstruction_map_region_southeast_england"
-		texturefile = "gfx/interface/GBRGUI/Southeast_England.png"
 		transparencecheck = yes
 	}
 	spriteType = {

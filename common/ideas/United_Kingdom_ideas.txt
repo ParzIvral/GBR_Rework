@@ -1,5 +1,88 @@
 ideas = {
 	country = {
+
+#重建idea
+
+		GBR_national_reconstruction_corps = { #全国重建工程队
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_national_reconstruction_corps"}
+			picture = GBR_national_reconstruction_corps
+			allowed = { always = no }
+
+            modifier = {
+				political_power_cost = 0.02
+				consumer_goods_factor = 0.1
+				conversion_cost_mil_to_civ_factor = -0.5
+				production_speed_buildings_factor = 0.12
+				industry_free_repair_factor = 0.1
+			}			
+		}
+
+		GBR_Relief_Council = { #救济机构理事会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Relief_Council"}
+			picture = GBR_Relief_Council
+			allowed = { always = no }
+
+            modifier = {
+				political_power_cost = 0.01
+				monthly_population = 0.075
+				stability_weekly = 0.001
+				party_popularity_stability_factor = 0.03
+			}			
+		}
+
+		GBR_land_settlement_act_idea = { #土地定居法
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_land_settlement_act_idea"}
+			picture = GBR_land_settlement_act_idea
+			allowed = { always = no }
+
+            modifier = {
+				political_power_cost = 0.01
+				monthly_population = 0.05
+				global_building_slots_factor = 0.06
+				cic_construction_boost = 0.08
+				local_resources_factor = 0.04
+			}			
+		}
+
+		GBR_British_Reconstruction_Bureau = { #不列颠重建局
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_British_Reconstruction_Bureau"}
+			picture = GBR_British_Reconstruction_Bureau
+			allowed = { always = no }
+
+            modifier = {
+				political_power_factor = 0.02
+				stability_factor = 0.03
+			}			
+		}
+
+		GBR_British_Reconstruction_Bureau_2 = { #不列颠重建局
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_British_Reconstruction_Bureau_2"}
+			name = GBR_British_Reconstruction_Bureau
+			picture = GBR_British_Reconstruction_Bureau
+			allowed = { always = no }
+
+            modifier = {
+				political_power_factor = 0.06
+				stability_factor = 0.03
+				party_popularity_stability_factor = 0.05
+				drift_defence_factor = 0.1
+			}			
+		}
+
+		GBR_British_Reconstruction_Bureau_3 = { #不列颠重建局
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_British_Reconstruction_Bureau_3"}
+			name = GBR_British_Reconstruction_Bureau
+			picture = GBR_British_Reconstruction_Bureau
+			allowed = { always = no }
+
+            modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.1
+				war_support_factor = 0.1
+				production_factory_start_efficiency_factor = 0.03
+			}			
+		}
+###
 		GBR_military_chaos_2 = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_military_chaos_2"}
 			picture = GBR_new_military
@@ -8,15 +91,6 @@ ideas = {
 				army_morale_factor = -0.10
 				army_org_factor = -0.10
 				training_time_army_factor = 0.10
-			}
-		}
-		GBR_pure_recruits = {
-			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_pure_recruits"}
-			picture = GBR_morale
-			allowed = { always = no }
-            modifier = {
-				army_morale_factor = 0.10
-				stability_factor = 0.05
 			}
 		}
 		GBR_military_fuller = {
@@ -159,7 +233,7 @@ ideas = {
 			}
 		}
 
-		# Military Ideas
+# Military Ideas
 		GBR_MI6_lar_idea = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_MI6_lar_idea"}
 			picture = generic_secret_police
@@ -484,6 +558,7 @@ ideas = {
 			allowed = {
 				original_tag = GBR
 			}
+			visible = { NOT = { has_completed_focus = GBR_Examine_state_owned_enterprises } }
 			traits = {
 				chemical_producer
 			}
@@ -491,11 +566,32 @@ ideas = {
 				synth_resources = 0.1
 			}
 		}
+
+		UK_imperial_chemical_industries_upgraded = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea UK_imperial_chemical_industries_upgraded"}
+			name = UK_imperial_chemical_industries
+			picture = UK_imperial_chemical_industries
+			allowed = {
+				original_tag = GBR
+			}
+			visible = { has_completed_focus = GBR_Examine_state_owned_enterprises }
+			cost = 100
+			traits = {
+				chemical_producer
+			}
+			research_bonus = {
+				synth_resources = 0.15
+			}
+			modifier = {
+				production_speed_synthetic_refinery_factor = 0.1
+			}
+		}
 		UK_english_electric = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea UK_english_electric"}
 			allowed = {
 				original_tag = GBR
 			}
+			visible = { NOT = { has_completed_focus = GBR_Examine_state_owned_enterprises } }
 			traits = {
 				electronics_manufacturer
 			}
@@ -503,17 +599,56 @@ ideas = {
 				electronics = 0.1
 			}
 		}
+
+		UK_english_electric_upgraded = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea UK_english_electric_upgraded"}
+			name = UK_english_electric
+			picture = UK_english_electric
+			allowed = {
+				original_tag = GBR
+			}
+			visible = { has_completed_focus = GBR_Examine_state_owned_enterprises }
+			cost = 100
+			traits = {
+				electronics_manufacturer
+			}
+			research_bonus = {
+				electronics = 0.15
+			}
+			modifier = {
+				factory_energy_consumption = -0.05
+			}
+		}
 		UK_marconi = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea UK_marconi"}
 			allowed = {
 				original_tag = GBR
 			}
+			visible = { NOT = { has_completed_focus = GBR_Examine_state_owned_enterprises } }
 			traits = {
 				industrial_manufacturer
 			}
-            modifier = {
+			modifier = {
 				production_speed_arms_factory_factor = 0.1
 				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		UK_marconi_upgraded = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea UK_marconi_upgraded"}
+			name = UK_marconi
+			picture = UK_marconi
+			allowed = {
+				original_tag = GBR
+			}
+			visible = { has_completed_focus = GBR_Examine_state_owned_enterprises }
+			cost = 100
+			traits = {
+				industrial_manufacturer
+			}
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_speed_industrial_complex_factor = 0.15
 			}
 		}
 	}

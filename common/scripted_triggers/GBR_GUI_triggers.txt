@@ -66,3 +66,41 @@ GBR_reconstruction_owns_ireland = { # 爱尔兰
 GBR_reconstruction_owns_north_ireland = { # 北爱尔兰
 	owns_state = 119
 }
+
+GBR_reconstruction_owns_central_england = { # 中英格兰
+	OR = {
+		GBR_reconstruction_owns_yorkshire = yes
+		GBR_reconstruction_owns_cheshire = yes
+		GBR_reconstruction_owns_east_midlands = yes
+		GBR_reconstruction_owns_west_midlands = yes
+	}
+}
+
+GBR_reconstruction_owns_east_and_southeast_england = { # 东英格兰与英格兰东南
+	OR = {
+		GBR_reconstruction_owns_east_england = yes
+		GBR_reconstruction_owns_southeast_england = yes
+	}
+}
+
+# 国策工业奖励使用重建地图上的英国本土州，排除伦敦。
+GBR_is_home_factory_state = {
+	OR = {
+		state = 119 # 北爱尔兰
+		state = 120 # 苏格兰高地
+		state = 121 # 洛锡安
+		state = 122 # 威尔士
+		state = 1225 # 威尔士
+		state = 123 # 康沃尔
+		state = 125 # 东盎格利亚
+		state = 127 # 萨塞克斯
+		state = 128 # 西米德兰兹
+		state = 129 # 东米德兰兹
+		state = 130 # 约克郡
+		state = 131 # 英格兰北部
+		state = 132 # 兰开夏／柴郡
+		state = 133 # 拉纳克
+		state = 136 # 阿伯丁郡
+		state = 338 # 英格兰西南
+	}
+}

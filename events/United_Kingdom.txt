@@ -180,6 +180,24 @@ add_namespace = GBR
 
 		option = {
 			name = uk.2.a
+			hidden_effect = {
+				set_variable = { GBR_syndicalist_resistance_level = 10 }
+				set_variable = { GBR_resistance_stability = -0.30 }
+				set_variable = { GBR_resistance_war_support = -0.20 }
+				set_variable = { GBR_resistance_political_power = -0.20 }
+				set_variable = { GBR_resistance_conscription = -0.25 }
+				set_variable = { GBR_resistance_efficiency_cap = -0.10 }
+				set_variable = { GBR_resistance_efficiency_gain = -0.20 }
+
+				set_variable = { GBR_revolution_legacy_level = 5 }
+				set_variable = { GBR_legacy_socialist_drift = 0.05 }
+				set_variable = { GBR_legacy_construction_speed = -0.10 }
+				set_variable = { GBR_legacy_drift_defence = -0.20 }
+				set_variable = { GBR_legacy_weekly_stability = -0.005 }
+				set_variable = { GBR_legacy_resource_gain = -0.10 }
+			}
+			add_dynamic_modifier = { modifier = GBR_synd_unrest }
+			add_dynamic_modifier = { modifier = GBR_legacy_rev }
 			set_temp_variable = { GBR_reconstruction_step = 0 }
 			GBR_update_reconstruction_progress = yes
 			hidden_effect = {
@@ -320,6 +338,7 @@ add_namespace = GBR
 
 		option = {
 			name = uk.3.a
+			add_political_power = 100
 		}
 	}
 
@@ -447,6 +466,7 @@ add_namespace = GBR
 			ai_chance = {
 				factor = 20
 			}
+			set_variable = { GBR_help = 50 }
 			GBR = { country_event = uk.8 }
 		}
 	}
@@ -477,15 +497,25 @@ add_namespace = GBR
 	}
 	country_event = { #迈入重建时期
 		id = uk.9
-		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.9" }
+		immediate = { 
+			log = "[GetDateText]: [Root.GetName]: event uk.9" 
+			hidden_effect = {
+				country_event = {
+					id = uk.30
+					days = 14
+				}
+			}
+		}
 		title = uk.9.t
 		desc = uk.9.d
 		picture = GFX_report_event_GBR_devastation
 
 		is_triggered_only = yes
+		fire_only_once = yes
 
 		option = {
 			name = uk.9.a
+			add_ideas = GBR_British_Reconstruction_Bureau
 			if = {
 				limit = {
 					tag = GBR
@@ -665,7 +695,11 @@ add_namespace = GBR
 
 	country_event = { #世纪审判：尽斩蛇头
 		id = uk.15
-		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.15" }
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.15"
+			set_variable = { GBR_trial_death_sentences = 0 }
+			set_variable = { GBR_trial_lighter_sentences = 0 }
+		}
 		title = uk.15.t
 		desc = uk.15.d
 		picture = GFX_report_event_generic_trial
@@ -675,6 +709,15 @@ add_namespace = GBR
 
 		option = { #死刑
 			name = uk.15.a
+			custom_effect_tooltip = GBR_trial_reduce_revolution_legacy_tt
+			hidden_effect = { add_to_variable = { GBR_trial_death_sentences = 1 } }
+			add_to_variable = {
+				GBR_local_population_anger = 3
+				tooltip = GBR_local_population_anger_increase_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
 			country_event = {
 				id = uk.16
 			}
@@ -686,6 +729,8 @@ add_namespace = GBR
 
 		option = { #终身监禁
 			name = uk.15.b
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { add_to_variable = { GBR_trial_lighter_sentences = 1 } }
 			country_event = {
 				id = uk.16
 			}
@@ -697,6 +742,8 @@ add_namespace = GBR
 
 		option = { #有期徒刑10-25年
 			name = uk.15.c
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { add_to_variable = { GBR_trial_lighter_sentences = 1 } }
 			country_event = {
 				id = uk.16
 			}
@@ -716,6 +763,15 @@ add_namespace = GBR
 
 		option = { #死刑
 			name = uk.16.a
+			custom_effect_tooltip = GBR_trial_reduce_revolution_legacy_tt
+			hidden_effect = { add_to_variable = { GBR_trial_death_sentences = 1 } }
+			add_to_variable = {
+				GBR_local_population_anger = 3
+				tooltip = GBR_local_population_anger_increase_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
 			country_event = {
 				id = uk.17
 			}
@@ -727,6 +783,8 @@ add_namespace = GBR
 
 		option = { #终身监禁
 			name = uk.16.b
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { add_to_variable = { GBR_trial_lighter_sentences = 1 } }
 			country_event = {
 				id = uk.17
 			}
@@ -738,6 +796,27 @@ add_namespace = GBR
 
 		option = { #为了不列颠的团结，较轻发落
 			name = uk.16.c
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { add_to_variable = { GBR_trial_lighter_sentences = 1 } }
+			add_to_variable = {
+				GBR_local_population_anger = -5
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			add_to_variable = {
+				GBR_reconstruction_progress_wales = 10
+				tooltip = GBR_wales_reconstruction_progress_change_tt
+			}
+			add_to_variable = {
+				GBR_reconstruction_progress_scotland = 10
+				tooltip = GBR_scotland_reconstruction_progress_change_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+				clamp_variable = { var = GBR_reconstruction_progress_wales min = 0 max = 100 }
+				clamp_variable = { var = GBR_reconstruction_progress_scotland min = 0 max = 100 }
+				set_temp_variable = { GBR_reconstruction_step = 0 }
+				GBR_update_reconstruction_progress = yes
+			}
 			country_event = {
 				id = uk.17
 			}
@@ -761,6 +840,15 @@ add_namespace = GBR
 
 		option = { #死刑
 			name = uk.17.a
+			custom_effect_tooltip = GBR_trial_reduce_revolution_legacy_tt
+			hidden_effect = { add_to_variable = { GBR_trial_death_sentences = 1 } }
+			add_to_variable = {
+				GBR_local_population_anger = 3
+				tooltip = GBR_local_population_anger_increase_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
 			country_event = {
 				id = uk.18
 			}
@@ -772,6 +860,8 @@ add_namespace = GBR
 
 		option = { #终身监禁
 			name = uk.17.b
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { add_to_variable = { GBR_trial_lighter_sentences = 1 } }
 			country_event = {
 				id = uk.18
 			}
@@ -794,6 +884,8 @@ add_namespace = GBR
 
 		option = { #死刑
 			name = uk.18.a
+			custom_effect_tooltip = GBR_trial_reduce_revolution_legacy_tt
+			hidden_effect = { add_to_variable = { GBR_trial_death_sentences = 1 } }
 			country_event = {
 				id = uk.19
 			}
@@ -805,6 +897,8 @@ add_namespace = GBR
 
 		option = { #终身监禁
 			name = uk.18.b
+			custom_effect_tooltip = GBR_trial_reduce_syndicalist_resistance_tt
+			hidden_effect = { add_to_variable = { GBR_trial_lighter_sentences = 1 } }
 			country_event = {
 				id = uk.19
 			}
@@ -827,11 +921,14 @@ add_namespace = GBR
 
 		option = { #死刑
 			name = uk.19.a
+			custom_effect_tooltip = GBR_trial_reduce_revolution_legacy_tt
+			hidden_effect = { add_to_variable = { GBR_trial_death_sentences = 1 } }
 			add_political_power = 40
 			add_popularity = {
 				ideology = totalist
 				popularity = -0.1
 			}
+			hidden_effect = { country_event = uk.10000 }
 		}
 	}
 
@@ -1068,6 +1165,143 @@ add_namespace = GBR
 		}
 	}
 
+	country_event = { #阴影滋生
+		id = uk.30
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.30" }
+		title = uk.30.t
+		desc = uk.30.d
+		picture = GFX_GBR_16
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #增拨警务经费，不能任由事态恶化
+			name = uk.30.a
+			add_political_power = -50
+			increase_ruling_party_popularity_by_2 = yes
+		}
+
+		option = { #几个盲流子能弄出多大事？
+			name = uk.30.b
+			add_stability = -0.03
+			add_political_power = 40
+			custom_effect_tooltip = GBR_Crimial_Step_1_tt
+		}
+	}
+
+	country_event = { #白金汉之音
+		id = uk.45
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.45" }
+		title = uk.45.t
+		desc = uk.45.d
+		picture = GFX_GBR_15
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #愿上帝保佑你们每一个人
+			name = uk.45.a
+			increase_ruling_party_popularity_by_5 = yes
+			add_to_variable = {
+				GBR_monarchy_support = 5
+				tooltip = GBR_monarchy_support_increase_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+			}
+		}
+	}
+
+	country_event = { #这谁的工厂？
+		id = uk.46
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.46" }
+		title = uk.46.t
+		desc = uk.46.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #这些事情迟早是要解决的
+			name = uk.46.a
+			
+		}
+	}
+
+	country_event = { #星期一的早晨
+		id = uk.47
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.47" }
+		title = uk.47.t
+		desc = uk.47.d
+		picture = GFX_GBR_14
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #日子总归是要过下去的
+			name = uk.47.a
+
+		}
+	}
+
+	country_event = { #金融城的第二春
+		id = uk.48
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.48" }
+		title = uk.48.t
+		desc = uk.48.d
+		picture = GFX_GBR_13
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #让金融城的先生们放手去干吧
+			name = uk.48.a
+			add_political_power = 20
+			if = {
+				limit = { GBR_reconstruction_owns_london = yes }
+				126 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = uk.48.a_tt
+			hidden_effect = { set_country_flag = GBR_city_of_london_expansion_backed }
+		}
+
+		option = { #他妈的英国是投机家老巢吗？
+			name = uk.48.b
+			add_stability = -0.03
+			add_to_variable = {
+				GBR_monarchy_support = 2
+				tooltip = GBR_monarchy_support_increase_tt
+			}
+			add_to_variable = {
+				GBR_local_population_anger = -10
+				tooltip = GBR_local_population_anger_decrease_tt
+			}
+			hidden_effect = {
+				clamp_variable = { var = GBR_monarchy_support min = 0 max = 100 }
+				clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+			}
+
+		}
+	}
+
+	country_event = { #一份体面的工作
+		id = uk.49
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.49" }
+		title = uk.49.t
+		desc = uk.49.d
+		picture = GFX_GBR_12
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #可他又能做什么呢？
+			name = uk.49.a
+			add_political_power = -1
+			decrease_ruling_party_popularity_by_1 = yes
+		}
+	}
 
 # Union soldiers asking for help
 country_event = {
@@ -1690,6 +1924,7 @@ country_event = {
 
 	option = {
 		name = uk.1010.a #Conservatives
+		set_country_flag = GBR_general_election_held
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -1810,6 +2045,7 @@ country_event = {
 	}
 	option = {
 		name = uk.1010.e #Social Credit
+		set_country_flag = GBR_general_election_held
 		trigger = {
 			has_country_flag = GBR_soccreds_exist
 		}
@@ -1891,6 +2127,7 @@ country_event = {
 	}
 	option = {
 		name = uk.1010.b #Liberals
+		set_country_flag = GBR_general_election_held
 		ai_chance = {
 			factor = 20
 			modifier = {
@@ -1949,6 +2186,7 @@ country_event = {
 	}
 	option = {
 		name = uk.1010.c #Labour
+		set_country_flag = GBR_general_election_held
 		trigger = {
 			NOT = { has_country_flag = GBR_labour_banned }
 		}
@@ -5513,3 +5751,40 @@ country_event = {
 	}
 }
 
+#隐藏事件
+	country_event = { # 世纪审判判决结算
+		id = uk.10000
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.10000"
+			if = {
+				limit = { check_variable = { GBR_trial_death_sentences > 0 } }
+				GBR_reduce_revolution_legacy = yes
+			}
+			if = {
+				limit = { check_variable = { GBR_trial_death_sentences > 1 } }
+				GBR_reduce_revolution_legacy = yes
+			}
+			if = {
+				limit = { check_variable = { GBR_trial_lighter_sentences > 0 } }
+				GBR_reduce_syndicalist_resistance = yes
+			}
+			if = {
+				limit = { check_variable = { GBR_trial_lighter_sentences > 1 } }
+				GBR_reduce_syndicalist_resistance = yes
+			}
+			if = {
+				limit = { check_variable = { GBR_trial_lighter_sentences > 2 } }
+				GBR_reduce_syndicalist_resistance = yes
+			}
+			if = {
+				limit = { check_variable = { GBR_trial_lighter_sentences > 3 } }
+				GBR_reduce_syndicalist_resistance = yes
+			}
+			clear_variable = GBR_trial_death_sentences
+			clear_variable = GBR_trial_lighter_sentences
+		}
+	}

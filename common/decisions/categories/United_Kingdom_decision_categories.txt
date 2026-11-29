@@ -21,12 +21,3 @@ GBR_reconstruction_map = {
 	priority = 2000
 	scripted_gui = GBR_reconstruction_map_gui
 }
-
-GBR_reconstruction_decisions = {
-	icon = GFX_decision_cat_homeisles
-	allowed = { tag = GBR }
-	visible = {
-		tag = GBR
-		has_completed_focus = GBR_british_reconstruction_authority
-	}
-}

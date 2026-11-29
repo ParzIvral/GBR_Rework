@@ -671,4 +671,208 @@ SpriteTypes = {
 		name = "GFX_GBR_For_Free_Britain"
 		texturefile = "gfx/interface/goals/GBR_For_Free_Britain.png"
 	}
+	spriteType = {
+		name = "GFX_GBR_The_Labour_Party_second_chance"
+		texturefile = "gfx/interface/goals/GBR_The_Labour_Party_second_chance.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_PM_Malcolm_MacDonald"
+		texturefile = "gfx/interface/goals/GBR_PM_Malcolm_MacDonald.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Cultivating_the_social_organism"
+		texturefile = "gfx/interface/goals/GBR_Cultivating_the_social_organism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Rekindle_the_spirit_of_exile"
+		texturefile = "gfx/interface/goals/GBR_Rekindle_the_spirit_of_exile.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Protect_the_health_of_Britain"
+		texturefile = "gfx/interface/goals/GBR_Protect_the_health_of_Britain.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Recalling_Old_MacDonald"
+		texturefile = "gfx/interface/goals/GBR_Recalling_Old_MacDonald.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Beyond_Class_Boundaries"
+		texturefile = "gfx/interface/goals/GBR_Beyond_Class_Boundaries.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Gradual_improvement"
+		texturefile = "gfx/interface/goals/GBR_Gradual_improvement.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Breaking_off_relations_with_past_sins"
+		texturefile = "gfx/interface/goals/GBR_Breaking_off_relations_with_past_sins.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Highlight_regional_developmentism"
+		texturefile = "gfx/interface/goals/GBR_Highlight_regional_developmentism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Universal_Allowance"
+		texturefile = "gfx/interface/goals/GBR_Universal_Allowance.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Innovation_Fund"
+		texturefile = "gfx/interface/goals/GBR_Innovation_Fund.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Attempts_at_limited_nationalization"
+		texturefile = "gfx/interface/goals/GBR_Attempts_at_limited_nationalization.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Imperial_Trusteeship"
+		texturefile = "gfx/interface/goals/GBR_Imperial_Trusteeship.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Colonial_Development_and_Welfare_Laws"
+		texturefile = "gfx/interface/goals/GBR_Colonial_Development_and_Welfare_Laws.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Commonwealth_Transformation"
+		texturefile = "gfx/interface/goals/GBR_Commonwealth_Transformation.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_On_Development_and_Relief"
+		texturefile = "gfx/interface/goals/GBR_On_Development_and_Relief.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_A_Commonwealth_of_Free_Nations"
+		texturefile = "gfx/interface/goals/GBR_A_Commonwealth_of_Free_Nations.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_PM_Ernest_Bevin"
+		texturefile = "gfx/interface/goals/GBR_PM_Ernest_Bevin.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_New_Unionism"
+		texturefile = "gfx/interface/goals/GBR_New_Unionism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_A_disciplined_and_united_trade_union_struggle"
+		texturefile = "gfx/interface/goals/GBR_A_disciplined_and_united_trade_union_struggle.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_We_shout_for_industrial_democracy"
+		texturefile = "gfx/interface/goals/GBR_We_shout_for_industrial_democracy.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Non_synlicalism_no_revolution"
+		texturefile = "gfx/interface/goals/GBR_Non_synlicalism_no_revolution.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_event_that_attracts_the_attention_of_all"
+		texturefile = "gfx/interface/goals/GBR_The_event_that_attracts_the_attention_of_all.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Merge_Several_unions_into_one"
+		texturefile = "gfx/interface/goals/GBR_Merge_Several_unions_into_one.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Million_Jobs_Program"
+		texturefile = "gfx/interface/goals/GBR_Million_Jobs_Program.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Settle_old_grudges_from_the_past"
+		texturefile = "gfx/interface/goals/GBR_Settle_old_grudges_from_the_past.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Eliminating_the_temporary_employment_system"
+		texturefile = "gfx/interface/goals/GBR_Eliminating_the_temporary_employment_system.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_industrious_hands_of_Britain"
+		texturefile = "gfx/interface/goals/GBR_The_industrious_hands_of_Britain.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Revisiting_Labor_Syndicalism"
+		texturefile = "gfx/interface/goals/GBR_Revisiting_Labor_Syndicalism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Peace_Charter_for_Workers"
+		texturefile = "gfx/interface/goals/GBR_The_Peace_Charter_for_Workers.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Listen_to_industrial_rationalization"
+		texturefile = "gfx/interface/goals/GBR_Listen_to_industrial_rationalization.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Protection_of_workers_purchasing_power"
+		texturefile = "gfx/interface/goals/GBR_Protection_of_workers_purchasing_power.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Patriotic_stance_takes_precedence"
+		texturefile = "gfx/interface/goals/GBR_Patriotic_stance_takes_precedence.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Worker_Britain_of_the_world"
+		texturefile = "gfx/interface/goals/GBR_Worker_Britain_of_the_world.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_PM_Clement_Attlee"
+		texturefile = "gfx/interface/goals/GBR_PM_Clement_Attlee.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Labour_Party_in_Perspective"
+		texturefile = "gfx/interface/goals/GBR_The_Labour_Party_in_Perspective.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_End_of_Hereditary_Wealth"
+		texturefile = "gfx/interface/goals/GBR_The_End_of_Hereditary_Wealth.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Wipe_away_Fabianism"
+		texturefile = "gfx/interface/goals/GBR_Wipe_away_Fabianism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_soaring_and_dancing_national_flag"
+		texturefile = "gfx/interface/goals/GBR_The_soaring_and_dancing_national_flag.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Municipal_socialist_practice"
+		texturefile = "gfx/interface/goals/GBR_Municipal_socialist_practice.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Inherit_the_old_legacy"
+		texturefile = "gfx/interface/goals/GBR_Inherit_the_old_legacy.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Empty_relief_is_useless"
+		texturefile = "gfx/interface/goals/GBR_Empty_relief_is_useless.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Social_citizenship_responsibilities"
+		texturefile = "gfx/interface/goals/GBR_Social_citizenship_responsibilities.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Leading_with_full_employment"
+		texturefile = "gfx/interface/goals/GBR_Leading_with_full_employment.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Socialism_also_Britain"
+		texturefile = "gfx/interface/goals/GBR_Socialism_also_Britain.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Cooperation_rather_than_subordination"
+		texturefile = "gfx/interface/goals/GBR_Cooperation_rather_than_subordination.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Build_a_strong_alliance_barrier"
+		texturefile = "gfx/interface/goals/GBR_Build_a_strong_alliance_barrier.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_New_British_Urban_and_Rural_Areas"
+		texturefile = "gfx/interface/goals/GBR_New_British_Urban_and_Rural_Areas.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_concept_of_outputting_freedom"
+		texturefile = "gfx/interface/goals/GBR_The_concept_of_outputting_freedom.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Liberty_and_Socialism_Jerusalem"
+		texturefile = "gfx/interface/goals/GBR_Liberty_and_Socialism_Jerusalem.png"
+	}
 }
