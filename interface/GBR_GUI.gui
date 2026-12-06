@@ -240,9 +240,9 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 		iconType = {
-			name = "commons_emblem_people"
+			name = "commons_emblem_national_front"
 			position = { x = 286 y = 203 }
-			spriteType = "GFX_GBR_commons_emblem_people"
+			spriteType = "GFX_GBR_commons_emblem_national_front"
 			scale = 0.52
 			alwaystransparent = yes
 		}
@@ -420,42 +420,42 @@ guiTypes = {
 		}
 
 		containerWindowType = {
-			name = "GBR_westminster_card_people"
+			name = "GBR_westminster_card_national_front"
 			position = { x = 841 y = 651 }
 			size = { width = 194 height = 241 }
 
 			buttonType = {
-				name = "card_emblem_people"
+				name = "card_emblem_national_front"
 				position = { x = 31 y = 3 }
 				quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
-				pdx_tooltip = "GBR_westminster_party_card_people"
+				pdx_tooltip = "GBR_westminster_party_card_national_front"
 			}
 
 			# 上半部留给党徽，下方三行对准底图的灰色文字区。
 			instantTextBoxType = {
-				name = "card_name_people"
+				name = "card_name_national_front"
 				position = { x = 5 y = 140 }
 				font = "hoi_24header"
-				text = "GBR_British_People_Party"
+				text = "GBR_National_Front"
 				maxWidth = 184
 				maxHeight = 31
 				format = center
 			}
 			instantTextBoxType = {
-				name = "card_seats_people"
+				name = "card_seats_national_front"
 				position = { x = 5 y = 178 }
 				font = "hoi_18mbs"
-				text = "GBR_westminster_card_seats_people"
+				text = "GBR_westminster_card_seats_national_front"
 				maxWidth = 184
 				maxHeight = 31
 				format = center
-				pdx_tooltip = "GBR_commons_factions_5"
+				pdx_tooltip = "GBR_commons_factions_national_front"
 			}
 			instantTextBoxType = {
-				name = "card_role_people"
+				name = "card_role_national_front"
 				position = { x = 5 y = 209 }
 				font = "hoi_18mbs"
-				text = "GBR_westminster_card_role_people"
+				text = "GBR_westminster_card_role_national_front"
 				maxWidth = 184
 				maxHeight = 31
 				format = center

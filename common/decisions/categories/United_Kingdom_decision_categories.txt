@@ -21,3 +21,13 @@ GBR_reconstruction_map = {
 	priority = 2000
 	scripted_gui = GBR_reconstruction_map_gui
 }
+
+GBR_NF_decision = {
+	icon = GFX_GBR_NF_decision_categories
+	allowed = { tag = GBR }
+	visible = { 
+		has_completed_focus = GBR_PM_Chesterton
+	}
+	visible_when_empty = yes
+	priority = 2000
+}

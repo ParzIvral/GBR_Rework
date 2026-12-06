@@ -10957,7 +10957,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CAN_the_returning_aristocracy"
-			country_event = uk.1008
+			country_event = uk.52
 			add_political_power = 50
 		}
 	}

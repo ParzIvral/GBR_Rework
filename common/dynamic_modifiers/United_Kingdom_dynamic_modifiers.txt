@@ -43,3 +43,16 @@ GBR_west_midlands_municipal_investment = {
 
 	state_production_speed_buildings_factor = 0.08
 }
+
+GBR_industrial_revival_act = {
+	icon = GFX_idea_generic_economic_liberalism
+	enable = { always = yes }
+	
+	political_power_factor = GBR_IRA_political_power_factor
+	monthly_population = GBR_IRA_monthly_population
+	line_change_production_efficiency_factor = GBR_IRA_line_change_production_efficiency_factor
+	production_speed_buildings_factor = GBR_IRA_production_speed_buildings_factor
+	industrial_capacity_factory = GBR_IRA_industrial_capacity_factory
+	consumer_goods_factor = GBR_IRA_consumer_goods_factor
+	production_factory_max_efficiency_factor = GBR_IRA_production_factory_max_efficiency_factor
+}

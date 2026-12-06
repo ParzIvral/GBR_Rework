@@ -95,7 +95,6 @@ CAN_setup_uk_government_effect = {
 			CAN_Anthony_Ludovici_hog_npo
 			GBR_John_Hugo_Russell_for_pau
 			GBR_Rotha_Beryl_Lintorn_Orman_eco_npo
-			GBR_John_Beckett_sec_npo
 		}
 	}
 	else_if = {
@@ -536,6 +535,24 @@ GBR_reduce_revolution_legacy = {
 		if = {
 			limit = { check_variable = { GBR_revolution_legacy_level = 0 } }
 			remove_dynamic_modifier = { modifier = GBR_legacy_rev }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+# 革命遗留问题加重一档，最多五档；从零档上升时重新添加修正。
+GBR_increase_revolution_legacy = {
+	if = {
+		limit = { check_variable = { GBR_revolution_legacy_level < 5 } }
+		add_to_variable = { GBR_revolution_legacy_level = 1 }
+		add_to_variable = { GBR_legacy_socialist_drift = 0.01 }
+		subtract_from_variable = { GBR_legacy_construction_speed = 0.02 }
+		subtract_from_variable = { GBR_legacy_drift_defence = 0.04 }
+		subtract_from_variable = { GBR_legacy_weekly_stability = 0.001 }
+		subtract_from_variable = { GBR_legacy_resource_gain = 0.02 }
+		if = {
+			limit = { check_variable = { GBR_revolution_legacy_level = 1 } }
+			add_dynamic_modifier = { modifier = GBR_legacy_rev }
 		}
 		force_update_dynamic_modifier = yes
 	}

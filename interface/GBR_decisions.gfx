@@ -236,4 +236,40 @@ spriteTypes = {
 		name = "GFX_GEA_Dispatch_Military_Advisers_decision"
 		texturefile = "gfx/interface/decisions/GFX_GEA_Dispatch_Military_Advisers_decision.png"
 	}
+	spriteType = {
+		name = "GFX_GBR_CP_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_CP_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_LBP_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_LBP_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_LP_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_LP_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_SCP_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_SCP_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_National_Front_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_National_Front_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_NF_decision_categories"
+		texturefile = "gfx/interface/decisions/GFX_GBR_NF_decision_categories.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Fuller_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_Fuller_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Wallop_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_Wallop_decision.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Chesterton_decision"
+		texturefile = "gfx/interface/decisions/GFX_GBR_Chesterton_decision.png"
+	}
 }

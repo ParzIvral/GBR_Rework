@@ -36,8 +36,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_GBR_texticon_bpp"
-		texturefile = "gfx/interface/GBRGUI/bpp.png"
+		name = "GFX_GBR_texticon_national_front"
+		texturefile = "gfx/interface/GBRGUI/national_front.png"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -131,8 +131,8 @@ spriteTypes = {
 		noOfFrames = 1
 	}
 	spriteType = {
-		name = "GFX_GBR_commons_emblem_people"
-		texturefile = "gfx/interface/GBRGUI/BPP_Background.png"
+		name = "GFX_GBR_commons_emblem_national_front"
+		texturefile = "gfx/interface/GBRGUI/National_Front_Background.png"
 		noOfFrames = 1
 	}
 
@@ -222,12 +222,6 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_GBR_westminster_portrait_Hastings_Russell"
-		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Hastings_Russell.png"
-		noOfFrames = 1
-		legacy_lazy_load = no
-	}
-	spriteType = {
 		name = "GFX_GBR_westminster_portrait_Henry_Page_Croft"
 		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Henry_Page_Croft.png"
 		noOfFrames = 1
@@ -242,12 +236,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_GBR_westminster_portrait_Hugh_Gaitskell"
 		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Hugh_Gaitskell.png"
-		noOfFrames = 1
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_GBR_westminster_portrait_John_Beckett"
-		texturefile = "gfx/interface/GBRGUI/leader_tooltips/John_Beckett.png"
 		noOfFrames = 1
 		legacy_lazy_load = no
 	}

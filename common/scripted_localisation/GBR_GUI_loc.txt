@@ -221,15 +221,7 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRWestminsterLeader_people
-	text = {
-		trigger = { has_country_flag = GBR_westminster_leader_Hastings_Russell }
-		localization_key = GBR_westminster_leader_info_Hastings_Russell
-	}
-	text = {
-		trigger = { has_country_flag = GBR_westminster_leader_John_Beckett }
-		localization_key = GBR_westminster_leader_info_John_Beckett
-	}
+	name = GetGBRWestminsterLeader_national_front
 	text = {
 		trigger = { has_country_flag = GBR_westminster_leader_Gerard_Wallop }
 		localization_key = GBR_westminster_leader_info_Gerard_Wallop
@@ -237,14 +229,6 @@ defined_text = {
 	text = {
 		trigger = { has_country_flag = GBR_westminster_leader_A_K_Chesterton }
 		localization_key = GBR_westminster_leader_info_A_K_Chesterton
-	}
-	text = {
-		trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-		localization_key = GBR_westminster_leader_info_Hastings_Russell
-	}
-	text = {
-		trigger = { has_idea = GBR_John_Beckett_hog_npo }
-		localization_key = GBR_westminster_leader_info_John_Beckett
 	}
 	text = {
 		trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
@@ -255,12 +239,12 @@ defined_text = {
 		localization_key = GBR_westminster_leader_info_A_K_Chesterton
 	}
 	text = {
-		trigger = { GBR_westminster_ruling_people = yes }
+		trigger = { has_idea = GBR_Rotha_Beryl_Lintorn_Orman_hog_npo }
 		localization_key = GBR_westminster_current_pm_info
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = GBR_westminster_leader_info_John_Beckett
+		localization_key = GBR_westminster_leader_info_A_K_Chesterton
 	}
 }
 
@@ -486,15 +470,7 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRWestminsterLeaderBio_people
-	text = {
-		trigger = { has_country_flag = GBR_westminster_leader_Hastings_Russell }
-		localization_key = POLITICS_HASTINGS_RUSSELL_DESC
-	}
-	text = {
-		trigger = { has_country_flag = GBR_westminster_leader_John_Beckett }
-		localization_key = POLITICS_JOHN_BECKETT_DESC
-	}
+	name = GetGBRWestminsterLeaderBio_national_front
 	text = {
 		trigger = { has_country_flag = GBR_westminster_leader_Gerard_Wallop }
 		localization_key = POLITICS_GERARD_WALLOP_DESC
@@ -502,14 +478,6 @@ defined_text = {
 	text = {
 		trigger = { has_country_flag = GBR_westminster_leader_A_K_Chesterton }
 		localization_key = POLITICS_AK_CHESTERTON_DESC
-	}
-	text = {
-		trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-		localization_key = POLITICS_HASTINGS_RUSSELL_DESC
-	}
-	text = {
-		trigger = { has_idea = GBR_John_Beckett_hog_npo }
-		localization_key = POLITICS_JOHN_BECKETT_DESC
 	}
 	text = {
 		trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
@@ -520,12 +488,12 @@ defined_text = {
 		localization_key = POLITICS_AK_CHESTERTON_DESC
 	}
 	text = {
-		trigger = { GBR_westminster_ruling_people = yes }
+		trigger = { has_idea = GBR_Rotha_Beryl_Lintorn_Orman_hog_npo }
 		localization_key = GBR_westminster_current_pm_bio
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = POLITICS_JOHN_BECKETT_DESC
+		localization_key = POLITICS_AK_CHESTERTON_DESC
 	}
 }
 
@@ -548,8 +516,8 @@ defined_text = {
 		localization_key = GBR_Social_Credit_Party
 	}
 	text = {
-		trigger = { GBR_westminster_ruling_people = yes }
-		localization_key = GBR_British_People_Party
+		trigger = { GBR_westminster_ruling_national_front = yes }
+		localization_key = GBR_National_Front
 	}
 	text = {
 		trigger = { always = yes }
@@ -564,7 +532,7 @@ defined_text = {
 		localization_key = GBR_westminster_coalition
 	}
 	text = {
-		trigger = { NOT = { OR = { GBR_westminster_ruling_conservative = yes GBR_westminster_ruling_liberal = yes GBR_westminster_ruling_labour = yes GBR_westminster_ruling_social_credit = yes GBR_westminster_ruling_people = yes } } }
+		trigger = { NOT = { OR = { GBR_westminster_ruling_conservative = yes GBR_westminster_ruling_liberal = yes GBR_westminster_ruling_labour = yes GBR_westminster_ruling_social_credit = yes GBR_westminster_ruling_national_front = yes } } }
 		localization_key = GBR_westminster_unassigned
 	}
 	text = {
@@ -584,7 +552,7 @@ defined_text = {
 		localization_key = GBR_westminster_minority
 	}
 	text = {
-		trigger = { NOT = { OR = { GBR_westminster_ruling_conservative = yes GBR_westminster_ruling_liberal = yes GBR_westminster_ruling_labour = yes GBR_westminster_ruling_social_credit = yes GBR_westminster_ruling_people = yes } } }
+		trigger = { NOT = { OR = { GBR_westminster_ruling_conservative = yes GBR_westminster_ruling_liberal = yes GBR_westminster_ruling_labour = yes GBR_westminster_ruling_social_credit = yes GBR_westminster_ruling_national_front = yes } } }
 		localization_key = GBR_westminster_unassigned
 	}
 	text = {
@@ -604,7 +572,7 @@ defined_text = {
 		localization_key = GBR_westminster_majority
 	}
 	text = {
-		trigger = { GBR_westminster_ruling_people = yes check_variable = { var = GBR_commons_people_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		trigger = { GBR_westminster_ruling_national_front = yes check_variable = { var = GBR_commons_national_front_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
 		localization_key = GBR_westminster_majority
 	}
 	text = {
@@ -640,8 +608,8 @@ defined_text = {
 		localization_key = GBR_westminster_government_seats_social_credit
 	}
 	text = {
-		trigger = { GBR_westminster_ruling_people = yes }
-		localization_key = GBR_westminster_government_seats_people
+		trigger = { GBR_westminster_ruling_national_front = yes }
+		localization_key = GBR_westminster_government_seats_national_front
 	}
 	text = {
 		trigger = { always = yes }
@@ -698,14 +666,14 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRWestminsterPartySeats_people
+	name = GetGBRWestminsterPartySeats_national_front
 	text = {
-		trigger = { check_variable = { var = GBR_commons_people_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
-		localization_key = GBR_westminster_government_seats_people_majority
+		trigger = { check_variable = { var = GBR_commons_national_front_seats value = GBR_commons_majority_needed compare = greater_than_or_equals } }
+		localization_key = GBR_westminster_government_seats_national_front_majority
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = GBR_westminster_government_seats_people_minority
+		localization_key = GBR_westminster_government_seats_national_front_minority
 	}
 }
 
@@ -774,13 +742,13 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetGBRWestminsterPartyRole_people
+	name = GetGBRWestminsterPartyRole_national_front
 	text = {
-		trigger = { GBR_westminster_ruling_people = yes }
+		trigger = { GBR_westminster_ruling_national_front = yes }
 		localization_key = GBR_westminster_role_governing
 	}
 	text = {
-		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_people_populist has_country_flag = GBR_commons_support_people_nationalist has_country_flag = GBR_commons_support_people_old_guard } }
+		trigger = { has_country_flag = GBR_commons_coalition_active OR = { has_country_flag = GBR_commons_support_national_front_orthodox_tory has_country_flag = GBR_commons_support_national_front_imperial_loyalist has_country_flag = GBR_commons_support_national_front_english_mistery } }
 		localization_key = GBR_westminster_role_coalition
 	}
 	text = {
@@ -815,14 +783,6 @@ defined_text = {
 	text = {
 		trigger = { has_idea = GBR_Ernest_Bevin_hog_sde }
 		localization_key = GFX_GBR_westminster_portrait_Ernest_Bevin
-	}
-	text = {
-		trigger = { has_idea = GBR_John_Beckett_hog_npo }
-		localization_key = GFX_GBR_westminster_portrait_John_Beckett
-	}
-	text = {
-		trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-		localization_key = GFX_GBR_westminster_portrait_Hastings_Russell
 	}
 	text = {
 		trigger = { has_idea = GBR_C_H_Douglas_hog_ade }

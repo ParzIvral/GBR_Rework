@@ -8,14 +8,6 @@ spriteTypes = {
 		texturefile = "gfx/leaders/GBR/Portrait_GBR_Gerard_Wallop.png"
 	}
 	spriteType = {
-		name = "GFX_portrait_Portrait_GBR_Hastings_Russell"
-		texturefile = "gfx/leaders/GBR/Portrait_GBR_Hastings_Russell.png"
-	}
-	spriteType = {
-		name = "GFX_portrait_Portrait_GBR_John_Beckett"
-		texturefile = "gfx/leaders/GBR/Portrait_GBR_John_Beckett.png"
-	}
-	spriteType = {
 		name = "GFX_portrait_Portrait_GBR_Mega_Lloyd_George"
 		texturefile = "gfx/leaders/GBR/Portrait_GBR_Mega_Lloyd_George.png"
 	}
@@ -34,14 +26,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_GBR_pm_Ernest_Bevin"
 		texturefile = "gfx/leaders/GBR/Portrait_GBR_Ernest_Bevin.png"
-	}
-	spriteType = {
-		name = "GFX_GBR_pm_John_Beckett"
-		texturefile = "gfx/leaders/GBR/Portrait_GBR_John_Beckett.png"
-	}
-	spriteType = {
-		name = "GFX_GBR_pm_Hastings_Russell"
-		texturefile = "gfx/leaders/GBR/Portrait_GBR_Hastings_Russell.png"
 	}
 	spriteType = {
 		name = "GFX_GBR_pm_C_H_Douglas"

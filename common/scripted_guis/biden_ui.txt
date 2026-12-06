@@ -412,14 +412,6 @@ scripted_gui = {
 				has_country_flag = HOG_veiw
 				has_idea = GBR_Ernest_Bevin_hog_sde
 			}
-			GBR_pm_John_Beckett_visible = {
-				has_country_flag = HOG_veiw
-				has_idea = GBR_John_Beckett_hog_npo
-			}
-			GBR_pm_Hastings_Russell_visible = {
-				has_country_flag = HOG_veiw
-				has_idea = GBR_Hastings_Russell_hog_pau
-			}
 			GBR_pm_C_H_Douglas_visible = {
 				has_country_flag = HOG_veiw
 				has_idea = GBR_C_H_Douglas_hog_ade

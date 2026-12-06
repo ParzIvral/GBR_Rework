@@ -12,10 +12,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/ministers/GBR_Harold_Macmillan_hog_sco.png"
 	}
 	spriteType = {
-		name = "GFX_idea_GBR_Hastings_Russell_hog_pau"
-		texturefile = "gfx/interface/ministers/GBR_Hastings_Russell_hog_pau.png"
-	}
-	spriteType = {
 		name = "GFX_idea_GBR_Herbert_Samuel_hog_sli"
 		texturefile = "gfx/interface/ministers/GBR_Herbert_Samuel_hog_sli.png"
 	}
@@ -34,5 +30,9 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_idea_GBR_A_K_Chesterton_hog_npo"
 		texturefile = "gfx/interface/ministers/GBR/GBR_Arthur_Chesterton.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Barry_Domvile_sec_pau"
+		texturefile = "gfx/interface/ministers/GBR_Barry_Domvile_sec_pau.png"
 	}
 }

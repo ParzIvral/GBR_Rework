@@ -41,11 +41,9 @@ GBR_westminster_ruling_social_credit = {
 	}
 }
 
-GBR_westminster_ruling_people = {
+GBR_westminster_ruling_national_front = {
 	OR = {
-		has_idea = GBR_Hastings_Russell_hog_pau
 		has_idea = GBR_Rotha_Beryl_Lintorn_Orman_hog_npo
-		has_idea = GBR_John_Beckett_hog_npo
 		has_idea = GBR_Gerard_Wallop_hog_npo
 		has_idea = GBR_A_K_Chesterton_hog_npo
 	}

@@ -156,8 +156,6 @@ text = {
         has_idea = GBR_Clement_Attlee_hog_sde
         has_idea = GBR_Malcolm_MacDonald_hog_sde
         has_idea = GBR_Ernest_Bevin_hog_sde
-        has_idea = GBR_John_Beckett_hog_npo
-        has_idea = GBR_Hastings_Russell_hog_pau
         has_idea = GBR_C_H_Douglas_hog_ade
         has_idea = GBR_John_Gordon_Hargrave_hog_ade
         has_idea = GBR_Ezra_Pound_hog_ade
@@ -452,14 +450,6 @@ text = {
 text = {
     trigger = { has_idea = GBR_Ernest_Bevin_hog_sde }
     localization_key = GBR_Ernest_Bevin_hog_sde_GUI_TRAITS
-  }
-text = {
-    trigger = { has_idea = GBR_John_Beckett_hog_npo }
-    localization_key = GBR_John_Beckett_hog_npo_GUI_TRAITS
-  }
-text = {
-    trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-    localization_key = GBR_Hastings_Russell_hog_pau_GUI_TRAITS
   }
 text = {
     trigger = { has_idea = GBR_C_H_Douglas_hog_ade }
@@ -4078,20 +4068,6 @@ text = {
   }
 text = {
 
-    trigger = { has_idea = GBR_John_Beckett_hog_npo }
-
-    localization_key = POLITICS_JOHN_BECKETT_DESC
-
-  }
-text = {
-
-    trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-
-    localization_key = POLITICS_HASTINGS_RUSSELL_DESC
-
-  }
-text = {
-
     trigger = { has_idea = GBR_C_H_Douglas_hog_ade }
 
     localization_key = POLITICS_CH_DOUGLAS_DESC
@@ -5281,20 +5257,6 @@ text = {
     trigger = { has_idea = GBR_Ernest_Bevin_hog_sde }
 
     localization_key = GBR_Ernest_Bevin_hog_sde
-
-  }
-text = {
-
-    trigger = { has_idea = GBR_John_Beckett_hog_npo }
-
-    localization_key = GBR_John_Beckett_hog_npo
-
-  }
-text = {
-
-    trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-
-    localization_key = GBR_Hastings_Russell_hog_pau
 
   }
 text = {
@@ -14985,20 +14947,6 @@ text = {
   }
 text = {
 
-    trigger = { has_idea = GBR_John_Beckett_hog_npo }
-
-    localization_key = GFX_GBR_pm_John_Beckett
-
-  }
-text = {
-
-    trigger = { has_idea = GBR_Hastings_Russell_hog_pau }
-
-    localization_key = GFX_GBR_pm_Hastings_Russell
-
-  }
-text = {
-
     trigger = { has_idea = GBR_C_H_Douglas_hog_ade }
 
     localization_key = GFX_GBR_pm_C_H_Douglas
@@ -22865,8 +22813,6 @@ defined_text = {
         has_idea = GBR_Clement_Attlee_hog_sde
         has_idea = GBR_Malcolm_MacDonald_hog_sde
         has_idea = GBR_Ernest_Bevin_hog_sde
-        has_idea = GBR_John_Beckett_hog_npo
-        has_idea = GBR_Hastings_Russell_hog_pau
         has_idea = GBR_C_H_Douglas_hog_ade
         has_idea = GBR_John_Gordon_Hargrave_hog_ade
         has_idea = GBR_Ezra_Pound_hog_ade

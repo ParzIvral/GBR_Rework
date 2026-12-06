@@ -1466,6 +1466,432 @@ GBR_glorious_westminster = {
 
 		ai_will_do = { factor = 10 }
 	}
+
+	GBR_edward_seek_army_support = { #尝试争取军队支持
+		icon = GFX_GBR_Fuller_decision
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_edward_seeks_support
+			has_country_leader = { name = "Edward VIII" ruling_only = yes }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_edward_support_attempts_available_tt
+				check_variable = { GBR_edward_support_attempts < 2 }
+			}
+		}
+
+		cost = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_edward_seek_army_support"
+			hidden_effect = {
+				add_to_variable = { GBR_edward_support_attempts = 1 }
+				country_event = { id = uk.44 days = 3 }
+			}
+		}
+	}
+
+	GBR_edward_seek_english_mistery_support = { #尝试争取英格兰秘社支持
+		icon = GFX_GBR_Wallop_decision
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_edward_seeks_support
+			has_country_leader = { name = "Edward VIII" ruling_only = yes }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_edward_support_attempts_available_tt
+				check_variable = { GBR_edward_support_attempts < 2 }
+			}
+		}
+
+		cost = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_edward_seek_english_mistery_support"
+			hidden_effect = {
+				add_to_variable = { GBR_edward_support_attempts = 1 }
+				country_event = { id = uk.37 days = 3 }
+			}
+		}
+	}
+
+	GBR_edward_seek_imperial_loyalists_support = { #尝试争取帝国忠诚者联盟支持
+		icon = GFX_GBR_Chesterton_decision
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_edward_seeks_support
+			has_country_leader = { name = "Edward VIII" ruling_only = yes }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_edward_support_attempts_available_tt
+				check_variable = { GBR_edward_support_attempts < 2 }
+			}
+		}
+
+		cost = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_edward_seek_imperial_loyalists_support"
+			hidden_effect = {
+				add_to_variable = { GBR_edward_support_attempts = 1 }
+				country_event = { id = uk.38 days = 3 }
+			}
+		}
+	}
+
+	GBR_increase_conservative_party_influence = { #提高保守党影响力
+		icon = GFX_GBR_CP_decision
+		allowed = { tag = GBR }
+
+		visible = { has_country_flag = GBR_Start_Reconstruction }
+
+		cost = 20
+		days_re_enable = 60
+		fire_only_once = no
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_increase_conservative_party_influence"
+			add_to_variable = {
+				GBR_conservative_party_influence = 1
+				tooltip = GBR_conservative_party_power_up_small
+			}
+			hidden_effect = {
+				GBR_record_commons_campaign_preparation = { PARTY = conservative }
+				if = {
+					limit = { NOT = { has_country_flag = GBR_increase_conservative_party_influence_taken } }
+					set_country_flag = GBR_increase_conservative_party_influence_taken
+					country_event = { id = uk.55 days = 2 }
+				}
+			}
+		}
+	}
+
+	GBR_increase_liberal_party_influence = { #提高自由党影响力
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+
+		visible = { has_country_flag = GBR_Start_Reconstruction }
+
+		cost = 20
+		days_re_enable = 60
+		fire_only_once = no
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_increase_liberal_party_influence"
+			add_to_variable = {
+				GBR_liberal_party_influence = 1
+				tooltip = GBR_liberal_party_power_up_small
+			}
+			hidden_effect = {
+				GBR_record_commons_campaign_preparation = { PARTY = liberal }
+				if = {
+					limit = { NOT = { has_country_flag = GBR_increase_liberal_party_influence_taken } }
+					set_country_flag = GBR_increase_liberal_party_influence_taken
+					country_event = { id = uk.56 days = 2 }
+				}
+			}
+		}
+	}
+
+	GBR_increase_labour_party_influence = { #提高工党影响力
+		icon = GFX_GBR_LP_decision
+		allowed = { tag = GBR }
+
+		visible = { has_country_flag = GBR_Start_Reconstruction }
+
+		cost = 20
+		days_re_enable = 60
+		fire_only_once = no
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_increase_labour_party_influence"
+			add_to_variable = {
+				GBR_labour_party_influence = 1
+				tooltip = GBR_labour_party_power_up_small
+			}
+			hidden_effect = {
+				GBR_record_commons_campaign_preparation = { PARTY = labour }
+				if = {
+					limit = { NOT = { has_country_flag = GBR_increase_labour_party_influence_taken } }
+					set_country_flag = GBR_increase_labour_party_influence_taken
+					country_event = { id = uk.57 days = 2 }
+				}
+			}
+		}
+	}
+
+	GBR_increase_social_credit_party_influence = { #提高社会信用党影响力
+		icon = GFX_GBR_SCP_decision
+		allowed = { tag = GBR }
+
+		visible = { has_country_flag = GBR_Start_Reconstruction }
+
+		cost = 20
+		days_re_enable = 60
+		fire_only_once = no
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_increase_social_credit_party_influence"
+			add_to_variable = {
+				GBR_social_credit_party_influence = 1
+				tooltip = GBR_social_credit_party_power_up_small
+			}
+			hidden_effect = {
+				GBR_record_commons_campaign_preparation = { PARTY = social_credit }
+				if = {
+					limit = { NOT = { has_country_flag = GBR_increase_social_credit_party_influence_taken } }
+					set_country_flag = GBR_increase_social_credit_party_influence_taken
+					country_event = { id = uk.58 days = 2 }
+				}
+			}
+		}
+	}
+
+	GBR_increase_national_front_influence = { #提高国民阵线影响力
+		icon = GFX_GBR_National_Front_decision
+		allowed = { tag = GBR }
+
+		visible = {
+			has_country_flag = GBR_Start_Reconstruction
+			has_country_flag = GBR_national_front_founded
+		}
+
+		cost = 20
+		days_re_enable = 60
+		fire_only_once = no
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision GBR_increase_national_front_influence"
+			add_to_variable = {
+				GBR_national_front_influence = 1
+				tooltip = GBR_national_front_power_up_small
+			}
+			hidden_effect = {
+				GBR_record_commons_campaign_preparation = { PARTY = national_front }
+				add_to_variable = { GBR_national_front_influence_decision_uses = 1 }
+				if = {
+					limit = { check_variable = { GBR_national_front_influence_decision_uses = 1 } }
+					country_event = { id = uk.59 days = 2 }
+				}
+				else_if = {
+					limit = { check_variable = { GBR_national_front_influence_decision_uses = 2 } }
+					country_event = { id = uk.39 days = 2 }
+				}
+			}
+		}
+	}
+}
+
+GBR_NF_decision = {
+	GBR_disaffection_act_debate = { #煽动叛乱法
+		icon = GFX_GBR_disaffection_act_debate
+		allowed = { tag = GBR }
+
+		activation = { always = no }
+		available = { always = no }
+
+		selectable_mission = no
+		days_mission_timeout = 21
+
+		fire_only_once = yes
+
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_disaffection_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_disaffection_act_support
+						value = GBR_commons_majority_needed
+						compare = greater_than_or_equals
+					}
+				}
+				set_country_flag = GBR_disaffection_act_passed
+				add_political_power = 50
+				add_ideas = GBR_sedition_act
+			}
+			else = { 
+				add_political_power = -100
+				set_country_flag = GBR_disaffection_act_failed 
+			}
+		}
+	}
+
+	GBR_industrial_revival_act_debate = { #全国工业复苏法案审议
+		icon = GFX_GBR_NF_decision_categories
+		
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 60
+		fire_only_once = yes
+
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_industrial_revival_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_industrial_revival_act_support
+						value = GBR_commons_industrial_revival_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_industrial_revival_act }
+				set_country_flag = GBR_industrial_revival_act_passed
+			}
+			else = {
+				add_popularity = {
+					ideology = national_populist
+					popularity = -0.10
+				}
+				set_country_flag = GBR_industrial_revival_act_failed
+			}
+			hidden_effect = {
+				clr_country_flag = GBR_industrial_revival_act_conservative_support
+				clr_country_flag = GBR_industrial_revival_act_liberal_support
+				clr_country_flag = GBR_industrial_revival_act_social_credit_support
+			}
+		}
+	}
+
+	GBR_industrial_revival_act_postpone = { #推迟审议时间
+		icon = GFX_GBR_NF_decision_categories
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_industrial_revival_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_industrial_revival_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		
+		ai_will_do = { factor = 0 }
+
+		complete_effect = {
+			add_days_mission_timeout = {
+				mission = GBR_industrial_revival_act_debate
+				days = 15
+			}
+			hidden_effect = { add_to_variable = { GBR_industrial_revival_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_industrial_revival_act_lobby_conservative = { #争取保守党议员支持
+		icon = GFX_GBR_CP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_industrial_revival_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_lobby_authority_tt
+				check_variable = {
+					var = GBR_national_front_prime_minister_authority
+					value = 15
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 7
+
+		complete_effect = {
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = -15
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_active_mission = GBR_industrial_revival_act_debate }
+				country_event = { id = uk.106 }
+			}
+		}
+	}
+
+	GBR_industrial_revival_act_lobby_liberal = { #争取自由党议员支持
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_industrial_revival_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_lobby_authority_tt
+				check_variable = {
+					var = GBR_national_front_prime_minister_authority
+					value = 15
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 7
+
+		complete_effect = {
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = -15
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_active_mission = GBR_industrial_revival_act_debate }
+				country_event = { id = uk.107 }
+			}
+		}
+	}
+
+	GBR_industrial_revival_act_lobby_social_credit = { #争取社会信用党议员支持
+		icon = GFX_GBR_SCP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_industrial_revival_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_lobby_authority_tt
+				check_variable = {
+					var = GBR_national_front_prime_minister_authority
+					value = 15
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 7
+
+		complete_effect = {
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = -15
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_active_mission = GBR_industrial_revival_act_debate }
+				country_event = { id = uk.108 }
+			}
+		}
+	}
 }
 
 GBR_reconstruction_map = {
