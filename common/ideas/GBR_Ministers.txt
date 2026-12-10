@@ -531,6 +531,44 @@ ideas = {
 				GBR_Imperial_Polemicist
 			}
 		}
+		GBR_Barry_Domvile_hog_pau = {
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Barry_Domvile_sec_pau
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Barry_Domvile_hog_pau"
+			}
+			traits = {
+				head_of_government
+				GBR_National_Front
+				GBR_Naval_Intelligence_Officer
+			}
+		}
+		GBR_Douglas_Francis_Jerrold_hog_pau = {
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = head_of_gov_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Douglas_Francis_Jerrold_for_npo
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Douglas_Francis_Jerrold_hog_pau"
+			}
+			traits = {
+				head_of_government
+				GBR_National_Front
+				hog_scholar
+			}
+		}
 	}
 	person_of_influence = { ### Person of Influence ###
 		## Foreign Minister ##
@@ -766,6 +804,44 @@ ideas = {
 				foreign_minister
 				GBR_National_Front
 				for_iron_fisted_brute
+			}
+		}
+		GBR_Douglas_Francis_Jerrold_for_npo = { #道格拉斯·弗朗西斯·杰罗尔德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Douglas_Francis_Jerrold_for_npo
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Douglas_Francis_Jerrold_for_npo"
+			}
+			traits = {
+				foreign_minister
+				GBR_National_Front
+				GBR_Neo_Tory_Diplomat
+			}
+		}
+		GBR_Charles_Alexander_Petrie_for_npo = { #查尔斯·亚历山大·皮特里
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Charles_Alexander_Petrie_for_npo
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Charles_Alexander_Petrie_for_npo"
+			}
+			traits = {
+				foreign_minister
+				GBR_National_Front
+				GBR_Neo_Tory_Diplomat
 			}
 		}
 		## Economy Minister ##
@@ -1022,6 +1098,7 @@ ideas = {
 			}
 		}
 		GBR_Alliott_Vernon_Roe_eco_npo = { #阿利奥特·弗登·罗
+			name = GBR_Alliott_Verdon_Roe_eco_npo
 			allowed = { original_tag = GBR }
 			available = {
 				custom_trigger_tooltip = {
@@ -1030,6 +1107,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Alliott_Verdon_Roe_eco_npo
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Alliott_Vernon_Roe_eco_npo"
 			}

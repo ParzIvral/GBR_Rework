@@ -1,6 +1,41 @@
 ##
 characters = {
 
+	GBR_George_V = {
+		name = "George V"
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Canada_King_George.png" }
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = social_democrat_subtype
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = classical_liberalism_subtype
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = marlib_classical_liberalism_subtype
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = toryism_subtype
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = authdem_toryism_subtype
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = absolute_monarchy_subtype
+		}
+		country_leader = {
+			desc = POLITICS_GEORGE_GBR_DESC
+			ideology = legionarism_subtype
+		}
+	}
+
 	# 三大党党魁
 	GBR_Stanley_Baldwin = {
 		name = GBR_Stanley_Baldwin
@@ -187,6 +222,51 @@ characters = {
 		country_leader = {
 			desc = GBR_Hugh_Gaitskell_desc
 			ideology = liberal_socialism_subtype
+		}
+	}
+
+	# 社会信用运动党魁
+	GBR_C_H_Douglas = {
+		name = GBR_C_H_Douglas
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Clifford_Hugh_Douglas.png" }
+		}
+		country_leader = {
+			desc = POLITICS_CH_DOUGLAS_DESC
+			ideology = authdem_social_credit_subtype
+		}
+	}
+
+	GBR_Ezra_Pound = {
+		name = GBR_Ezra_Pound
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_Ezra_Pound.png" }
+		}
+		country_leader = {
+			desc = POLITICS_EZRA_POUND_DESC
+			ideology = authdem_social_credit_subtype
+		}
+	}
+
+	GBR_John_Gordon_Hargrave = {
+		name = GBR_John_Gordon_Hargrave
+		portraits = {
+			civilian = { large = "gfx/leaders/CAN/Portrait_Britain_John_Hargrave.png" }
+		}
+		country_leader = {
+			desc = POLITICS_JOHN_HARGRAVE_DESC
+			ideology = authdem_social_credit_subtype
+		}
+	}
+
+	GBR_A_K_Chesterton = {
+		name = GBR_A_K_Chesterton
+		portraits = {
+			civilian = { large = "gfx/leaders/ENG/Portrait_Britain_A_K_Chesterton.png" }
+		}
+		country_leader = {
+			desc = POLITICS_AK_CHESTERTON_DESC
+			ideology = gbr_imperial_revivalism_subtype
 		}
 	}
 
@@ -797,8 +877,9 @@ characters = {
 	}
 
 	GBR_Barry_Domvile = {
-		name = "Barry Domvile"
+		name = GBR_Barry_Domvile_sec_pau
 		portraits = {
+			civilian = { large = "gfx/leaders/GBR/Portrait_G BR_Barry_Edward_Domvile.png" }
 			navy = { large = "gfx/leaders/CAN/Portrait_England_Barry_Domville.png" }
 		}
 		navy_leader = {

@@ -75,6 +75,12 @@ leader_traits = {
 		random = no
 	}
 
+	GBR_Neo_Tory_Diplomat = { #新托利派外交家
+		opinion_gain_monthly_same_ideology_factor = 0.25
+		opinion_gain_monthly_factor = -0.05
+		random = no
+	}
+
 	GBR_Naval_Intelligence_Officer = { #海军情报专家
 		intel_network_gain_factor = 0.10
 		decryption_factor = 0.05

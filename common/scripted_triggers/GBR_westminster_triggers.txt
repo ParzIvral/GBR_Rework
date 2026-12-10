@@ -1,4 +1,4 @@
-# 只以拥有政府首脑理念的人判定执政党，其他内阁成员的党籍不参与判定。
+# 议会内阁按政府首脑理念判定执政党，继任后的家独国民阵线按政府与党魁标记判定。
 
 GBR_westminster_ruling_conservative = {
 	OR = {
@@ -46,5 +46,12 @@ GBR_westminster_ruling_national_front = {
 		has_idea = GBR_Rotha_Beryl_Lintorn_Orman_hog_npo
 		has_idea = GBR_Gerard_Wallop_hog_npo
 		has_idea = GBR_A_K_Chesterton_hog_npo
+		AND = {
+			has_government = paternal_autocrat
+			OR = {
+				has_country_flag = GBR_westminster_leader_Barry_Domvile
+				has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+			}
+		}
 	}
 }

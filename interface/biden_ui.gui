@@ -311,6 +311,16 @@ guiTypes = {
 			position = { x = 8 y = 10 }
 			spriteType = "GFX_GBR_pm_A_K_Chesterton"
 		}
+		iconType = {
+			name = "GBR_pm_Barry_Domvile"
+			position = { x = 8 y = 10 }
+			spriteType = "GFX_GBR_pm_Barry_Domvile"
+		}
+		iconType = {
+			name = "GBR_pm_Douglas_Francis_Jerrold"
+			position = { x = 8 y = 10 }
+			spriteType = "GFX_GBR_pm_Douglas_Francis_Jerrold"
+		}
 		iconType = {
 			name = "GBR_pm_Harold_Macmillan"
 			position = { x = 8 y = 10 }

@@ -2,7 +2,10 @@ on_actions = {
 	on_weekly_GBR = {
 		effect = {
 			if = {
-				limit = { has_country_flag = GBR_Start_Reconstruction }
+				limit = {
+					has_country_flag = GBR_Start_Reconstruction
+					NOT = { has_country_flag = GBR_reconstruction_closed }
+				}
 				set_temp_variable = { GBR_reconstruction_step = 2 }
 				GBR_update_reconstruction_progress = yes
 			}
@@ -10,6 +13,18 @@ on_actions = {
 	}
 	on_daily_GBR = {
 		effect = {
+			# 现有进度从 0 增至 100，达到 100 表示剩余重建为 0。
+			if = {
+				limit = {
+					has_country_flag = GBR_Reconstruction_Completed
+					NOT = { has_country_flag = GBR_reconstruction_closed }
+					check_variable = { GBR_reconstruction_average = 100 }
+					check_variable = { GBR_revolution_legacy_level = 0 }
+					check_variable = { GBR_syndicalist_resistance_level = 0 }
+				}
+				country_event = { id = uk.95 }
+			}
+
 			if = {
 				limit = { NOT = { has_variable = GBR_monarchy_support } }
 				set_variable = { GBR_monarchy_support = 10 }

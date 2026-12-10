@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ideology_gbr_imperial_revivalism_subtype"
+		texturefile = "gfx/interface/ideologies/subideologies/gbr_imperial_revivalism_group.png"
+	}
+}

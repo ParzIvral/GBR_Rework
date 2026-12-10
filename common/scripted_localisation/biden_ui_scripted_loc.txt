@@ -141,6 +141,13 @@ text = {
     trigger = {
       tag = GBR
       OR = {
+        AND = {
+          has_government = paternal_autocrat
+          OR = {
+            has_country_flag = GBR_westminster_leader_Barry_Domvile
+            has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+          }
+        }
         has_idea = GBR_Gerard_Wallop_hog_npo
         has_idea = GBR_A_K_Chesterton_hog_npo
         has_idea = GBR_Anthony_Eden_hog_sco
@@ -391,6 +398,14 @@ defined_text = {
 defined_text = {
 	name = GetHOGTrait
 
+text = {
+    trigger = { has_idea = GBR_Barry_Domvile_hog_pau }
+    localization_key = GBR_Barry_Domvile_hog_pau_GUI_TRAITS
+  }
+text = {
+    trigger = { has_idea = GBR_Douglas_Francis_Jerrold_hog_pau }
+    localization_key = GBR_Douglas_Francis_Jerrold_hog_pau_GUI_TRAITS
+  }
 text = {
     trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
     localization_key = GBR_Gerard_Wallop_hog_npo_GUI_TRAITS
@@ -3975,6 +3990,20 @@ defined_text = {
 	name = GetHeadDescription
 
 text = {
+    trigger = {
+        has_government = paternal_autocrat
+        has_country_flag = GBR_westminster_leader_Barry_Domvile
+    }
+    localization_key = GBR_Barry_Domvile_hog_pau_desc
+  }
+text = {
+    trigger = {
+        has_government = paternal_autocrat
+        has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+    }
+    localization_key = GBR_Douglas_Francis_Jerrold_hog_pau_desc
+  }
+text = {
     trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
     localization_key = POLITICS_GERARD_WALLOP_DESC
   }
@@ -5223,6 +5252,20 @@ defined_text = {
 defined_text = {
 	name = GetPrimeMinister
 
+text = {
+    trigger = {
+        has_government = paternal_autocrat
+        has_country_flag = GBR_westminster_leader_Barry_Domvile
+    }
+    localization_key = GBR_Barry_Domvile_sec_pau
+  }
+text = {
+    trigger = {
+        has_government = paternal_autocrat
+        has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+    }
+    localization_key = GBR_Douglas_Francis_Jerrold_for_npo
+  }
 text = {
     trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
     localization_key = GBR_Gerard_Wallop_hog_npo
@@ -14910,6 +14953,20 @@ defined_text = {
 	name = GetPMPortrait
 
 text = {
+    trigger = {
+        has_government = paternal_autocrat
+        has_country_flag = GBR_westminster_leader_Barry_Domvile
+    }
+    localization_key = GFX_GBR_pm_Barry_Domvile
+  }
+text = {
+    trigger = {
+        has_government = paternal_autocrat
+        has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+    }
+    localization_key = GFX_GBR_pm_Douglas_Francis_Jerrold
+  }
+text = {
     trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
     localization_key = GFX_GBR_pm_Gerard_Wallop
   }
@@ -22798,6 +22855,13 @@ defined_text = {
     trigger = {
       tag = GBR
       OR = {
+        AND = {
+          has_government = paternal_autocrat
+          OR = {
+            has_country_flag = GBR_westminster_leader_Barry_Domvile
+            has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+          }
+        }
         has_idea = GBR_Gerard_Wallop_hog_npo
         has_idea = GBR_A_K_Chesterton_hog_npo
         has_idea = GBR_Anthony_Eden_hog_sco

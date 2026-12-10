@@ -66,47 +66,7 @@ create_country_leader = {
 	expire = "1.1.1"
 	ideology = moderate_socialist_subtype
 }
-create_country_leader = {# Percy Hobart
-	name = "Percy Hobart"
-	desc = "POLITICS_HOBART_DESC"
-	picture = "gfx/leaders/ENG/Portrait_England_Percy_Hobart.png"
-	expire = "1.1.1"
-	ideology = authdem_junta_subtype
-	traits = {}
-}
-create_country_leader = {# Anthony Ludovici
-	name = "Anthony Ludovici"
-	picture = "gfx/leaders/ENG/Portrait_England_Anthony_Ludovici.png"
-	expire = "1.1.1"
-	ideology = neo_feudalism_subtype
-	traits = {}
-}
-create_country_leader = {
-	name = "Archibald Ramsay"
-	picture = "gfx/leaders/BRG/Portrait_BRG_Archibald_Ramsay.png"
-	expire = "1.1.1"
-	ideology = nordicism_subtype
-}
-
-# 三大党党魁
-recruit_character = GBR_Stanley_Baldwin
-recruit_character = GBR_Anthony_Eden
-recruit_character = GBR_Henry_Page_Croft
-recruit_character = GBR_Neville_Chamberlain
-recruit_character = GBR_Harold_Macmillan
-recruit_character = GBR_Douglas_Hogg
-recruit_character = GBR_Robert_Cecil
-recruit_character = GBR_Edward_Halifax
-recruit_character = GBR_Robert_Vansittart
-recruit_character = GBR_Archibald_Sinclair
-recruit_character = GBR_John_Simon
-recruit_character = GBR_Mega_Lloyd_George
-recruit_character = GBR_Herbert_Samuel
-recruit_character = GBR_Clement_Attlee
-recruit_character = GBR_Malcolm_MacDonald
-recruit_character = GBR_Ernest_Bevin
-recruit_character = GBR_Hugh_Gaitskell
-
+# 其余七个意识形态的领导人在归乡事件中由君主担任。
 recruit_character = GBR_Bernard_Montgomery
 recruit_character = GBR_Edmund_Ironside
 recruit_character = GBR_J_F_C_Fuller

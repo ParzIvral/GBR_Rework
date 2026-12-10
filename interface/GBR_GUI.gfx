@@ -162,6 +162,12 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Barry_Domvile"
+		texturefile = "gfx/leaders/GBR/Portrait_G BR_Barry_Edward_Domvile.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_GBR_westminster_portrait_Bernard_Montgomery"
 		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Bernard_Montgomery.png"
 		noOfFrames = 1
@@ -182,6 +188,12 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_GBR_westminster_portrait_Derwent_Hall_Caine"
 		texturefile = "gfx/interface/GBRGUI/leader_tooltips/Derwent_Hall_Caine.png"
+		noOfFrames = 1
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_GBR_westminster_portrait_Douglas_Francis_Jerrold"
+		texturefile = "gfx/leaders/GBR/Portrait_GBR_Douglas_Francis_Jerrold.png"
 		noOfFrames = 1
 		legacy_lazy_load = no
 	}

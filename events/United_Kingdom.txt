@@ -34,12 +34,28 @@ add_namespace = GBR
 					transfer_technology = yes
 					country_event = { id = uk.2 days = 1 }
 					country_event = { id = uk.6 days = 1 } #新式军队
+					country_event = { id = uk.20 days = 11 }
+					country_event = { id = uk.21 days = 14 }
+					country_event = { id = uk.25 days = 17 }
 					CAN_setup_uk_government_effect = yes
 					if = {
 						limit = { has_idea = CAN_JFC_Fuller_hog_npo }
 						set_country_flag = GBR_returned_with_fuller_as_pm
 					}
-					CAN_create_monarchy = yes
+					if = {
+						limit = { has_global_flag = CAN_king_george_V }
+						recruit_character = GBR_George_V
+						GBR_George_V = {
+							promote_character = social_democrat_subtype
+							promote_character = classical_liberalism_subtype
+							promote_character = marlib_classical_liberalism_subtype
+							promote_character = toryism_subtype
+							promote_character = authdem_toryism_subtype
+							promote_character = absolute_monarchy_subtype
+							promote_character = legionarism_subtype
+						}
+					}
+					else = { CAN_create_monarchy = yes }
 					CAN_transfer_king_base_effect = yes
 					if = {
 						limit = { has_country_leader_with_trait = CAN_popular_figurehead }
@@ -57,69 +73,7 @@ add_namespace = GBR
 					}
 					add_country_leader_trait = CAN_returning_king
 					set_country_flag = GBR_has_returning_king
-					# 流亡首相接掌本党，其余党派使用默认党魁。
-					if = {
-						limit = { has_idea = GBR_Henry_Page_Croft_hog_ade }
-						promote_character = GBR_Henry_Page_Croft
-					}
-					else_if = {
-						limit = { has_idea = GBR_Robert_Cecil_hog_sco }
-						promote_character = GBR_Robert_Cecil
-					}
-					else_if = {
-						limit = { has_idea = GBR_Anthony_Eden_hog_sco }
-						promote_character = GBR_Anthony_Eden
-					}
-					else_if = {
-						limit = { has_idea = GBR_Douglas_Hogg_hog_sco }
-						promote_character = GBR_Douglas_Hogg
-					}
-					else_if = {
-						limit = { has_idea = GBR_Edward_Halifax_hog_sco }
-						promote_character = GBR_Edward_Halifax
-					}
-					else_if = {
-						limit = { has_idea = GBR_Neville_Chamberlain_hog_sco }
-						promote_character = GBR_Neville_Chamberlain
-					}
-					else_if = {
-						limit = { has_idea = GBR_Robert_Vansittart_hog_sco }
-						promote_character = GBR_Robert_Vansittart
-					}
-					else_if = {
-						limit = { has_idea = GBR_Harold_Macmillan_hog_sco }
-						promote_character = GBR_Harold_Macmillan
-					}
-					else = {
-						promote_character = GBR_Stanley_Baldwin
-					}
-					if = {
-						limit = { has_idea = GBR_John_Simon_hog_mli }
-						promote_character = GBR_John_Simon
-					}
-					else_if = {
-						limit = { has_idea = GBR_Mega_Lloyd_George_hog_mli }
-						promote_character = GBR_Mega_Lloyd_George
-					}
-					else = {
-						promote_character = GBR_Archibald_Sinclair
-					}
-					promote_character = GBR_Herbert_Samuel
-					if = {
-						limit = { has_idea = GBR_Malcolm_MacDonald_hog_sde }
-						promote_character = GBR_Malcolm_MacDonald
-					}
-					else_if = {
-						limit = { has_idea = GBR_Ernest_Bevin_hog_sde }
-						promote_character = GBR_Ernest_Bevin
-					}
-					else_if = {
-						limit = { has_idea = GBR_Hugh_Gaitskell_hog_sde }
-						promote_character = GBR_Hugh_Gaitskell
-					}
-					else = {
-						promote_character = GBR_Clement_Attlee
-					}
+					GBR_record_first_election_incumbent = yes
 				}
 				if = {
 					limit = {
@@ -229,17 +183,6 @@ add_namespace = GBR
 			if = {
 				limit = {
 					has_country_leader = {
-						name = "George V"
-						ruling_only = yes
-					}
-				}
-				set_country_leader_description = {
-					desc = "POLITICS_GEORGE_GBR_DESC"
-				}
-			}
-			if = {
-				limit = {
-					has_country_leader = {
 						name = "Albert I"
 						ruling_only = yes
 					}
@@ -299,7 +242,7 @@ add_namespace = GBR
 			text = uk.3.d.socialcredit
 			trigger = {
 				OR = {
-					has_idea = CAN_CH_Douglas_hog_ade
+					has_idea = GBR_C_H_Douglas_hog_ade
 					has_idea = GBR_Ezra_Pound_hog_ade
 					has_idea = GBR_John_Gordon_Hargrave_hog_ade
 				}
@@ -329,7 +272,7 @@ add_namespace = GBR
 			trigger = {
 				NOR = {
 					has_idea = CAN_JFC_Fuller_hog_npo
-					has_idea = CAN_CH_Douglas_hog_ade
+					has_idea = GBR_C_H_Douglas_hog_ade
 					has_idea = GBR_Ezra_Pound_hog_ade
 					has_idea = GBR_John_Gordon_Hargrave_hog_ade
 					has_idea = CAN_Anthony_Ludovici_hog_npo
@@ -535,6 +478,34 @@ add_namespace = GBR
 				limit = { tag = GBR }
 				set_country_flag = GBR_Start_Reconstruction
 				hidden_effect = {
+					# 选举季开始时补齐尚未记录的党派影响力，保留此前的积累。
+					if = {
+						limit = { NOT = { has_variable = GBR_conservative_party_influence } }
+						set_variable = { GBR_conservative_party_influence = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = GBR_liberal_party_influence } }
+						set_variable = { GBR_liberal_party_influence = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = GBR_labour_party_influence } }
+						set_variable = { GBR_labour_party_influence = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = GBR_social_credit_party_influence } }
+						set_variable = { GBR_social_credit_party_influence = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = GBR_national_front_influence } }
+						set_variable = { GBR_national_front_influence = 0 }
+					}
+					set_country_flag = GBR_westminster_election_season
+					# 90 天后的大选；四党从选前 45 天开始，每隔 4 天提名。
+					country_event = { id = uk.96 days = 45 }
+					country_event = { id = uk.97 days = 49 }
+					country_event = { id = uk.98 days = 53 }
+					country_event = { id = uk.99 days = 57 }
+					country_event = { id = uk.100 days = 90 }
 					if = {
 						limit = {
 							NOT = { has_government = paternal_autocrat }
@@ -552,6 +523,7 @@ add_namespace = GBR
 						id = uk.26
 						days = 9
 					}
+					country_event = { id = uk.10 days = 17 }
 					if = {
 						limit = { has_country_leader = { name = "Edward VIII" ruling_only = yes } }
 						country_event = { id = uk.36 days = 20 }
@@ -567,7 +539,10 @@ add_namespace = GBR
 
 	country_event = { #敌后战线
 		id = uk.10
-		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.10" }
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.10"
+			hidden_effect = { country_event = { id = uk.29 days = 23 } }
+		}
 		title = uk.10.t
 		desc = uk.10.d
 		picture = GFX_GBR_1
@@ -969,7 +944,10 @@ add_namespace = GBR
 
 	country_event = { #自由主义的第二次生命
 		id = uk.21
-		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.21" }
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.21"
+			hidden_effect = { country_event = { id = uk.22 days = 4 } }
+		}
 		title = uk.21.t
 		desc = uk.21.d
 		picture = GFX_GBR_6
@@ -1043,6 +1021,7 @@ add_namespace = GBR
 			name = uk.23.b 
 			add_political_power = -50
 			set_country_flag = GBR_Banned_Uon_Labour_Party
+			hidden_effect = { country_event = { id = uk.24 days = 4 } }
 		}
 	}
 
@@ -1132,6 +1111,7 @@ add_namespace = GBR
 		option = { #又一匹黑马要出场了
 			name = uk.27.a
 			set_country_flag = GBR_national_front_founded
+			hidden_effect = { country_event = { id = uk.28 days = 9 } }
 			set_party_name = {
 				ideology = national_populist
 				long_name = GBR_national_populist_national_front_party_long
@@ -1353,7 +1333,7 @@ add_namespace = GBR
 				set_country_flag = GBR_edward_seeks_support
 				set_variable = { GBR_edward_support_attempts = 0 }
 				country_event = {
-					id = uk.36
+					id = uk.35
 					days = 7
 				}
 				country_event = { #四处耳目
@@ -2228,6 +2208,509 @@ add_namespace = GBR
 		}
 	}
 
+	country_event = { #重建完成
+		id = uk.95
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.95" }
+		title = uk.95.t
+		desc = uk.95.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.95.a
+			add_stability = 0.10
+			add_political_power = 100
+			hidden_effect = {
+				remove_ideas = GBR_national_reconstruction_corps
+				clr_country_flag = GBR_reconstruction_corps_completed
+				set_country_flag = GBR_reconstruction_closed
+				GBR_close_reconstruction_region_decisions = yes
+			}
+		}
+	}
+
+	country_event = { #保守党党魁提名
+		id = uk.96
+		title = uk.96.t
+		desc = uk.96.d
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.96"
+		}
+
+		option = {
+			name = uk.96.a
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_conservative } }
+			set_country_flag = GBR_westminster_leader_Stanley_Baldwin
+			set_country_flag = GBR_first_election_conservative_nominated
+		}
+		option = {
+			name = uk.96.b
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_conservative } }
+			set_country_flag = GBR_westminster_leader_Anthony_Eden
+			set_country_flag = GBR_first_election_conservative_nominated
+		}
+		option = {
+			name = uk.96.c
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_conservative } }
+			set_country_flag = GBR_westminster_leader_Henry_Page_Croft
+			set_country_flag = GBR_first_election_conservative_nominated
+		}
+		option = {
+			name = uk.96.e
+			trigger = { has_country_flag = GBR_first_election_incumbent_conservative }
+			set_country_flag = GBR_first_election_conservative_nominated
+		}
+	}
+
+	country_event = { #自由党党魁提名
+		id = uk.97
+		title = uk.97.t
+		desc = uk.97.d
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.97"
+		}
+
+		option = {
+			name = uk.97.a
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_liberal } }
+			set_country_flag = GBR_westminster_leader_Archibald_Sinclair
+			set_country_flag = GBR_first_election_liberal_nominated
+		}
+		option = {
+			name = uk.97.b
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_liberal } }
+			set_country_flag = GBR_westminster_leader_Herbert_Samuel
+			set_country_flag = GBR_first_election_liberal_nominated
+		}
+		option = {
+			name = uk.97.c
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_liberal } }
+			set_country_flag = GBR_westminster_leader_John_Simon
+			set_country_flag = GBR_first_election_liberal_nominated
+		}
+		option = {
+			name = uk.97.e
+			trigger = {
+				NOT = {
+					OR = {
+						has_country_flag = GBR_first_election_incumbent_liberal
+						has_country_flag = GBR_Banned_Megan_Lloyd_George
+					}
+				}
+			}
+			set_country_flag = GBR_westminster_leader_Mega_Lloyd_George
+			set_country_flag = GBR_first_election_liberal_nominated
+		}
+		option = {
+			name = uk.97.f
+			trigger = { has_country_flag = GBR_first_election_incumbent_liberal }
+			set_country_flag = GBR_first_election_liberal_nominated
+		}
+	}
+
+	country_event = { #工党党魁提名
+		id = uk.98
+		title = uk.98.t
+		desc = uk.98.d
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.98"
+		}
+
+		option = {
+			name = uk.98.a
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_labour } }
+			set_country_flag = GBR_westminster_leader_Clement_Attlee
+			set_country_flag = GBR_first_election_labour_nominated
+		}
+		option = {
+			name = uk.98.b
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_labour } }
+			set_country_flag = GBR_westminster_leader_Malcolm_MacDonald
+			set_country_flag = GBR_first_election_labour_nominated
+		}
+		option = {
+			name = uk.98.c
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_labour } }
+			set_country_flag = GBR_westminster_leader_Ernest_Bevin
+			set_country_flag = GBR_first_election_labour_nominated
+		}
+		option = {
+			name = uk.98.e
+			trigger = { has_country_flag = GBR_first_election_incumbent_labour }
+			set_country_flag = GBR_first_election_labour_nominated
+		}
+	}
+
+	country_event = { #社会信用运动党魁提名
+		id = uk.99
+		title = uk.99.t
+		desc = uk.99.d
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.99"
+			hidden_effect = {
+				set_country_flag = GBR_soccreds_exist
+				set_party_name = {
+					ideology = authoritarian_democrat
+					name = GBR_social_credit_party
+					long_name = GBR_social_credit_party_long
+				}
+			}
+		}
+
+		option = {
+			name = uk.99.a
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_social_credit } }
+			set_country_flag = GBR_westminster_leader_C_H_Douglas
+			set_country_flag = GBR_first_election_social_credit_nominated
+		}
+		option = {
+			name = uk.99.b
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_social_credit } }
+			set_country_flag = GBR_westminster_leader_Ezra_Pound
+			set_country_flag = GBR_first_election_social_credit_nominated
+		}
+		option = {
+			name = uk.99.c
+			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_social_credit } }
+			set_country_flag = GBR_westminster_leader_John_Gordon_Hargrave
+			set_country_flag = GBR_first_election_social_credit_nominated
+		}
+		option = {
+			name = uk.99.e
+			trigger = { has_country_flag = GBR_first_election_incumbent_social_credit }
+			set_country_flag = GBR_first_election_social_credit_nominated
+		}
+	}
+
+	country_event = {
+		id = uk.100
+		title = uk.100.t
+		desc = uk.100.d
+		picture = GFX_report_event_election_vote
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		immediate = {
+			log = "[GetDateText]: [Root.GetName]: event uk.100"
+			hidden_effect = {
+				set_variable = { GBR_first_election_military_popularity = party_popularity@paternal_autocrat }
+				GBR_settle_first_commons_election = yes
+			}
+		}
+
+		option = {
+			name = uk.100.a #保守党
+			trigger = { has_country_flag = GBR_first_election_conservative_nominated }
+			meta_effect = {
+				text = {
+					set_politics = {
+						ruling_party = social_conservative
+						last_election = "[CURRENT_DATE]"
+						election_frequency = 48
+						elections_allowed = yes
+					}
+				}
+				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+			}
+			GBR_begin_first_election_government = yes
+			if = {
+				limit = { has_country_flag = GBR_westminster_leader_Anthony_Eden }
+				set_country_leader_ideology = soccon_liberal_conservative_subtype
+				set_country_flag = GBR_Eden_PM
+				set_country_flag = GBR_Prime_Minister_Eden_Flag
+				add_ideas = {
+					GBR_Anthony_Eden_hog_sco
+					GBR_John_Colville_for_sco
+					GBR_John_Siddeley_eco_sco
+					GBR_Edward_Cavendish_sec_sco
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_westminster_leader_Henry_Page_Croft }
+				set_country_leader_ideology = national_conservative_subtype
+				set_country_flag = GBR_Croft_PM
+				set_country_flag = GBR_Prime_Minister_Croft_Flag
+				add_ideas = {
+					GBR_Henry_Page_Croft_hog_ade
+					GBR_Arthur_Wellesley_for_ade
+					GBR_John_Carnegie_eco_ade
+					GBR_Maxwell_Knight_sec_ade
+				}
+			}
+			else = {
+				set_country_leader_ideology = toryism_subtype
+				set_country_flag = GBR_Baldwin_PM
+				set_country_flag = GBR_Prime_Minister_Baldwin_Flag
+				add_ideas = {
+					GBR_Stanley_Baldwin_hog_sco
+					GBR_John_Colville_for_sco
+					GBR_John_Siddeley_eco_sco
+					GBR_Edward_Cavendish_sec_sco
+				}
+			}
+			hidden_effect = {
+				add_popularity = { ideology = social_conservative popularity = GBR_first_election_military_popularity }
+				GBR_finish_first_election = yes
+			}
+		}
+
+		option = {
+			name = uk.100.b #自由党
+			trigger = { has_country_flag = GBR_first_election_liberal_nominated }
+			if = {
+				limit = { has_country_flag = GBR_westminster_leader_Herbert_Samuel }
+				meta_effect = {
+					text = {
+						set_politics = {
+							ruling_party = social_liberal
+							last_election = "[CURRENT_DATE]"
+							election_frequency = 48
+							elections_allowed = yes
+						}
+					}
+					CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+				}
+				add_marlib_to_coalition = yes
+			}
+			else = {
+				meta_effect = {
+					text = {
+						set_politics = {
+							ruling_party = market_liberal
+							last_election = "[CURRENT_DATE]"
+							election_frequency = 48
+							elections_allowed = yes
+						}
+					}
+					CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+				}
+				add_soclib_to_coalition = yes
+			}
+			GBR_begin_first_election_government = yes
+			if = {
+				limit = { has_country_flag = GBR_westminster_leader_Herbert_Samuel }
+				set_country_leader_ideology = social_liberal_subtype
+				set_country_flag = GBR_Samuel_PM
+				set_country_flag = GBR_Prime_Minister_Samuel_Flag
+				add_ideas = {
+					GBR_Herbert_Samuel_hog_sli
+					GBR_E_H_Carr_for_sli
+					GBR_R_H_Tawney_eco_sli
+					GBR_H_G_Wells_sec_sli
+				}
+				hidden_effect = { add_popularity = { ideology = social_liberal popularity = GBR_first_election_military_popularity } }
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_westminster_leader_John_Simon }
+				set_country_leader_ideology = marlib_national_liberalism_subtype
+				set_country_flag = GBR_Simon_PM
+				set_country_flag = GBR_Prime_Minister_Simon_Flag
+				add_ideas = {
+					GBR_John_Simon_hog_mli
+					GBR_Violet_Bonham_Carter_for_mli
+					GBR_Isaac_Foot_eco_mli
+					GBR_John_Anderson_sec_mli
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_westminster_leader_Mega_Lloyd_George }
+				set_country_leader_ideology = marlib_radical_liberalism_subtype
+				set_country_flag = GBR_Mega_PM
+				set_country_flag = GBR_Prime_Minister_Mega_Flag
+				add_ideas = {
+					GBR_Mega_Lloyd_George_hog_mli
+					GBR_Walter_Runciman_for_mli
+					GBR_Joseph_Kenworthy_eco_mli
+					GBR_Ivor_Brown_sec_mli
+				}
+			}
+			else = {
+				set_country_leader_ideology = marlib_classical_liberalism_subtype
+				set_country_flag = GBR_Sinclair_PM
+				set_country_flag = GBR_Prime_Minister_Sinclair_Flag
+				add_ideas = {
+					GBR_Archibald_Sinclair_hog_mli
+					GBR_Violet_Bonham_Carter_for_mli
+					GBR_Isaac_Foot_eco_mli
+					GBR_John_Anderson_sec_mli
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_government = market_liberal }
+					add_popularity = { ideology = market_liberal popularity = GBR_first_election_military_popularity }
+				}
+				GBR_finish_first_election = yes
+			}
+		}
+
+		option = {
+			name = uk.100.c #工党
+			trigger = {
+				has_country_flag = GBR_first_election_labour_nominated
+				NOT = { has_country_flag = GBR_labour_banned }
+			}
+			meta_effect = {
+				text = {
+					set_politics = {
+						ruling_party = social_democrat
+						last_election = "[CURRENT_DATE]"
+						election_frequency = 48
+						elections_allowed = yes
+					}
+				}
+				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+			}
+			GBR_begin_first_election_government = yes
+			if = {
+				limit = { has_country_flag = GBR_westminster_leader_Malcolm_MacDonald }
+				set_country_leader_ideology = socdem_centrist_subtype
+				set_country_flag = GBR_MacDonald_PM
+				set_country_flag = GBR_Prime_Minister_MacDonald_Flag
+				add_ideas = {
+					GBR_Malcolm_MacDonald_hog_sde
+					GBR_Hugh_Dalton_eco_sde
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_westminster_leader_Ernest_Bevin }
+				set_country_leader_ideology = social_democrat_subtype
+				set_country_flag = GBR_Bevin_PM
+				set_country_flag = GBR_Prime_Minister_Bevin_Flag
+				add_ideas = {
+					GBR_Ernest_Bevin_hog_sde
+					GBR_Hugh_Dalton_eco_sde
+				}
+			}
+			else = {
+				set_country_leader_ideology = social_democrat_subtype
+				set_country_flag = GBR_Attlee_PM
+				set_country_flag = GBR_Prime_Minister_Attlee_Flag
+				add_ideas = {
+					GBR_Clement_Attlee_hog_sde
+					GBR_Hugh_Gaitskell_eco_sde
+				}
+			}
+			add_ideas = {
+				GBR_Herbert_Morrison_for_sde
+				GBR_James_Chuter_Ede_sec_sde
+			}
+			hidden_effect = {
+				add_popularity = { ideology = social_democrat popularity = GBR_first_election_military_popularity }
+				GBR_finish_first_election = yes
+			}
+		}
+
+		option = {
+			name = uk.100.e #社会信用运动
+			trigger = {
+				has_country_flag = GBR_first_election_social_credit_nominated
+				has_country_flag = GBR_soccreds_exist
+			}
+			meta_effect = {
+				text = {
+					set_politics = {
+						ruling_party = authoritarian_democrat
+						last_election = "[CURRENT_DATE]"
+						election_frequency = 48
+						elections_allowed = yes
+					}
+				}
+				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+			}
+			GBR_begin_first_election_government = yes
+			set_country_leader_ideology = authdem_social_credit_subtype
+			if = {
+				limit = { has_country_flag = GBR_westminster_leader_Ezra_Pound }
+				set_country_flag = GBR_Pound_PM
+				set_country_flag = GBR_Prime_Minister_Pound_Flag
+				add_ideas = {
+					GBR_Ezra_Pound_hog_ade
+					GBR_Ross_Nichols_for_ade
+					GBR_John_Carnegie_eco_ade
+					GBR_Maxwell_Knight_sec_ade
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_westminster_leader_John_Gordon_Hargrave }
+				set_country_flag = GBR_Hargrave_PM
+				set_country_flag = GBR_Prime_Minister_Hargrave_Flag
+				add_ideas = {
+					GBR_John_Gordon_Hargrave_hog_ade
+					GBR_Ezra_Pound_for_ade
+					GBR_Mary_Neal_eco_ade
+					GBR_Wilfred_Townend_sec_ade
+				}
+				hidden_effect = {
+					country_event = { id = uk.1071 days = 44 random_days = 17 }
+				}
+			}
+			else = {
+				set_country_flag = GBR_Douglas_PM
+				set_country_flag = GBR_Prime_Minister_Douglas_Flag
+				add_ideas = {
+					GBR_C_H_Douglas_hog_ade
+					GBR_Ezra_Pound_for_ade
+					GBR_Rolf_Gardiner_eco_ade
+					GBR_Wilfred_Townend_sec_ade
+				}
+			}
+			hidden_effect = {
+				add_popularity = { ideology = authoritarian_democrat popularity = GBR_first_election_military_popularity }
+				GBR_finish_first_election = yes
+			}
+		}
+
+		option = {
+			name = uk.100.f #国民阵线
+			trigger = { has_country_flag = GBR_national_front_founded }
+			set_country_flag = GBR_Prime_Minister_Chesterton_Flag
+			set_party_name = {
+				ideology = national_populist
+				name = GBR_national_populist_national_front_party
+				long_name = GBR_national_populist_national_front_party_long
+			}
+			meta_effect = {
+				text = {
+					set_politics = {
+						ruling_party = national_populist
+						last_election = "[CURRENT_DATE]"
+						election_frequency = 48
+						elections_allowed = yes
+					}
+				}
+				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+			}
+			GBR_begin_first_election_government = yes
+			set_country_leader_ideology = gbr_imperial_revivalism_subtype
+			add_ideas = {
+				GBR_A_K_Chesterton_hog_npo
+				GBR_Douglas_Francis_Jerrold_for_npo
+				GBR_Alliott_Vernon_Roe_eco_npo
+				GBR_Barry_Domvile_sec_pau
+			}
+			hidden_effect = {
+				add_popularity = { ideology = national_populist popularity = GBR_first_election_military_popularity }
+				GBR_finish_first_election = yes
+			}
+			country_event = { id = uk.101 days = 1 }
+		}
+	}
+
 
 	#切斯特顿
 	country_event = { #不列颠的新生
@@ -2298,7 +2781,34 @@ add_namespace = GBR
 		}
 	}
 
+	country_event = { #以何为本？
+		id = uk.105
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.105" }
+		title = uk.105.t
+		desc = uk.105.d
 
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.105.a
+			set_country_flag = GBR_industrial_revival_act_no_compromise
+			custom_effect_tooltip = uk.105.a_tt
+			GBR_start_industrial_revival_act_debate = yes
+			hidden_effect = {
+				complete_national_focus = GBR_Industrial_Revival_of_Great_Britain
+			}
+		}
+		option = {
+			name = uk.105.b
+			set_country_flag = GBR_industrial_revival_act_mistery_compromise
+			custom_effect_tooltip = uk.105.b_tt
+			GBR_start_industrial_revival_act_debate = yes
+			hidden_effect = {
+				complete_national_focus = GBR_Industrial_Revival_of_Great_Britain
+			}
+		}
+	}
 
 	country_event = { #与保守党人磋商
 		id = uk.106
@@ -2315,6 +2825,10 @@ add_namespace = GBR
 			custom_effect_tooltip = uk.106.a_tt
 			hidden_effect = {
 				set_country_flag = GBR_industrial_revival_act_conservative_support
+				add_to_variable = { GBR_IRA_consumer_goods_factor = -0.04 }
+				add_to_variable = { GBR_IRA_production_speed_buildings_factor = -0.03 }
+				add_to_variable = { GBR_IRA_production_factory_max_efficiency_factor = -0.03 }
+				add_to_variable = { GBR_IRA_production_factory_efficiency_gain_factor = 0.02 }
 				GBR_refresh_commons_seats = yes
 			}
 		}
@@ -2338,6 +2852,9 @@ add_namespace = GBR
 			custom_effect_tooltip = uk.107.a_tt
 			hidden_effect = {
 				set_country_flag = GBR_industrial_revival_act_liberal_support
+				add_to_variable = { GBR_IRA_political_power_cost = 0.05 }
+				add_to_variable = { GBR_IRA_production_factory_start_efficiency_factor = 0.05 }
+				add_to_variable = { GBR_IRA_local_resources_factor = -0.03 }
 				GBR_refresh_commons_seats = yes
 			}
 		}
@@ -2361,6 +2878,10 @@ add_namespace = GBR
 			custom_effect_tooltip = uk.108.a_tt
 			hidden_effect = {
 				set_country_flag = GBR_industrial_revival_act_social_credit_support
+				add_to_variable = { GBR_IRA_political_power_factor = 0.06 }
+				add_to_variable = { GBR_IRA_stability_factor = -0.05 }
+				add_to_variable = { GBR_IRA_authoritarian_democrat_drift = 0.01 }
+				add_to_variable = { GBR_IRA_consumer_goods_factor = -0.025 }
 				GBR_refresh_commons_seats = yes
 			}
 		}
@@ -2369,408 +2890,307 @@ add_namespace = GBR
 		}
 	}
 
-# New elections announced (fired by focus) 
-country_event = {
-	id = uk.1009
-	immediate = { log = "[GetDateText]: [Root.GetName]: event uk.1009" }
-	title = uk.1009.t
-	desc = uk.1009.d
-	picture = GFX_report_event_generic_happy_crowd
+	country_event = { #全国谈话
+		id = uk.109
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.109" }
+		title = uk.109.t
+		desc = uk.109.d
 
-	is_triggered_only = yes
+		is_triggered_only = yes
+		fire_only_once = yes
 
-	option = {
-		name = uk.1009.a
-		add_stability = 0.10
+		option = {
+			name = uk.109.a
+			add_popularity = { ideology = national_populist popularity = 0.05 }
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = 10
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+			hidden_effect = { clamp_variable = { var = GBR_national_front_prime_minister_authority max = GBR_national_front_prime_minister_authority_cap } }
+			add_to_variable = {
+				GBR_national_front_imperial_loyalist_support = 1
+				tooltip = GBR_national_front_imperial_loyalist_support_change_tt
+			}
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = -1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			if = {
+				limit = { has_active_mission = GBR_industrial_revival_act_debate }
+				custom_effect_tooltip = uk.109.a_tt
+				hidden_effect = {
+					set_temp_variable_to_random = { var = industrial_revival_vote_count min = 10 max = 16 integer = yes }
+					GBR_record_industrial_revival_random_support = yes
+				}
+			}
+		}
+		option = {
+			name = uk.109.b
+			add_political_power = -30
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = -10
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = 1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			add_to_variable = {
+				GBR_national_front_imperial_loyalist_support = -1
+				tooltip = GBR_national_front_imperial_loyalist_support_change_tt
+			}
+		}
 	}
-}
 
-# Free Elections held (fired by focus)
-country_event = {
-	id = uk.1010
-	title = uk.1010.t
-	desc = uk.1010.d
-	picture = GFX_report_event_election_vote
+	country_event = { #墨水与铅字
+		id = uk.110
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.110" }
+		title = uk.110.t
+		desc = uk.110.d
+		picture = GFX_GBR_37
 
-	is_triggered_only = yes
+		is_triggered_only = yes
+		fire_only_once = yes
 
-	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event uk.1010"
-		remove_all_ministers = yes
-		hidden_effect = {
-			clr_country_flag = GBR_Croft_PM
-			clr_country_flag = GBR_Cecil_PM
-			clr_country_flag = GBR_Eden_PM
-			clr_country_flag = GBR_Vansittart_PM
-			set_variable = { var = bra_supp value = party_popularity@paternal_autocrat }
-			set_variable = { var = new_pataut value = bra_supp }
-			multiply_variable = { var = new_pataut value = -1 }
+		option = {
+			name = uk.110.a
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = 5
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+			hidden_effect = { clamp_variable = { var = GBR_national_front_prime_minister_authority max = GBR_national_front_prime_minister_authority_cap } }
+			if = {
+				limit = { has_active_mission = GBR_industrial_revival_act_debate }
+				custom_effect_tooltip = uk.110.a_tt
+				hidden_effect = { GBR_record_industrial_revival_press_support = yes }
+			}
+		}
+	}
+
+	country_event = { #与魔鬼缔约
+		id = uk.111
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.111" }
+		title = uk.111.t
+		desc = uk.111.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.111.a
+			add_political_power = -50
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = -8
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+			add_to_variable = {
+				GBR_national_front_imperial_loyalist_support = 2
+				tooltip = GBR_national_front_imperial_loyalist_support_change_tt
+			}
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = -2
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			if = {
+				limit = { has_active_mission = GBR_industrial_revival_act_debate }
+				custom_effect_tooltip = uk.111.a_tt
+				hidden_effect = { GBR_record_industrial_revival_business_support = yes }
+			}
+		}
+
+		option = {
+			name = uk.111.b
+			add_popularity = { ideology = national_populist popularity = -0.05 }
+		}
+	}
+
+	country_event = { #朋友的秘密
+		id = uk.112
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.112" }
+		title = uk.112.t
+		desc = uk.112.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.112.a
+			GBR_apply_industrial_revival_mistery_defections = yes
+		}
+		option = {
+			name = uk.112.b
+			GBR_apply_industrial_revival_mistery_defections = yes
+			add_to_variable = {
+				GBR_national_front_prime_minister_authority = -5
+				tooltip = GBR_national_front_prime_minister_authority_change_tt
+			}
+		}
+	}
+
+	country_event = { #首相的胜利
+		id = uk.113
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.113" }
+		title = uk.113.t
+		desc = uk.113.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.113.a
+			add_political_power = 100
+			add_stability = 0.10
+			add_popularity = { ideology = national_populist popularity = 0.10 }
+			custom_effect_tooltip = GBR_Chesterton_retained_premiership
+			set_country_flag = GBR_Chesterton_retained_premiership
+		}
+	}
+
+	country_event = { #代价高昂的胜利
+		id = uk.114
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.114" }
+		title = uk.114.t
+		desc = uk.114.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.114.a
+			remove_ideas = {
+				GBR_Barry_Domvile_sec_pau
+				GBR_Barry_Domvile_sec_pau_2
+			}
+			swap_ideas = {
+				remove_idea = GBR_A_K_Chesterton_hog_npo
+				add_idea = GBR_Barry_Domvile_hog_pau
+			}
+			add_ideas = GBR_Maxwell_Knight_sec_ade
+			set_country_flag = GBR_westminster_leader_Barry_Domvile
+		}
+
+		option = {
+			name = uk.114.b
+			remove_ideas = GBR_Douglas_Francis_Jerrold_for_npo
+			swap_ideas = {
+				remove_idea = GBR_A_K_Chesterton_hog_npo
+				add_idea = GBR_Douglas_Francis_Jerrold_hog_pau
+			}
+			add_ideas = GBR_Charles_Alexander_Petrie_for_npo
+			set_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+		}
+
+		after = {
+			clr_country_flag = GBR_Prime_Minister_Chesterton_Flag
+			clr_country_flag = GBR_westminster_leader_A_K_Chesterton
 			set_party_name = {
 				ideology = paternal_autocrat
-				name = GBR_military_government_party
-				long_name = GBR_military_government_party_long
+				name = GBR_national_populist_national_front_party
+				long_name = GBR_national_populist_national_front_party_long
 			}
+			set_politics = { ruling_party = paternal_autocrat }
+			# 归乡时已设好国王的家独领导人身份，继任首相由副位 GUI 读取。
 			if = {
-				limit = {
-					NOT = {
-						has_country_flag = GBR_soccreds_exist
-					}
-				}
-			
-				set_party_name = {
-					ideology = authoritarian_democrat
-					name = GBR_auth_tories_party
-					long_name = GBR_auth_tories_party_long
-				}
+				limit = { has_country_flag = GBR_westminster_leader_Barry_Domvile }
+				set_country_leader_ideology = pataut_security_state_subtype
 			}
-			else = {
-			
-				set_party_name = {
-					ideology = authoritarian_democrat
-					name = GBR_social_credit_party
-					long_name = GBR_social_credit_party_long
-				}
+			else = { set_country_leader_ideology = pataut_toryism_subtype }
+			GBR_returning_king_check = yes
+			GBR_refresh_commons_seats = yes
+		}
+	}
+
+	country_event = { #来自社信党的声援
+		id = uk.115
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.115" }
+		title = uk.115.t
+		desc = uk.115.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.115.a
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = 1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			custom_effect_tooltip = uk.115.a_tt
+			hidden_effect = { GBR_record_industrial_revival_social_credit_endorsement = yes }
+		}
+	}
+
+	country_event = { #土地的儿女
+		id = uk.116
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.116" }
+		title = uk.116.t
+		desc = uk.116.d
+		picture = GFX_GBR_38
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.116.a
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = 1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			hidden_effect = { GBR_record_industrial_revival_rural_support = yes }
+		}
+	}
+
+	country_event = { #乡间晚宴
+		id = uk.117
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.117" }
+		title = uk.117.t
+		desc = uk.117.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.117.a
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = 1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			add_popularity = { ideology = paternal_autocrat popularity = 0.03 }
+			hidden_effect = { GBR_record_industrial_revival_rural_support = yes }
+		}
+	}
+
+	country_event = { #昔日盟友
+		id = uk.118
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.118" }
+		title = uk.118.t
+		desc = uk.118.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = {
+			name = uk.118.a
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = 1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
+			}
+			custom_effect_tooltip = uk.118.a_tt
+			hidden_effect = {
+				set_country_flag = GBR_industrial_revival_act_orthodox_tory_support
+				GBR_refresh_commons_seats = yes
+			}
+		}
+		option = {
+			name = uk.118.b
+			add_to_variable = {
+				GBR_national_front_english_mistery_support = -1
+				tooltip = GBR_national_front_english_mistery_support_change_tt
 			}
 		}
 	}
 
-	option = {
-		name = uk.1010.a #Conservatives
-		set_country_flag = GBR_general_election_held
-		ai_chance = {
-			factor = 40
-			modifier = {
-				factor = 0
-				OR = {
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_MARLIB
-					}
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_SOCDEM
-					}
-				}
-			}
-			modifier = {
-				factor = 0.75
-				NOT = { has_country_flag = GBR_labour_leader_gaitskell }
-			}
-		}
-		if = {
-			limit = { has_country_flag = GBR_cons_leader_croft}
-			meta_effect = {
-				text = {
-					set_politics = {
-						ruling_party = authoritarian_democrat
-						last_election = "[CURRENT_DATE]"
-						election_frequency = 48
-						elections_allowed = yes
-					}
-				}
-				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
-			}
-		}
-		else = {
-			meta_effect = {
-				text = {
-					set_politics = {
-						ruling_party = social_conservative
-						last_election = "[CURRENT_DATE]"
-						election_frequency = 48
-						elections_allowed = yes
-					}
-				}
-				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_country_flag = GBR_soccreds_exist
-				}
-			}
-			add_authdem_to_coalition = yes
-		}
-		GBR_returning_king_check = yes
-		hidden_effect = {
-			add_popularity = { ideology = paternal_autocrat popularity = new_pataut }
-			if = {
-				limit = { has_country_flag = GBR_cons_leader_croft}
-				add_popularity = { ideology = authoritarian_democrat popularity = bra_supp }
-			}
-			else = {
-				add_popularity = { ideology = social_conservative popularity = bra_supp }
-			}
-			clear_variable = new_pataut
-			clear_variable = bra_supp
-			if = {
-				limit = { has_country_flag = GBR_cons_leader_cecil }
-				set_country_flag = GBR_Cecil_PM
-				add_ideas = {
-					GBR_Robert_Cecil_hog_sco
-					GBR_Adrian_Carton_de_Wiart_for_sco
-					GBR_George_Lane_Fox_eco_sco
-					GBR_Desmond_Morton_sec_sco
-				}
-			}
-			else_if = {
-				limit = { has_country_flag = GBR_cons_leader_halifax }
-				set_country_flag = GBR_Halifax_PM
-				add_ideas = {
-					GBR_Edward_Halifax_hog_sco
-					GBR_John_Colville_for_sco
-					GBR_John_Siddeley_eco_sco
-					GBR_Edward_Cavendish_sec_sco
-				}
-			}
-			else_if = {
-				limit = { has_country_flag = GBR_cons_leader_eden }
-				set_country_flag = GBR_Eden_PM
-				add_ideas = {
-					GBR_Anthony_Eden_hog_sco
-					GBR_John_Colville_for_sco
-					GBR_John_Siddeley_eco_sco
-					GBR_Edward_Cavendish_sec_sco
-				}
-			}
-			else_if = {
-				limit = { has_country_flag = GBR_cons_leader_croft }
-				set_country_flag = GBR_Croft_PM
-				add_ideas = {
-					GBR_Henry_Page_Croft_hog_ade
-					GBR_Arthur_Wellesley_for_ade
-					GBR_John_Carnegie_eco_ade
-					GBR_Maxwell_Knight_sec_ade
-				}
-			}
-			else = {
-				set_country_flag = GBR_Vansittart_PM
-				add_ideas = {
-					GBR_Robert_Vansittart_hog_sco
-					GBR_Robert_Boothby_for_sco
-					GBR_Philip_Lloyd_Greame_eco_sco
-					GBR_Randolph_Churchill_sec_sco
-				}
-			}
-		}
-	}
-	option = {
-		name = uk.1010.e #Social Credit
-		set_country_flag = GBR_general_election_held
-		trigger = {
-			has_country_flag = GBR_soccreds_exist
-		}
-		ai_chance = {
-			factor = 40
-			modifier = {
-				factor = 0
-				OR = {
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_MARLIB
-					}
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_SOCDEM
-					}
-				}
-			}
-			modifier = {
-				factor = 0.75
-				NOT = { has_country_flag = GBR_labour_leader_gaitskell }
-			}
-		}
-		meta_effect = {
-			text = {
-				set_politics = {
-					ruling_party = authoritarian_democrat
-					last_election = "[CURRENT_DATE]"
-					election_frequency = 48
-					elections_allowed = yes
-				}
-			}
-			CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
-		}
-		GBR_returning_king_check = yes
-		hidden_effect = {
-			add_popularity = { ideology = authoritarian_democrat popularity = bra_supp }
-			clear_variable = new_pataut
-			clear_variable = bra_supp
-			if = {
-				limit = { has_country_flag = GBR_Douglas_PM }
-				set_country_flag = GBR_soccreds_leader_douglas
-				add_ideas = {
-					CAN_CH_Douglas_hog_ade
-					GBR_Ezra_Pound_for_ade
-					GBR_Rolf_Gardiner_eco_ade
-					GBR_Wilfred_Townend_sec_ade
-				}
-			}
-			else_if = {
-				limit = { has_country_flag = GBR_Pound_PM }
-				set_country_flag = GBR_soccreds_leader_pound
-				add_ideas = {
-					GBR_Ezra_Pound_hog_ade
-					GBR_Ross_Nichols_for_ade
-					GBR_John_Carnegie_eco_ade
-					GBR_Maxwell_Knight_sec_ade
-				}
-			}
-			
-			else_if = {
-				limit = { has_country_flag = GBR_Hargrave_PM }
-				set_country_flag = GBR_soccreds_leader_douglas
-				add_ideas = {
-					CAN_John_Hargrave_hog_pau
-					GBR_Ezra_Pound_for_ade
-					GBR_Mary_Neal_eco_ade
-					GBR_Wilfred_Townend_sec_ade
-				}
-				hidden_effect = {
-					country_event = {
-						id = uk.1071
-						days = 44
-						random_days = 17
-					}
-				}
-			}
-		}
-	}
-	option = {
-		name = uk.1010.b #Liberals
-		set_country_flag = GBR_general_election_held
-		ai_chance = {
-			factor = 20
-			modifier = {
-				factor = 0
-				OR = {
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_AUTDEM
-					}
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_SOCCON
-					}
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_SOCDEM
-					}
-				}
-			}
-		}
-		meta_effect = {
-			text = {
-				set_politics = {
-					ruling_party = market_liberal
-					last_election = "[CURRENT_DATE]"
-					election_frequency = 48
-					elections_allowed = yes
-				}
-			}
-			CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
-		}
-		add_soclib_to_coalition = yes
-		GBR_returning_king_check = yes
-		hidden_effect = {
-			add_popularity = { ideology = paternal_autocrat popularity = new_pataut }
-			add_popularity = { ideology = market_liberal popularity = bra_supp }
-			clear_variable = new_pataut
-			clear_variable = bra_supp
-			if = {
-				limit = {
-					has_country_flag = GBR_liberal_leader_sinclair
-				}
-				add_ideas = GBR_Archibald_Sinclair_hog_mli
-				set_country_flag = GBR_Sinclair_PM
-			}
-			else = {
-				add_ideas = GBR_John_Simon_hog_mli
-				set_country_flag = GBR_Simon_PM
-			}
-			add_ideas = {
-				GBR_Violet_Bonham_Carter_for_mli
-				GBR_Isaac_Foot_eco_mli
-				GBR_John_Anderson_sec_mli
-			}
-		}
-	}
-	option = {
-		name = uk.1010.c #Labour
-		set_country_flag = GBR_general_election_held
-		trigger = {
-			NOT = { has_country_flag = GBR_labour_banned }
-		}
-		ai_chance = {
-			factor = 40
-			modifier = {
-				factor = 0
-				OR = {
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_AUTDEM
-					}
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_SOCCON
-					}
-					has_game_rule = {
-						rule = GBR_return_of_the_king
-						option = GBR_RETURN_OF_THE_KING_DEMOCRACY_MARLIB
-					}
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_country_flag = GBR_labour_leader_gaitskell
-			}
-		}
-		meta_effect = {
-			text = {
-				set_politics = {
-					ruling_party = social_democrat
-					last_election = "[CURRENT_DATE]"
-					election_frequency = 48
-					elections_allowed = yes
-				}
-			}
-			CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
-		}
-		GBR_returning_king_check = yes
-		set_country_leader_ideology = social_democrat_subtype
-		custom_effect_tooltip = socdem_social_democrat_subtype_swap_tt
-		hidden_effect = {
-			add_popularity = { ideology = paternal_autocrat popularity = new_pataut }
-			add_popularity = { ideology = social_democrat popularity = bra_supp }
-			clear_variable = new_pataut
-			clear_variable = bra_supp
-			if = {
-				limit = { has_country_flag = GBR_labour_leader_gaitskell }
-				set_country_flag = GBR_Gaitskell_PM
-				add_ideas = GBR_Hugh_Gaitskell_hog_sde
-			}
-			else_if = {
-				limit = { has_country_flag = GBR_labour_leader_macdonald }
-				set_country_flag = GBR_MacDonald_PM
-				add_ideas = GBR_Malcolm_MacDonald_hog_sde
-			}
-			else = {
-				set_country_flag = GBR_Attlee_PM
-				add_ideas = GBR_Clement_Attlee_hog_sde
-			}
-			add_ideas = GBR_Herbert_Morrison_for_sde
-			if = {
-				limit = { has_country_flag = GBR_labour_leader_gaitskell }
-				add_ideas = GBR_Hugh_Dalton_eco_sde
-			}
-			else = {
-				add_ideas = GBR_Hugh_Gaitskell_eco_sde
-			}
-			add_ideas = GBR_James_Chuter_Ede_sec_sde
-		}
-	}
-}
+
 
 # Future elections (fired by on_new_election)
 country_event = {

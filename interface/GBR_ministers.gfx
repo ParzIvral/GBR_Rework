@@ -32,6 +32,18 @@ spriteTypes = {
 		texturefile = "gfx/interface/ministers/GBR/GBR_Arthur_Chesterton.png"
 	}
 	spriteType = {
+		name = "GFX_idea_GBR_Douglas_Francis_Jerrold_for_npo"
+		texturefile = "gfx/interface/ministers/GBR_Douglas_Francis_Jerrold_for_npo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Charles_Alexander_Petrie_for_npo"
+		texturefile = "gfx/interface/ministers/GBR_Charles_Alexander_Petrie_for_npo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Alliott_Verdon_Roe_eco_npo"
+		texturefile = "gfx/interface/ministers/GBR_Alliott_Verdon_Roe_eco_npo.png"
+	}
+	spriteType = {
 		name = "GFX_idea_GBR_Barry_Domvile_sec_pau"
 		texturefile = "gfx/interface/ministers/GBR_Barry_Domvile_sec_pau.png"
 	}

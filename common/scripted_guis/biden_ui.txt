@@ -396,6 +396,16 @@ scripted_gui = {
 				has_country_flag = HOG_veiw
 				has_idea = GBR_A_K_Chesterton_hog_npo
 			}
+			GBR_pm_Barry_Domvile_visible = {
+				has_country_flag = HOG_veiw
+				has_government = paternal_autocrat
+				has_country_flag = GBR_westminster_leader_Barry_Domvile
+			}
+			GBR_pm_Douglas_Francis_Jerrold_visible = {
+				has_country_flag = HOG_veiw
+				has_government = paternal_autocrat
+				has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+			}
 			GBR_pm_Harold_Macmillan_visible = {
 				has_country_flag = HOG_veiw
 				has_idea = GBR_Harold_Macmillan_hog_sco

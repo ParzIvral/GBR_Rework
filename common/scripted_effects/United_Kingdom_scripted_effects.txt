@@ -1,47 +1,151 @@
+# 在归乡内阁成立时记录合资格的临时首相。旗标用于党魁提名和威斯敏斯特悬浮提示。
+GBR_record_first_election_incumbent = {
+	if = {
+		limit = { has_idea = GBR_Stanley_Baldwin_hog_sco }
+		set_country_flag = GBR_first_election_incumbent_conservative
+		set_country_flag = GBR_westminster_leader_Stanley_Baldwin
+	}
+	else_if = {
+		limit = { has_idea = GBR_Anthony_Eden_hog_sco }
+		set_country_flag = GBR_first_election_incumbent_conservative
+		set_country_flag = GBR_westminster_leader_Anthony_Eden
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = GBR_Henry_Page_Croft_hog_ade
+				has_idea = GBR_Henry_Page_Croft_hog_ade_2
+			}
+		}
+		set_country_flag = GBR_first_election_incumbent_conservative
+		set_country_flag = GBR_westminster_leader_Henry_Page_Croft
+	}
+	else_if = {
+		limit = { has_idea = GBR_Archibald_Sinclair_hog_mli }
+		set_country_flag = GBR_first_election_incumbent_liberal
+		set_country_flag = GBR_westminster_leader_Archibald_Sinclair
+	}
+	else_if = {
+		limit = { has_idea = GBR_Herbert_Samuel_hog_sli }
+		set_country_flag = GBR_first_election_incumbent_liberal
+		set_country_flag = GBR_westminster_leader_Herbert_Samuel
+	}
+	else_if = {
+		limit = { has_idea = GBR_John_Simon_hog_mli }
+		set_country_flag = GBR_first_election_incumbent_liberal
+		set_country_flag = GBR_westminster_leader_John_Simon
+	}
+	else_if = {
+		limit = { has_idea = GBR_Mega_Lloyd_George_hog_mli }
+		set_country_flag = GBR_first_election_incumbent_liberal
+		set_country_flag = GBR_westminster_leader_Mega_Lloyd_George
+	}
+	else_if = {
+		limit = { has_idea = GBR_Clement_Attlee_hog_sde }
+		set_country_flag = GBR_first_election_incumbent_labour
+		set_country_flag = GBR_westminster_leader_Clement_Attlee
+	}
+	else_if = {
+		limit = { has_idea = GBR_Malcolm_MacDonald_hog_sde }
+		set_country_flag = GBR_first_election_incumbent_labour
+		set_country_flag = GBR_westminster_leader_Malcolm_MacDonald
+	}
+	else_if = {
+		limit = { has_idea = GBR_Ernest_Bevin_hog_sde }
+		set_country_flag = GBR_first_election_incumbent_labour
+		set_country_flag = GBR_westminster_leader_Ernest_Bevin
+	}
+	else_if = {
+		limit = { has_idea = GBR_C_H_Douglas_hog_ade }
+		set_country_flag = GBR_first_election_incumbent_social_credit
+		set_country_flag = GBR_westminster_leader_C_H_Douglas
+	}
+	else_if = {
+		limit = { has_idea = GBR_Ezra_Pound_hog_ade }
+		set_country_flag = GBR_first_election_incumbent_social_credit
+		set_country_flag = GBR_westminster_leader_Ezra_Pound
+	}
+	else_if = {
+		limit = { has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+		set_country_flag = GBR_first_election_incumbent_social_credit
+		set_country_flag = GBR_westminster_leader_John_Gordon_Hargrave
+	}
+}
+
+# 归乡时君主已就任各非红色意识形态的国家领导人。这里只交接内阁并更新君主特质。
+GBR_begin_first_election_government = {
+	remove_all_ministers = yes
+	GBR_returning_king_check = yes
+	hidden_effect = {
+		clr_country_flag = GBR_Croft_PM
+		clr_country_flag = GBR_Cecil_PM
+		clr_country_flag = GBR_Eden_PM
+		clr_country_flag = GBR_Vansittart_PM
+		set_party_name = {
+			ideology = paternal_autocrat
+			name = GBR_military_government_party
+			long_name = GBR_military_government_party_long
+		}
+		set_temp_variable = { military_government_popularity_loss = GBR_first_election_military_popularity }
+		multiply_temp_variable = { military_government_popularity_loss = -1 }
+		add_popularity = { ideology = paternal_autocrat popularity = military_government_popularity_loss }
+	}
+}
+
+# 各党共用选举季收尾。uk.100 弹出时已开票，组阁后按开票结果刷新下议院。
+GBR_finish_first_election = {
+	set_country_flag = GBR_general_election_held
+	clr_country_flag = GBR_westminster_election_season
+	clear_variable = GBR_first_election_military_popularity
+	GBR_clear_commons_coalition = yes
+	GBR_refresh_commons_seats = yes
+}
+
 GBR_returning_king_check = {
 	if = {
-		limit = {
-			has_country_flag = GBR_has_returning_king
-			NOT = { has_country_leader_with_trait = CAN_returning_king }
-			NOT = { has_country_flag = CAN_is_republic }
+		limit = { NOT = { has_country_flag = CAN_is_republic } }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = GBR_has_returning_king
+					NOT = { has_country_leader_with_trait = CAN_returning_king }
+				}
+				add_country_leader_trait = CAN_returning_king
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_remove_returning_king_trait
+					has_country_leader_with_trait = CAN_returning_king
+				}
+				remove_country_leader_trait = CAN_returning_king
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_has_unpopular_monarch
+					NOT = { has_country_leader_with_trait = CAN_unpopular_monarch }
+				}
+				add_country_leader_trait = CAN_unpopular_monarch
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_remove_unpopular_monarch_trait
+					has_country_leader_with_trait = CAN_unpopular_monarch
+				}
+				remove_country_leader_trait = CAN_unpopular_monarch
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_remove_figurehead_trait
+					has_country_leader_with_trait = CAN_popular_figurehead
+				}
+				remove_country_leader_trait = CAN_popular_figurehead
+			}
 		}
-		hidden_effect = { add_country_leader_trait = CAN_returning_king }
-	}
-	if = {
-		limit = {
-			has_country_flag = GBR_remove_returning_king_trait
-			has_country_leader_with_trait = CAN_returning_king
-			NOT = { has_country_flag = CAN_is_republic }
-		}
-		hidden_effect = { remove_country_leader_trait = CAN_returning_king }
-	}
-	if = {
-		limit = {
-			has_country_flag = GBR_has_unpopular_monarch
-			NOT = { has_country_leader_with_trait = CAN_unpopular_monarch }
-			NOT = { has_country_flag = CAN_is_republic }
-		}
-		hidden_effect = { add_country_leader_trait = CAN_unpopular_monarch }
-	}
-	if = {
-		limit = {
-			has_country_flag = GBR_remove_unpopular_monarch_trait
-			has_country_leader_with_trait = CAN_unpopular_monarch
-			NOT = { has_country_flag = CAN_is_republic }
-		}
-		hidden_effect = { remove_country_leader_trait = CAN_unpopular_monarch }
-	}
-	if = {
-		limit = {
-			has_country_flag = GBR_remove_figurehead_trait
-			has_country_leader_with_trait = CAN_popular_figurehead
-			NOT = { has_country_flag = CAN_is_republic }
-		}
-		hidden_effect = { remove_country_leader_trait = CAN_popular_figurehead }
 	}
 }
 
 CAN_release_uk_effect = {
+	# 先用一个已控制的英国核心州恢复 GBR 国家，再移交其余符合条件的州。
 	random_state = {
 		limit = {
 			is_core_of = GBR
@@ -64,18 +168,21 @@ CAN_release_uk_effect = {
 		GBR = { transfer_state = PREV }
 	}
 	# 直接复国时英国保持独立。若已经是加拿大的属国，解除现有的宗主关系。
-	if = {
-		limit = { GBR = { is_subject_of = CAN } }
-		GBR = { get_current_government_type = yes }
-		CAN = {
-			set_autonomy = {
-				target = GBR
-				autonomy_state = autonomy_free
+	GBR = {
+		if = {
+			limit = { is_subject_of = CAN }
+			get_current_government_type = yes
+			CAN = {
+				set_autonomy = {
+					target = GBR
+					autonomy_state = autonomy_free
+				}
 			}
+			restore_previous_government_type = yes
 		}
-		GBR = { restore_previous_government_type = yes }
 	}
 }
+
 CAN_setup_uk_government_effect = {
 	remove_all_ministers = yes
 	# 优先任命这些流亡首相，避免残留的默认首相旗标覆盖任命。
@@ -127,50 +234,40 @@ CAN_setup_uk_government_effect = {
 		}
 	}
 	else_if = {
-		limit = { has_country_flag = GBR_Eden_PM }
-		set_country_flag = GBR_cons_leader_eden
-		add_ideas = {
-			GBR_Anthony_Eden_hog_sco
-			GBR_John_Colville_for_sco
-			GBR_John_Siddeley_eco_sco
-			GBR_Edward_Cavendish_sec_sco
+		limit = {
+			OR = {
+				has_country_flag = GBR_Eden_PM
+				has_country_flag = GBR_Hogg_PM
+				has_country_flag = GBR_Halifax_PM
+				has_country_flag = GBR_Baldwin_PM
+				has_country_flag = GBR_Chamberlain_PM
+			}
 		}
-	}
-	else_if = {
-		limit = { has_country_flag = GBR_Hogg_PM }
-		set_country_flag = GBR_cons_leader_eden
-		add_ideas = {
-			GBR_Douglas_Hogg_hog_sco
-			GBR_John_Colville_for_sco
-			GBR_John_Siddeley_eco_sco
-			GBR_Edward_Cavendish_sec_sco
+		if = {
+			limit = { has_country_flag = GBR_Eden_PM }
+			set_country_flag = GBR_cons_leader_eden
+			add_ideas = GBR_Anthony_Eden_hog_sco
 		}
-	}
-	else_if = {
-		limit = { has_country_flag = GBR_Halifax_PM }
-		set_country_flag = GBR_cons_leader_halifax
-		add_ideas = {
-			GBR_Edward_Halifax_hog_sco
-			GBR_John_Colville_for_sco
-			GBR_John_Siddeley_eco_sco
-			GBR_Edward_Cavendish_sec_sco
+		else_if = {
+			limit = { has_country_flag = GBR_Hogg_PM }
+			set_country_flag = GBR_cons_leader_eden
+			add_ideas = GBR_Douglas_Hogg_hog_sco
 		}
-	}
-	else_if = {
-		limit = { has_country_flag = GBR_Baldwin_PM }
-		set_country_flag = GBR_cons_leader_baldwin
-		add_ideas = {
-			GBR_Stanley_Baldwin_hog_sco
-			GBR_John_Colville_for_sco
-			GBR_John_Siddeley_eco_sco
-			GBR_Edward_Cavendish_sec_sco
+		else_if = {
+			limit = { has_country_flag = GBR_Halifax_PM }
+			set_country_flag = GBR_cons_leader_halifax
+			add_ideas = GBR_Edward_Halifax_hog_sco
 		}
-	}
-	else_if = {
-		limit = { has_country_flag = GBR_Chamberlain_PM }
-		set_country_flag = GBR_cons_leader_chamberlain
+		else_if = {
+			limit = { has_country_flag = GBR_Baldwin_PM }
+			set_country_flag = GBR_cons_leader_baldwin
+			add_ideas = GBR_Stanley_Baldwin_hog_sco
+		}
+		else = {
+			set_country_flag = GBR_cons_leader_chamberlain
+			add_ideas = GBR_Neville_Chamberlain_hog_sco
+		}
 		add_ideas = {
-			GBR_Neville_Chamberlain_hog_sco
 			GBR_John_Colville_for_sco
 			GBR_John_Siddeley_eco_sco
 			GBR_Edward_Cavendish_sec_sco
@@ -191,7 +288,7 @@ CAN_setup_uk_government_effect = {
 		set_country_flag = GBR_soccreds_leader_douglas
 		set_country_flag = GBR_soccreds_exist
 		add_ideas = {
-			CAN_CH_Douglas_hog_ade
+			GBR_C_H_Douglas_hog_ade
 			GBR_Ezra_Pound_for_ade
 			GBR_Rolf_Gardiner_eco_ade
 			GBR_Wilfred_Townend_sec_ade
@@ -229,20 +326,22 @@ CAN_setup_uk_government_effect = {
 		}
 	}
 	else_if = {
-		limit = { has_country_flag = GBR_Beaverbrook_PM }
-		set_country_flag = GBR_king_party_leader_beaverbrook
-		add_ideas = {
-			CAN_Lord_Beaverbrook_hog_pau
-			GBR_John_Hugo_Russell_for_pau
-			GBR_Noel_Pemberton_Billing_eco_pau
-			GBR_Jeffrey_Hamm_sec_pau
+		limit = {
+			OR = {
+				has_country_flag = GBR_Beaverbrook_PM
+				has_country_flag = GBR_Harmsworth_PM
+			}
 		}
-	}
-	else_if = {
-		limit = { has_country_flag = GBR_Harmsworth_PM }
-		set_country_flag = GBR_king_party_leader_harmsworth
+		if = {
+			limit = { has_country_flag = GBR_Beaverbrook_PM }
+			set_country_flag = GBR_king_party_leader_beaverbrook
+			add_ideas = CAN_Lord_Beaverbrook_hog_pau
+		}
+		else = {
+			set_country_flag = GBR_king_party_leader_harmsworth
+			add_ideas = CAN_Harold_Harmsworth_hog_pau
+		}
 		add_ideas = {
-			CAN_Harold_Harmsworth_hog_pau
 			GBR_John_Hugo_Russell_for_pau
 			GBR_Noel_Pemberton_Billing_eco_pau
 			GBR_Jeffrey_Hamm_sec_pau

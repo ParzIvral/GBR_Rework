@@ -14,8 +14,8 @@ GBR_glorious_westminster = {
 GBR_reconstruction_map = {
 	icon = GFX_decision_cat_homeisles
 	allowed = { tag = GBR }
-	visible = { 
-		#has_country_flag = GBR_Start_Reconstruction 
+	visible = {
+		NOT = { has_country_flag = GBR_reconstruction_closed }
 	}
 	visible_when_empty = yes
 	priority = 2000

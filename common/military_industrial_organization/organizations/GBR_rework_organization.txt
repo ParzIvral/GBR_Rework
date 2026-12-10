@@ -1,0 +1,10 @@
+# KX 的皇家兵工厂只分配给原始标签 GBP。为归乡的 GBR 提供同一套火炮组织。
+GBR_rework_royal_arsenal_organisation = {
+	include = generic_artillery_organization
+	name = UK_royal_arsenal
+	icon = GFX_idea_UK_royal_arsenal
+	allowed = {
+		tag = GBR
+		original_tag = GBR
+	}
+}

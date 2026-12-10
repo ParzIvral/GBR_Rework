@@ -1,3 +1,15 @@
+defined_text = {
+	name = GetGBRWestminsterElectionInfluence
+	text = {
+		trigger = { has_country_flag = GBR_westminster_election_season }
+		localization_key = GBR_westminster_election_influence
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_westminster_election_influence_hidden
+	}
+}
+
 # 党魁显示顺序：事件指定的党魁、在任首相、已有选举标记、预设党魁。
 
 defined_text = {
@@ -222,6 +234,14 @@ defined_text = {
 
 defined_text = {
 	name = GetGBRWestminsterLeader_national_front
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Barry_Domvile }
+		localization_key = GBR_westminster_leader_info_Barry_Domvile
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold }
+		localization_key = GBR_westminster_leader_info_Douglas_Francis_Jerrold
+	}
 	text = {
 		trigger = { has_country_flag = GBR_westminster_leader_Gerard_Wallop }
 		localization_key = GBR_westminster_leader_info_Gerard_Wallop
@@ -471,6 +491,14 @@ defined_text = {
 
 defined_text = {
 	name = GetGBRWestminsterLeaderBio_national_front
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Barry_Domvile }
+		localization_key = POLITICS_BARRY_DOMVILE_DESC
+	}
+	text = {
+		trigger = { has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold }
+		localization_key = POLITICS_DOUGLAS_JERROLD_DESC
+	}
 	text = {
 		trigger = { has_country_flag = GBR_westminster_leader_Gerard_Wallop }
 		localization_key = POLITICS_GERARD_WALLOP_DESC
@@ -760,6 +788,20 @@ defined_text = {
 # 下议院使用现任英国首相的小肖像，按双领导人 GUI 的肖像顺序匹配。
 defined_text = {
 	name = GetGBRWestminsterCurrentPMPortrait
+	text = {
+		trigger = {
+			has_government = paternal_autocrat
+			has_country_flag = GBR_westminster_leader_Barry_Domvile
+		}
+		localization_key = GFX_GBR_westminster_portrait_Barry_Domvile
+	}
+	text = {
+		trigger = {
+			has_government = paternal_autocrat
+			has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+		}
+		localization_key = GFX_GBR_westminster_portrait_Douglas_Francis_Jerrold
+	}
 	text = {
 		trigger = { has_idea = GBR_Gerard_Wallop_hog_npo }
 		localization_key = GFX_GBR_westminster_portrait_Gerard_Wallop
@@ -1227,6 +1269,30 @@ defined_text = {
 	text = {
 		trigger = { always = yes }
 		localization_key = GBR_local_population_anger_stage_very_low
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionLegacyValue
+	text = {
+		trigger = { check_variable = { GBR_revolution_legacy_level > 2 } }
+		localization_key = GBR_reconstruction_legacy_value_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_legacy_value_green
+	}
+}
+
+defined_text = {
+	name = GetGBRReconstructionResistanceValue
+	text = {
+		trigger = { check_variable = { GBR_syndicalist_resistance_level > 5 } }
+		localization_key = GBR_reconstruction_resistance_value_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_reconstruction_resistance_value_green
 	}
 }
 

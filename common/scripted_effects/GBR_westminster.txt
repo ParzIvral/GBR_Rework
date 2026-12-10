@@ -1,3 +1,8 @@
+# 阅读顺序：GBR_refresh_commons_seats 决定总席数，GBR_finalize_commons_seat_layout 应用转籍并生成席位图。
+# GBR_count_industrial_revival_act_support 统计法案票数，GBR_settle_first_commons_election 是首次开票的入口。
+# 各效果使用 = yes 调用。跨效果计算用调用方先初始化的临时变量，事件确定的转籍和赞成票用国家变量保存。
+# 数组从 0 开始，数组名^索引表示取其中一项，数组名^num 表示项数。
+#
 # 下议院扇形图的坐标初始化。前 602 对坐标是常规席位，最后 13 对用于扩展。
 # X、Y 和颜色帧三个数组使用同一索引。颜色帧数组的长度决定实际显示多少席。
 # 坐标在首次使用或布局版本升级时生成，无需随日常刷新重算。
@@ -1250,7 +1255,6 @@ GBR_initialize_commons_seats = {
 	set_country_flag = GBR_commons_diagram_large
 }
 
-# 窗口打开时调用；窗口开启或联合政府在任期间也会按日刷新。
 GBR_refresh_commons_seats = {
 	# 席位图放大后，旧存档首次刷新时只更新坐标。
 	if = {
@@ -1360,94 +1364,235 @@ GBR_record_national_front_seat_transfer = {
 	}
 }
 
-# 用当前各派的剩余席位作权重，每次只抽一席并从下一轮抽签中移除。
+# 「提供荫蔽」从非国民阵线议员中逐席抽取 6–9 席。候选数组和扣席数组沿用同一顺序。
+# 只保存各来源派系的扣席数，之后刷新议会时按原记录恢复转籍。
 GBR_record_provide_shade_seats = {
 	if = {
 		limit = { NOT = { has_variable = GBR_commons_provide_shade_seats } }
 		GBR_refresh_commons_seats = yes
+		clear_temp_array = provide_shade_candidates
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_conservative_diehard_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_conservative_reform_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_conservative_establishment_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_liberal_simon_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_liberal_lloyd_george_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_liberal_establishment_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_labour_parliamentary_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_labour_national_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_labour_unions_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_social_credit_orthodox_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_social_credit_radical_seats }
+		add_to_temp_array = { provide_shade_candidates = GBR_commons_minor_seats }
+		clear_temp_array = provide_shade_drawn
+		resize_temp_array = { array = provide_shade_drawn size = 12 value = 0 }
+		set_temp_variable = { provide_shade_pool = GBR_commons_seat_total }
+		subtract_from_temp_variable = { provide_shade_pool = GBR_commons_national_front_seats }
 		set_temp_variable_to_random = { var = provide_shade_seats min = 6 max = 10 integer = yes }
+		clamp_temp_variable = { var = provide_shade_seats max = provide_shade_pool }
 		set_variable = { GBR_commons_provide_shade_seats = provide_shade_seats }
+
 		for_loop_effect = {
-			end = GBR_commons_provide_shade_seats
-			random_list = {
-				GBR_commons_conservative_diehard_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_conservative_diehard_seats LOSS = GBR_commons_provide_shade_from_conservative_diehard } }
-				GBR_commons_conservative_reform_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_conservative_reform_seats LOSS = GBR_commons_provide_shade_from_conservative_reform } }
-				GBR_commons_conservative_establishment_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_conservative_establishment_seats LOSS = GBR_commons_provide_shade_from_conservative_establishment } }
-				GBR_commons_liberal_simon_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_liberal_simon_seats LOSS = GBR_commons_provide_shade_from_liberal_simon } }
-				GBR_commons_liberal_lloyd_george_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_liberal_lloyd_george_seats LOSS = GBR_commons_provide_shade_from_liberal_lloyd_george } }
-				GBR_commons_liberal_establishment_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_liberal_establishment_seats LOSS = GBR_commons_provide_shade_from_liberal_establishment } }
-				GBR_commons_labour_parliamentary_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_labour_parliamentary_seats LOSS = GBR_commons_provide_shade_from_labour_parliamentary } }
-				GBR_commons_labour_national_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_labour_national_seats LOSS = GBR_commons_provide_shade_from_labour_national } }
-				GBR_commons_labour_unions_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_labour_unions_seats LOSS = GBR_commons_provide_shade_from_labour_unions } }
-				GBR_commons_social_credit_orthodox_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_social_credit_orthodox_seats LOSS = GBR_commons_provide_shade_from_social_credit_orthodox } }
-				GBR_commons_social_credit_radical_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_social_credit_radical_seats LOSS = GBR_commons_provide_shade_from_social_credit_radical } }
-				GBR_commons_minor_seats = { GBR_draw_provide_shade_seat = { SEATS = GBR_commons_minor_seats LOSS = GBR_commons_provide_shade_from_independent } }
+			end = provide_shade_seats
+			set_temp_variable_to_random = {
+				var = provide_shade_ticket
+				max = provide_shade_pool
+				integer = yes
+			}
+			set_temp_variable = { provide_shade_found = 0 }
+			for_loop_effect = {
+				end = 12
+				value = provide_shade_group
+				break = provide_shade_found
+				# 从票签依次扣除每组人数，第一次变为负数时抽中本组。
+				subtract_from_temp_variable = { provide_shade_ticket = provide_shade_candidates^provide_shade_group }
+				if = {
+					limit = { check_variable = { provide_shade_ticket < 0 } }
+					add_to_temp_variable = { provide_shade_drawn^provide_shade_group = 1 }
+					subtract_from_temp_variable = { provide_shade_candidates^provide_shade_group = 1 }
+					subtract_from_temp_variable = { provide_shade_pool = 1 }
+					set_temp_variable = { provide_shade_found = 1 }
+				}
 			}
 		}
+
+		set_variable = { GBR_commons_provide_shade_from_conservative_diehard = provide_shade_drawn^0 }
+		set_variable = { GBR_commons_provide_shade_from_conservative_reform = provide_shade_drawn^1 }
+		set_variable = { GBR_commons_provide_shade_from_conservative_establishment = provide_shade_drawn^2 }
+		set_variable = { GBR_commons_provide_shade_from_liberal_simon = provide_shade_drawn^3 }
+		set_variable = { GBR_commons_provide_shade_from_liberal_lloyd_george = provide_shade_drawn^4 }
+		set_variable = { GBR_commons_provide_shade_from_liberal_establishment = provide_shade_drawn^5 }
+		set_variable = { GBR_commons_provide_shade_from_labour_parliamentary = provide_shade_drawn^6 }
+		set_variable = { GBR_commons_provide_shade_from_labour_national = provide_shade_drawn^7 }
+		set_variable = { GBR_commons_provide_shade_from_labour_unions = provide_shade_drawn^8 }
+		set_variable = { GBR_commons_provide_shade_from_social_credit_orthodox = provide_shade_drawn^9 }
+		set_variable = { GBR_commons_provide_shade_from_social_credit_radical = provide_shade_drawn^10 }
+		set_variable = { GBR_commons_provide_shade_from_independent = provide_shade_drawn^11 }
 		clear_variable = GBR_commons_seat_total
 		GBR_refresh_commons_seats = yes
 	}
 }
 
-GBR_draw_provide_shade_seat = {
-	subtract_from_variable = { $SEATS$ = 1 }
-	add_to_variable = { $LOSS$ = 1 }
-}
-
-GBR_apply_provide_shade_seat_loss = {
+# 两个国策在完成时确定派系转籍的人数，选好后写入各自的国家变量。
+GBR_record_domvile_faction_transfer = {
 	if = {
-		limit = { has_variable = $LOSS$ }
-		subtract_from_variable = { $PARTY_SEATS$ = $LOSS$ }
-		subtract_from_variable = { $FACTION_SEATS$ = $LOSS$ }
+		limit = { NOT = { has_variable = GBR_commons_domvile_faction_transfer_seats } }
+		GBR_refresh_commons_seats = yes
+		set_temp_variable = { faction_transfer_min = GBR_commons_national_front_english_mistery_seats }
+		multiply_temp_variable = { faction_transfer_min = 0.20 }
+		set_temp_variable = { faction_transfer_max = GBR_commons_national_front_english_mistery_seats }
+		multiply_temp_variable = { faction_transfer_max = 0.25 }
+		set_temp_variable = { faction_transfer_result = 0 }
+		GBR_draw_national_front_faction_transfer = yes
+		set_variable = { GBR_commons_domvile_faction_transfer_seats = faction_transfer_result }
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
 	}
 }
 
-# 按国策完成时原派系的实际席位抽签。TRANSFER 保存一次抽出的整数席位数。
-GBR_record_national_front_faction_transfer = {
+GBR_record_decadent_faction_transfer = {
 	if = {
-		limit = { NOT = { has_variable = $TRANSFER$ } }
+		limit = { NOT = { has_variable = GBR_commons_decadent_faction_transfer_seats } }
 		GBR_refresh_commons_seats = yes
-		# 下限向上取整，上限向下取整。区间没有可选整数时记录 0 席。
-		set_temp_variable = { faction_transfer_min = $SOURCE_SEATS$ }
-		multiply_temp_variable = { faction_transfer_min = $MIN_SHARE$ }
-		add_to_temp_variable = { faction_transfer_min = 0.499 }
-		round_temp_variable = faction_transfer_min
-		set_temp_variable = { faction_transfer_max = $SOURCE_SEATS$ }
-		multiply_temp_variable = { faction_transfer_max = $MAX_SHARE$ }
-		subtract_from_temp_variable = { faction_transfer_max = 0.499 }
-		round_temp_variable = faction_transfer_max
-		set_variable = { $TRANSFER$ = 0 }
-		if = {
-			limit = { NOT = { check_variable = { faction_transfer_max < faction_transfer_min } } }
-			# 将 [0, 1) 映射到可选整数，包含两个端点。
-			set_temp_variable = { faction_transfer_range = faction_transfer_max }
-			subtract_from_temp_variable = { faction_transfer_range = faction_transfer_min }
-			add_to_temp_variable = { faction_transfer_range = 1 }
-			set_temp_variable_to_random = faction_transfer_draw
-			multiply_temp_variable = { faction_transfer_draw = faction_transfer_range }
-			set_temp_variable = { faction_transfer_remainder = faction_transfer_draw }
-			modulo_temp_variable = { var = faction_transfer_remainder value = 1 }
-			subtract_from_temp_variable = { faction_transfer_draw = faction_transfer_remainder }
-			add_to_temp_variable = { faction_transfer_draw = faction_transfer_min }
-			set_variable = { $TRANSFER$ = faction_transfer_draw }
+		set_temp_variable = { faction_transfer_min = GBR_commons_national_front_imperial_loyalist_seats }
+		multiply_temp_variable = { faction_transfer_min = 0.10 }
+		set_temp_variable = { faction_transfer_max = GBR_commons_national_front_imperial_loyalist_seats }
+		multiply_temp_variable = { faction_transfer_max = 0.15 }
+		set_temp_variable = { faction_transfer_result = 0 }
+		GBR_draw_national_front_faction_transfer = yes
+		set_variable = { GBR_commons_decadent_faction_transfer_seats = faction_transfer_result }
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
+}
+
+# 调用前给出未取整的上下限，并把 faction_transfer_result 初始化为 0。
+GBR_draw_national_front_faction_transfer = {
+	# 下限向上取整，上限向下取整。区间没有可选整数时保留 0 席。
+	set_temp_variable = { faction_transfer_lower = faction_transfer_min }
+	round_temp_variable = faction_transfer_lower
+	if = {
+		limit = { check_variable = { faction_transfer_lower < faction_transfer_min } }
+		add_to_temp_variable = { faction_transfer_lower = 1 }
+	}
+	set_temp_variable = { faction_transfer_upper = faction_transfer_max }
+	round_temp_variable = faction_transfer_upper
+	if = {
+		limit = { check_variable = { faction_transfer_upper > faction_transfer_max } }
+		subtract_from_temp_variable = { faction_transfer_upper = 1 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { faction_transfer_upper < faction_transfer_lower } } }
+		# 原版抽签包含下限但排除上限，故将上限加一。
+		add_to_temp_variable = { faction_transfer_upper = 1 }
+		set_temp_variable_to_random = {
+			var = faction_transfer_result
+			min = faction_transfer_lower
+			max = faction_transfer_upper
+			integer = yes
 		}
+	}
+}
+
+# uk.112 的两项选择共用此效果。转籍人数按选择时的秘社席位计算一次，四舍五入为整数。
+GBR_apply_industrial_revival_mistery_defections = {
+	add_stability = 0.04
+	add_to_variable = {
+		GBR_national_front_english_mistery_support = -1
+		tooltip = GBR_national_front_english_mistery_support_change_tt
+	}
+	add_to_variable = {
+		GBR_national_front_imperial_loyalist_support = 1
+		tooltip = GBR_national_front_imperial_loyalist_support_change_tt
+	}
+	custom_effect_tooltip = uk.112.defections_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_variable = GBR_commons_industrial_revival_mistery_defections } }
+			GBR_refresh_commons_seats = yes
+			set_variable = { GBR_commons_industrial_revival_mistery_defections = GBR_commons_national_front_english_mistery_seats }
+			multiply_variable = { GBR_commons_industrial_revival_mistery_defections = 0.15 }
+			round_variable = GBR_commons_industrial_revival_mistery_defections
+			clear_variable = GBR_commons_seat_total
+			GBR_refresh_commons_seats = yes
+		}
+	}
+}
+
+# 「真正的国民代表」完成时锁定工党转出的总量，并逐席在四个接收政党间等概率抽签。
+# 保存顺序为保守党、自由党、社会信用党、国民阵线。此处只记录一次，重建席位时不再抽签。
+GBR_record_commons_labour_redistribution = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_commons_labour_redistribution_recorded } }
+		GBR_refresh_commons_seats = yes
+		set_temp_variable = { commons_labour_seats_to_move = GBR_commons_labour_seats }
+		multiply_temp_variable = { commons_labour_seats_to_move = 0.25 }
+		round_temp_variable = commons_labour_seats_to_move
+		resize_array = { array = GBR_commons_labour_redistribution size = 4 value = 0 }
+		for_loop_effect = {
+			end = commons_labour_seats_to_move
+			set_temp_variable_to_random = { var = commons_labour_seat_recipient max = 4 integer = yes }
+			add_to_variable = { GBR_commons_labour_redistribution^commons_labour_seat_recipient = 1 }
+		}
+		set_country_flag = GBR_commons_labour_redistribution_recorded
 		clear_variable = GBR_commons_seat_total
 		GBR_refresh_commons_seats = yes
 	}
 }
 
-# 按已记录的席位数转籍。若缩席后原派系席位不足，以现有席位为限。
-GBR_apply_national_front_faction_transfer = {
+# 「根除腐朽选区」完成后，每个其他政党固定转出两席。无党派人士不参与。
+GBR_record_commons_corrupt_district_transfers = {
 	if = {
-		limit = { check_variable = { $TRANSFER$ > 0 } }
-		set_temp_variable = { faction_transfer_seats = $TRANSFER$ }
-		clamp_temp_variable = { var = faction_transfer_seats max = $SOURCE_SEATS$ }
-		subtract_from_variable = { $SOURCE_SEATS$ = faction_transfer_seats }
-		add_to_variable = { $TARGET_SEATS$ = faction_transfer_seats }
+		limit = { NOT = { has_country_flag = GBR_commons_corrupt_districts_eliminated } }
+		set_country_flag = GBR_commons_corrupt_districts_eliminated
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
 	}
 }
 
-# 席位建立顺序：默认党派和派系 → 首次选举记录 → 选后转籍 → 席位图。
+# 先处理党派之间的国策转移，再给各党分配派系席位。之后重放已记录的指定派系转籍。
+GBR_apply_commons_focus_party_transfers = {
+	if = {
+		limit = { has_country_flag = GBR_commons_labour_redistribution_recorded }
+		clear_temp_array = commons_labour_seats_moved
+		for_loop_effect = {
+			end = 4
+			value = commons_labour_recipient_index
+			set_temp_variable = { commons_labour_seats_to_move = GBR_commons_labour_redistribution^commons_labour_recipient_index }
+			# 未来若总席位变化，转出的上限仍是本次布局中工党拥有的席位。
+			clamp_temp_variable = { var = commons_labour_seats_to_move max = GBR_commons_labour_seats }
+			subtract_from_variable = { GBR_commons_labour_seats = commons_labour_seats_to_move }
+			add_to_temp_array = { commons_labour_seats_moved = commons_labour_seats_to_move }
+		}
+		add_to_variable = { GBR_commons_conservative_seats = commons_labour_seats_moved^0 }
+		add_to_variable = { GBR_commons_liberal_seats = commons_labour_seats_moved^1 }
+		add_to_variable = { GBR_commons_social_credit_seats = commons_labour_seats_moved^2 }
+		add_to_variable = { GBR_commons_national_front_seats = commons_labour_seats_moved^3 }
+	}
+	if = {
+		limit = { has_country_flag = GBR_commons_corrupt_districts_eliminated }
+		set_temp_variable = { corrupt_district_seats = 2 }
+		clamp_temp_variable = { var = corrupt_district_seats max = GBR_commons_conservative_seats }
+		subtract_from_variable = { GBR_commons_conservative_seats = corrupt_district_seats }
+		add_to_variable = { GBR_commons_national_front_seats = corrupt_district_seats }
+
+		set_temp_variable = { corrupt_district_seats = 2 }
+		clamp_temp_variable = { var = corrupt_district_seats max = GBR_commons_liberal_seats }
+		subtract_from_variable = { GBR_commons_liberal_seats = corrupt_district_seats }
+		add_to_variable = { GBR_commons_national_front_seats = corrupt_district_seats }
+
+		set_temp_variable = { corrupt_district_seats = 2 }
+		clamp_temp_variable = { var = corrupt_district_seats max = GBR_commons_labour_seats }
+		subtract_from_variable = { GBR_commons_labour_seats = corrupt_district_seats }
+		add_to_variable = { GBR_commons_national_front_seats = corrupt_district_seats }
+
+		set_temp_variable = { corrupt_district_seats = 2 }
+		clamp_temp_variable = { var = corrupt_district_seats max = GBR_commons_social_credit_seats }
+		subtract_from_variable = { GBR_commons_social_credit_seats = corrupt_district_seats }
+		add_to_variable = { GBR_commons_national_front_seats = corrupt_district_seats }
+	}
+}
+
+# 席位建立顺序：默认或首次选举席位 → 国策党际转移与派系分配 → 指定派系转籍 → 席位图。
 # 刷新过程只在收到首次开票请求时读取竞选数据。扩缩席重建时沿用已锁定的结果。
 GBR_finalize_commons_seat_layout = {
 	if = {
@@ -1458,6 +1603,20 @@ GBR_finalize_commons_seat_layout = {
 	if = {
 		limit = { has_variable = GBR_commons_first_election_size }
 		GBR_apply_first_commons_election = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_labour_redistribution_recorded
+				has_country_flag = GBR_commons_corrupt_districts_eliminated
+			}
+		}
+		GBR_apply_commons_focus_party_transfers = yes
+		GBR_allocate_commons_party_factions = yes
+	}
+	else_if = {
+		limit = { has_variable = GBR_commons_first_election_size }
+		GBR_allocate_commons_party_factions = yes
 	}
 	if = {
 		limit = { has_variable = GBR_commons_national_front_transferred_total }
@@ -1479,17 +1638,61 @@ GBR_finalize_commons_seat_layout = {
 	}
 	if = {
 		limit = { has_variable = GBR_commons_provide_shade_seats }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_conservative_seats FACTION_SEATS = GBR_commons_conservative_diehard_seats LOSS = GBR_commons_provide_shade_from_conservative_diehard }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_conservative_seats FACTION_SEATS = GBR_commons_conservative_reform_seats LOSS = GBR_commons_provide_shade_from_conservative_reform }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_conservative_seats FACTION_SEATS = GBR_commons_conservative_establishment_seats LOSS = GBR_commons_provide_shade_from_conservative_establishment }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_liberal_seats FACTION_SEATS = GBR_commons_liberal_simon_seats LOSS = GBR_commons_provide_shade_from_liberal_simon }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_liberal_seats FACTION_SEATS = GBR_commons_liberal_lloyd_george_seats LOSS = GBR_commons_provide_shade_from_liberal_lloyd_george }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_liberal_seats FACTION_SEATS = GBR_commons_liberal_establishment_seats LOSS = GBR_commons_provide_shade_from_liberal_establishment }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_labour_seats FACTION_SEATS = GBR_commons_labour_parliamentary_seats LOSS = GBR_commons_provide_shade_from_labour_parliamentary }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_labour_seats FACTION_SEATS = GBR_commons_labour_national_seats LOSS = GBR_commons_provide_shade_from_labour_national }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_labour_seats FACTION_SEATS = GBR_commons_labour_unions_seats LOSS = GBR_commons_provide_shade_from_labour_unions }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_social_credit_seats FACTION_SEATS = GBR_commons_social_credit_orthodox_seats LOSS = GBR_commons_provide_shade_from_social_credit_orthodox }
-		GBR_apply_provide_shade_seat_loss = { PARTY_SEATS = GBR_commons_social_credit_seats FACTION_SEATS = GBR_commons_social_credit_radical_seats LOSS = GBR_commons_provide_shade_from_social_credit_radical }
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_conservative_diehard }
+			subtract_from_variable = { GBR_commons_conservative_seats = GBR_commons_provide_shade_from_conservative_diehard }
+			subtract_from_variable = { GBR_commons_conservative_diehard_seats = GBR_commons_provide_shade_from_conservative_diehard }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_conservative_reform }
+			subtract_from_variable = { GBR_commons_conservative_seats = GBR_commons_provide_shade_from_conservative_reform }
+			subtract_from_variable = { GBR_commons_conservative_reform_seats = GBR_commons_provide_shade_from_conservative_reform }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_conservative_establishment }
+			subtract_from_variable = { GBR_commons_conservative_seats = GBR_commons_provide_shade_from_conservative_establishment }
+			subtract_from_variable = { GBR_commons_conservative_establishment_seats = GBR_commons_provide_shade_from_conservative_establishment }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_liberal_simon }
+			subtract_from_variable = { GBR_commons_liberal_seats = GBR_commons_provide_shade_from_liberal_simon }
+			subtract_from_variable = { GBR_commons_liberal_simon_seats = GBR_commons_provide_shade_from_liberal_simon }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_liberal_lloyd_george }
+			subtract_from_variable = { GBR_commons_liberal_seats = GBR_commons_provide_shade_from_liberal_lloyd_george }
+			subtract_from_variable = { GBR_commons_liberal_lloyd_george_seats = GBR_commons_provide_shade_from_liberal_lloyd_george }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_liberal_establishment }
+			subtract_from_variable = { GBR_commons_liberal_seats = GBR_commons_provide_shade_from_liberal_establishment }
+			subtract_from_variable = { GBR_commons_liberal_establishment_seats = GBR_commons_provide_shade_from_liberal_establishment }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_labour_parliamentary }
+			subtract_from_variable = { GBR_commons_labour_seats = GBR_commons_provide_shade_from_labour_parliamentary }
+			subtract_from_variable = { GBR_commons_labour_parliamentary_seats = GBR_commons_provide_shade_from_labour_parliamentary }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_labour_national }
+			subtract_from_variable = { GBR_commons_labour_seats = GBR_commons_provide_shade_from_labour_national }
+			subtract_from_variable = { GBR_commons_labour_national_seats = GBR_commons_provide_shade_from_labour_national }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_labour_unions }
+			subtract_from_variable = { GBR_commons_labour_seats = GBR_commons_provide_shade_from_labour_unions }
+			subtract_from_variable = { GBR_commons_labour_unions_seats = GBR_commons_provide_shade_from_labour_unions }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_social_credit_orthodox }
+			subtract_from_variable = { GBR_commons_social_credit_seats = GBR_commons_provide_shade_from_social_credit_orthodox }
+			subtract_from_variable = { GBR_commons_social_credit_orthodox_seats = GBR_commons_provide_shade_from_social_credit_orthodox }
+		}
+		if = {
+			limit = { has_variable = GBR_commons_provide_shade_from_social_credit_radical }
+			subtract_from_variable = { GBR_commons_social_credit_seats = GBR_commons_provide_shade_from_social_credit_radical }
+			subtract_from_variable = { GBR_commons_social_credit_radical_seats = GBR_commons_provide_shade_from_social_credit_radical }
+		}
 		if = {
 			limit = { has_variable = GBR_commons_provide_shade_from_independent }
 			subtract_from_variable = { GBR_commons_minor_seats = GBR_commons_provide_shade_from_independent }
@@ -1517,15 +1720,27 @@ GBR_finalize_commons_seat_layout = {
 		add_to_variable = { GBR_commons_national_front_english_mistery_seats = shade_english_mistery_seats }
 		add_to_variable = { GBR_commons_national_front_orthodox_tory_seats = shade_tory_seats }
 	}
-	GBR_apply_national_front_faction_transfer = {
-		SOURCE_SEATS = GBR_commons_national_front_english_mistery_seats
-		TARGET_SEATS = GBR_commons_national_front_imperial_loyalist_seats
-		TRANSFER = GBR_commons_domvile_faction_transfer_seats
+	if = {
+		limit = { check_variable = { GBR_commons_domvile_faction_transfer_seats > 0 } }
+		set_temp_variable = { faction_transfer_seats = GBR_commons_domvile_faction_transfer_seats }
+		clamp_temp_variable = { var = faction_transfer_seats max = GBR_commons_national_front_english_mistery_seats }
+		subtract_from_variable = { GBR_commons_national_front_english_mistery_seats = faction_transfer_seats }
+		add_to_variable = { GBR_commons_national_front_imperial_loyalist_seats = faction_transfer_seats }
 	}
-	GBR_apply_national_front_faction_transfer = {
-		SOURCE_SEATS = GBR_commons_national_front_imperial_loyalist_seats
-		TARGET_SEATS = GBR_commons_national_front_english_mistery_seats
-		TRANSFER = GBR_commons_decadent_faction_transfer_seats
+	if = {
+		limit = { check_variable = { GBR_commons_decadent_faction_transfer_seats > 0 } }
+		set_temp_variable = { faction_transfer_seats = GBR_commons_decadent_faction_transfer_seats }
+		clamp_temp_variable = { var = faction_transfer_seats max = GBR_commons_national_front_imperial_loyalist_seats }
+		subtract_from_variable = { GBR_commons_national_front_imperial_loyalist_seats = faction_transfer_seats }
+		add_to_variable = { GBR_commons_national_front_english_mistery_seats = faction_transfer_seats }
+	}
+	if = {
+		limit = { has_variable = GBR_commons_industrial_revival_mistery_defections }
+		# 缩席后按秘社现有席数应用已记录的人数。计票读取本次实际转籍数。
+		set_variable = { GBR_commons_industrial_revival_mistery_defections_applied = GBR_commons_industrial_revival_mistery_defections }
+		clamp_variable = { var = GBR_commons_industrial_revival_mistery_defections_applied max = GBR_commons_national_front_english_mistery_seats }
+		subtract_from_variable = { GBR_commons_national_front_english_mistery_seats = GBR_commons_industrial_revival_mistery_defections_applied }
+		add_to_variable = { GBR_commons_national_front_imperial_loyalist_seats = GBR_commons_industrial_revival_mistery_defections_applied }
 	}
 
 	# 各颜色帧的区间由最终各党累计席位决定，最后补上无党派席位。
@@ -1578,7 +1793,9 @@ GBR_clear_commons_coalition = {
 GBR_count_commons_coalition_seats = {
 	set_variable = { GBR_commons_coalition_seats = 0 }
 	clr_country_flag = GBR_commons_coalition_majority
-	GBR_add_commons_outside_support = { TALLY = GBR_commons_coalition_seats }
+	set_temp_variable = { commons_outside_support = 0 }
+	GBR_count_commons_outside_support = yes
+	set_variable = { GBR_commons_coalition_seats = commons_outside_support }
 	# 国民阵线：帝国联盟忠诚派、英格兰秘社、正统托利派
 	if = {
 		limit = { has_country_flag = GBR_commons_support_national_front_imperial_loyalist }
@@ -1599,88 +1816,380 @@ GBR_count_commons_coalition_seats = {
 	}
 }
 
-GBR_add_commons_outside_support = {
+# 调用方先将 commons_outside_support 置零。按已亮起支持标记的派系合计票数。
+GBR_count_commons_outside_support = {
 	# 保守党：死硬派、革新派、建制派
 	if = {
 		limit = { has_country_flag = GBR_commons_support_conservative_diehard }
-		add_to_variable = { $TALLY$ = GBR_commons_conservative_diehard_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_conservative_diehard_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_conservative_reform }
-		add_to_variable = { $TALLY$ = GBR_commons_conservative_reform_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_conservative_reform_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_conservative_establishment }
-		add_to_variable = { $TALLY$ = GBR_commons_conservative_establishment_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_conservative_establishment_seats }
 	}
 	# 自由党：西蒙派、劳合·乔治派、建制派
 	if = {
 		limit = { has_country_flag = GBR_commons_support_liberal_simon }
-		add_to_variable = { $TALLY$ = GBR_commons_liberal_simon_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_liberal_simon_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_liberal_lloyd_george }
-		add_to_variable = { $TALLY$ = GBR_commons_liberal_lloyd_george_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_liberal_lloyd_george_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_liberal_establishment }
-		add_to_variable = { $TALLY$ = GBR_commons_liberal_establishment_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_liberal_establishment_seats }
 	}
 	# 工党：议会派、国家工党派、工会派
 	if = {
 		limit = { has_country_flag = GBR_commons_support_labour_parliamentary }
-		add_to_variable = { $TALLY$ = GBR_commons_labour_parliamentary_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_labour_parliamentary_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_labour_national }
-		add_to_variable = { $TALLY$ = GBR_commons_labour_national_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_labour_national_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_labour_unions }
-		add_to_variable = { $TALLY$ = GBR_commons_labour_unions_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_labour_unions_seats }
 	}
 	# 社会信用党：正统派、激进派
 	if = {
 		limit = { has_country_flag = GBR_commons_support_social_credit_orthodox }
-		add_to_variable = { $TALLY$ = GBR_commons_social_credit_orthodox_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_social_credit_orthodox_seats }
 	}
 	if = {
 		limit = { has_country_flag = GBR_commons_support_social_credit_radical }
-		add_to_variable = { $TALLY$ = GBR_commons_social_credit_radical_seats }
+		add_to_temp_variable = { commons_outside_support = GBR_commons_social_credit_radical_seats }
 	}
 }
 
 GBR_count_disaffection_act_support = {
 	set_variable = { GBR_commons_disaffection_act_support = GBR_commons_national_front_seats }
-	GBR_add_commons_outside_support = { TALLY = GBR_commons_disaffection_act_support }
+	set_temp_variable = { commons_outside_support = 0 }
+	GBR_count_commons_outside_support = yes
+	add_to_variable = { GBR_commons_disaffection_act_support = commons_outside_support }
 }
 
-# 审议中已达成协议的派系按当前席位计票。原有支持标记已计入的席位只算一次。
-GBR_add_industrial_revival_faction_support = {
+# 决议将权威上限降低 10，只扣除超过新上限的权威。
+# 用同一个净变动值更新权威和显示决议效果。
+GBR_lower_industrial_revival_lobby_authority_cap = {
+	set_temp_variable = { authority_cap_after_lobby = GBR_national_front_prime_minister_authority_cap }
+	subtract_from_temp_variable = { authority_cap_after_lobby = 10 }
+	set_temp_variable = { authority_change_from_lobby = GBR_national_front_prime_minister_authority }
+	clamp_temp_variable = { var = authority_change_from_lobby max = authority_cap_after_lobby }
+	subtract_from_temp_variable = { authority_change_from_lobby = GBR_national_front_prime_minister_authority }
 	if = {
-		limit = {
-			has_country_flag = GBR_industrial_revival_act_$PARTY$_support
-			NOT = { has_country_flag = GBR_commons_support_$FACTION$ }
+		limit = { hidden_trigger = { check_variable = { authority_change_from_lobby < 0 } } }
+		add_to_variable = {
+			GBR_national_front_prime_minister_authority = authority_change_from_lobby
+			tooltip = GBR_national_front_prime_minister_authority_change_tt
 		}
-		add_to_variable = { GBR_commons_industrial_revival_act_support = GBR_commons_$FACTION$_seats }
+	}
+	hidden_effect = {
+		set_variable = { GBR_national_front_prime_minister_authority_cap = authority_cap_after_lobby }
 	}
 }
 
-# 国民阵线全体、已有支持派系和本案谈判达成的支持派系计入赞成票。
-# 达到全院一半即可通过。
+# uk.105 先确定法案版本，再按当前席位初始化审议。
+GBR_start_industrial_revival_act_debate = {
+	hidden_effect = {
+		GBR_refresh_commons_seats = yes
+		GBR_count_industrial_revival_act_support = yes
+		set_variable = { GBR_industrial_revival_act_delays_used = 0 }
+		# 磋商专属条款从零开始，已有基础值的条款继续沿用国策设定。
+		set_variable = { GBR_IRA_production_factory_max_efficiency_factor = 0 }
+		set_variable = { GBR_IRA_production_factory_efficiency_gain_factor = 0 }
+		set_variable = { GBR_IRA_political_power_cost = 0 }
+		set_variable = { GBR_IRA_production_factory_start_efficiency_factor = 0 }
+		set_variable = { GBR_IRA_local_resources_factor = 0 }
+		set_variable = { GBR_IRA_stability_factor = 0 }
+		set_variable = { GBR_IRA_authoritarian_democrat_drift = 0 }
+	}
+	activate_mission = GBR_industrial_revival_act_debate
+}
+
+# 把国民阵线内尚未支持的议员按三派装入候选数组。
+# 让步版本中，新转籍的秘社议员全数赞成，其余忠诚派议员按 25% 四舍五入。
+GBR_append_industrial_revival_national_front_candidates = {
+	set_temp_variable = { industrial_revival_loyalist_open_seats = 0 }
+	set_temp_variable = { industrial_revival_mistery_open_seats = 0 }
+	set_temp_variable = { industrial_revival_tory_open_seats = 0 }
+
+	if = {
+		limit = { has_country_flag = GBR_industrial_revival_act_mistery_compromise }
+		set_temp_variable = { industrial_revival_loyalist_open_seats = GBR_commons_national_front_imperial_loyalist_seats }
+		if = {
+			limit = { has_variable = GBR_commons_industrial_revival_mistery_defections_applied }
+			subtract_from_temp_variable = { industrial_revival_loyalist_open_seats = GBR_commons_industrial_revival_mistery_defections_applied }
+		}
+		set_temp_variable = { industrial_revival_loyalist_yes_seats = industrial_revival_loyalist_open_seats }
+		multiply_temp_variable = { industrial_revival_loyalist_yes_seats = 0.25 }
+		round_temp_variable = industrial_revival_loyalist_yes_seats
+		subtract_from_temp_variable = { industrial_revival_loyalist_open_seats = industrial_revival_loyalist_yes_seats }
+		# uk.118.a 达成全派支持后，正统托利派退出尚未支持的候选池。
+		if = {
+			limit = { NOT = { has_country_flag = GBR_industrial_revival_act_orthodox_tory_support } }
+			set_temp_variable = { industrial_revival_tory_open_seats = GBR_commons_national_front_orthodox_tory_seats }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = GBR_industrial_revival_act_no_compromise }
+		set_temp_variable = { industrial_revival_mistery_open_seats = GBR_commons_national_front_english_mistery_seats }
+	}
+
+	add_to_temp_array = { industrial_revival_open_seats = industrial_revival_loyalist_open_seats }
+	add_to_temp_array = { industrial_revival_open_seats = industrial_revival_mistery_open_seats }
+	add_to_temp_array = { industrial_revival_open_seats = industrial_revival_tory_open_seats }
+}
+
+# 法案支持票 = 全院总席数 − 尚未支持的人数。
+# 候选数组的 0–11 为其他党派和无党派，12–14 是国民阵线内部三派。
 GBR_count_industrial_revival_act_support = {
-	set_variable = { GBR_commons_industrial_revival_act_support = GBR_commons_national_front_seats }
-	GBR_add_commons_outside_support = { TALLY = GBR_commons_industrial_revival_act_support }
-	GBR_add_industrial_revival_faction_support = { PARTY = conservative FACTION = conservative_diehard }
-	GBR_add_industrial_revival_faction_support = { PARTY = conservative FACTION = conservative_establishment }
-	GBR_add_industrial_revival_faction_support = { PARTY = liberal FACTION = liberal_establishment }
-	GBR_add_industrial_revival_faction_support = { PARTY = liberal FACTION = liberal_simon }
-	GBR_add_industrial_revival_faction_support = { PARTY = social_credit FACTION = social_credit_orthodox }
-	GBR_add_industrial_revival_faction_support = { PARTY = social_credit FACTION = social_credit_radical }
+	clear_temp_array = industrial_revival_open_seats
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_conservative_diehard_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_conservative_reform_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_conservative_establishment_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_liberal_simon_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_liberal_lloyd_george_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_liberal_establishment_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_labour_parliamentary_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_labour_national_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_labour_unions_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_social_credit_orthodox_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_social_credit_radical_seats }
+	add_to_temp_array = { industrial_revival_open_seats = GBR_commons_minor_seats }
+	GBR_append_industrial_revival_national_front_candidates = yes
+
+	# 整派已经赞成时，该派没有候选。票数变化随本次分席一起刷新。
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_support_conservative_diehard
+				has_country_flag = GBR_industrial_revival_act_conservative_support
+			}
+		}
+		set_temp_variable = { industrial_revival_open_seats^0 = 0 }
+	}
+	if = {
+		limit = { has_country_flag = GBR_commons_support_conservative_reform }
+		set_temp_variable = { industrial_revival_open_seats^1 = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_support_conservative_establishment
+				has_country_flag = GBR_industrial_revival_act_conservative_support
+			}
+		}
+		set_temp_variable = { industrial_revival_open_seats^2 = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_support_liberal_simon
+				has_country_flag = GBR_industrial_revival_act_liberal_support
+			}
+		}
+		set_temp_variable = { industrial_revival_open_seats^3 = 0 }
+	}
+	if = {
+		limit = { has_country_flag = GBR_commons_support_liberal_lloyd_george }
+		set_temp_variable = { industrial_revival_open_seats^4 = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_support_liberal_establishment
+				has_country_flag = GBR_industrial_revival_act_liberal_support
+			}
+		}
+		set_temp_variable = { industrial_revival_open_seats^5 = 0 }
+	}
+	if = {
+		limit = { has_country_flag = GBR_commons_support_labour_parliamentary }
+		set_temp_variable = { industrial_revival_open_seats^6 = 0 }
+	}
+	if = {
+		limit = { has_country_flag = GBR_commons_support_labour_national }
+		set_temp_variable = { industrial_revival_open_seats^7 = 0 }
+	}
+	if = {
+		limit = { has_country_flag = GBR_commons_support_labour_unions }
+		set_temp_variable = { industrial_revival_open_seats^8 = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_support_social_credit_orthodox
+				has_country_flag = GBR_industrial_revival_act_social_credit_support
+			}
+		}
+		set_temp_variable = { industrial_revival_open_seats^9 = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_commons_support_social_credit_radical
+				has_country_flag = GBR_industrial_revival_act_social_credit_support
+			}
+		}
+		set_temp_variable = { industrial_revival_open_seats^10 = 0 }
+	}
+
+	set_variable = { GBR_commons_industrial_revival_act_support = GBR_commons_seat_total }
+	for_loop_effect = {
+		end = 15
+		value = industrial_revival_bloc_index
+		if = {
+			limit = {
+				has_country_flag = GBR_industrial_revival_speech_recorded
+				check_variable = { industrial_revival_open_seats^industrial_revival_bloc_index > 0 }
+			}
+			# 只从尚未支持的人里扣除已经争取到的议员，整派入队后无法重复计算。
+			set_temp_variable = { industrial_revival_extra_yes = GBR_industrial_revival_speech_votes^industrial_revival_bloc_index }
+			clamp_temp_variable = { var = industrial_revival_extra_yes max = industrial_revival_open_seats^industrial_revival_bloc_index }
+			subtract_from_temp_variable = { industrial_revival_open_seats^industrial_revival_bloc_index = industrial_revival_extra_yes }
+		}
+		subtract_from_variable = { GBR_commons_industrial_revival_act_support = industrial_revival_open_seats^industrial_revival_bloc_index }
+	}
+
+	# 达到全院一半即可通过。奇数席位时取上一个整数。
 	set_temp_variable = { industrial_revival_half_seats = GBR_commons_seat_total }
 	divide_temp_variable = { industrial_revival_half_seats = 2 }
 	round_temp_variable = industrial_revival_half_seats
 	set_variable = { GBR_commons_industrial_revival_act_needed = industrial_revival_half_seats }
+}
+
+# 事件或国策先设置 industrial_revival_vote_count，再调用全院拉票效果。
+GBR_record_industrial_revival_random_support = {
+	set_temp_variable = { industrial_revival_draw_start = 0 }
+	set_temp_variable = { industrial_revival_draw_end = 15 }
+	GBR_prepare_industrial_revival_vote_draw = yes
+	GBR_draw_industrial_revival_votes = yes
+	GBR_count_industrial_revival_act_support = yes
+}
+
+# uk.110.a 从全院尚未支持的议员中争取 10%。
+GBR_record_industrial_revival_press_support = {
+	set_temp_variable = { industrial_revival_draw_start = 0 }
+	set_temp_variable = { industrial_revival_draw_end = 15 }
+	GBR_prepare_industrial_revival_vote_draw = yes
+	set_temp_variable = { industrial_revival_vote_count = GBR_commons_seat_total }
+	subtract_from_temp_variable = { industrial_revival_vote_count = GBR_commons_industrial_revival_act_support }
+	multiply_temp_variable = { industrial_revival_vote_count = 0.10 }
+	round_temp_variable = industrial_revival_vote_count
+	GBR_draw_industrial_revival_votes = yes
+	GBR_count_industrial_revival_act_support = yes
+}
+
+# uk.111.a 保守党和自由党分别按本党总席位的 10% 拉票，只从本党还未支持的人中抽取。
+GBR_record_industrial_revival_business_support = {
+	GBR_prepare_industrial_revival_vote_draw = yes
+
+	set_temp_variable = { industrial_revival_draw_start = 0 }
+	set_temp_variable = { industrial_revival_draw_end = 3 }
+	set_temp_variable = { industrial_revival_vote_count = GBR_commons_conservative_seats }
+	multiply_temp_variable = { industrial_revival_vote_count = 0.10 }
+	round_temp_variable = industrial_revival_vote_count
+	GBR_draw_industrial_revival_votes = yes
+
+	set_temp_variable = { industrial_revival_draw_start = 3 }
+	set_temp_variable = { industrial_revival_draw_end = 6 }
+	set_temp_variable = { industrial_revival_vote_count = GBR_commons_liberal_seats }
+	multiply_temp_variable = { industrial_revival_vote_count = 0.10 }
+	round_temp_variable = industrial_revival_vote_count
+	GBR_draw_industrial_revival_votes = yes
+	GBR_count_industrial_revival_act_support = yes
+}
+
+# uk.115 把社会信用党赞成票补至本党总席位的 65%，已有赞成票抵扣目标。
+# 已争取全党支持时维持原票数。只在正统派和激进派中抽取尚未支持的议员。
+GBR_record_industrial_revival_social_credit_endorsement = {
+	GBR_prepare_industrial_revival_vote_draw = yes
+	set_temp_variable = { industrial_revival_draw_start = 9 }
+	set_temp_variable = { industrial_revival_draw_end = 11 }
+	set_temp_variable = { industrial_revival_vote_count = GBR_commons_social_credit_seats }
+	multiply_temp_variable = { industrial_revival_vote_count = 0.65 }
+	round_temp_variable = industrial_revival_vote_count
+	# 已支持人数 = 本党总席位 − 两派尚未支持的人数。
+	subtract_from_temp_variable = { industrial_revival_vote_count = GBR_commons_social_credit_seats }
+	add_to_temp_variable = { industrial_revival_vote_count = industrial_revival_open_seats^9 }
+	add_to_temp_variable = { industrial_revival_vote_count = industrial_revival_open_seats^10 }
+	clamp_temp_variable = { var = industrial_revival_vote_count min = 0 }
+	GBR_draw_industrial_revival_votes = yes
+	GBR_count_industrial_revival_act_support = yes
+}
+
+# uk.116 和 uk.117 按忠诚派总人数的 15% 和国民阵线以外总人数的 5% 分别拉票。
+# 12 是忠诚派，0–11 是其他党派及无党派。只从尚未支持的议员中抽取。
+GBR_record_industrial_revival_rural_support = {
+	GBR_prepare_industrial_revival_vote_draw = yes
+
+	set_temp_variable = { industrial_revival_draw_start = 12 }
+	set_temp_variable = { industrial_revival_draw_end = 13 }
+	set_temp_variable = { industrial_revival_vote_count = GBR_commons_national_front_imperial_loyalist_seats }
+	multiply_temp_variable = { industrial_revival_vote_count = 0.15 }
+	round_temp_variable = industrial_revival_vote_count
+	GBR_draw_industrial_revival_votes = yes
+
+	set_temp_variable = { industrial_revival_draw_start = 0 }
+	set_temp_variable = { industrial_revival_draw_end = 12 }
+	set_temp_variable = { industrial_revival_vote_count = GBR_commons_seat_total }
+	subtract_from_temp_variable = { industrial_revival_vote_count = GBR_commons_national_front_seats }
+	multiply_temp_variable = { industrial_revival_vote_count = 0.05 }
+	round_temp_variable = industrial_revival_vote_count
+	GBR_draw_industrial_revival_votes = yes
+	GBR_count_industrial_revival_act_support = yes
+}
+
+# 更新候选人数。已争取的票保存在国家数组里，扩展数组时保留原有计票记录。
+GBR_prepare_industrial_revival_vote_draw = {
+	GBR_refresh_commons_seats = yes
+	GBR_count_industrial_revival_act_support = yes
+	resize_array = { array = GBR_industrial_revival_speech_votes size = 15 value = 0 }
+	set_country_flag = GBR_industrial_revival_speech_recorded
+}
+
+# 按候选派系内剩余人数加权，从指定范围不重复抽取。人数不足时只争取尚未支持的席位。
+GBR_draw_industrial_revival_votes = {
+	set_temp_variable = { industrial_revival_vote_pool = 0 }
+	for_loop_effect = {
+		start = industrial_revival_draw_start
+		end = industrial_revival_draw_end
+		value = industrial_revival_bloc_index
+		add_to_temp_variable = { industrial_revival_vote_pool = industrial_revival_open_seats^industrial_revival_bloc_index }
+	}
+	clamp_temp_variable = { var = industrial_revival_vote_count max = industrial_revival_vote_pool }
+	for_loop_effect = {
+		end = industrial_revival_vote_count
+		set_temp_variable_to_random = {
+			var = industrial_revival_vote_ticket
+			max = industrial_revival_vote_pool
+			integer = yes
+		}
+		set_temp_variable = { industrial_revival_vote_found = 0 }
+		for_loop_effect = {
+			start = industrial_revival_draw_start
+			end = industrial_revival_draw_end
+			value = industrial_revival_bloc_index
+			break = industrial_revival_vote_found
+			if = {
+				limit = { check_variable = { industrial_revival_vote_ticket < industrial_revival_open_seats^industrial_revival_bloc_index } }
+				add_to_variable = { GBR_industrial_revival_speech_votes^industrial_revival_bloc_index = 1 }
+				subtract_from_temp_variable = { industrial_revival_open_seats^industrial_revival_bloc_index = 1 }
+				subtract_from_temp_variable = { industrial_revival_vote_pool = 1 }
+				set_temp_variable = { industrial_revival_vote_found = 1 }
+			}
+			else = {
+				subtract_from_temp_variable = { industrial_revival_vote_ticket = industrial_revival_open_seats^industrial_revival_bloc_index }
+			}
+		}
+	}
 }
 
 # 602 席方案。每个派系只在本党获配的席位内分配。
@@ -1747,17 +2256,6 @@ GBR_settle_first_commons_election = {
 	}
 }
 
-# 主动竞选行动每次登记一次，首次结算后停止累计。
-# PARTY 接受 conservative、liberal、labour、social_credit、national_front。
-# 例如工党竞选事件调用 GBR_record_commons_campaign_preparation = { PARTY = labour }。
-# 若决议已登记同一次竞选，其后续事件只调整影响力，避免重复计准备。
-GBR_record_commons_campaign_preparation = {
-	if = {
-		limit = { NOT = { has_variable = GBR_commons_first_election_size } }
-		add_to_variable = { GBR_commons_campaign_preparation_$PARTY$ = 1 }
-	}
-}
-
 # 五党数组的索引为 0 到 4，顺序与上述党派编号一致。无党派席位独立计算。
 # 保底为 60／60／50／40／50，同时用于初次分席、摇摆席扣除和缩席。
 GBR_set_commons_election_floors = {
@@ -1772,7 +2270,6 @@ GBR_set_commons_election_floors = {
 # 内部开票。必须先确定本届全院总数、过半门槛和默认党派席位。
 # 第一步将保底外的席位按基本盘和影响力分配，第二步只给影响力领先党计算摇摆席。
 GBR_calculate_first_commons_election = {
-	clear_temp_array = commons_election_floors
 	GBR_set_commons_election_floors = yes
 	clear_temp_array = commons_election_baseline
 	add_to_temp_array = { commons_election_baseline = GBR_commons_conservative_seats }
@@ -1780,13 +2277,51 @@ GBR_calculate_first_commons_election = {
 	add_to_temp_array = { commons_election_baseline = GBR_commons_labour_seats }
 	add_to_temp_array = { commons_election_baseline = GBR_commons_social_credit_seats }
 	add_to_temp_array = { commons_election_baseline = GBR_commons_national_front_seats }
+	# 影响力和准备次数与基本盘同序。各党的准备次数由对应决议登记，缺省为零。
 	clear_temp_array = commons_election_influence
+	resize_temp_array = { array = commons_election_influence size = 5 value = 0 }
 	clear_temp_array = commons_election_preparation
-	GBR_read_commons_campaign = { INFLUENCE = GBR_conservative_party_influence PREPARATION = GBR_commons_campaign_preparation_conservative }
-	GBR_read_commons_campaign = { INFLUENCE = GBR_liberal_party_influence PREPARATION = GBR_commons_campaign_preparation_liberal }
-	GBR_read_commons_campaign = { INFLUENCE = GBR_labour_party_influence PREPARATION = GBR_commons_campaign_preparation_labour }
-	GBR_read_commons_campaign = { INFLUENCE = GBR_social_credit_party_influence PREPARATION = GBR_commons_campaign_preparation_social_credit }
-	GBR_read_commons_campaign = { INFLUENCE = GBR_national_front_influence PREPARATION = GBR_commons_campaign_preparation_national_front }
+	resize_temp_array = { array = commons_election_preparation size = 5 value = 0 }
+	if = {
+		limit = { has_variable = GBR_conservative_party_influence }
+		set_temp_variable = { commons_election_influence^0 = GBR_conservative_party_influence }
+	}
+	if = {
+		limit = { has_variable = GBR_commons_campaign_preparation_conservative }
+		set_temp_variable = { commons_election_preparation^0 = GBR_commons_campaign_preparation_conservative }
+	}
+	if = {
+		limit = { has_variable = GBR_liberal_party_influence }
+		set_temp_variable = { commons_election_influence^1 = GBR_liberal_party_influence }
+	}
+	if = {
+		limit = { has_variable = GBR_commons_campaign_preparation_liberal }
+		set_temp_variable = { commons_election_preparation^1 = GBR_commons_campaign_preparation_liberal }
+	}
+	if = {
+		limit = { has_variable = GBR_labour_party_influence }
+		set_temp_variable = { commons_election_influence^2 = GBR_labour_party_influence }
+	}
+	if = {
+		limit = { has_variable = GBR_commons_campaign_preparation_labour }
+		set_temp_variable = { commons_election_preparation^2 = GBR_commons_campaign_preparation_labour }
+	}
+	if = {
+		limit = { has_variable = GBR_social_credit_party_influence }
+		set_temp_variable = { commons_election_influence^3 = GBR_social_credit_party_influence }
+	}
+	if = {
+		limit = { has_variable = GBR_commons_campaign_preparation_social_credit }
+		set_temp_variable = { commons_election_preparation^3 = GBR_commons_campaign_preparation_social_credit }
+	}
+	if = {
+		limit = { has_variable = GBR_national_front_influence }
+		set_temp_variable = { commons_election_influence^4 = GBR_national_front_influence }
+	}
+	if = {
+		limit = { has_variable = GBR_commons_campaign_preparation_national_front }
+		set_temp_variable = { commons_election_preparation^4 = GBR_commons_campaign_preparation_national_front }
+	}
 
 	clear_temp_array = commons_election_weights
 	resize_temp_array = { array = commons_election_weights size = 5 value = 0 }
@@ -1891,22 +2426,6 @@ GBR_calculate_first_commons_election = {
 	}
 }
 
-# 把各党影响力和准备次数写入同序临时数组，尚未设置的变量按零计。
-GBR_read_commons_campaign = {
-	set_temp_variable = { commons_party_influence = 0 }
-	set_temp_variable = { commons_party_preparation = 0 }
-	if = {
-		limit = { has_variable = $INFLUENCE$ }
-		set_temp_variable = { commons_party_influence = $INFLUENCE$ }
-	}
-	if = {
-		limit = { has_variable = $PREPARATION$ }
-		set_temp_variable = { commons_party_preparation = $PREPARATION$ }
-	}
-	add_to_temp_array = { commons_election_influence = commons_party_influence }
-	add_to_temp_array = { commons_election_preparation = commons_party_preparation }
-}
-
 # 摇摆席从已分配的竞争席位转来。无党派、保底和领先党自己的席位均不参与扣除。
 # 头名并列或领先党准备不足两次时，直接采用初步席位。
 GBR_allocate_commons_swing_seats = {
@@ -2000,12 +2519,18 @@ GBR_round_commons_quotas = {
 	for_loop_effect = {
 		end = commons_election_quotas^num
 		value = commons_quota_index
+		# 四舍五入后若超过原配额，回退一席，得到向下取整的席数。
 		set_temp_variable = { commons_quota_remainder = commons_election_quotas^commons_quota_index }
-		modulo_temp_variable = { var = commons_quota_remainder value = 1 }
+		set_temp_variable = { commons_quota_floor = commons_quota_remainder }
+		round_temp_variable = commons_quota_floor
+		if = {
+			limit = { check_variable = { commons_quota_floor > commons_quota_remainder } }
+			subtract_from_temp_variable = { commons_quota_floor = 1 }
+		}
+		subtract_from_temp_variable = { commons_quota_remainder = commons_quota_floor }
 		set_temp_variable = { commons_election_remainders^commons_quota_index = commons_quota_remainder }
-		set_temp_variable = { commons_election_seats^commons_quota_index = commons_election_quotas^commons_quota_index }
-		subtract_from_temp_variable = { commons_election_seats^commons_quota_index = commons_quota_remainder }
-		subtract_from_temp_variable = { commons_undistributed_seats = commons_election_seats^commons_quota_index }
+		set_temp_variable = { commons_election_seats^commons_quota_index = commons_quota_floor }
+		subtract_from_temp_variable = { commons_undistributed_seats = commons_quota_floor }
 	}
 	for_loop_effect = {
 		end = commons_undistributed_seats
@@ -2041,7 +2566,7 @@ GBR_allocate_commons_single_pool = {
 	GBR_round_commons_quotas = yes
 }
 
-# 按首次开票记录重建党派席位，然后重新分到各派系。
+# 按首次开票记录重建党派席位。
 # 同样规模直接恢复记录；扩席按选举得席比例分配新增党派席位，缩席只扣超出保底的部分。
 # 无党派随基础布局单独扩缩。选后转籍在本效果之后恢复，原始选举记录用于事件链查询。
 GBR_apply_first_commons_election = {
@@ -2092,8 +2617,10 @@ GBR_apply_first_commons_election = {
 		add_to_variable = { GBR_commons_social_credit_seats = commons_election_seats^3 }
 		add_to_variable = { GBR_commons_national_front_seats = commons_election_seats^4 }
 	}
+}
 
-	# 以下权重顺序与各党的下议院提示和组阁计票一致。
+# 按当前党派总席位及派系权重分配，顺序与下议院提示和组阁计票一致。
+GBR_allocate_commons_party_factions = {
 	clear_temp_array = commons_election_weights
 	add_to_temp_array = { commons_election_weights = 30 }
 	add_to_temp_array = { commons_election_weights = 20 }
