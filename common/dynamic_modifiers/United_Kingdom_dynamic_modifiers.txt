@@ -44,6 +44,20 @@ GBR_west_midlands_municipal_investment = {
 	state_production_speed_buildings_factor = 0.08
 }
 
+GBR_Yesterday_England_state_bonus = {
+	enable = { always = yes }
+
+	local_manpower = 0.10
+	local_resources_factor = 0.08
+}
+
+GBR_Tomorrow_Britain_state_bonus = {
+	enable = { always = yes }
+
+	state_production_speed_buildings_factor = 0.05
+	local_factory_energy_consumption = -0.05
+}
+
 GBR_industrial_revival_act = {
 	icon = GFX_idea_generic_economic_liberalism
 	enable = { always = yes }

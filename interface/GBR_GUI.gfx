@@ -367,4 +367,46 @@ spriteTypes = {
 		texturefile = "gfx/interface/GBRGUI/North_Ireland.png"
 		transparencecheck = yes
 	}
+
+	spriteType = {
+		name = "GFX_GBR_liberal_pie_national"
+		texturefile = "gfx/interface/GBRGUI/GBR_liberal_pie_national.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_liberal_pie_establishment"
+		texturefile = "gfx/interface/GBRGUI/GBR_liberal_pie_establishment.png"
+		noOfFrames = 100
+	}
+	spriteType = {
+		name = "GFX_GBR_liberal_pie_lloyd_george"
+		texturefile = "gfx/interface/GBRGUI/GBR_liberal_pie_lloyd_george.png"
+		noOfFrames = 100
+	}
+	spriteType = {
+		name = "GFX_GBR_Three_Partition_Background"
+		texturefile = "gfx/interface/GBRGUI/GBR_Three_Partition_Background.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_chesterton_background"
+		texturefile = "gfx/interface/GBRGUI/GBR_Chesterton_GUI_Background_1.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_chesterton_foreground"
+		texturefile = "gfx/interface/GBRGUI/GBR_Chesterton_GUI_Background_2.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_chesterton_corporatism"
+		texturefile = "gfx/interface/GBRGUI/GBR_Chesterton_GUI_Corporatism.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_chesterton_imperium"
+		texturefile = "gfx/interface/GBRGUI/GBR_Chesterton_GUI_Imprium.png"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_GBR_chesterton_culture"
+		texturefile = "gfx/interface/GBRGUI/GBR_Chesterton_GUI_Culture.png"
+		transparencecheck = yes
+	}
 }

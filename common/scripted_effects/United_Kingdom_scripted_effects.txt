@@ -320,9 +320,9 @@ CAN_setup_uk_government_effect = {
 		set_country_flag = GBR_liberal_leader_sinclair
 		add_ideas = {
 			GBR_Archibald_Sinclair_hog_mli
-			GBR_Violet_Bonham_Carter_for_mli
-			GBR_Isaac_Foot_eco_mli
-			GBR_John_Anderson_sec_mli
+			GBR_Geoffrey_Mander_for_mli
+			GBR_Walter_Layton_eco_mli
+			GBR_Percy_Harris_sec_mli
 		}
 	}
 	else_if = {

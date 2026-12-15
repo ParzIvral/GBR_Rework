@@ -573,4 +573,91 @@ guiTypes = {
 			pdx_tooltip_delayed = "GBR_reconstruction_map_region_north_ireland_tooltip"
 		}
 	}
+
+	containerWindowType = {
+		name = "GBR_party_unity_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 349 }
+
+		# 左下角圆框原图圆心约为 (117, 369)，缩放后为窗口内 (91, 248)。
+		iconType = {
+			name = "party_unity_background"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_Three_Partition_Background"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "liberal_pie"
+			position = { x = 43 y = 200 }
+			size = { width = 96 height = 96 }
+			iconType = {
+				name = "liberal_pie_national"
+				position = { x = 0 y = 0 }
+				spriteType = "GFX_GBR_liberal_pie_national"
+				scale = 1.2
+				pdx_tooltip = "GBR_liberal_influence_tt"
+			}
+			iconType = {
+				name = "liberal_pie_establishment"
+				position = { x = 0 y = 0 }
+				spriteType = "GFX_GBR_liberal_pie_establishment"
+				scale = 1.2
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "liberal_pie_lloyd_george"
+				position = { x = 0 y = 0 }
+				spriteType = "GFX_GBR_liberal_pie_lloyd_george"
+				scale = 1.2
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "GBR_chesterton_revival_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 295 }
+
+		# 五张原图共用画布，透明区域保留原有对位。
+		iconType = {
+			name = "chesterton_background"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_background"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "chesterton_corporatism"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_corporatism"
+			scale = 0.66
+			pdx_tooltip = "GBR_chesterton_corporatism"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "chesterton_imperium"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_imperium"
+			scale = 0.66
+			pdx_tooltip = "GBR_chesterton_imperium"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "chesterton_culture"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_culture"
+			scale = 0.66
+			pdx_tooltip = "GBR_chesterton_culture"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "chesterton_foreground"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_foreground"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+	}
 }

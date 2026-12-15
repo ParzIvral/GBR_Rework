@@ -1,28 +1,28 @@
-spriteTypes = {
-	spriteType = {
-		name = "GFX_idea_GBR_C_H_Douglas_hog_ade"
-		texturefile = "gfx/interface/ministers/GBR_C_H_Douglas_hog_ade.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Ernest_Bevin_hog_sde"
-		texturefile = "gfx/interface/ministers/GBR_Ernest_Bevin_hog_sde.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Harold_Macmillan_hog_sco"
-		texturefile = "gfx/interface/ministers/GBR_Harold_Macmillan_hog_sco.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Herbert_Samuel_hog_sli"
-		texturefile = "gfx/interface/ministers/GBR_Herbert_Samuel_hog_sli.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_John_Gordon_Hargrave_hog_ade"
-		texturefile = "gfx/interface/ministers/GBR_John_Gordon_Hargrave_hog_ade.png"
-	}
-	spriteType = {
-		name = "GFX_idea_GBR_Mega_Lloyd_George_hog_mli"
-		texturefile = "gfx/interface/ministers/GBR_Mega_Lloyd_George_hog_mli.png"
-	}
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_GBR_C_H_Douglas_hog_ade"
+		texturefile = "gfx/interface/ministers/GBR_C_H_Douglas_hog_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Ernest_Bevin_hog_sde"
+		texturefile = "gfx/interface/ministers/GBR_Ernest_Bevin_hog_sde.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Harold_Macmillan_hog_sco"
+		texturefile = "gfx/interface/ministers/GBR_Harold_Macmillan_hog_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Herbert_Samuel_hog_sli"
+		texturefile = "gfx/interface/ministers/GBR_Herbert_Samuel_hog_sli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_John_Gordon_Hargrave_hog_ade"
+		texturefile = "gfx/interface/ministers/GBR_John_Gordon_Hargrave_hog_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Mega_Lloyd_George_hog_mli"
+		texturefile = "gfx/interface/ministers/GBR_Mega_Lloyd_George_hog_mli.png"
+	}
 	spriteType = {
 		name = "GFX_idea_GBR_Gerard_Wallop_hog_npo"
 		texturefile = "gfx/interface/ministers/GBR_Gerard_Wallop_hog_npo.png"
@@ -47,4 +47,40 @@ spriteTypes = {
 		name = "GFX_idea_GBR_Barry_Domvile_sec_pau"
 		texturefile = "gfx/interface/ministers/GBR_Barry_Domvile_sec_pau.png"
 	}
-}
+	spriteType = {
+		name = "GFX_idea_GBR_Geoffrey_Mander_for_mli"
+		texturefile = "gfx/interface/ministers/GBR_Geoffrey_Mander_for_mli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Walter_Layton_eco_mli"
+		texturefile = "gfx/interface/ministers/GBR_Walter_Layton_eco_mli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Percy_Harris_sec_mli"
+		texturefile = "gfx/interface/ministers/GBR_Percy_Harris_sec_mli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_David_Davies_for_sli"
+		texturefile = "gfx/interface/ministers/GBR_David_Davies_for_sli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Isaac_Foot_sec_sli"
+		texturefile = "gfx/interface/ministers/GBR_Isaac_Foot_sec_sli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Philip_Kerr_for_mli"
+		texturefile = "gfx/interface/ministers/GBR_Philip_Kerr_for_mli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Walter_Runciman_eco_mli"
+		texturefile = "gfx/interface/ministers/GBR_Walter_Runciman_eco_mli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_William_Beveridge_eco_sli"
+		texturefile = "gfx/interface/ministers/GBR_William_Beveridge_eco_sli.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Goronwy_Owen_sec_sli"
+		texturefile = "gfx/interface/ministers/GBR_Goronwy_Owen_sec_sli.png"
+	}
+}

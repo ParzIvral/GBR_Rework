@@ -11,6 +11,34 @@ GBR_glorious_westminster = {
 	scripted_gui = GBR_westminster_decision_gui
 }
 
+GBR_party_unity = {
+	icon = eng_imperial_conference
+	allowed = { tag = GBR }
+	visible = {
+		has_country_flag = GBR_general_election_held
+		OR = {
+			# 自由党
+			has_country_flag = GBR_Prime_Minister_Sinclair_Flag
+			has_country_flag = GBR_Prime_Minister_Samuel_Flag
+			has_country_flag = GBR_Prime_Minister_Simon_Flag
+			has_country_flag = GBR_Prime_Minister_Mega_Flag
+			# 保守党
+			has_country_flag = GBR_Prime_Minister_Baldwin_Flag
+			has_country_flag = GBR_Prime_Minister_Eden_Flag
+			has_country_flag = GBR_Prime_Minister_Croft_Flag
+			has_country_flag = GBR_Prime_Minister_Chamberlain_Flag
+			has_country_flag = GBR_Prime_Minister_Macmillan_Flag
+			# 工党
+			has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+			has_country_flag = GBR_Prime_Minister_Bevin_Flag
+		}
+	}
+	visible_when_empty = yes
+	priority = 2000
+	scripted_gui = GBR_party_unity_gui
+}
+
 GBR_reconstruction_map = {
 	icon = GFX_decision_cat_homeisles
 	allowed = { tag = GBR }
@@ -30,4 +58,16 @@ GBR_NF_decision = {
 	}
 	visible_when_empty = yes
 	priority = 2000
+}
+
+GBR_chesterton_revival = {
+	icon = GFX_GBR_NF_decision_categories
+	allowed = { tag = GBR }
+	visible = {
+		has_country_flag = GBR_Prime_Minister_Chesterton_Flag
+		has_completed_focus = GBR_The_sole_party
+	}
+	visible_when_empty = yes
+	priority = 2000
+	scripted_gui = GBR_chesterton_revival_gui
 }

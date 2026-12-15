@@ -111,6 +111,35 @@ ideas = {
 			}			
 		}
 
+		GBR_Yesterday_England_idea = { #昨日英格兰
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Yesterday_England_idea"}
+			name = GBR_Yesterday_England
+			picture = GBR_Yesterday_England_idea
+			allowed = { always = no }
+
+            modifier = {
+				monthly_population = 0.12
+				local_resources_factor = 0.08
+				production_factory_start_efficiency_factor = 0.05
+				consumer_goods_factor = -0.07
+			}			
+		}
+
+		GBR_Tomorrow_Britain_idea = { #明日不列颠
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Tomorrow_Britain_idea"}
+			name = GBR_Tomorrow_Britain
+			picture = GBR_Tomorrow_Britain_idea
+			allowed = { always = no }
+
+            modifier = {
+				political_power_factor = 0.03
+				research_speed_factor = 0.04
+				production_speed_buildings_factor = 0.04
+				industrial_capacity_dockyard = 0.06
+				land_reinforce_rate = 0.03
+			}			
+		}
+
 #国民阵线
 		GBR_United_Party = { #团结政党
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_United_Party"}

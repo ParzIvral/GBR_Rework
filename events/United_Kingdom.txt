@@ -478,19 +478,7 @@ add_namespace = GBR
 				limit = { tag = GBR }
 				set_country_flag = GBR_Start_Reconstruction
 				hidden_effect = {
-					# 选举季开始时补齐尚未记录的党派影响力，保留此前的积累。
-					if = {
-						limit = { NOT = { has_variable = GBR_conservative_party_influence } }
-						set_variable = { GBR_conservative_party_influence = 0 }
-					}
-					if = {
-						limit = { NOT = { has_variable = GBR_liberal_party_influence } }
-						set_variable = { GBR_liberal_party_influence = 0 }
-					}
-					if = {
-						limit = { NOT = { has_variable = GBR_labour_party_influence } }
-						set_variable = { GBR_labour_party_influence = 0 }
-					}
+					# 补齐尚未记录的社信党和国民阵线影响力，保留此前的积累。
 					if = {
 						limit = { NOT = { has_variable = GBR_social_credit_party_influence } }
 						set_variable = { GBR_social_credit_party_influence = 0 }
@@ -1152,7 +1140,7 @@ add_namespace = GBR
 		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.29" }
 		title = uk.29.t
 		desc = uk.29.d
-		picture = GFX_GBR_11
+		picture = GFX_GBR_2
 
 		is_triggered_only = yes
 		fire_only_once = yes
@@ -2053,7 +2041,7 @@ add_namespace = GBR
 		option = { #既然我们能够生产，为何我们不能消费？
 			name = uk.58.a
 			add_to_variable = {
-				GBR_social_credit_party_influence = 2
+				GBR_social_credit_party_influence = 3
 				tooltip = GBR_social_credit_party_power_up
 			}
 			add_popularity = {
@@ -2207,6 +2195,39 @@ add_namespace = GBR
 			remove_all_ministers = yes
 		}
 	}
+
+	country_event = { #银幕上的阿金库尔
+		id = uk.76
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.76" }
+		title = uk.76.t
+		desc = uk.76.d
+		picture = GFX_GBR_39
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“亲爱的朋友们，再一次冲上缺口吧！”
+			name = uk.76.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #温布利的哨声
+		id = uk.77
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.77" }
+		title = uk.77.t
+		desc = uk.77.d
+		picture = GFX_GBR_40
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“这才是英格兰的周六下午！”
+			name = uk.77.a
+			add_stability = 0.01
+		}
+	}
+
 
 	country_event = { #重建完成
 		id = uk.95
@@ -2508,9 +2529,9 @@ add_namespace = GBR
 				set_country_flag = GBR_Prime_Minister_Samuel_Flag
 				add_ideas = {
 					GBR_Herbert_Samuel_hog_sli
-					GBR_E_H_Carr_for_sli
-					GBR_R_H_Tawney_eco_sli
-					GBR_H_G_Wells_sec_sli
+					GBR_David_Davies_for_sli
+					GBR_Ernest_Simon_eco_mli
+					GBR_Isaac_Foot_sec_sli
 				}
 				hidden_effect = { add_popularity = { ideology = social_liberal popularity = GBR_first_election_military_popularity } }
 			}
@@ -2521,8 +2542,8 @@ add_namespace = GBR
 				set_country_flag = GBR_Prime_Minister_Simon_Flag
 				add_ideas = {
 					GBR_John_Simon_hog_mli
-					GBR_Violet_Bonham_Carter_for_mli
-					GBR_Isaac_Foot_eco_mli
+					GBR_Philip_Kerr_for_mli
+					GBR_Walter_Runciman_eco_mli
 					GBR_John_Anderson_sec_mli
 				}
 			}
@@ -2533,9 +2554,9 @@ add_namespace = GBR
 				set_country_flag = GBR_Prime_Minister_Mega_Flag
 				add_ideas = {
 					GBR_Mega_Lloyd_George_hog_mli
-					GBR_Walter_Runciman_for_mli
-					GBR_Joseph_Kenworthy_eco_mli
-					GBR_Ivor_Brown_sec_mli
+					GBR_David_Davies_for_sli
+					GBR_William_Beveridge_eco_sli
+					GBR_Goronwy_Owen_sec_sli
 				}
 			}
 			else = {
@@ -2544,12 +2565,30 @@ add_namespace = GBR
 				set_country_flag = GBR_Prime_Minister_Sinclair_Flag
 				add_ideas = {
 					GBR_Archibald_Sinclair_hog_mli
-					GBR_Violet_Bonham_Carter_for_mli
-					GBR_Isaac_Foot_eco_mli
-					GBR_John_Anderson_sec_mli
+					GBR_Geoffrey_Mander_for_mli
+					GBR_Walter_Layton_eco_mli
+					GBR_Percy_Harris_sec_mli
 				}
 			}
 			hidden_effect = {
+				# 自由党组阁时一次性分配党内影响力，合计 100 点。
+				if = {
+					limit = { has_country_flag = GBR_Prime_Minister_Mega_Flag }
+					set_variable = { GBR_liberal_establishment_influence = 40 }
+					set_variable = { GBR_liberal_national_influence = 20 }
+					set_variable = { GBR_liberal_lloyd_george_influence = 40 }
+				}
+				else_if = {
+					limit = { has_country_flag = GBR_Prime_Minister_Simon_Flag }
+					set_variable = { GBR_liberal_establishment_influence = 50 }
+					set_variable = { GBR_liberal_national_influence = 25 }
+					set_variable = { GBR_liberal_lloyd_george_influence = 25 }
+				}
+				else = { # 塞缪尔、辛克莱
+					set_variable = { GBR_liberal_establishment_influence = 55 }
+					set_variable = { GBR_liberal_national_influence = 25 }
+					set_variable = { GBR_liberal_lloyd_george_influence = 20 }
+				}
 				if = {
 					limit = { has_government = market_liberal }
 					add_popularity = { ideology = market_liberal popularity = GBR_first_election_military_popularity }
@@ -2684,28 +2723,30 @@ add_namespace = GBR
 				name = GBR_national_populist_national_front_party
 				long_name = GBR_national_populist_national_front_party_long
 			}
-			meta_effect = {
-				text = {
-					set_politics = {
-						ruling_party = national_populist
-						last_election = "[CURRENT_DATE]"
-						election_frequency = 48
-						elections_allowed = yes
-					}
-				}
-				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
-			}
-			GBR_begin_first_election_government = yes
-			set_country_leader_ideology = gbr_imperial_revivalism_subtype
-			add_ideas = {
-				GBR_A_K_Chesterton_hog_npo
-				GBR_Douglas_Francis_Jerrold_for_npo
-				GBR_Alliott_Vernon_Roe_eco_npo
-				GBR_Barry_Domvile_sec_pau
-			}
 			hidden_effect = {
-				add_popularity = { ideology = national_populist popularity = GBR_first_election_military_popularity }
-				GBR_finish_first_election = yes
+				meta_effect = {
+					text = {
+						set_politics = {
+							ruling_party = national_populist
+							last_election = "[CURRENT_DATE]"
+							election_frequency = 48
+							elections_allowed = yes
+						}
+					}
+					CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
+				}
+				GBR_begin_first_election_government = yes
+				set_country_leader_ideology = gbr_imperial_revivalism_subtype
+				add_ideas = {
+					GBR_A_K_Chesterton_hog_npo
+					GBR_Douglas_Francis_Jerrold_for_npo
+					GBR_Alliott_Vernon_Roe_eco_npo
+					GBR_Barry_Domvile_sec_pau
+				}
+				hidden_effect = {
+					add_popularity = { ideology = national_populist popularity = GBR_first_election_military_popularity }
+					GBR_finish_first_election = yes
+				}
 			}
 			country_event = { id = uk.101 days = 1 }
 		}
@@ -3057,26 +3098,54 @@ add_namespace = GBR
 
 		option = {
 			name = uk.114.a
-			remove_ideas = {
-				GBR_Barry_Domvile_sec_pau
-				GBR_Barry_Domvile_sec_pau_2
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+						has_idea = GBR_Charles_Alexander_Petrie_for_npo
+					}
+					swap_ideas = {
+						remove_idea = GBR_Charles_Alexander_Petrie_for_npo
+						add_idea = GBR_Douglas_Francis_Jerrold_for_npo
+					}
+				}
+				remove_ideas = {
+					GBR_Barry_Domvile_sec_pau
+					GBR_Barry_Domvile_sec_pau_2
+				}
+				remove_ideas_with_trait = head_of_government
+				add_ideas = {
+					GBR_Barry_Domvile_hog_pau
+					GBR_Maxwell_Knight_sec_ade
+				}
 			}
-			swap_ideas = {
-				remove_idea = GBR_A_K_Chesterton_hog_npo
-				add_idea = GBR_Barry_Domvile_hog_pau
-			}
-			add_ideas = GBR_Maxwell_Knight_sec_ade
+			clr_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
 			set_country_flag = GBR_westminster_leader_Barry_Domvile
 		}
 
 		option = {
 			name = uk.114.b
-			remove_ideas = GBR_Douglas_Francis_Jerrold_for_npo
-			swap_ideas = {
-				remove_idea = GBR_A_K_Chesterton_hog_npo
-				add_idea = GBR_Douglas_Francis_Jerrold_hog_pau
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = GBR_westminster_leader_Barry_Domvile
+						has_idea = GBR_Maxwell_Knight_sec_ade
+					}
+					remove_ideas = GBR_Maxwell_Knight_sec_ade
+					if = {
+						limit = { has_completed_focus = GBR_New_responsibilities_General }
+						add_ideas = GBR_Barry_Domvile_sec_pau_2
+					}
+					else = { add_ideas = GBR_Barry_Domvile_sec_pau }
+				}
+				remove_ideas = GBR_Douglas_Francis_Jerrold_for_npo
+				remove_ideas_with_trait = head_of_government
+				add_ideas = {
+					GBR_Douglas_Francis_Jerrold_hog_pau
+					GBR_Charles_Alexander_Petrie_for_npo
+				}
 			}
-			add_ideas = GBR_Charles_Alexander_Petrie_for_npo
+			clr_country_flag = GBR_westminster_leader_Barry_Domvile
 			set_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
 		}
 
@@ -3335,17 +3404,22 @@ country_event = {
 				limit = {
 					has_country_flag = GBR_liberal_leader_sinclair
 				}
-				add_ideas = GBR_Archibald_Sinclair_hog_mli
+				add_ideas = {
+					GBR_Archibald_Sinclair_hog_mli
+					GBR_Geoffrey_Mander_for_mli
+					GBR_Walter_Layton_eco_mli
+					GBR_Percy_Harris_sec_mli
+				}
 				set_country_flag = GBR_Sinclair_PM
 			}
 			else = {
-				add_ideas = GBR_John_Simon_hog_mli
+				add_ideas = {
+					GBR_John_Simon_hog_mli
+					GBR_Philip_Kerr_for_mli
+					GBR_Walter_Runciman_eco_mli
+					GBR_John_Anderson_sec_mli
+				}
 				set_country_flag = GBR_Simon_PM
-			}
-			add_ideas = {
-				GBR_Violet_Bonham_Carter_for_mli
-				GBR_Isaac_Foot_eco_mli
-				GBR_John_Anderson_sec_mli
 			}
 		}
 	}

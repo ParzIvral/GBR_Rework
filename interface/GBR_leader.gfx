@@ -41,7 +41,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_GBR_pm_A_K_Chesterton"
-		texturefile = "gfx/leaders/ENG/Portrait_Britain_A_K_Chesterton.png"
+		texturefile = "gfx/leaders/GBR/Portrait_Britain_A_K_Chesterton.png"
 	}
 	spriteType = {
 		name = "GFX_GBR_pm_Barry_Domvile"

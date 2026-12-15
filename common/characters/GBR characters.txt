@@ -262,7 +262,7 @@ characters = {
 	GBR_A_K_Chesterton = {
 		name = GBR_A_K_Chesterton
 		portraits = {
-			civilian = { large = "gfx/leaders/ENG/Portrait_Britain_A_K_Chesterton.png" }
+			civilian = { large = "gfx/leaders/GBR/Portrait_Britain_A_K_Chesterton.png" }
 		}
 		country_leader = {
 			desc = POLITICS_AK_CHESTERTON_DESC

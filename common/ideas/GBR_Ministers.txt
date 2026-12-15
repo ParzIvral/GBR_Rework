@@ -590,6 +590,25 @@ ideas = {
 				for_biased_intellectual
 			}
 		}
+		GBR_David_Davies_for_sli = { #大卫·戴维斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_David_Davies_for_sli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_David_Davies_for_sli"
+			}
+			traits = {
+				foreign_minister
+				GBR_Liberal_Party
+				for_committed_internationalist
+			}
+		}
 		GBR_E_H_Carr_for_sli = { #爱德华·哈利特·卡尔
 			allowed = { original_tag = GBR }
 			available = {
@@ -606,6 +625,25 @@ ideas = {
 				foreign_minister
 				GBR_Nonparty_Personage
 				for_biased_intellectual
+			}
+		}
+		GBR_Geoffrey_Mander_for_mli = { #杰弗里·曼德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Geoffrey_Mander_for_mli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Geoffrey_Mander_for_mli"
+			}
+			traits = {
+				foreign_minister
+				GBR_Liberal_Party
+				for_committed_internationalist
 			}
 		}
 		GBR_Violet_Bonham_Carter_for_mli = { #维奥莱特·伯翰·卡特
@@ -626,6 +664,25 @@ ideas = {
 				for_ideological_crusader
 			}
 		}
+		GBR_Philip_Kerr_for_mli = { #菲利普·克尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Philip_Kerr_for_mli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Philip_Kerr_for_mli"
+			}
+			traits = {
+				foreign_minister
+				GBR_Liberal_Party
+				for_master_diplomat
+			}
+		}
 		GBR_Walter_Runciman_for_mli = { #沃尔特·朗西曼
 			allowed = { original_tag = GBR }
 			available = {
@@ -635,6 +692,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Walter_Runciman_eco_mli
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Walter_Runciman_for_mli"
 			}
@@ -917,6 +975,63 @@ ideas = {
 				eco_resource_industrialist
 			}
 		}
+		GBR_Walter_Runciman_eco_mli = { #沃尔特·朗西曼
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Walter_Runciman_eco_mli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Walter_Runciman_eco_mli"
+			}
+			traits = {
+				economy_minister
+				GBR_Liberal_Party
+				eco_austere_finance_advocate
+			}
+		}
+		GBR_William_Beveridge_eco_sli = { #威廉·贝弗里奇
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_William_Beveridge_eco_sli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_William_Beveridge_eco_sli"
+			}
+			traits = {
+				economy_minister
+				GBR_Liberal_Party
+				eco_mixed_economy
+			}
+		}
+		GBR_Walter_Layton_eco_mli = { #沃尔特·莱顿
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Walter_Layton_eco_mli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Walter_Layton_eco_mli"
+			}
+			traits = {
+				economy_minister
+				GBR_Liberal_Party
+				eco_reformer
+			}
+		}
 		GBR_Isaac_Foot_eco_mli = { #艾萨克·富特
 			allowed = { original_tag = GBR }
 			available = {
@@ -926,6 +1041,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Isaac_Foot_sec_sli
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Isaac_Foot_eco_mli"
 			}
@@ -1154,6 +1270,25 @@ ideas = {
 				sec_prince_of_terror
 			}
 		}
+		GBR_Isaac_Foot_sec_sli = { #艾萨克·富特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Isaac_Foot_sec_sli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Isaac_Foot_sec_sli"
+			}
+			traits = {
+				security_minister
+				GBR_Liberal_Party
+				sec_brilliant_lawyer
+			}
+		}
 		GBR_H_G_Wells_sec_sli = { #H·G·威尔斯
 			allowed = { original_tag = GBR }
 			available = {
@@ -1188,6 +1323,44 @@ ideas = {
 				security_minister
 				GBR_Nonparty_Personage
 				sec_compassionate_gentleman
+			}
+		}
+		GBR_Goronwy_Owen_sec_sli = { #戈伦威·欧文
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Goronwy_Owen_sec_sli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Goronwy_Owen_sec_sli"
+			}
+			traits = {
+				security_minister
+				GBR_Liberal_Party
+				sec_man_of_the_people
+			}
+		}
+		GBR_Percy_Harris_sec_mli = { #珀西·哈里斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Percy_Harris_sec_mli
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Percy_Harris_sec_mli"
+			}
+			traits = {
+				security_minister
+				GBR_Liberal_Party
+				sec_education_reformer
 			}
 		}
 		GBR_John_Anderson_sec_mli = { #约翰·安德森，第一代韦弗利子爵

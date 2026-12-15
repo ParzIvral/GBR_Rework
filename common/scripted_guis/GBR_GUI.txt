@@ -110,4 +110,57 @@ scripted_gui = {
 			}
 		}
 	}
+
+	GBR_party_unity_gui = {
+		context_type = decision_category
+		window_name = "GBR_party_unity_window"
+		ai_enabled = { always = no }
+
+		# 两个扇区按百分比选帧，国家自由党人占余下的弧段。
+		properties = {
+			liberal_pie_establishment = { frame = GBR_liberal_establishment_influence }
+			liberal_pie_lloyd_george = { frame = GBR_liberal_lloyd_george_influence }
+		}
+		triggers = {
+			liberal_pie_visible = {
+				OR = {
+					has_country_flag = GBR_Prime_Minister_Sinclair_Flag
+					has_country_flag = GBR_Prime_Minister_Samuel_Flag
+					has_country_flag = GBR_Prime_Minister_Simon_Flag
+					has_country_flag = GBR_Prime_Minister_Mega_Flag
+				}
+			}
+			liberal_pie_establishment_visible = {
+				check_variable = { GBR_liberal_establishment_influence > 0 }
+			}
+			liberal_pie_lloyd_george_visible = {
+				check_variable = { GBR_liberal_lloyd_george_influence > 0 }
+			}
+		}
+	}
+
+	GBR_chesterton_revival_gui = {
+		context_type = decision_category
+		window_name = "GBR_chesterton_revival_window"
+		ai_enabled = { always = no }
+
+		# 各页决议在 visible 中检查对应的打开标记。
+		effects = {
+			chesterton_corporatism_click = {
+				clr_country_flag = GBR_chesterton_imperium_open
+				clr_country_flag = GBR_chesterton_culture_open
+				set_country_flag = GBR_chesterton_corporatism_open
+			}
+			chesterton_imperium_click = {
+				clr_country_flag = GBR_chesterton_corporatism_open
+				clr_country_flag = GBR_chesterton_culture_open
+				set_country_flag = GBR_chesterton_imperium_open
+			}
+			chesterton_culture_click = {
+				clr_country_flag = GBR_chesterton_corporatism_open
+				clr_country_flag = GBR_chesterton_imperium_open
+				set_country_flag = GBR_chesterton_culture_open
+			}
+		}
+	}
 }
