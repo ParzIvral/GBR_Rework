@@ -17,6 +17,11 @@ set_variable = { GBR_local_population_anger = 10 }
 set_variable = { GBR_local_reconstruction_days = 21 }
 set_variable = { GBR_major_reconstruction_days = 35 }
 
+# 首次大选三大党的基础影响力。
+set_variable = { GBR_conservative_party_influence = 2 }
+set_variable = { GBR_liberal_party_influence = 2 }
+set_variable = { GBR_labour_party_influence = 2 }
+
 # 各地重建初始进度（0–100）。
 set_variable = { GBR_reconstruction_progress_scotland = 18 } # 苏格兰
 set_variable = { GBR_reconstruction_progress_north_england = 12 } # 英格兰北部

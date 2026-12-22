@@ -1,3 +1,53 @@
 spriteTypes = {	
 	
+	# 法案动态修正图标，按各自的 GFX 键名预留 PNG 路径。
+	spriteType = {
+		name = "GFX_GBR_industrial_revival_act"
+		texturefile = "gfx/interface/ideas/GFX_GBR_industrial_revival_act.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Land_Reform_Committee"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Land_Reform_Committee.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Public_Utilities_Nationalisation_Act"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Public_Utilities_Nationalisation_Act.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Savings_Scheme"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Savings_Scheme.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Defence_Contribution"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Defence_Contribution.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Insurance_Scheme"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Insurance_Scheme.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Industrial_Reorganisation_Alliance"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Industrial_Reorganisation_Alliance.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Family_Allowances_Scheme"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Family_Allowances_Scheme.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Industrial_Development_Act"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Industrial_Development_Act.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Veterans_allowance_act"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Veterans_allowance_act.png"
+	}
 }

@@ -43,6 +43,15 @@ on_actions = {
 						has_country_flag = GBR_westminster_commons_open
 						has_country_flag = GBR_commons_coalition_active
 						has_active_mission = GBR_disaffection_act_debate
+						has_active_mission = GBR_veterans_act_debate
+						has_active_mission = GBR_industrial_development_act_debate
+						has_active_mission = GBR_industrial_reorganisation_act_debate
+						has_active_mission = GBR_family_allowances_act_debate
+						has_active_mission = GBR_national_insurance_act_debate
+						has_active_mission = GBR_national_defence_contribution_act_debate
+						has_active_mission = GBR_national_savings_act_debate
+						has_active_mission = GBR_public_utilities_act_debate
+						has_active_mission = GBR_land_reform_act_debate
 						has_active_mission = GBR_industrial_revival_act_debate
 					}
 				}

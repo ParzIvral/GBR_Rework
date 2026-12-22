@@ -143,7 +143,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_ARCHIBALD_SINCLAIR_DESC
-			ideology = marlib_classical_liberalism_subtype
+			ideology = marlib_whiggism_subtype
 		}
 	}
 
@@ -166,7 +166,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_MEGAN_LLOYD_GEORGE_DESC
-			ideology = marlib_radical_liberalism_subtype
+			ideology = soclib_radical_progressivism_subtype
 		}
 	}
 
@@ -177,7 +177,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_HERBERT_SAMUEL_DESC
-			ideology = social_liberal_subtype
+			ideology = organic_liberalism_subtype
 		}
 	}
 
@@ -262,7 +262,7 @@ characters = {
 	GBR_A_K_Chesterton = {
 		name = GBR_A_K_Chesterton
 		portraits = {
-			civilian = { large = "gfx/leaders/ENG/Portrait_Britain_A_K_Chesterton.png" }
+			civilian = { large = "gfx/leaders/GBR/Portrait_Britain_A_K_Chesterton.png" }
 		}
 		country_leader = {
 			desc = POLITICS_AK_CHESTERTON_DESC

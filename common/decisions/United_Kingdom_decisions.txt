@@ -1433,6 +1433,1470 @@ highlight_state_targets = {
 }
 
 GBR_glorious_westminster = {
+	GBR_veterans_act_debate = { # 退役军人保护法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_veterans_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_veterans_act_support
+						value = GBR_commons_veterans_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_Veterans_allowance_act }
+				set_country_flag = GBR_veterans_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_veterans_act_failed
+			}
+			hidden_effect = { GBR_close_veterans_debate = yes }
+		}
+	}
+
+	GBR_veterans_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_veterans_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_veterans_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_veterans_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_veterans_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_land_reform_act_debate = { # 土地改革与小业主扶植法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_land_reform_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_land_reform_act_support
+						value = GBR_commons_land_reform_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				if = {
+					limit = { has_completed_focus = GBR_Universal_ownership }
+					hidden_effect = { GBR_apply_universal_ownership_bonus = yes }
+				}
+				add_dynamic_modifier = { modifier = GBR_Land_Reform_Committee }
+				set_country_flag = GBR_land_reform_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_land_reform_act_failed
+			}
+			hidden_effect = { GBR_close_land_reform_debate = yes }
+		}
+	}
+
+	GBR_land_reform_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_land_reform_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_land_reform_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_land_reform_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_land_reform_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_public_utilities_act_debate = { # 公共事业国有化法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_public_utilities_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_public_utilities_act_support
+						value = GBR_commons_public_utilities_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_Public_Utilities_Nationalisation_Act }
+				set_country_flag = GBR_public_utilities_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_public_utilities_act_failed
+			}
+			hidden_effect = { GBR_close_public_utilities_debate = yes }
+		}
+	}
+
+	GBR_public_utilities_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_public_utilities_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_public_utilities_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_public_utilities_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_public_utilities_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_national_savings_act_debate = { # 国民储蓄与私人投资法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_national_savings_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_national_savings_act_support
+						value = GBR_commons_national_savings_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_National_Savings_Scheme }
+				set_country_flag = GBR_national_savings_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_national_savings_act_failed
+			}
+			hidden_effect = { GBR_close_national_savings_debate = yes }
+		}
+	}
+
+	GBR_national_savings_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_national_savings_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_national_savings_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_national_savings_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_national_savings_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_national_defence_contribution_act_debate = { # 国防贡献税法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_national_defence_contribution_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_national_defence_contribution_act_support
+						value = GBR_commons_national_defence_contribution_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_National_Defence_Contribution }
+				set_country_flag = GBR_national_defence_contribution_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_national_defence_contribution_act_failed
+			}
+			hidden_effect = { GBR_close_national_defence_contribution_debate = yes }
+		}
+	}
+
+	GBR_national_defence_contribution_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_national_defence_contribution_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_national_defence_contribution_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_national_defence_contribution_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_national_defence_contribution_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_national_insurance_act_debate = { # 国民保险与社会保障法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_national_insurance_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_national_insurance_act_support
+						value = GBR_commons_national_insurance_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_National_Insurance_Scheme }
+				set_country_flag = GBR_national_insurance_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_national_insurance_act_failed
+			}
+			hidden_effect = { GBR_close_national_insurance_debate = yes }
+		}
+	}
+
+	GBR_national_insurance_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_national_insurance_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_national_insurance_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_national_insurance_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_national_insurance_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_industrial_reorganisation_act_debate = { # 工业改组与协调法案
+		icon = GFX_GBR_CP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_industrial_reorganisation_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_industrial_reorganisation_act_support
+						value = GBR_commons_industrial_reorganisation_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_Industrial_Reorganisation_Alliance }
+				set_country_flag = GBR_industrial_reorganisation_act_passed
+			}
+			else = {
+				add_popularity = { ideology = social_conservative popularity = -0.10 }
+				set_country_flag = GBR_industrial_reorganisation_act_failed
+			}
+			hidden_effect = { GBR_close_industrial_reorganisation_debate = yes }
+		}
+	}
+
+	GBR_industrial_reorganisation_act_postpone = {
+		icon = GFX_GBR_CP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_industrial_reorganisation_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_industrial_reorganisation_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_industrial_reorganisation_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_industrial_reorganisation_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_family_allowances_act_debate = { # 家庭津贴与贫困救济法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_family_allowances_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_family_allowances_act_support
+						value = GBR_commons_family_allowances_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_Family_Allowances_Scheme }
+				set_country_flag = GBR_family_allowances_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_family_allowances_act_failed
+			}
+			hidden_effect = { GBR_close_family_allowances_debate = yes }
+		}
+	}
+
+	GBR_family_allowances_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_family_allowances_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_family_allowances_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_family_allowances_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_family_allowances_act_delays_used = 1 } }
+		}
+	}
+
+	GBR_industrial_development_act_debate = { # 工业发展法案
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		days_mission_timeout = 30
+		fire_only_once = yes
+		timeout_effect = {
+			hidden_effect = {
+				GBR_refresh_commons_seats = yes
+				GBR_count_industrial_development_act_support = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = GBR_commons_industrial_development_act_support
+						value = GBR_commons_industrial_development_act_needed
+						compare = greater_than_or_equals
+					}
+				}
+				add_dynamic_modifier = { modifier = GBR_Industrial_Development_Act }
+				set_country_flag = GBR_industrial_development_act_passed
+			}
+			else = {
+				if = {
+					limit = { has_government = social_liberal }
+					add_popularity = { ideology = social_liberal popularity = -0.10 }
+				}
+				else = { add_popularity = { ideology = market_liberal popularity = -0.10 } }
+				set_country_flag = GBR_industrial_development_act_failed
+			}
+			hidden_effect = { GBR_close_industrial_development_debate = yes }
+		}
+	}
+
+	GBR_industrial_development_act_postpone = {
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = { has_active_mission = GBR_industrial_development_act_debate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GBR_industrial_revival_act_postpone_available_tt
+				check_variable = { GBR_industrial_development_act_delays_used < 3 }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 7
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_days_mission_timeout = { mission = GBR_industrial_development_act_debate days = 15 }
+			hidden_effect = { add_to_variable = { GBR_industrial_development_act_delays_used = 1 } }
+		}
+	}
+
+	# 提案党不参加磋商，工业复苏法案只开放原先的三党事件。
+	GBR_commons_lobby_conservative = { # 争取保守党议员支持
+		icon = GFX_GBR_CP_decision
+		allowed = { tag = GBR }
+		visible = {
+			OR = {
+				GBR_can_lobby_veterans_conservative = yes
+				GBR_can_lobby_industrial_development_conservative = yes
+				GBR_can_lobby_family_allowances_conservative = yes
+				GBR_can_lobby_national_insurance_conservative = yes
+				GBR_can_lobby_national_defence_contribution_conservative = yes
+				GBR_can_lobby_national_savings_conservative = yes
+				GBR_can_lobby_public_utilities_conservative = yes
+				GBR_can_lobby_land_reform_conservative = yes
+				GBR_can_lobby_industrial_revival_conservative = yes
+				GBR_can_lobby_disaffection_conservative = yes
+			}
+		}
+		cost = GBR_commons_lobby_cost?20
+		fire_only_once = no
+		days_remove = 7
+		complete_effect = {
+			if = {
+				limit = { hidden_trigger = { GBR_can_lobby_veterans_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_veterans_act_lobby_conservative }
+				custom_effect_tooltip = GBR_veterans_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_development_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_development_act_lobby_conservative }
+				custom_effect_tooltip = GBR_industrial_development_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_family_allowances_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_family_allowances_act_lobby_conservative }
+				custom_effect_tooltip = GBR_family_allowances_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Family_Allowances_Scheme
+				}
+				effect_tooltip = { GBR_family_allowances_terms_conservative = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_insurance_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_national_insurance_act_lobby_conservative }
+				custom_effect_tooltip = GBR_national_insurance_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_defence_contribution_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_national_defence_contribution_act_lobby_conservative }
+				custom_effect_tooltip = GBR_national_defence_contribution_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_savings_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_national_savings_act_lobby_conservative }
+				custom_effect_tooltip = GBR_national_savings_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_public_utilities_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_public_utilities_act_lobby_conservative }
+				custom_effect_tooltip = GBR_public_utilities_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_land_reform_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_land_reform_act_lobby_conservative }
+				custom_effect_tooltip = GBR_land_reform_lobby_conservative_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_revival_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_revival_act_lobby_conservative }
+				GBR_lower_industrial_revival_lobby_authority_cap = yes
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_disaffection_conservative = yes } }
+				hidden_effect = { set_country_flag = GBR_disaffection_act_lobby_conservative }
+				custom_effect_tooltip = GBR_disaffection_lobby_tt
+			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_active_mission = GBR_industrial_revival_act_debate }
+						NOT = { has_active_mission = GBR_disaffection_act_debate }
+					}
+				}
+				effect_tooltip = { GBR_lobby_popularity_conservative = yes }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_veterans_debate_active = yes
+						has_country_flag = GBR_veterans_act_lobby_conservative
+					}
+					clr_country_flag = GBR_veterans_act_lobby_conservative
+					set_country_flag = GBR_veterans_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_Veterans_allowance_act_mobilization_speed = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_conscription_factor = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_political_power_factor = -0.025 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_land_reform_debate_active = yes
+						has_country_flag = GBR_land_reform_act_lobby_conservative
+					}
+					clr_country_flag = GBR_land_reform_act_lobby_conservative
+					set_country_flag = GBR_land_reform_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_Land_Reform_Committee_global_building_slots_factor = -0.03 }
+					add_to_variable = { GBR_Land_Reform_Committee_production_speed_industrial_complex_factor = -0.02 }
+					add_to_variable = { GBR_Land_Reform_Committee_political_power_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_public_utilities_debate_active = yes
+						has_country_flag = GBR_public_utilities_act_lobby_conservative
+					}
+					clr_country_flag = GBR_public_utilities_act_lobby_conservative
+					set_country_flag = GBR_public_utilities_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_factory_energy_consumption = 0.03 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_stability_factor = -0.01 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_consumer_goods_factor = 0.01 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_savings_debate_active = yes
+						has_country_flag = GBR_national_savings_act_lobby_conservative
+					}
+					clr_country_flag = GBR_national_savings_act_lobby_conservative
+					set_country_flag = GBR_national_savings_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_National_Savings_Scheme_consumer_goods_factor = 0.02 }
+					add_to_variable = { GBR_National_Savings_Scheme_political_power_factor = -0.02 }
+					add_to_variable = { GBR_National_Savings_Scheme_production_speed_industrial_complex_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_defence_contribution_debate_active = yes
+						has_country_flag = GBR_national_defence_contribution_act_lobby_conservative
+					}
+					clr_country_flag = GBR_national_defence_contribution_act_lobby_conservative
+					set_country_flag = GBR_national_defence_contribution_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_National_Defence_Contribution_production_speed_arms_factory_factor = -0.03 }
+					add_to_variable = { GBR_National_Defence_Contribution_production_speed_dockyard_factor = -0.02 }
+					add_to_variable = { GBR_National_Defence_Contribution_consumer_goods_factor = -0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_insurance_debate_active = yes
+						has_country_flag = GBR_national_insurance_act_lobby_conservative
+					}
+					clr_country_flag = GBR_national_insurance_act_lobby_conservative
+					set_country_flag = GBR_national_insurance_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_National_Insurance_Scheme_stability_factor = -0.04 }
+					add_to_variable = { GBR_National_Insurance_Scheme_consumer_goods_factor = -0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_family_allowances_debate_active = yes
+						has_country_flag = GBR_family_allowances_act_lobby_conservative
+					}
+					clr_country_flag = GBR_family_allowances_act_lobby_conservative
+					set_country_flag = GBR_family_allowances_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					GBR_family_allowances_terms_conservative = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_industrial_development_debate_active = yes
+						has_country_flag = GBR_industrial_development_act_lobby_conservative
+					}
+					clr_country_flag = GBR_industrial_development_act_lobby_conservative
+					set_country_flag = GBR_industrial_development_act_conservative_support
+					GBR_lobby_popularity_conservative = yes
+					add_to_variable = { GBR_Industrial_Development_Act_production_speed_infrastructure_factor = -0.03 }
+					add_to_variable = { GBR_Industrial_Development_Act_min_export = -0.1 }
+					GBR_refresh_commons_seats = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_industrial_revival_act_lobby_conservative
+					has_active_mission = GBR_industrial_revival_act_debate
+				}
+				hidden_effect = {
+					clr_country_flag = GBR_industrial_revival_act_lobby_conservative
+					set_country_flag = GBR_industrial_revival_act_contacted_conservative
+				}
+				country_event = { id = uk.106 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_disaffection_debate_active = yes
+						has_country_flag = GBR_disaffection_act_lobby_conservative
+					}
+					clr_country_flag = GBR_disaffection_act_lobby_conservative
+					set_country_flag = GBR_disaffection_act_conservative_support
+					GBR_refresh_commons_seats = yes
+				}
+			}
+		}
+	}
+
+	GBR_commons_lobby_liberal = { # 争取自由党议员支持
+		icon = GFX_GBR_LBP_decision
+		allowed = { tag = GBR }
+		visible = {
+			OR = {
+				GBR_can_lobby_industrial_reorganisation_liberal = yes
+				GBR_can_lobby_industrial_revival_liberal = yes
+				GBR_can_lobby_disaffection_liberal = yes
+			}
+		}
+		cost = GBR_commons_lobby_cost?20
+		fire_only_once = no
+		days_remove = 7
+		complete_effect = {
+			if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_reorganisation_liberal = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_reorganisation_act_lobby_liberal }
+				custom_effect_tooltip = GBR_industrial_reorganisation_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Industrial_Reorganisation_Alliance
+				}
+				effect_tooltip = { GBR_industrial_reorganisation_terms_liberal = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_revival_liberal = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_revival_act_lobby_liberal }
+				GBR_lower_industrial_revival_lobby_authority_cap = yes
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_disaffection_liberal = yes } }
+				hidden_effect = { set_country_flag = GBR_disaffection_act_lobby_liberal }
+				custom_effect_tooltip = GBR_disaffection_lobby_tt
+			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_active_mission = GBR_industrial_revival_act_debate }
+						NOT = { has_active_mission = GBR_disaffection_act_debate }
+					}
+				}
+				effect_tooltip = { GBR_lobby_popularity_liberal = yes }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					has_country_flag = GBR_industrial_revival_act_lobby_liberal
+					has_active_mission = GBR_industrial_revival_act_debate
+				}
+				hidden_effect = {
+					clr_country_flag = GBR_industrial_revival_act_lobby_liberal
+					set_country_flag = GBR_industrial_revival_act_contacted_liberal
+				}
+				country_event = { id = uk.107 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_industrial_reorganisation_debate_active = yes
+						has_country_flag = GBR_industrial_reorganisation_act_lobby_liberal
+					}
+					clr_country_flag = GBR_industrial_reorganisation_act_lobby_liberal
+					set_country_flag = GBR_industrial_reorganisation_act_liberal_support
+					GBR_lobby_popularity_liberal = yes
+					GBR_industrial_reorganisation_terms_liberal = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_disaffection_debate_active = yes
+						has_country_flag = GBR_disaffection_act_lobby_liberal
+					}
+					clr_country_flag = GBR_disaffection_act_lobby_liberal
+					set_country_flag = GBR_disaffection_act_liberal_support
+					GBR_refresh_commons_seats = yes
+				}
+			}
+		}
+	}
+
+	GBR_commons_lobby_labour = { # 争取工党议员支持
+		icon = GFX_GBR_LP_decision
+		allowed = { tag = GBR }
+		visible = {
+			OR = {
+				GBR_can_lobby_industrial_reorganisation_labour = yes
+				GBR_can_lobby_veterans_labour = yes
+				GBR_can_lobby_industrial_development_labour = yes
+				GBR_can_lobby_family_allowances_labour = yes
+				GBR_can_lobby_national_insurance_labour = yes
+				GBR_can_lobby_national_defence_contribution_labour = yes
+				GBR_can_lobby_national_savings_labour = yes
+				GBR_can_lobby_public_utilities_labour = yes
+				GBR_can_lobby_land_reform_labour = yes
+				GBR_can_lobby_disaffection_labour = yes
+			}
+		}
+		cost = GBR_commons_lobby_cost?20
+		fire_only_once = no
+		days_remove = 7
+		complete_effect = {
+			if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_reorganisation_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_reorganisation_act_lobby_labour }
+				custom_effect_tooltip = GBR_industrial_reorganisation_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Industrial_Reorganisation_Alliance
+				}
+				effect_tooltip = { GBR_industrial_reorganisation_terms_labour = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_veterans_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_veterans_act_lobby_labour }
+				custom_effect_tooltip = GBR_veterans_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_development_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_development_act_lobby_labour }
+				custom_effect_tooltip = GBR_industrial_development_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_family_allowances_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_family_allowances_act_lobby_labour }
+				custom_effect_tooltip = GBR_family_allowances_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Family_Allowances_Scheme
+				}
+				effect_tooltip = { GBR_family_allowances_terms_labour = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_insurance_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_national_insurance_act_lobby_labour }
+				custom_effect_tooltip = GBR_national_insurance_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_defence_contribution_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_national_defence_contribution_act_lobby_labour }
+				custom_effect_tooltip = GBR_national_defence_contribution_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_savings_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_national_savings_act_lobby_labour }
+				custom_effect_tooltip = GBR_national_savings_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_public_utilities_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_public_utilities_act_lobby_labour }
+				custom_effect_tooltip = GBR_public_utilities_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_land_reform_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_land_reform_act_lobby_labour }
+				custom_effect_tooltip = GBR_land_reform_lobby_labour_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_disaffection_labour = yes } }
+				hidden_effect = { set_country_flag = GBR_disaffection_act_lobby_labour }
+				custom_effect_tooltip = GBR_disaffection_lobby_tt
+			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_active_mission = GBR_industrial_revival_act_debate }
+						NOT = { has_active_mission = GBR_disaffection_act_debate }
+					}
+				}
+				effect_tooltip = { GBR_lobby_popularity_labour = yes }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_industrial_reorganisation_debate_active = yes
+						has_country_flag = GBR_industrial_reorganisation_act_lobby_labour
+					}
+					clr_country_flag = GBR_industrial_reorganisation_act_lobby_labour
+					set_country_flag = GBR_industrial_reorganisation_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					GBR_industrial_reorganisation_terms_labour = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_veterans_debate_active = yes
+						has_country_flag = GBR_veterans_act_lobby_labour
+					}
+					clr_country_flag = GBR_veterans_act_lobby_labour
+					set_country_flag = GBR_veterans_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_Veterans_allowance_act_mobilization_speed = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_conscription_factor = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_consumer_goods_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_land_reform_debate_active = yes
+						has_country_flag = GBR_land_reform_act_lobby_labour
+					}
+					clr_country_flag = GBR_land_reform_act_lobby_labour
+					set_country_flag = GBR_land_reform_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_Land_Reform_Committee_monthly_population = 0.05 }
+					add_to_variable = { GBR_Land_Reform_Committee_production_speed_industrial_complex_factor = -0.02 }
+					add_to_variable = { GBR_Land_Reform_Committee_consumer_goods_factor = 0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_public_utilities_debate_active = yes
+						has_country_flag = GBR_public_utilities_act_lobby_labour
+					}
+					clr_country_flag = GBR_public_utilities_act_lobby_labour
+					set_country_flag = GBR_public_utilities_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_factory_energy_consumption = -0.03 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_industry_repair_factor = -0.03 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_consumer_goods_factor = 0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_savings_debate_active = yes
+						has_country_flag = GBR_national_savings_act_lobby_labour
+					}
+					clr_country_flag = GBR_national_savings_act_lobby_labour
+					set_country_flag = GBR_national_savings_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_National_Savings_Scheme_consumer_goods_factor = 0.03 }
+					add_to_variable = { GBR_National_Savings_Scheme_production_speed_industrial_complex_factor = -0.02 }
+					add_to_variable = { GBR_National_Savings_Scheme_stability_factor = 0.04 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_defence_contribution_debate_active = yes
+						has_country_flag = GBR_national_defence_contribution_act_lobby_labour
+					}
+					clr_country_flag = GBR_national_defence_contribution_act_lobby_labour
+					set_country_flag = GBR_national_defence_contribution_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_National_Defence_Contribution_production_factory_efficiency_gain_factor = -0.02 }
+					add_to_variable = { GBR_National_Defence_Contribution_production_speed_arms_factory_factor = -0.02 }
+					add_to_variable = { GBR_National_Defence_Contribution_stability_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_insurance_debate_active = yes
+						has_country_flag = GBR_national_insurance_act_lobby_labour
+					}
+					clr_country_flag = GBR_national_insurance_act_lobby_labour
+					set_country_flag = GBR_national_insurance_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_National_Insurance_Scheme_stability_factor = 0.05 }
+					add_to_variable = { GBR_National_Insurance_Scheme_monthly_population = 0.08 }
+					add_to_variable = { GBR_National_Insurance_Scheme_consumer_goods_factor = 0.02 }
+					add_to_variable = { GBR_National_Insurance_Scheme_political_power_factor = -0.01 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_family_allowances_debate_active = yes
+						has_country_flag = GBR_family_allowances_act_lobby_labour
+					}
+					clr_country_flag = GBR_family_allowances_act_lobby_labour
+					set_country_flag = GBR_family_allowances_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					GBR_family_allowances_terms_labour = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_industrial_development_debate_active = yes
+						has_country_flag = GBR_industrial_development_act_lobby_labour
+					}
+					clr_country_flag = GBR_industrial_development_act_lobby_labour
+					set_country_flag = GBR_industrial_development_act_labour_support
+					GBR_lobby_popularity_labour = yes
+					add_to_variable = { GBR_Industrial_Development_Act_production_speed_buildings_factor = 0.02 }
+					add_to_variable = { GBR_Industrial_Development_Act_consumer_goods_factor = 0.035 }
+					GBR_refresh_commons_seats = yes
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_disaffection_debate_active = yes
+						has_country_flag = GBR_disaffection_act_lobby_labour
+					}
+					clr_country_flag = GBR_disaffection_act_lobby_labour
+					set_country_flag = GBR_disaffection_act_labour_support
+					GBR_refresh_commons_seats = yes
+				}
+			}
+		}
+	}
+
+	GBR_commons_lobby_social_credit = { # 争取社会信用党议员支持
+		icon = GFX_GBR_SCP_decision
+		allowed = { tag = GBR }
+		visible = {
+			OR = {
+				GBR_can_lobby_industrial_reorganisation_social_credit = yes
+				GBR_can_lobby_veterans_social_credit = yes
+				GBR_can_lobby_industrial_development_social_credit = yes
+				GBR_can_lobby_family_allowances_social_credit = yes
+				GBR_can_lobby_national_insurance_social_credit = yes
+				GBR_can_lobby_national_defence_contribution_social_credit = yes
+				GBR_can_lobby_national_savings_social_credit = yes
+				GBR_can_lobby_public_utilities_social_credit = yes
+				GBR_can_lobby_land_reform_social_credit = yes
+				GBR_can_lobby_industrial_revival_social_credit = yes
+				GBR_can_lobby_disaffection_social_credit = yes
+			}
+		}
+		cost = GBR_commons_lobby_cost?20
+		fire_only_once = no
+		days_remove = 7
+		complete_effect = {
+			if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_reorganisation_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_reorganisation_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_industrial_reorganisation_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Industrial_Reorganisation_Alliance
+				}
+				effect_tooltip = { GBR_industrial_reorganisation_terms_social_credit = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_veterans_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_veterans_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_veterans_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_development_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_development_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_industrial_development_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_family_allowances_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_family_allowances_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_family_allowances_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Family_Allowances_Scheme
+				}
+				effect_tooltip = { GBR_family_allowances_terms_social_credit = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_insurance_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_national_insurance_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_national_insurance_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_defence_contribution_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_national_defence_contribution_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_national_defence_contribution_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_savings_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_national_savings_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_national_savings_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_public_utilities_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_public_utilities_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_public_utilities_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_land_reform_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_land_reform_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_land_reform_lobby_social_credit_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_revival_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_revival_act_lobby_social_credit }
+				GBR_lower_industrial_revival_lobby_authority_cap = yes
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_disaffection_social_credit = yes } }
+				hidden_effect = { set_country_flag = GBR_disaffection_act_lobby_social_credit }
+				custom_effect_tooltip = GBR_disaffection_lobby_tt
+			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_active_mission = GBR_industrial_revival_act_debate }
+						NOT = { has_active_mission = GBR_disaffection_act_debate }
+					}
+				}
+				effect_tooltip = { GBR_lobby_popularity_social_credit = yes }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_industrial_reorganisation_debate_active = yes
+						has_country_flag = GBR_industrial_reorganisation_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_industrial_reorganisation_act_lobby_social_credit
+					set_country_flag = GBR_industrial_reorganisation_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					GBR_industrial_reorganisation_terms_social_credit = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_veterans_debate_active = yes
+						has_country_flag = GBR_veterans_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_veterans_act_lobby_social_credit
+					set_country_flag = GBR_veterans_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_Veterans_allowance_act_conscription_factor = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_experience_gain_army_factor = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_stability_factor = -0.04 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_land_reform_debate_active = yes
+						has_country_flag = GBR_land_reform_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_land_reform_act_lobby_social_credit
+					set_country_flag = GBR_land_reform_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_Land_Reform_Committee_political_power_factor = -0.04 }
+					add_to_variable = { GBR_Land_Reform_Committee_consumer_goods_factor = 0.01 }
+					add_to_variable = { GBR_Land_Reform_Committee_stability_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_public_utilities_debate_active = yes
+						has_country_flag = GBR_public_utilities_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_public_utilities_act_lobby_social_credit
+					set_country_flag = GBR_public_utilities_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_political_power_factor = -0.03 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_factory_energy_consumption = 0.02 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_stability_factor = 0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_savings_debate_active = yes
+						has_country_flag = GBR_national_savings_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_national_savings_act_lobby_social_credit
+					set_country_flag = GBR_national_savings_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_National_Savings_Scheme_political_power_factor = -0.04 }
+					add_to_variable = { GBR_National_Savings_Scheme_production_speed_industrial_complex_factor = -0.02 }
+					add_to_variable = { GBR_National_Savings_Scheme_consumer_goods_factor = -0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_defence_contribution_debate_active = yes
+						has_country_flag = GBR_national_defence_contribution_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_national_defence_contribution_act_lobby_social_credit
+					set_country_flag = GBR_national_defence_contribution_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_National_Defence_Contribution_political_power_factor = -0.04 }
+					add_to_variable = { GBR_National_Defence_Contribution_production_speed_dockyard_factor = -0.02 }
+					add_to_variable = { GBR_National_Defence_Contribution_consumer_goods_factor = -0.02 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_insurance_debate_active = yes
+						has_country_flag = GBR_national_insurance_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_national_insurance_act_lobby_social_credit
+					set_country_flag = GBR_national_insurance_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_National_Insurance_Scheme_political_power_factor = -0.04 }
+					add_to_variable = { GBR_National_Insurance_Scheme_line_change_production_efficiency_factor = -0.03 }
+					add_to_variable = { GBR_National_Insurance_Scheme_industrial_capacity_factory = 0.015 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_family_allowances_debate_active = yes
+						has_country_flag = GBR_family_allowances_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_family_allowances_act_lobby_social_credit
+					set_country_flag = GBR_family_allowances_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					GBR_family_allowances_terms_social_credit = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_industrial_development_debate_active = yes
+						has_country_flag = GBR_industrial_development_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_industrial_development_act_lobby_social_credit
+					set_country_flag = GBR_industrial_development_act_social_credit_support
+					GBR_lobby_popularity_social_credit = yes
+					add_to_variable = { GBR_Industrial_Development_Act_production_factory_max_efficiency_factor = -0.02 }
+					add_to_variable = { GBR_Industrial_Development_Act_political_power_factor = 0.05 }
+					GBR_refresh_commons_seats = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_industrial_revival_act_lobby_social_credit
+					has_active_mission = GBR_industrial_revival_act_debate
+				}
+				hidden_effect = {
+					clr_country_flag = GBR_industrial_revival_act_lobby_social_credit
+					set_country_flag = GBR_industrial_revival_act_contacted_social_credit
+				}
+				country_event = { id = uk.108 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_disaffection_debate_active = yes
+						has_country_flag = GBR_disaffection_act_lobby_social_credit
+					}
+					clr_country_flag = GBR_disaffection_act_lobby_social_credit
+					set_country_flag = GBR_disaffection_act_social_credit_support
+					GBR_refresh_commons_seats = yes
+				}
+			}
+		}
+	}
+
+	GBR_commons_lobby_national_front = { # 争取国民阵线议员支持
+		icon = GFX_GBR_National_Front_decision
+		allowed = { tag = GBR }
+		visible = {
+			OR = {
+				GBR_can_lobby_industrial_reorganisation_national_front = yes
+				GBR_can_lobby_veterans_national_front = yes
+				GBR_can_lobby_industrial_development_national_front = yes
+				GBR_can_lobby_family_allowances_national_front = yes
+				GBR_can_lobby_national_insurance_national_front = yes
+				GBR_can_lobby_national_defence_contribution_national_front = yes
+				GBR_can_lobby_national_savings_national_front = yes
+				GBR_can_lobby_public_utilities_national_front = yes
+				GBR_can_lobby_land_reform_national_front = yes
+			}
+		}
+		cost = GBR_commons_lobby_cost?20
+		fire_only_once = no
+		days_remove = 7
+		complete_effect = {
+			if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_reorganisation_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_reorganisation_act_lobby_national_front }
+				custom_effect_tooltip = GBR_industrial_reorganisation_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Industrial_Reorganisation_Alliance
+				}
+				effect_tooltip = { GBR_industrial_reorganisation_terms_national_front = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_veterans_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_veterans_act_lobby_national_front }
+				custom_effect_tooltip = GBR_veterans_lobby_national_front_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_industrial_development_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_industrial_development_act_lobby_national_front }
+				custom_effect_tooltip = GBR_industrial_development_lobby_national_front_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_family_allowances_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_family_allowances_act_lobby_national_front }
+				custom_effect_tooltip = GBR_family_allowances_lobby_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Family_Allowances_Scheme
+				}
+				effect_tooltip = { GBR_family_allowances_terms_national_front = yes }
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_insurance_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_national_insurance_act_lobby_national_front }
+				custom_effect_tooltip = GBR_national_insurance_lobby_national_front_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_defence_contribution_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_national_defence_contribution_act_lobby_national_front }
+				custom_effect_tooltip = GBR_national_defence_contribution_lobby_national_front_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_national_savings_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_national_savings_act_lobby_national_front }
+				custom_effect_tooltip = GBR_national_savings_lobby_national_front_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_public_utilities_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_public_utilities_act_lobby_national_front }
+				custom_effect_tooltip = GBR_public_utilities_lobby_national_front_tt
+			}
+			else_if = {
+				limit = { hidden_trigger = { GBR_can_lobby_land_reform_national_front = yes } }
+				hidden_effect = { set_country_flag = GBR_land_reform_act_lobby_national_front }
+				custom_effect_tooltip = GBR_land_reform_lobby_national_front_tt
+			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_active_mission = GBR_industrial_revival_act_debate }
+						NOT = { has_active_mission = GBR_disaffection_act_debate }
+					}
+				}
+				effect_tooltip = { GBR_lobby_popularity_national_front = yes }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_industrial_reorganisation_debate_active = yes
+						has_country_flag = GBR_industrial_reorganisation_act_lobby_national_front
+					}
+					clr_country_flag = GBR_industrial_reorganisation_act_lobby_national_front
+					set_country_flag = GBR_industrial_reorganisation_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					GBR_industrial_reorganisation_terms_national_front = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_veterans_debate_active = yes
+						has_country_flag = GBR_veterans_act_lobby_national_front
+					}
+					clr_country_flag = GBR_veterans_act_lobby_national_front
+					set_country_flag = GBR_veterans_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_Veterans_allowance_act_mobilization_speed = 0.03 }
+					add_to_variable = { GBR_Veterans_allowance_act_experience_gain_army_factor = -0.02 }
+					add_to_variable = { GBR_Veterans_allowance_act_training_time_army_factor = 0.05 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_land_reform_debate_active = yes
+						has_country_flag = GBR_land_reform_act_lobby_national_front
+					}
+					clr_country_flag = GBR_land_reform_act_lobby_national_front
+					set_country_flag = GBR_land_reform_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_Land_Reform_Committee_global_building_slots_factor = -0.02 }
+					add_to_variable = { GBR_Land_Reform_Committee_monthly_population = -0.03 }
+					add_to_variable = { GBR_Land_Reform_Committee_conscription_factor = 0.04 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_public_utilities_debate_active = yes
+						has_country_flag = GBR_public_utilities_act_lobby_national_front
+					}
+					clr_country_flag = GBR_public_utilities_act_lobby_national_front
+					set_country_flag = GBR_public_utilities_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_stability_factor = -0.03 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_industry_repair_factor = -0.03 }
+					add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_war_support_factor = 0.05 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_savings_debate_active = yes
+						has_country_flag = GBR_national_savings_act_lobby_national_front
+					}
+					clr_country_flag = GBR_national_savings_act_lobby_national_front
+					set_country_flag = GBR_national_savings_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_National_Savings_Scheme_production_speed_industrial_complex_factor = -0.03 }
+					add_to_variable = { GBR_National_Savings_Scheme_political_power_factor = -0.02 }
+					add_to_variable = { GBR_National_Savings_Scheme_production_speed_arms_factory_factor = 0.05 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_defence_contribution_debate_active = yes
+						has_country_flag = GBR_national_defence_contribution_act_lobby_national_front
+					}
+					clr_country_flag = GBR_national_defence_contribution_act_lobby_national_front
+					set_country_flag = GBR_national_defence_contribution_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_National_Defence_Contribution_consumer_goods_factor = 0.02 }
+					add_to_variable = { GBR_National_Defence_Contribution_stability_factor = -0.02 }
+					add_to_variable = { GBR_National_Defence_Contribution_industrial_capacity_factory = 0.04 }
+					add_to_variable = { GBR_National_Defence_Contribution_war_support_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_national_insurance_debate_active = yes
+						has_country_flag = GBR_national_insurance_act_lobby_national_front
+					}
+					clr_country_flag = GBR_national_insurance_act_lobby_national_front
+					set_country_flag = GBR_national_insurance_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_National_Insurance_Scheme_stability_factor = -0.02 }
+					add_to_variable = { GBR_National_Insurance_Scheme_line_change_production_efficiency_factor = -0.03 }
+					add_to_variable = { GBR_National_Insurance_Scheme_war_support_factor = 0.04 }
+					add_to_variable = { GBR_National_Insurance_Scheme_conscription_factor = 0.03 }
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_family_allowances_debate_active = yes
+						has_country_flag = GBR_family_allowances_act_lobby_national_front
+					}
+					clr_country_flag = GBR_family_allowances_act_lobby_national_front
+					set_country_flag = GBR_family_allowances_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					GBR_family_allowances_terms_national_front = yes
+					GBR_refresh_commons_seats = yes
+				}
+				if = {
+					limit = {
+						GBR_industrial_development_debate_active = yes
+						has_country_flag = GBR_industrial_development_act_lobby_national_front
+					}
+					clr_country_flag = GBR_industrial_development_act_lobby_national_front
+					set_country_flag = GBR_industrial_development_act_national_front_support
+					GBR_lobby_popularity_national_front = yes
+					add_to_variable = { GBR_Industrial_Development_Act_production_speed_infrastructure_factor = -0.02 }
+					add_to_variable = { GBR_Industrial_Development_Act_production_speed_buildings_factor = -0.01 }
+					add_to_variable = { GBR_Industrial_Development_Act_local_resources_factor = 0.04 }
+					GBR_refresh_commons_seats = yes
+				}
+			}
+		}
+	}
+
 	GBR_royal_national_address = { # 向全国发表广播讲话
 		icon = radio
 		allowed = { tag = GBR }
@@ -1557,7 +3021,7 @@ GBR_glorious_westminster = {
 
 		visible = { has_country_flag = GBR_westminster_election_season }
 
-		cost = 20
+		cost = 10
 		days_remove = 3
 		days_re_enable = 7
 		cancel_if_not_visible = yes
@@ -1589,7 +3053,7 @@ GBR_glorious_westminster = {
 
 		visible = { has_country_flag = GBR_westminster_election_season }
 
-		cost = 20
+		cost = 10
 		days_remove = 3
 		days_re_enable = 7
 		cancel_if_not_visible = yes
@@ -1621,7 +3085,7 @@ GBR_glorious_westminster = {
 
 		visible = { has_country_flag = GBR_westminster_election_season }
 
-		cost = 20
+		cost = 10
 		days_remove = 3
 		days_re_enable = 7
 		cancel_if_not_visible = yes
@@ -1653,7 +3117,7 @@ GBR_glorious_westminster = {
 
 		visible = { has_country_flag = GBR_westminster_election_season }
 
-		cost = 20
+		cost = 10
 		days_remove = 3
 		days_re_enable = 7
 		cancel_if_not_visible = yes
@@ -1688,7 +3152,7 @@ GBR_glorious_westminster = {
 			has_country_flag = GBR_national_front_founded
 		}
 
-		cost = 20
+		cost = 10
 		days_remove = 3
 		days_re_enable = 7
 		cancel_if_not_visible = yes
@@ -1736,6 +3200,7 @@ GBR_NF_decision = {
 			hidden_effect = {
 				GBR_refresh_commons_seats = yes
 				GBR_count_disaffection_act_support = yes
+				GBR_close_disaffection_debate = yes
 			}
 			if = {
 				limit = {
@@ -1800,9 +3265,10 @@ GBR_NF_decision = {
 				set_country_flag = GBR_industrial_revival_act_failed
 			}
 			hidden_effect = {
-				clr_country_flag = GBR_industrial_revival_act_conservative_support
-				clr_country_flag = GBR_industrial_revival_act_liberal_support
-				clr_country_flag = GBR_industrial_revival_act_social_credit_support
+				GBR_close_industrial_revival_debate = yes
+				clr_country_flag = GBR_industrial_revival_act_contacted_conservative
+				clr_country_flag = GBR_industrial_revival_act_contacted_liberal
+				clr_country_flag = GBR_industrial_revival_act_contacted_social_credit
 				clr_country_flag = GBR_industrial_revival_act_orthodox_tory_support
 				clr_country_flag = GBR_industrial_revival_speech_recorded
 				clear_array = GBR_industrial_revival_speech_votes
@@ -1835,62 +3301,6 @@ GBR_NF_decision = {
 		}
 	}
 
-	GBR_industrial_revival_act_lobby_conservative = { #争取保守党议员支持
-		icon = GFX_GBR_CP_decision
-		allowed = { tag = GBR }
-		visible = { has_active_mission = GBR_industrial_revival_act_debate }
-		cost = 0
-		fire_only_once = yes
-		days_remove = 7
-
-		complete_effect = {
-			GBR_lower_industrial_revival_lobby_authority_cap = yes
-		}
-		remove_effect = {
-			if = {
-				limit = { has_active_mission = GBR_industrial_revival_act_debate }
-				country_event = { id = uk.106 }
-			}
-		}
-	}
-
-	GBR_industrial_revival_act_lobby_liberal = { #争取自由党议员支持
-		icon = GFX_GBR_LBP_decision
-		allowed = { tag = GBR }
-		visible = { has_active_mission = GBR_industrial_revival_act_debate }
-		cost = 0
-		fire_only_once = yes
-		days_remove = 7
-
-		complete_effect = {
-			GBR_lower_industrial_revival_lobby_authority_cap = yes
-		}
-		remove_effect = {
-			if = {
-				limit = { has_active_mission = GBR_industrial_revival_act_debate }
-				country_event = { id = uk.107 }
-			}
-		}
-	}
-
-	GBR_industrial_revival_act_lobby_social_credit = { #争取社会信用党议员支持
-		icon = GFX_GBR_SCP_decision
-		allowed = { tag = GBR }
-		visible = { has_active_mission = GBR_industrial_revival_act_debate }
-		cost = 0
-		fire_only_once = yes
-		days_remove = 7
-
-		complete_effect = {
-			GBR_lower_industrial_revival_lobby_authority_cap = yes
-		}
-		remove_effect = {
-			if = {
-				limit = { has_active_mission = GBR_industrial_revival_act_debate }
-				country_event = { id = uk.108 }
-			}
-		}
-	}
 }
 
 GBR_reconstruction_map = {
@@ -3173,7 +4583,7 @@ GBR_reconstruction_map = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 					add_manpower = 2000
-					add_dynamic_modifier = { modifier = GBR_west_midlands_municipal_investment days = 60 scope = ROOT }
+					add_dynamic_modifier = { modifier = GBR_west_midlands_municipal_investment days = 60 }
 				}
 				add_to_variable = {
 					GBR_reconstruction_progress_central_england = 10
@@ -3691,6 +5101,50 @@ GBR_reconstruction_map = {
 	}
 
 	# 威尔士
+	GBR_reconstruct_wales_restore_valley_postal_services = { #恢复威尔士河谷邮政服务
+		icon = generic_political_discourse
+		allowed = { tag = GBR }
+		visible = {
+			has_completed_focus = GBR_Restart_social_public_services
+			has_country_flag = GBR_Start_Reconstruction
+			NOT = { has_country_flag = GBR_Reconstruction_Completed }
+			has_country_flag = GBR_open_wales_reconstruction_decision
+			GBR_reconstruction_owns_wales = yes
+			check_variable = { GBR_reconstruction_progress_wales < 100 }
+		}
+
+		cost = 15
+		days_remove = GBR_local_reconstruction_days
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove GBR_reconstruct_wales_restore_valley_postal_services"
+			if = {
+				limit = { GBR_reconstruction_owns_wales = yes }
+				add_to_variable = {
+					GBR_reconstruction_progress_wales = 7
+					tooltip = GBR_regional_reconstruction_progress_change_tt
+				}
+				if = {
+					limit = { has_country_flag = GBR_reconstruction_corps_completed }
+					add_to_variable = {
+						GBR_reconstruction_progress_wales = 2
+						tooltip = GBR_reconstruction_corps_progress_change_tt
+					}
+				}
+				add_to_variable = {
+					GBR_local_population_anger = -4
+					tooltip = GBR_local_population_anger_decrease_tt
+				}
+				hidden_effect = {
+					clamp_variable = { var = GBR_local_population_anger min = 0 max = 100 }
+					set_temp_variable = { GBR_reconstruction_step = 0 }
+					GBR_update_reconstruction_progress = yes
+				}
+			}
+		}
+	}
+
 	GBR_reconstruct_wales_reconnect_welsh_valleys = { #修通威尔士河谷道路
 		icon = construction
 		allowed = { tag = GBR }
@@ -4217,14 +5671,7 @@ GBR_reconstruction_map = {
 			if = {
 				limit = { GBR_reconstruction_owns_london = yes }
 				126 = {
-					if = {
-						limit = { has_state_category = twelve }
-						set_state_category = GBR_rebuilt_metropolis
-					}
-					else_if = {
-						limit = { NOT = { has_state_category = GBR_rebuilt_metropolis } }
-						increase_state_category_by_one_level = yes
-					}
+					increase_state_category_by_one_level = yes
 				}
 				add_to_variable = {
 					GBR_reconstruction_progress_london = 5

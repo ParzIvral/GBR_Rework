@@ -1367,4 +1367,220 @@ SpriteTypes = {
 		name = "GFX_GBR_Leave_a_name_that_will_endure_for_all_time"
 		texturefile = "gfx/interface/goals/GBR_Leave_a_name_that_will_endure_for_all_time.png"
 	}
+
+	# English Mistery
+	spriteType = {
+		name = "GFX_GBR_The_Revival_of_Ancient_Traditions"
+		texturefile = "gfx/interface/goals/GBR_The_Revival_of_Ancient_Traditions.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Burying_the_Ghost_of_1688"
+		texturefile = "gfx/interface/goals/GBR_Burying_the_Ghost_of_1688.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Wipe_the_king_sacred_authority"
+		texturefile = "gfx/interface/goals/GBR_Wipe_the_king_sacred_authority.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Burn_away_the_filthy_heart_of_finance"
+		texturefile = "gfx/interface/goals/GBR_Burn_away_the_filthy_heart_of_finance.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_innate_division_of_labor_of_the_natural_order"
+		texturefile = "gfx/interface/goals/GBR_The_innate_division_of_labor_of_the_natural_order.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Revival_of_Ancient_England"
+		texturefile = "gfx/interface/goals/GBR_The_Revival_of_Ancient_England.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_A_Defence_of_Aristocracy"
+		texturefile = "gfx/interface/goals/GBR_A_Defence_of_Aristocracy.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Ignite_the_corrupt_and_fallen_Holy_See"
+		texturefile = "gfx/interface/goals/GBR_Ignite_the_corrupt_and_fallen_Holy_See.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Reject_modernist_decadence"
+		texturefile = "gfx/interface/goals/GBR_Reject_modernist_decadence.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Reject_the_Democratic_Herd_Army"
+		texturefile = "gfx/interface/goals/GBR_Reject_the_Democratic_Herd_Army.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Growth_of_a_Superme_Leader"
+		texturefile = "gfx/interface/goals/GBR_The_Growth_of_a_Superme_Leader.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Practice_of_British_Casteism"
+		texturefile = "gfx/interface/goals/GBR_The_Practice_of_British_Casteism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Cobbett_Decrees"
+		texturefile = "gfx/interface/goals/GBR_The_Cobbett_Decrees.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_A_harsh_and_eternal_biological_aristocratic_empire"
+		texturefile = "gfx/interface/goals/GBR_A_harsh_and_eternal_biological_aristocratic_empire.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Area_Marshals_and_the_Musters"
+		texturefile = "gfx/interface/goals/GBR_Area_Marshals_and_the_Musters.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_End_the_Famine_in_England"
+		texturefile = "gfx/interface/goals/GBR_End_the_Famine_in_England.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Resurrect_Merrie_England"
+		texturefile = "gfx/interface/goals/GBR_Resurrect_Merrie_England.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Good_Lord_Bad_Tenant"
+		texturefile = "gfx/interface/goals/GBR_Good_Lord_Bad_Tenant.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Coining_with_virtue_and_credit"
+		texturefile = "gfx/interface/goals/GBR_Coining_with_virtue_and_credit.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Reforge_the_Aristocratic_Officer_Corps"
+		texturefile = "gfx/interface/goals/GBR_Reforge_the_Aristocratic_Officer_Corps.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_lush_and_pleasant_soil"
+		texturefile = "gfx/interface/goals/GBR_lush_and_pleasant_soil.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Traditions_Orders_England_rooted_in_the_soil"
+		texturefile = "gfx/interface/goals/GBR_Traditions_Orders_England_rooted_in_the_soil.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Expel_social_parasites"
+		texturefile = "gfx/interface/goals/GBR_Expel_social_parasites.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_End_the_Degeneration_of_Modernity"
+		texturefile = "gfx/interface/goals/GBR_End_the_Degeneration_of_Modernity.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Safeguard_the_pure_bloodline_of_the_Anglo-Saxons"
+		texturefile = "gfx/interface/goals/GBR_Safeguard_the_pure_bloodline_of_the_Anglo-Saxons.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_harmful_act_of_antimatterism"
+		texturefile = "gfx/interface/goals/GBR_The_harmful_act_of_antimatterism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Peace_Creed_of_the_Higher_Races"
+		texturefile = "gfx/interface/goals/GBR_The_Peace_Creed_of_the_Higher_Races.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Banished_to_the_Celtic_frontier"
+		texturefile = "gfx/interface/goals/GBR_Banished_to_the_Celtic_frontier.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Tradition_and_ancient_beliefs"
+		texturefile = "gfx/interface/goals/GBR_Tradition_and_ancient_beliefs.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Shatter_cowardly_morality"
+		texturefile = "gfx/interface/goals/GBR_Shatter_cowardly_morality.png"
+	}
+
+	# British Legion
+	spriteType = {
+		name = "GFX_GBR_London_Bridge_fell_down"
+		texturefile = "gfx/interface/goals/GBR_London_Bridge_fell_down.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Race_Violence_and_the_Call_of_the_Legion"
+		texturefile = "gfx/interface/goals/GBR_Race_Violence_and_the_Call_of_the_Legion.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Hang_the_Old_Gang"
+		texturefile = "gfx/interface/goals/GBR_Hang_the_Old_Gang.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Loyal_service_or_a_solitary_grave"
+		texturefile = "gfx/interface/goals/GBR_Loyal_service_or_a_solitary_grave.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Taming_the_Fallen_Lion"
+		texturefile = "gfx/interface/goals/GBR_Taming_the_Fallen_Lion.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Veteran_of_the_Legion_advancing_through_the_streets"
+		texturefile = "gfx/interface/goals/GBR_Veteran_of_the_Legion_advancing_through_the_streets.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Bloody_Resurrection_of_the_Star_Chamber"
+		texturefile = "gfx/interface/goals/GBR_Bloody_Resurrection_of_the_Star_Chamber.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_A_Crucible_of_Black_Smoke_and_Steel"
+		texturefile = "gfx/interface/goals/GBR_A_Crucible_of_Black_Smoke_and_Steel.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Legion_style_corporate_economy"
+		texturefile = "gfx/interface/goals/GBR_Legion_style_corporate_economy.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Revival_of_British_Chivalry"
+		texturefile = "gfx/interface/goals/GBR_The_Revival_of_British_Chivalry.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Failure_of_the_Jewish_Conspiracy"
+		texturefile = "gfx/interface/goals/GBR_The_Failure_of_the_Jewish_Conspiracy.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Excise_the_cancer_of_the_English_race"
+		texturefile = "gfx/interface/goals/GBR_Excise_the_cancer_of_the_English_race.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Race_the_foundation_of_state_governance"
+		texturefile = "gfx/interface/goals/GBR_Race_the_foundation_of_state_governance.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Iron_Law_of_Imperial_Racial_Guardianship"
+		texturefile = "gfx/interface/goals/GBR_Iron_Law_of_Imperial_Racial_Guardianship.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Red_virus_epidemic_prevention"
+		texturefile = "gfx/interface/goals/GBR_Red_virus_epidemic_prevention.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Revolt_Against_the_Pollution_of_Equality"
+		texturefile = "gfx/interface/goals/GBR_Revolt_Against_the_Pollution_of_Equality.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Albion_is_calling"
+		texturefile = "gfx/interface/goals/GBR_Albion_is_calling.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Carlyle_Gospel_of_Heroes"
+		texturefile = "gfx/interface/goals/GBR_Carlyle_Gospel_of_Heroes.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_End_the_blood_debt_of_Gorway"
+		texturefile = "gfx/interface/goals/GBR_End_the_blood_debt_of_Gorway.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Shattering_the_Herd_Illusion"
+		texturefile = "gfx/interface/goals/GBR_Shattering_the_Herd_Illusion.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_True_Meaning_of_British_Nationalism"
+		texturefile = "gfx/interface/goals/GBR_The_True_Meaning_of_British_Nationalism.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_Banishing_the_Twilight_Over_England"
+		texturefile = "gfx/interface/goals/GBR_Banishing_the_Twilight_Over_England.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_The_Pure_Nordic_Imperium_of_Albion"
+		texturefile = "gfx/interface/goals/GBR_The_Pure_Nordic_Imperium_of_Albion.png"
+	}
 }

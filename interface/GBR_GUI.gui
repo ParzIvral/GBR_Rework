@@ -573,4 +573,50 @@ guiTypes = {
 			pdx_tooltip_delayed = "GBR_reconstruction_map_region_north_ireland_tooltip"
 		}
 	}
+
+	containerWindowType = {
+		name = "GBR_chesterton_revival_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 295 }
+
+		# 五张原图共用画布，透明区域保留原有对位。
+		iconType = {
+			name = "chesterton_background"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_background"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "chesterton_corporatism"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_corporatism"
+			scale = 0.66
+			pdx_tooltip = "GBR_chesterton_corporatism"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "chesterton_imperium"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_imperium"
+			scale = 0.66
+			pdx_tooltip = "GBR_chesterton_imperium"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "chesterton_culture"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_culture"
+			scale = 0.66
+			pdx_tooltip = "GBR_chesterton_culture"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "chesterton_foreground"
+			position = { x = 14 y = 4 }
+			spriteType = "GFX_GBR_chesterton_foreground"
+			scale = 0.66
+			alwaystransparent = yes
+		}
+	}
 }

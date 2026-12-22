@@ -1,3 +1,20 @@
+# 地区作用域。先使用空余建筑位，只在没有空位时补一个。
+GBR_build_one_civilian_factory = {
+	if = {
+		limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+		add_extra_state_shared_building_slots = 1
+	}
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+
+GBR_build_one_military_factory = {
+	if = {
+		limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_constructions = yes } } }
+		add_extra_state_shared_building_slots = 1
+	}
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+
 # 在归乡内阁成立时记录合资格的临时首相。旗标用于党魁提名和威斯敏斯特悬浮提示。
 GBR_record_first_election_incumbent = {
 	if = {
@@ -320,9 +337,9 @@ CAN_setup_uk_government_effect = {
 		set_country_flag = GBR_liberal_leader_sinclair
 		add_ideas = {
 			GBR_Archibald_Sinclair_hog_mli
-			GBR_Violet_Bonham_Carter_for_mli
-			GBR_Isaac_Foot_eco_mli
-			GBR_John_Anderson_sec_mli
+			GBR_Geoffrey_Mander_for_mli
+			GBR_Walter_Layton_eco_mli
+			GBR_Percy_Harris_sec_mli
 		}
 	}
 	else_if = {
