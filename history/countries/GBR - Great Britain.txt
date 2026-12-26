@@ -72,6 +72,7 @@ create_country_leader = {
 	ideology = moderate_socialist_subtype
 }
 # 其余七个意识形态的领导人在归乡事件中由君主担任。
+recruit_character = GBR_George_V
 recruit_character = GBR_Bernard_Montgomery
 recruit_character = GBR_Edmund_Ironside
 recruit_character = GBR_J_F_C_Fuller

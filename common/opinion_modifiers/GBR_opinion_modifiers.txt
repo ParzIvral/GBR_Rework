@@ -1,0 +1,33 @@
+opinion_modifiers = {
+	GBR_london_conference_opinion = {
+		value = 35
+	}
+
+	GBR_ottawa_gift = {
+		value = 10
+	}
+
+	GBR_diplomatic_directory = {
+		value = 10
+	}
+
+	GBR_north_sea_contacts = {
+		value = 20
+	}
+
+	GBR_entente_security = {
+		value = 25
+	}
+
+	GBR_north_sea_security = {
+		value = 40
+	}
+
+	GBR_european_security = {
+		value = 25
+	}
+
+	GBR_ottawa_cooperation = {
+		value = 50
+	}
+}

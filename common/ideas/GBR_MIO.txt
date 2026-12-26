@@ -1,0 +1,16 @@
+ideas = {
+	hidden_ideas = {
+		GBR_hw_instructor_rotation = {
+			allowed = { always = no }
+			modifier = {
+				air_mastery_gain_factor = 0.20
+			}
+		}
+		GBR_rr_gauge_standards = {
+			allowed = { always = no }
+			modifier = {
+				line_change_production_efficiency_factor = 0.10
+			}
+		}
+	}
+}

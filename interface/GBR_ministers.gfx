@@ -1,5 +1,61 @@
 spriteTypes = {
 	spriteType = {
+		name = "GFX_idea_GBR_George_Lloyd_for_ade"
+		texturefile = "gfx/interface/ministers/GBR_George_Lloyd_for_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Leo_Amery_eco_ade"
+		texturefile = "gfx/interface/ministers/GBR_Leo_Amery_eco_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Douglas_Hogg_sec_ade"
+		texturefile = "gfx/interface/ministers/GBR_Douglas_Hogg_sec_ade.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Neville_Chamberlain_eco_sco"
+		texturefile = "gfx/interface/ministers/GBR_Neville_Chamberlain_eco_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_John_Gilmour_sec_sco"
+		texturefile = "gfx/interface/ministers/GBR_John_Gilmour_sec_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Duff_Cooper_for_sco"
+		texturefile = "gfx/interface/ministers/GBR_Duff_Cooper_for_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_John_Colville_eco_sco"
+		texturefile = "gfx/interface/ministers/GBR_John_Colville_eco_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Walter_Elliot_sec_sco"
+		texturefile = "gfx/interface/ministers/GBR_Walter_Elliot_sec_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Edward_Halifax_for_sco"
+		texturefile = "gfx/interface/ministers/GBR_Edward_Halifax_for_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Kingsley_Wood_eco_sco"
+		texturefile = "gfx/interface/ministers/GBR_Kingsley_Wood_eco_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Samuel_Hoare_sec_sco"
+		texturefile = "gfx/interface/ministers/GBR_Samuel_Hoare_sec_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Anthony_Eden_for_sco"
+		texturefile = "gfx/interface/ministers/GBR_Anthony_Eden_for_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Robert_Boothby_eco_sco"
+		texturefile = "gfx/interface/ministers/GBR_Robert_Boothby_eco_sco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Oliver_Stanley_sec_sco"
+		texturefile = "gfx/interface/ministers/GBR_Oliver_Stanley_sec_sco.png"
+	}
+	spriteType = {
 		name = "GFX_idea_GBR_C_H_Douglas_hog_ade"
 		texturefile = "gfx/interface/ministers/GBR_C_H_Douglas_hog_ade.png"
 	}

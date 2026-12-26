@@ -192,6 +192,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Anthony_Eden_for_sco
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Anthony_Eden_hog_sco"
 			}
@@ -210,6 +211,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Edward_Halifax_for_sco
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Edward_Halifax_hog_sco"
 			}
@@ -228,6 +230,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Neville_Chamberlain_eco_sco
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Neville_Chamberlain_hog_sco" 
 			}
@@ -720,6 +723,63 @@ ideas = {
 				for_general_staffer
 			}
 		}
+		GBR_Duff_Cooper_for_sco = { #达夫·库珀
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Duff_Cooper_for_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Duff_Cooper_for_sco"
+			}
+			traits = {
+				foreign_minister
+				GBR_Conservative_Party
+				GBR_Active_Internationalist
+			}
+		}
+		GBR_Edward_Halifax_for_sco = { #爱德华·哈利法克斯
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Edward_Halifax_for_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Edward_Halifax_for_sco"
+			}
+			traits = {
+				foreign_minister
+				GBR_Conservative_Party
+				GBR_Cautious_Diplomat
+			}
+		}
+		GBR_Anthony_Eden_for_sco = { #安东尼·艾登
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Anthony_Eden_for_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Anthony_Eden_for_sco"
+			}
+			traits = {
+				foreign_minister
+				GBR_Conservative_Party
+				GBR_Collective_Security_Advocate
+			}
+		}
 		GBR_John_Colville_for_sco = { #约翰·科尔维尔
 			allowed = { original_tag = GBR }
 			available = {
@@ -729,6 +789,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_John_Colville_eco_sco
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Colville_for_sco"
 			}
@@ -747,6 +808,7 @@ ideas = {
 				}
 			}
 			cancel_if_invalid = no
+			picture = GBR_Robert_Boothby_eco_sco
 			on_add = {
 				log = "[GetDateText]: [Root.GetName]: add idea GBR_Robert_Boothby_for_sco"
 			}
@@ -754,6 +816,25 @@ ideas = {
 				foreign_minister
 				GBR_Conservative_Party
 				for_ideological_crusader
+			}
+		}
+		GBR_George_Lloyd_for_ade = { #乔治·劳埃德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_George_Lloyd_for_ade
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_George_Lloyd_for_ade"
+			}
+			traits = {
+				foreign_minister
+				GBR_Conservative_Party
+				GBR_Defender_of_Imperial_Authority
 			}
 		}
 		GBR_Arthur_Wellesley_for_ade = { #阿瑟·韦尔斯利
@@ -1087,6 +1168,82 @@ ideas = {
 				eco_resource_industrialist
 			}
 		}
+		GBR_Neville_Chamberlain_eco_sco = { #内维尔·张伯伦
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Neville_Chamberlain_eco_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Neville_Chamberlain_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Conservative_Party
+				GBR_Fiscal_Orthodoxy_Defender
+			}
+		}
+		GBR_John_Colville_eco_sco = { #约翰·科尔维尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_John_Colville_eco_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Colville_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Unionist_Party
+				GBR_Enterprise_Partnership_Advocate
+			}
+		}
+		GBR_Kingsley_Wood_eco_sco = { #金斯利·伍德
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Kingsley_Wood_eco_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Kingsley_Wood_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Conservative_Party
+				GBR_Fiscal_Rationaliser
+			}
+		}
+		GBR_Robert_Boothby_eco_sco = { #罗伯特·布斯比
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Robert_Boothby_eco_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Robert_Boothby_eco_sco"
+			}
+			traits = {
+				economy_minister
+				GBR_Conservative_Party
+				GBR_Industrial_Reorganisation_Advocate
+			}
+		}
 		GBR_John_Siddeley_eco_sco = { #约翰·西德利
 			allowed = { original_tag = GBR }
 			available = {
@@ -1139,6 +1296,25 @@ ideas = {
 				economy_minister
 				GBR_Conservative_Party
 				eco_air_superiority_proponent
+			}
+		}
+		GBR_Leo_Amery_eco_ade = { #利奥·艾默里
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Leo_Amery_eco_ade
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Leo_Amery_eco_ade"
+			}
+			traits = {
+				economy_minister
+				GBR_Conservative_Party
+				GBR_Imperial_Preference_Architect
 			}
 		}
 		GBR_John_Carnegie_eco_ade = { #约翰·卡内基，第十二代诺斯克伯爵
@@ -1399,6 +1575,82 @@ ideas = {
 				sec_war_propagandist
 			}
 		}
+		GBR_John_Gilmour_sec_sco = { #约翰·吉尔摩
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_John_Gilmour_sec_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_John_Gilmour_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_Unionist_Party
+				GBR_Guardian_of_the_Union
+			}
+		}
+		GBR_Walter_Elliot_sec_sco = { #沃尔特·埃利奥特
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Walter_Elliot_sec_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Walter_Elliot_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_Unionist_Party
+				GBR_Constructive_Conservative
+			}
+		}
+		GBR_Samuel_Hoare_sec_sco = { #塞缪尔·霍尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Samuel_Hoare_sec_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Samuel_Hoare_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_Conservative_Party
+				GBR_Seasoned_Administrator
+			}
+		}
+		GBR_Oliver_Stanley_sec_sco = { #奥利弗·斯坦利
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Oliver_Stanley_sec_sco
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Oliver_Stanley_sec_sco"
+			}
+			traits = {
+				security_minister
+				GBR_Conservative_Party
+				GBR_Social_Reformer
+			}
+		}
 		GBR_Edward_Cavendish_sec_sco = { #爱德华·卡文迪什，第十代德文郡公爵
 			allowed = { original_tag = GBR }
 			available = {
@@ -1433,6 +1685,25 @@ ideas = {
 				security_minister
 				GBR_Conservative_Party
 				sec_man_of_the_people
+			}
+		}
+		GBR_Douglas_Hogg_sec_ade = { #道格拉斯·霍格
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			picture = GBR_Douglas_Hogg_sec_ade
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Douglas_Hogg_sec_ade"
+			}
+			traits = {
+				security_minister
+				GBR_Conservative_Party
+				GBR_Iron_Fisted_Jurist
 			}
 		}
 		GBR_Maxwell_Knight_sec_ade = { #麦克斯韦·奈特

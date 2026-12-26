@@ -43,16 +43,73 @@ add_namespace = GBR
 						set_country_flag = GBR_returned_with_fuller_as_pm
 					}
 					if = {
-						limit = { has_global_flag = CAN_king_george_V }
-						recruit_character = GBR_George_V
+						# 旧存档可能尚未登记该角色，届时沿用加拿大的君主创建流程。
+						limit = {
+							has_global_flag = CAN_king_george_V
+							has_character = GBR_George_V
+						}
 						GBR_George_V = {
-							promote_character = social_democrat_subtype
-							promote_character = classical_liberalism_subtype
-							promote_character = marlib_classical_liberalism_subtype
-							promote_character = toryism_subtype
-							promote_character = authdem_toryism_subtype
-							promote_character = absolute_monarchy_subtype
-							promote_character = legionarism_subtype
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = social_democrat_subtype
+								}
+							}
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = classical_liberalism_subtype
+								}
+							}
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = marlib_classical_liberalism_subtype
+								}
+							}
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = toryism_subtype
+								}
+							}
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = authdem_toryism_subtype
+								}
+							}
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = absolute_monarchy_subtype
+								}
+							}
+							add_country_leader_role = {
+								promote_leader = yes
+								country_leader = {
+									desc = POLITICS_GEORGE_GBR_DESC
+									ideology = legionarism_subtype
+								}
+							}
+						}
+					}
+					else_if = {
+						# 旧档未登记角色时，KX 只创建前六种身份，另补国民民粹派。
+						limit = { has_global_flag = CAN_king_george_V }
+						CAN_create_monarchy = yes
+						create_country_leader = {
+							name = "George V"
+							desc = POLITICS_GEORGE_GBR_DESC
+							picture = "gfx/leaders/CAN/Portrait_Canada_King_George.png"
+							expire = "1.1.1"
+							ideology = legionarism_subtype
 						}
 					}
 					else = { CAN_create_monarchy = yes }
@@ -2228,6 +2285,37 @@ add_namespace = GBR
 		}
 	}
 
+	country_event = { #国王对保守党的担忧
+		id = uk.80
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.80" }
+		title = uk.80.t
+		desc = uk.80.d
+		picture = GFX_GBR_40
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #元老们推举了张伯伦作为鲍德温的替代
+			name = uk.80.a
+			clr_country_flag = GBR_westminster_leader_Stanley_Baldwin
+			set_country_flag = GBR_westminster_leader_Neville_Chamberlain
+		}
+
+		option = { #年轻改革派推举麦克米伦
+			name = uk.80.b
+			clr_country_flag = GBR_westminster_leader_Stanley_Baldwin
+			set_country_flag = GBR_westminster_leader_Harold_Macmillan
+		}
+
+		option = { #他的意见无足轻重，鲍德温仍然身兼大任
+			name = uk.80.c
+			add_stability = 0.03
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = -0.03
+			}
+		}
+	}
 
 	country_event = { #重建完成
 		id = uk.95
@@ -2267,6 +2355,7 @@ add_namespace = GBR
 			trigger = { NOT = { has_country_flag = GBR_first_election_incumbent_conservative } }
 			set_country_flag = GBR_westminster_leader_Stanley_Baldwin
 			set_country_flag = GBR_first_election_conservative_nominated
+			hidden_effect = { country_event = { id = uk.80 days = 7 } }
 		}
 		option = {
 			name = uk.96.b
@@ -2284,6 +2373,12 @@ add_namespace = GBR
 			name = uk.96.e
 			trigger = { has_country_flag = GBR_first_election_incumbent_conservative }
 			set_country_flag = GBR_first_election_conservative_nominated
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = GBR_westminster_leader_Stanley_Baldwin }
+					country_event = { id = uk.80 days = 7 }
+				}
+			}
 		}
 	}
 
@@ -2449,15 +2544,63 @@ add_namespace = GBR
 			}
 			GBR_begin_first_election_government = yes
 			if = {
+				limit = { has_country_flag = GBR_westminster_leader_Neville_Chamberlain }
+				set_country_leader_ideology = national_conservative_subtype
+				set_country_flag = GBR_Chamberlain_PM
+				set_country_flag = GBR_Prime_Minister_Chamberlain_Flag
+				add_ideas = {
+					GBR_Neville_Chamberlain_hog_sco
+					GBR_Edward_Halifax_for_sco
+					GBR_Kingsley_Wood_eco_sco
+					GBR_Samuel_Hoare_sec_sco
+				}
+				hidden_effect = {
+					# 从组阁日起一次排定。random_days 的上限不包含在内。
+					country_event = { id = uk.311 days = 10 random_days = 11 } # 伯明翰市长
+					country_event = { id = uk.313 days = 90 random_days = 46 } # 知更鸟归来
+					country_event = { id = uk.312 days = 190 random_days = 51 } # 安德罗斯之骄傲
+					country_event = { id = uk.10314 days = 300 random_days = 51 } # 老乔的未竟之业
+					country_event = { id = uk.10315 days = 400 random_days = 51 } # 另一位张伯伦先生
+					country_event = { id = uk.10318 days = 510 random_days = 61 } # 丹麦货
+					country_event = { id = uk.10319 days = 620 random_days = 61 } # 一笔意外之财
+					country_event = { id = uk.10316 days = 740 random_days = 61 } # 再念两年
+					country_event = { id = uk.10320 days = 860 random_days = 61 } # 一位推销员的外交
+					country_event = { id = uk.10317 days = 990 random_days = 71 } # 星期五的晚上
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_westminster_leader_Harold_Macmillan }
+				set_country_leader_ideology = progressive_conservatism_subtype
+				set_country_flag = GBR_Macmillan_PM
+				set_country_flag = GBR_Prime_Minister_Macmillan_Flag
+				add_ideas = {
+					GBR_Harold_Macmillan_hog_sco
+					GBR_Anthony_Eden_for_sco
+					GBR_Robert_Boothby_eco_sco
+					GBR_Oliver_Stanley_sec_sco
+				}
+			}
+			else_if = {
 				limit = { has_country_flag = GBR_westminster_leader_Anthony_Eden }
 				set_country_leader_ideology = soccon_liberal_conservative_subtype
 				set_country_flag = GBR_Eden_PM
 				set_country_flag = GBR_Prime_Minister_Eden_Flag
 				add_ideas = {
 					GBR_Anthony_Eden_hog_sco
-					GBR_John_Colville_for_sco
-					GBR_John_Siddeley_eco_sco
-					GBR_Edward_Cavendish_sec_sco
+					GBR_Duff_Cooper_for_sco
+					GBR_John_Colville_eco_sco
+					GBR_Walter_Elliot_sec_sco
+				}
+				hidden_effect = {
+					# uk.335、uk.339 由对应国策单独安排。
+					country_event = { id = uk.331 days = 5 random_days = 8 } # 年轻的艾登上尉
+					country_event = { id = uk.332 days = 45 random_days = 26 } # 无人地带的五十码
+					country_event = { id = uk.333 days = 150 random_days = 51 } # 唐宁街的鉴赏家
+					country_event = { id = uk.334 days = 300 random_days = 61 } # 一顶安东尼·艾登
+					country_event = { id = uk.10338 days = 420 random_days = 71 } # 电话簿
+					country_event = { id = uk.10336 days = 580 random_days = 71 } # 本厂雇员
+					country_event = { id = uk.10337 days = 770 random_days = 81 } # 一棵苹果树
+					country_event = { id = uk.10340 days = 990 random_days = 71 } # 工会大会的重生
 				}
 			}
 			else_if = {
@@ -2467,9 +2610,9 @@ add_namespace = GBR
 				set_country_flag = GBR_Prime_Minister_Croft_Flag
 				add_ideas = {
 					GBR_Henry_Page_Croft_hog_ade
-					GBR_Arthur_Wellesley_for_ade
-					GBR_John_Carnegie_eco_ade
-					GBR_Maxwell_Knight_sec_ade
+					GBR_George_Lloyd_for_ade
+					GBR_Leo_Amery_eco_ade
+					GBR_Douglas_Hogg_sec_ade
 				}
 			}
 			else = {
@@ -2478,9 +2621,41 @@ add_namespace = GBR
 				set_country_flag = GBR_Prime_Minister_Baldwin_Flag
 				add_ideas = {
 					GBR_Stanley_Baldwin_hog_sco
-					GBR_John_Colville_for_sco
-					GBR_John_Siddeley_eco_sco
-					GBR_Edward_Cavendish_sec_sco
+					GBR_Anthony_Eden_for_sco
+					GBR_Neville_Chamberlain_eco_sco
+					GBR_John_Gilmour_sec_sco
+				}
+				hidden_effect = {
+					# 组阁时一次排定。uk.329 由 uk.328 的选项寄出。
+					country_event = { id = uk.321 days = 5 random_days = 8 } # 英格兰的声音
+					country_event = { id = uk.325 days = 25 random_days = 16 } # 陛下的演说
+					country_event = { id = uk.324 days = 100 random_days = 51 } # 父与子
+					country_event = { id = uk.10322 days = 210 random_days = 51 } # 威尔登的铁厂
+					country_event = { id = uk.323 days = 500 random_days = 61 } # 威弗利的忠实读者
+					country_event = { id = uk.10327 days = 620 random_days = 71 } # 自愿捐纳
+					country_event = { id = uk.10326 days = 780 random_days = 71 } # 停工待料
+					country_event = { id = uk.10330 days = 990 random_days = 71 } # 英格兰的良知
+
+					# 以 1 月 1 日为第 0 天。若第 330–390 天与 12 月 1–10 日重合，优先选最晚的重合日。
+					set_temp_variable = { GBR_baldwin_day = global.num_days }
+					modulo_temp_variable = { GBR_baldwin_day = 365 }
+					if = {
+						limit = {
+							OR = {
+								check_variable = { GBR_baldwin_day < 14 }
+								check_variable = { GBR_baldwin_day > 308 }
+							}
+						}
+						set_temp_variable = { GBR_baldwin_letter_delay = 343 }
+						if = {
+							limit = { check_variable = { GBR_baldwin_day > 308 } }
+							add_to_temp_variable = { GBR_baldwin_letter_delay = 365 }
+						}
+						subtract_from_temp_variable = { GBR_baldwin_letter_delay = GBR_baldwin_day }
+						clamp_temp_variable = { var = GBR_baldwin_letter_delay min = 330 max = 390 }
+						country_event = { id = uk.328 days = GBR_baldwin_letter_delay }
+					}
+					else = { country_event = { id = uk.328 days = 330 random_days = 61 } }
 				}
 			}
 			hidden_effect = {
@@ -2529,7 +2704,7 @@ add_namespace = GBR
 			GBR_begin_first_election_government = yes
 			if = {
 				limit = { has_country_flag = GBR_westminster_leader_Herbert_Samuel }
-				set_country_leader_ideology = organic_liberalism_subtype
+				set_country_leader_ideology = gbr_new_liberalism_subtype
 				set_country_flag = GBR_Samuel_PM
 				set_country_flag = GBR_Prime_Minister_Samuel_Flag
 				add_ideas = {
@@ -2564,7 +2739,7 @@ add_namespace = GBR
 				}
 			}
 			else = {
-				set_country_leader_ideology = marlib_whiggism_subtype
+				set_country_leader_ideology = marlib_classical_liberalism_subtype
 				set_country_flag = GBR_Sinclair_PM
 				set_country_flag = GBR_Prime_Minister_Sinclair_Flag
 				add_ideas = {
@@ -3371,6 +3546,1851 @@ add_namespace = GBR
 
 		option = { #泰恩河畔的又一个新开始
 			name = uk.206.a
+		}
+	}
+
+	country_event = { #昔日虹彩
+		id = uk.207
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.207" }
+		title = uk.207.t
+		desc = uk.207.d
+		picture = GFX_GBR_45
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #泰恩河畔的又一个新开始
+			name = uk.207.a
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.01
+			}
+		}
+	}
+
+	country_event = { #课本之外的答案
+		id = uk.208
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.208" }
+		title = uk.208.t
+		desc = uk.208.d
+		picture = GFX_GBR_45
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #学会自我思考，而非盲从
+			name = uk.208.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #陛下的航空邮件
+		id = uk.209
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.209" }
+		title = uk.209.t
+		desc = uk.209.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #赫式速递，准时必达
+			name = uk.209.a
+
+		}
+	}
+
+	country_event = { #克利夫兰的老议员
+		id = uk.210
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.210" }
+		title = uk.210.t
+		desc = uk.210.d
+		picture = GFX_GBR_47
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #看起来以后九点钟散会也来得及了
+			name = uk.210.a
+
+		}
+	}
+
+	country_event = { #茶会上的新规矩
+		id = uk.211
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.211" }
+		title = uk.211.t
+		desc = uk.211.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #先生们，别忘了把茶壶也刷了！
+			name = uk.211.a
+
+		}
+	}
+
+	country_event = { #来自唐宁街的威尔士语
+		id = uk.212
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.212" }
+		title = uk.212.t
+		desc = uk.212.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #你们这帮南方佬，我寻思我也妹有口音呐？
+			name = uk.212.a
+
+		}
+	}
+
+	country_event = { #长大以后做什么？
+		id = uk.213
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.213" }
+		title = uk.213.t
+		desc = uk.213.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #孩子你要知道，在野党的话是一句也不能信的
+			name = uk.213.a
+			increase_ruling_party_popularity_by_1 = yes
+		}
+	}
+
+	country_event = { #厨房学问
+		id = uk.214
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.214" }
+		title = uk.214.t
+		desc = uk.214.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #下次让设计人员现场来改图纸
+			name = uk.214.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #唐宁街的威尔士风尚
+		id = uk.215
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.215" }
+		title = uk.215.t
+		desc = uk.215.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“漂亮倒是挺漂亮，可这玩意儿连个娃娃都装不下！”
+			name = uk.215.a
+
+		}
+	}
+
+	country_event = { #椅子的归属
+		id = uk.216
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.216" }
+		title = uk.216.t
+		desc = uk.216.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #敬我们的游子
+			name = uk.216.a
+
+		}
+	}
+
+	country_event = { #威尔士人的早餐
+		id = uk.217
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.217" }
+		title = uk.217.t
+		desc = uk.217.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #这个价钱，想必连盘子也能一道带走吧？
+			name = uk.217.a
+
+		}
+	}
+
+	country_event = { #星期四的晚上
+		id = uk.218
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.218" }
+		title = uk.218.t
+		desc = uk.218.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“贝蒂，帮你弟弟把鞋穿上。”
+			name = uk.218.a
+
+		}
+	}
+
+	country_event = { #牛奶车
+		id = uk.219
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.219" }
+		title = uk.219.t
+		desc = uk.219.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“坐下吃吧，孩子。今后你都能赶上早饭了。”
+			name = uk.219.a
+
+		}
+	}
+
+	country_event = { #墙上的报纸
+		id = uk.220
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.220" }
+		title = uk.220.t
+		desc = uk.220.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“都给你留着吧，亲爱的。”
+			name = uk.220.a
+
+		}
+	}
+
+	country_event = { #高地来的首相
+		id = uk.221
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.221" }
+		title = uk.221.t
+		desc = uk.221.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #阿奇，下回可得挑个好日子！
+			name = uk.221.a
+
+		}
+	}
+
+	country_event = { #丘吉尔的副官
+		id = uk.222
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.222" }
+		title = uk.222.t
+		desc = uk.222.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #副官，点名！
+			name = uk.222.a
+
+		}
+	}
+
+	country_event = { #高地大力士
+		id = uk.223
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.223" }
+		title = uk.223.t
+		desc = uk.223.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“老天爷，爵士！您以为那地方为什么叫新苏格兰？”
+			name = uk.223.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #威克的金子与银子
+		id = uk.224
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.224" }
+		title = uk.224.t
+		desc = uk.224.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #尽管酿你们的酒，卖给英格兰人就是了！
+			name = uk.224.a
+
+		}
+	}
+
+	country_event = { #石墙那头
+		id = uk.225
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.225" }
+		title = uk.225.t
+		desc = uk.225.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“去把铁撬拿来，咱们在这儿开道门。”
+			name = uk.225.a
+
+		}
+	}
+
+	country_event = { #威尔逊父子印刷行
+		id = uk.226
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.226" }
+		title = uk.226.t
+		desc = uk.226.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #也不知道货栈那边如今给他开多少工钱
+			name = uk.226.a
+			add_political_power = 5
+		}
+	}
+
+	country_event = { #向地主们开战！
+		id = uk.227
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.227" }
+		title = uk.227.t
+		desc = uk.227.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #不知诸位绅士意下如何？
+			name = uk.227.a
+			increase_ruling_party_popularity_by_1 = yes
+		}
+	}
+
+	country_event = { #早餐前的消遣
+		id = uk.228
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.228" }
+		title = uk.228.t
+		desc = uk.228.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #八点以前赶回来，面包尚温
+			name = uk.228.a
+
+		}
+	}
+
+	country_event = { #自由的敌人
+		id = uk.229
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.229" }
+		title = uk.229.t
+		desc = uk.229.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #工人也必须有反对自己工会的自由
+			name = uk.229.a
+			add_stability = 0.01
+			add_popularity = {
+				ideology = syndicalist
+				popularity = -0.03
+			}
+		}
+
+		option = { #布尔什维克口中的“暂且”，究竟是多久？
+			name = uk.229.b
+			add_war_support = 0.01
+			add_popularity = {
+				ideology = totalist
+				popularity = -0.03
+			}
+		}
+	}
+
+	country_event = { #贝弗里奇笔下的布朗一家
+		id = uk.230
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.230" }
+		title = uk.230.t
+		desc = uk.230.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“威廉，就不能让他活到领取养老金的那一天吗？”
+			name = uk.230.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #首相的出庭费
+		id = uk.231
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.231" }
+		title = uk.231.t
+		desc = uk.231.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #什么时候下院的质询能按件收费？
+			name = uk.231.a
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.02
+			}
+		}
+	}
+
+	country_event = { #六十五万名懦夫
+		id = uk.232
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.232" }
+		title = uk.232.t
+		desc = uk.232.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #首相阁下还挺会算账
+			name = uk.232.a
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.02
+			}
+		}
+	}
+
+	country_event = { #政治家的游戏
+		id = uk.233
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.233" }
+		title = uk.233.t
+		desc = uk.233.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #辩论期间也照常计时！
+			name = uk.233.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #吃出来的大律师
+		id = uk.234
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.234" }
+		title = uk.234.t
+		desc = uk.234.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #难得有这么多学生还记得我在饭桌上讲过些啥
+			name = uk.234.a
+
+		}
+	}
+
+	country_event = { #三百年前的时髦
+		id = uk.235
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.235" }
+		title = uk.235.t
+		desc = uk.235.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #三十年的出庭经验，戴上就有！
+			name = uk.235.a
+
+		}
+	}
+
+	country_event = { #积少成多
+		id = uk.236
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.236" }
+		title = uk.236.t
+		desc = uk.236.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #今天的一个便士，明天的一个先令
+			name = uk.236.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #鲍比们的新坐骑
+		id = uk.237
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.237" }
+		title = uk.237.t
+		desc = uk.237.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #天下果然没有白骑的自行车
+			name = uk.237.a
+			add_stability = 0.02
+		}
+	}
+
+	country_event = { #星期五的常客
+		id = uk.238
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.238" }
+		title = uk.238.t
+		desc = uk.238.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“没有，莱文先生。就是跟您说一声，礼拜一我不来了。”
+			name = uk.238.a
+		}
+	}
+
+	country_event = { #街角的蓝亭子
+		id = uk.239
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.239" }
+		title = uk.239.t
+		desc = uk.239.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“丹尼斯，帮叔叔拿着这包糖。”
+			name = uk.239.a
+			add_manpower = -2
+		}
+	}
+
+	country_event = { #塞维利亚的橙子
+		id = uk.240
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.240" }
+		title = uk.240.t
+		desc = uk.240.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“三点半吧。明天咱们得多抢几箱。”
+			name = uk.240.a
+		}
+	}
+
+
+#保守党
+	country_event = { #唐宁街的出版商
+		id = uk.301
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.301" }
+		title = uk.301.t
+		desc = uk.301.d
+		picture = GFX_GBR_48
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“立意甚佳，惟篇幅过长，且未能顾及普通读者的理解能力。”
+			name = uk.301.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #弹坑里的普罗米修斯
+		id = uk.302
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.302" }
+		title = uk.302.t
+		desc = uk.302.d
+		picture = GFX_GBR_49
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #敬掷弹近卫团的弟兄们
+			name = uk.302.a
+			add_war_support = 0.01
+		}
+	}
+
+	country_event = { #光荣的十二日
+		id = uk.303
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.303" }
+		title = uk.303.t
+		desc = uk.303.d
+		picture = GFX_GBR_50
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #托利党回来了，松鸡们的好日子到头了！
+			name = uk.303.a
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #多萝西的丈夫
+		id = uk.304
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.304" }
+		title = uk.304.t
+		desc = uk.304.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“多萝西这回没跟你一块儿来吗？”
+			name = uk.304.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #中间道路
+		id = uk.305
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.305" }
+		title = uk.305.t
+		desc = uk.305.d
+		picture = GFX_GBR_51
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #加大刊印量！
+			name = uk.305.a
+			add_popularity = { ideology = social_conservative popularity = 0.02 }
+		}
+	}
+
+	country_event = { #奇怪的同床异梦者
+		id = uk.306
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.306" }
+		title = uk.306.t
+		desc = uk.306.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #至少这回他们同意坐下来谈谈了
+			name = uk.306.a
+			add_political_power = 15
+		}
+	}
+
+	country_event = { #工龄
+		id = uk.307
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.307" }
+		title = uk.307.t
+		desc = uk.307.d
+		picture = GFX_GBR_52
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“哦，对了。那年我过生日是个礼拜六。”
+			name = uk.307.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #六把椅子
+		id = uk.308
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.308" }
+		title = uk.308.t
+		desc = uk.308.d
+		picture = GFX_GBR_53
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“那你打算叫你爹妈站着吃圣诞晚餐？”
+			name = uk.308.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #来自渥太华的回礼
+		id = uk.309
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.309" }
+		title = uk.309.t
+		desc = uk.309.d
+		picture = GFX_GBR_54
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #哈罗德，我们大伙儿都去过！
+			name = uk.309.a
+			add_political_power = 10
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = GBR_ottawa_gift } }
+			}
+		}
+	}
+
+	country_event = { #老迪兹的门徒
+		id = uk.310
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.310" }
+		title = uk.310.t
+		desc = uk.310.d
+		picture = GFX_GBR_55
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #一个国王，一个国家，一个民族
+			name = uk.310.a
+			add_stability = 0.01
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #伯明翰市长
+		id = uk.311
+		trigger = {
+			GBR_chamberlain_term = yes
+			controls_state = 128
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.311" }
+		title = uk.311.t
+		desc = uk.311.d
+		picture = GFX_GBR_56
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #伯明翰市政府的信用还是很重要的
+			name = uk.311.a
+			128 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					GBR_build_one_civilian_factory = yes
+				}
+			}
+		}
+	}
+
+	country_event = { #安德罗斯之骄傲
+		id = uk.312
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.312" }
+		title = uk.312.t
+		desc = uk.312.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #您听说过安德罗斯岛吗？
+			name = uk.312.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #知更鸟归来
+		id = uk.313
+		trigger = {
+			GBR_chamberlain_term = yes
+			controls_state = 126
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.313" }
+		title = uk.313.t
+		desc = uk.313.d
+		picture = GFX_GBR_57
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“安妮，快来听听，这才是知更鸟！”
+			name = uk.313.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #老乔的未竟之业
+		id = uk.314
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.314" }
+		title = uk.314.t
+		desc = uk.314.d
+		picture = GFX_GBR_58
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #老头若是能亲眼见到今天该有多好
+			name = uk.314.a
+			hidden_effect = {
+				set_country_flag = GBR_chamberlain_tariff_debate
+				if = { # 丹麦货
+					limit = {
+						GBR_chamberlain_term = yes
+						has_country_flag = GBR_chamberlain_waiting_318
+					}
+					clr_country_flag = GBR_chamberlain_waiting_318
+					country_event = { id = uk.318 days = 15 random_days = 16 }
+				}
+			}
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #另一位张伯伦先生
+		id = uk.315
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.315" }
+		title = uk.315.t
+		desc = uk.315.d
+		picture = GFX_GBR_59
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“哦，我是内维尔的哥哥。”
+			name = uk.315.a
+			add_political_power = 15
+		}
+	}
+
+	country_event = { #再念两年
+		id = uk.316
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.316" }
+		title = uk.316.t
+		desc = uk.316.d
+		picture = GFX_GBR_60
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“贝蒂，下来让妈瞧瞧你这身校服还合不合身。”
+			name = uk.316.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #星期五的晚上
+		id = uk.317
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.317" }
+		title = uk.317.t
+		desc = uk.317.d
+		picture = GFX_GBR_61
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“那她说你可以先洗，她还想再泡一会儿。”
+			name = uk.317.a
+			add_stability = 0.01
+			if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_surplus_housing } }
+				add_popularity = { ideology = social_conservative popularity = 0.01 }
+			}
+		}
+	}
+
+	country_event = { #丹麦货
+		id = uk.318
+		trigger = {
+			GBR_chamberlain_term = yes
+			country_exists = DEN
+			NOT = { has_war_with = DEN }
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.318" }
+		title = uk.318.t
+		desc = uk.318.d
+		picture = GFX_GBR_62
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“我们家老头子可吃得出区别来。”
+			name = uk.318.a
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #一笔意外之财
+		id = uk.319
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.319" }
+		title = uk.319.t
+		desc = uk.319.d
+		picture = GFX_GBR_63
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #让泰恩河畔的造船厂重新忙碌起来！
+			name = uk.319.a
+			131 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					GBR_build_one_civilian_factory = yes
+					if = {
+						limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+		}
+
+		option = { #给每个英国家庭一处安身之所。
+			name = uk.319.b
+			add_stability = 0.03
+			every_owned_state = {
+				random_select_amount = 2
+				limit = { GBR_is_home_factory_state = yes is_controlled_by = ROOT impassable = no NOT = { has_state_category = twelve } }
+				increase_state_category_by_one_level = yes
+			}
+			hidden_effect = {
+				set_country_flag = GBR_surplus_housing
+				if = { # 星期五的晚上
+					limit = {
+						GBR_chamberlain_term = yes
+						has_country_flag = GBR_chamberlain_waiting_317
+					}
+					clr_country_flag = GBR_chamberlain_waiting_317
+					country_event = { id = uk.317 days = 15 random_days = 16 }
+				}
+			}
+		}
+
+		option = { #欠下的债终归是要还的。
+			name = uk.319.c
+			add_political_power = 50
+			add_timed_idea = { idea = GBR_exile_bond_redemption days = 365 }
+		}
+
+		option = { #诸位先生，我们该减税了！
+			name = uk.319.e
+			add_popularity = { ideology = social_conservative popularity = 0.04 }
+			add_stability = 0.02
+			add_political_power = 25
+		}
+	}
+
+	country_event = { #一位推销员的外交
+		id = uk.320
+		trigger = {
+			GBR_chamberlain_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.320" }
+		title = uk.320.t
+		desc = uk.320.d
+		picture = GFX_GBR_64
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #看来我们还得多印几份商品目录
+			name = uk.320.a
+			add_political_power = 15
+		}
+	}
+
+	country_event = { #英格兰的声音
+		id = uk.321
+		trigger = {
+			GBR_baldwin_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.321" }
+		title = uk.321.t
+		desc = uk.321.d
+		picture = GFX_GBR_65
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #父亲就要下工回家了
+			name = uk.321.a
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #威尔登的铁厂
+		id = uk.322
+		trigger = {
+			GBR_baldwin_term = yes
+			controls_state = 128
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.322" }
+		title = uk.322.t
+		desc = uk.322.d
+		picture = GFX_GBR_66
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #愿劳资双方重拾往日的信任
+			name = uk.322.a
+			128 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					GBR_build_one_military_factory = yes
+				}
+			}
+		}
+	}
+
+	country_event = { #威弗利的忠实读者
+		id = uk.323
+		trigger = {
+			GBR_baldwin_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.323" }
+		title = uk.323.t
+		desc = uk.323.d
+		picture = GFX_GBR_67
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #再读上一章就好
+			name = uk.323.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #父与子
+		id = uk.324
+		trigger = {
+			GBR_baldwin_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.324" }
+		title = uk.324.t
+		desc = uk.324.d
+		picture = GFX_GBR_68
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“从来没有，先生。”
+			name = uk.324.a
+			hidden_effect = {
+				set_country_flag = GBR_baldwin_father_and_son
+			}
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #陛下的演说
+		id = uk.325
+		trigger = {
+			GBR_baldwin_term = yes
+			NOT = { has_country_flag = CAN_is_republic }
+			OR = {
+				has_country_leader = { character = GBR_George_V ruling_only = yes }
+				has_country_leader = { name = "George V" ruling_only = yes }
+				has_country_leader = { name = "Edward VIII" ruling_only = yes }
+				has_country_leader = { name = "Albert I" ruling_only = yes }
+				has_country_leader = { name = "Henry IX" ruling_only = yes }
+				has_country_leader = { name = "George VI" ruling_only = yes }
+				has_country_leader = { name = "Elizabeth II" ruling_only = yes }
+			}
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.325" }
+		title = uk.325.t
+		desc = uk.325.d
+		picture = GFX_GBR_69
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #陛下的政府自当对其施政纲领负全责。
+			name = uk.325.a
+			add_political_power = 40
+			add_stability = 0.03
+			add_popularity = { ideology = social_liberal popularity = 0.02 }
+			hidden_effect = { set_country_flag = GBR_speech_cabinet }
+			if = {
+				limit = { has_completed_focus = GBR_Innocuous_Windsor_style_ornaments }
+				add_political_power = 50
+			}
+			else = {
+				custom_effect_tooltip = GBR_speech_cabinet_tt
+			}
+		}
+
+		option = { #保留对忠臣的嘉许，至于宣誓一事则大可免了。
+			name = uk.325.b
+			add_stability = 0.04
+			add_popularity = { ideology = social_conservative popularity = 0.02 }
+			hidden_effect = { set_country_flag = GBR_speech_compromise }
+			if = {
+				limit = { has_completed_focus = GBR_Innocuous_Windsor_style_ornaments }
+				add_stability = 0.02
+			}
+			else = {
+				custom_effect_tooltip = GBR_speech_compromise_tt
+			}
+		}
+
+		option = { #王室有权要求臣民的忠诚。
+			name = uk.325.c
+			add_war_support = 0.04
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.03 }
+			add_political_power = 25
+			hidden_effect = { set_country_flag = GBR_speech_oath }
+			if = {
+				limit = { has_completed_focus = GBR_Innocuous_Windsor_style_ornaments }
+				add_war_support = 0.03
+				add_political_power = -25
+			}
+			else = {
+				custom_effect_tooltip = GBR_speech_oath_tt
+			}
+		}
+	}
+
+	country_event = { #停工待料
+		id = uk.326
+		trigger = {
+			GBR_baldwin_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.326" }
+		title = uk.326.t
+		desc = uk.326.d
+		picture = GFX_GBR_70
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“我在楼上瞧见它停下来的。”
+			name = uk.326.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #自愿捐纳
+		id = uk.327
+		trigger = {
+			GBR_baldwin_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.327" }
+		title = uk.327.t
+		desc = uk.327.d
+		picture = GFX_GBR_71
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“去问问酒馆后头那间屋子要多少钱吧。”
+			name = uk.327.a
+			hidden_effect = {
+				set_country_flag = GBR_baldwin_union_fund_seen
+				if = { # 停工待料
+					limit = {
+						GBR_baldwin_term = yes
+						has_country_flag = GBR_baldwin_waiting_326
+						has_country_flag = GBR_trade_disputes_act_passed
+						has_completed_focus = GBR_Nothing_is_off_limits_to_discussion
+					}
+					clr_country_flag = GBR_baldwin_waiting_326
+					country_event = { id = uk.326 days = 15 random_days = 16 }
+				}
+			}
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #父亲的英格兰
+		id = uk.328
+		trigger = {
+			GBR_baldwin_term = yes
+			has_country_flag = GBR_baldwin_father_and_son
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.328" }
+		title = uk.328.t
+		desc = uk.328.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“妈妈，今年圣诞节我恐怕也回不来了。”
+			name = uk.328.a
+			hidden_effect = {
+				country_event = { id = uk.329 days = 7 random_days = 8 }
+			}
+			add_popularity = { ideology = social_democrat popularity = 0.01 }
+		}
+	}
+
+	country_event = { #儿子的英格兰
+		id = uk.329
+		trigger = {
+			GBR_baldwin_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.329" }
+		title = uk.329.t
+		desc = uk.329.d
+		picture = GFX_GBR_72
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #既是首相，也是一名父亲
+			name = uk.329.a
+			add_stability = 0.01
+			if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_speech_cabinet } }
+				add_stability = 0.01
+			}
+		}
+	}
+
+	country_event = { #英格兰的良知
+		id = uk.330
+		trigger = {
+			GBR_baldwin_term = yes
+			controls_state = 126
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.330" }
+		title = uk.330.t
+		desc = uk.330.d
+		picture = GFX_GBR_73
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #但愿这一次，英格兰能听见自己良知的声音
+			name = uk.330.a
+			add_political_power = 15
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #年轻的艾登上尉
+		id = uk.331
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.331" }
+		title = uk.331.t
+		desc = uk.331.d
+		picture = GFX_GBR_74
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #后生可畏
+			name = uk.331.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #无人地带的五十码
+		id = uk.332
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.332" }
+		title = uk.332.t
+		desc = uk.332.d
+		picture = GFX_GBR_75
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #我们不能总指望对面的人肯放下枪
+			name = uk.332.a
+			add_war_support = 0.01
+		}
+	}
+
+	country_event = { #唐宁街的鉴赏家
+		id = uk.333
+		trigger = {
+			GBR_eden_term = yes
+			controls_state = 126 # 伦敦
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.333" }
+		title = uk.333.t
+		desc = uk.333.d
+		picture = GFX_GBR_76
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“恐怕他已经画了好几个月了，爵士。”
+			name = uk.333.a
+			add_political_power = 10
+		}
+	}
+
+	country_event = { #一顶安东尼·艾登
+		id = uk.334
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.334" }
+		title = uk.334.t
+		desc = uk.334.d
+		picture = GFX_GBR_77
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #额...往后还是在帽衬上绣个名字吧
+			name = uk.334.a
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #工业繁荣的红利
+		id = uk.335
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.335" }
+		title = uk.335.t
+		desc = uk.335.d
+		picture = GFX_GBR_78
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #让工人们分享企业的年度盈余
+			name = uk.335.a
+			add_stability = 0.02
+			hidden_effect = { set_country_flag = GBR_copartnership_dividends }
+			if = {
+				limit = { has_country_flag = GBR_copartnership_act_passed }
+				custom_effect_tooltip = { localization_key = tooltip_modify_dynmod DYNMOD = GBR_Industrial_Copartnership }
+				GBR_apply_copartnership_dividends = yes
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = GBR_copartnership_act_failed } }
+				custom_effect_tooltip = GBR_copartnership_upgrade_tt
+				custom_effect_tooltip = { localization_key = tooltip_modify_dynmod DYNMOD = GBR_Industrial_Copartnership }
+				effect_tooltip = { GBR_apply_copartnership_dividends = yes }
+			}
+		}
+
+		option = { #让每一位工人都有机会成为股东
+			name = uk.335.b
+			add_popularity = { ideology = social_conservative popularity = 0.02 }
+			hidden_effect = { set_country_flag = GBR_copartnership_shares }
+			if = {
+				limit = { has_country_flag = GBR_copartnership_act_passed }
+				custom_effect_tooltip = { localization_key = tooltip_modify_dynmod DYNMOD = GBR_Industrial_Copartnership }
+				GBR_apply_copartnership_shares = yes
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = GBR_copartnership_act_failed } }
+				custom_effect_tooltip = GBR_copartnership_upgrade_tt
+				custom_effect_tooltip = { localization_key = tooltip_modify_dynmod DYNMOD = GBR_Industrial_Copartnership }
+				effect_tooltip = { GBR_apply_copartnership_shares = yes }
+			}
+		}
+
+		option = { #工业合伙人理应享有参与经营的权利
+			name = uk.335.c
+			add_popularity = { ideology = social_democrat popularity = 0.02 }
+			hidden_effect = { set_country_flag = GBR_copartnership_board }
+			if = {
+				limit = { has_country_flag = GBR_copartnership_act_passed }
+				custom_effect_tooltip = { localization_key = tooltip_modify_dynmod DYNMOD = GBR_Industrial_Copartnership }
+				GBR_apply_copartnership_board = yes
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = GBR_copartnership_act_failed } }
+				custom_effect_tooltip = GBR_copartnership_upgrade_tt
+				custom_effect_tooltip = { localization_key = tooltip_modify_dynmod DYNMOD = GBR_Industrial_Copartnership }
+				effect_tooltip = { GBR_apply_copartnership_board = yes }
+			}
+		}
+
+		after = {
+			if = {
+				limit = {
+					GBR_eden_term = yes
+					has_country_flag = GBR_eden_waiting_336
+					has_country_flag = GBR_copartnership_act_passed
+					has_completed_focus = GBR_Sharing_the_corporate_pie
+				}
+				clr_country_flag = GBR_eden_waiting_336
+				country_event = { id = uk.336 days = 15 random_days = 16 }
+			}
+			if = {
+				limit = {
+					GBR_eden_term = yes
+					has_country_flag = GBR_eden_waiting_340
+					has_completed_focus = GBR_Necessary_union_solidarity
+				}
+				clr_country_flag = GBR_eden_waiting_340
+				country_event = { id = uk.340 days = 15 random_days = 16 }
+			}
+		}
+	}
+
+	country_event = { #本厂雇员
+		id = uk.336
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.336" }
+		title = uk.336.t
+		desc = uk.336.d
+		picture = GFX_GBR_79
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“瞧见没，儿子？咱们的电缆到巴西去了。”
+			name = uk.336.a
+			random_owned_state = {
+				limit = { GBR_is_home_factory_state = yes is_controlled_by = ROOT impassable = no }
+				GBR_build_one_civilian_factory = yes
+			}
+			if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_copartnership_dividends } }
+				add_stability = 0.01
+			}
+		}
+	}
+
+	country_event = { #一棵苹果树
+		id = uk.337
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.337" }
+		title = uk.337.t
+		desc = uk.337.d
+		picture = GFX_GBR_80
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“这东西长到二十年的时候，得占多大一块地方？”
+			name = uk.337.a
+			add_stability = 0.01
+			if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_copartnership_shares } }
+				add_popularity = { ideology = social_conservative popularity = 0.01 }
+			}
+		}
+	}
+
+	country_event = { #电话簿
+		id = uk.338
+		trigger = {
+			GBR_eden_term = yes
+			country_exists = NOR
+			NOT = { has_war_with = NOR }
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.338" }
+		title = uk.338.t
+		desc = uk.338.d
+		picture = GFX_GBR_81
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“克拉克，你们公使先生晚上住在哪儿？”
+			name = uk.338.a
+			add_political_power = 10
+			if = {
+				limit = { country_exists = NOR }
+				NOR = {
+					add_opinion_modifier = { target = ROOT modifier = GBR_diplomatic_directory }
+					if = {
+						limit = { ROOT = { has_country_flag = GBR_security_north_sea } }
+						add_opinion_modifier = { target = ROOT modifier = GBR_north_sea_contacts }
+					}
+				}
+			}
+		}
+	}
+
+	country_event = { #和平的共同保障
+		id = uk.339
+		trigger = {
+			GBR_eden_term = yes
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.339" }
+		title = uk.339.t
+		desc = uk.339.d
+		picture = GFX_GBR_82
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #协约国应当肩负起维护国际和平的使命。
+			name = uk.339.a
+			add_war_support = 0.03
+			every_other_country = {
+				limit = { has_faction_template = faction_template_entente }
+				add_political_power = 15
+				add_war_support = 0.01
+				add_opinion_modifier = { target = ROOT modifier = GBR_entente_security }
+			}
+			hidden_effect = { set_country_flag = GBR_security_entente }
+			if = {
+				limit = { OR = { has_idea = GBR_london_conference NOT = { has_completed_focus = GBR_Friendly_Gathering } } }
+				if = {
+					limit = { has_idea = GBR_london_conference }
+					custom_effect_tooltip = GBR_security_entente_active_tt
+				}
+				else = { custom_effect_tooltip = GBR_security_entente_tt }
+			}
+			if = {
+				limit = { has_idea = GBR_london_conference }
+				hidden_effect = { add_ideas = GBR_conference_entente }
+			}
+		}
+
+		option = { #不妨先从北海两岸的友邦开始。
+			name = uk.339.b
+			every_other_country = {
+				limit = { OR = { tag = NOR tag = DEN tag = HOL tag = BEL } }
+				add_opinion_modifier = { target = ROOT modifier = GBR_north_sea_security }
+			}
+			navy_experience = 25
+			add_tech_bonus = { name = uk.339.t bonus = 0.5 uses = 1 category = naval_equipment }
+			hidden_effect = { set_country_flag = GBR_security_north_sea }
+			if = {
+				limit = { OR = { has_idea = GBR_london_conference NOT = { has_completed_focus = GBR_Friendly_Gathering } } }
+				if = {
+					limit = { has_idea = GBR_london_conference }
+					custom_effect_tooltip = GBR_security_north_sea_active_tt
+				}
+				else = { custom_effect_tooltip = GBR_security_north_sea_tt }
+			}
+			if = {
+				limit = { has_idea = GBR_london_conference }
+				hidden_effect = { add_ideas = GBR_conference_north_sea }
+			}
+		}
+
+		option = { #欧洲的和平需要全欧洲的参与。
+			name = uk.339.c
+			every_other_country = {
+				limit = { is_in_europe = yes NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = GBR_european_security }
+			}
+			add_political_power = 40
+			add_stability = 0.02
+			hidden_effect = { set_country_flag = GBR_security_europe }
+			if = {
+				limit = { OR = { has_idea = GBR_london_conference NOT = { has_completed_focus = GBR_Friendly_Gathering } } }
+				if = {
+					limit = { has_idea = GBR_london_conference }
+					custom_effect_tooltip = GBR_security_europe_active_tt
+				}
+				else = { custom_effect_tooltip = GBR_security_europe_tt }
+			}
+			if = {
+				limit = { has_idea = GBR_london_conference }
+				hidden_effect = { add_ideas = GBR_conference_europe }
+			}
+		}
+
+		after = {
+			if = {
+				limit = {
+					GBR_eden_term = yes
+					has_country_flag = GBR_eden_waiting_338
+				}
+				clr_country_flag = GBR_eden_waiting_338
+				country_event = { id = uk.338 days = 15 random_days = 16 }
+			}
+		}
+	}
+
+	country_event = { #工会大会的重生
+		id = uk.340
+		trigger = {
+			GBR_eden_term = yes
+			controls_state = 132 # 曼彻斯特
+		}
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.340" }
+		title = uk.340.t
+		desc = uk.340.d
+		picture = GFX_GBR_83
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #愿英国的工人们再度以同一个声音说话
+			name = uk.340.a
+			add_stability = 0.01
+			add_popularity = { ideology = social_democrat popularity = 0.01 }
+			if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_copartnership_board } }
+				add_political_power = 15
+			}
+		}
+	}
+
+	country_event = { #帝国的晨号
+		id = uk.341
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.341" }
+		title = uk.341.t
+		desc = uk.341.d
+		picture = GFX_GBR_84
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #大不列颠归来了，接下来便是大英帝国
+			name = uk.341.a
+			add_popularity = { ideology = social_conservative popularity = 0.01 }
+		}
+	}
+
+	country_event = { #炮火下的二十二个月
+		id = uk.342
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.342" }
+		title = uk.342.t
+		desc = uk.342.d
+		picture = GFX_GBR_85
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #帝国欠他们的，早就该偿还了
+			name = uk.342.a
+			add_war_support = 0.01
+		}
+	}
+
+	country_event = { #剑河上的追逐
+		id = uk.343
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.343" }
+		title = uk.343.t
+		desc = uk.343.d
+		picture = GFX_GBR_86
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“再加把劲儿，小伙子们！”
+			name = uk.343.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #国民党的旧部
+		id = uk.344
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.344" }
+		title = uk.344.t
+		desc = uk.344.d
+		picture = GFX_GBR_87
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #看来国民党终究还是赢得了大选！
+			name = uk.344.a
+			add_political_power = 15
+		}
+	}
+
+	country_event = { #帝国的纽带
+		id = uk.345
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.345" }
+		title = uk.345.t
+		desc = uk.345.d
+		picture = GFX_GBR_88
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #在伦敦设立帝国常设理事会
+			name = uk.345.a
+			add_ideas = GBR_imperial_council
+			add_political_power = 40
+		}
+
+		option = { #让渥太华成为帝国共同事务的中心
+			trigger = { country_exists = CAN }
+			name = uk.345.b
+			add_ideas = GBR_ottawa_system
+			add_political_power = 25
+			CAN = {
+				add_political_power = 25
+				add_opinion_modifier = { target = ROOT modifier = GBR_ottawa_cooperation }
+			}
+			add_opinion_modifier = { target = CAN modifier = GBR_ottawa_cooperation }
+		}
+
+		option = { #是时候重提帝国联邦的宏伟构想了！
+			name = uk.345.c
+			add_ideas = GBR_federation_proposal
+			army_experience = 15
+			navy_experience = 15
+			every_other_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					OR = { tag = CAN tag = AST tag = SAF tag = DEH tag = NZL }
+				}
+				add_war_support = 0.02
+			}
+		}
+	}
+
+	country_event = { #两个便士
+		id = uk.346
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.346" }
+		title = uk.346.t
+		desc = uk.346.d
+		picture = GFX_GBR_89
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“早上好，先生。这是您的票。”
+			name = uk.346.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #谢菲尔德制造
+		id = uk.347
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.347" }
+		title = uk.347.t
+		desc = uk.347.d
+		picture = GFX_GBR_90
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“给我包起来吧。劳驾，把价签撕了。”
+			name = uk.347.a
+			130 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					GBR_build_one_civilian_factory = yes
+				}
+			}
+		}
+	}
+
+	country_event = { #末班车
+		id = uk.348
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.348" }
+		title = uk.348.t
+		desc = uk.348.d
+		picture = GFX_GBR_91
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“下礼拜一记得带上车钱，宝贝。”
+			name = uk.348.a
+			add_stability = 0.01
+		}
+	}
+
+	country_event = { #回国
+		id = uk.349
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.349" }
+		title = uk.349.t
+		desc = uk.349.d
+		picture = GFX_GBR_92
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“有，麻烦您替我填上这个地址。”
+			name = uk.349.a
+			add_manpower = 1000
+			if = {
+				limit = { has_idea = GBR_ottawa_system }
+				add_manpower = 1500
+			}
+		}
+	}
+
+	country_event = { #国王之音
+		id = uk.350
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.350" }
+		title = uk.350.t
+		desc = uk.350.d
+		picture = GFX_GBR_93
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #“朕在伦敦，向帝国全体臣民致以问候。”
+			name = uk.350.a
+			add_stability = 0.01
+			add_war_support = 0.01
+			if = {
+				limit = { has_idea = GBR_imperial_council }
+				add_political_power = 15
+			}
+		}
+	}
+
+	country_event = { #《英国评论》
+		id = uk.351
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.351" }
+		title = uk.351.t
+		desc = uk.351.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #看来杰罗尔德先生依旧不大满意
+			name = uk.351.a
+			add_political_power = 10
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.01 }
+			if = {
+				limit = { has_idea = GBR_federation_proposal }
+				add_war_support = 0.01
+				add_popularity = { ideology = social_conservative popularity = 0.01 }
+			}
+		}
+	}
+
+
+#工党
+	country_event = { #陛下的社会主义者
+		id = uk.401
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.401" }
+		title = uk.401.t
+		desc = uk.401.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #社会主义亦是不列颠的传统
+			name = uk.401.a
+		}
+	}
+
+	country_event = { #苏夫拉湾的最后一班船
+		id = uk.402
+		immediate = { log = "[GetDateText]: [Root.GetName]: event uk.402" }
+		title = uk.402.t
+		desc = uk.402.d
+
+		is_triggered_only = yes
+		fire_only_once = yes
+
+		option = { #一名军官应当是最后一个登船的人
+			name = uk.402.a
 		}
 	}
 
@@ -6805,7 +8825,531 @@ country_event = {
 	}
 }
 
+# ===== 军工组织 | 超级马林原型机竞标（uk.1500–1504） =====
+# Each trial commits one slot. The next round opens after the choice.
+
+country_event = {
+	id = uk.1500
+	title = uk.1500.t
+	desc = uk.1500.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { check_variable = { GBR_sm_round = 1 } }
+
+	option = {
+		name = uk.1500.a
+		trigger = { check_variable = { GBR_sm_spitfire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_spitfire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_spitfire_trials = 1 }
+			set_variable = { GBR_sm_round = 2 }
+			country_event = { id = uk.1501 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1500.b
+		trigger = { check_variable = { GBR_sm_seafire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_seafire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_seafire_trials = 1 }
+			set_variable = { GBR_sm_round = 2 }
+			country_event = { id = uk.1501 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1500.c
+		trigger = { check_variable = { GBR_sm_walrus_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_walrus_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_walrus_trials = 1 }
+			set_variable = { GBR_sm_round = 2 }
+			country_event = { id = uk.1501 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = uk.1501
+	title = uk.1501.t
+	desc = uk.1501.d
+	picture = GFX_report_event_fighters
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { check_variable = { GBR_sm_round = 2 } }
+
+	option = {
+		name = uk.1501.a
+		trigger = { check_variable = { GBR_sm_spitfire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_spitfire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_spitfire_trials = 1 }
+			set_variable = { GBR_sm_round = 3 }
+			country_event = { id = uk.1502 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1501.b
+		trigger = { check_variable = { GBR_sm_seafire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_seafire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_seafire_trials = 1 }
+			set_variable = { GBR_sm_round = 3 }
+			country_event = { id = uk.1502 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1501.c
+		trigger = { check_variable = { GBR_sm_walrus_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_walrus_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_walrus_trials = 1 }
+			set_variable = { GBR_sm_round = 3 }
+			country_event = { id = uk.1502 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = uk.1502
+	title = uk.1502.t
+	desc = uk.1502.d
+	picture = GFX_report_event_SWE_aircraft
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { check_variable = { GBR_sm_round = 3 } }
+
+	option = {
+		name = uk.1502.a
+		trigger = { check_variable = { GBR_sm_spitfire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_spitfire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_spitfire_trials = 1 }
+			set_variable = { GBR_sm_round = 4 }
+			country_event = { id = uk.1503 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1502.b
+		trigger = { check_variable = { GBR_sm_seafire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_seafire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_seafire_trials = 1 }
+			set_variable = { GBR_sm_round = 4 }
+			country_event = { id = uk.1503 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1502.c
+		trigger = { check_variable = { GBR_sm_walrus_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_walrus_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_walrus_trials = 1 }
+			set_variable = { GBR_sm_round = 4 }
+			country_event = { id = uk.1503 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = uk.1503
+	title = uk.1503.t
+	desc = uk.1503.d
+	picture = GFX_report_event_fighters
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { check_variable = { GBR_sm_round = 4 } }
+
+	option = {
+		name = uk.1503.a
+		trigger = { check_variable = { GBR_sm_spitfire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_spitfire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_spitfire_trials = 1 }
+			set_variable = { GBR_sm_round = 5 }
+			country_event = { id = uk.1504 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1503.b
+		trigger = { check_variable = { GBR_sm_seafire_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_seafire_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_seafire_trials = 1 }
+			set_variable = { GBR_sm_round = 5 }
+			country_event = { id = uk.1504 days = 1 }
+		}
+	}
+
+	option = {
+		name = uk.1503.c
+		trigger = { check_variable = { GBR_sm_walrus_trials < 3 } }
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = GBR_sm_walrus_choice
+		custom_effect_tooltip = GBR_sm_trial_status
+		hidden_effect = {
+			add_to_variable = { GBR_sm_walrus_trials = 1 }
+			set_variable = { GBR_sm_round = 5 }
+			country_event = { id = uk.1504 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = uk.1504
+	title = uk.1504.t
+	desc = uk.1504.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		check_variable = { GBR_sm_round = 5 }
+		NOT = { has_country_flag = GBR_sm_awarded }
+	}
+
+	immediate = {
+		hidden_effect = {
+			GBR_sm_award_spitfire_contract = yes
+			GBR_sm_award_seafire_contract = yes
+			GBR_sm_award_walrus_contract = yes
+			set_country_flag = GBR_sm_awarded
+			clear_variable = GBR_sm_round
+		}
+	}
+
+	option = {
+		name = uk.1504.a
+	}
+}
+
 #隐藏事件
+	# 张伯伦任期：仅在预定日期检查一次，政策未落实时交由对应国策、法案或事件补发。
+	country_event = { # 老乔的未竟之业：到期检查
+		id = uk.10314
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_Pragmatic_fiscal_policy
+				}
+				country_event = { id = uk.314 }
+			}
+			else = { set_country_flag = GBR_chamberlain_waiting_314 }
+		}
+	}
+
+	country_event = { # 另一位张伯伦先生：到期检查
+		id = uk.10315
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_Further_Discussion_on_National_Insurance
+				}
+				country_event = { id = uk.315 }
+			}
+			else = { set_country_flag = GBR_chamberlain_waiting_315 }
+		}
+	}
+
+	country_event = { # 丹麦货：到期检查
+		id = uk.10318
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_country_flag = GBR_chamberlain_tariff_debate
+				}
+				country_event = { id = uk.318 }
+			}
+			else = { set_country_flag = GBR_chamberlain_waiting_318 }
+		}
+	}
+
+	country_event = { # 一笔意外之财：到期检查
+		id = uk.10319
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_Pragmatic_fiscal_policy
+					has_completed_focus = GBR_Stable_finances_bring_national_confidence
+				}
+				country_event = { id = uk.319 }
+			}
+			else = { set_country_flag = GBR_chamberlain_waiting_319 }
+		}
+	}
+
+	country_event = { # 再念两年：到期检查
+		id = uk.10316
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_country_flag = GBR_insurance_expansion_act_passed
+				}
+				country_event = { id = uk.316 }
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = GBR_insurance_expansion_act_failed } }
+				set_country_flag = GBR_chamberlain_waiting_316
+			}
+		}
+	}
+
+	country_event = { # 一位推销员的外交：到期检查
+		id = uk.10320
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_Boost_the_market_of_enterprises
+					has_completed_focus = GBR_Limited_recovery
+				}
+				country_event = { id = uk.320 }
+			}
+			else = { set_country_flag = GBR_chamberlain_waiting_320 }
+		}
+	}
+
+	country_event = { # 星期五的晚上：到期检查
+		id = uk.10317
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_chamberlain_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = GBR_municipal_public_works_act_passed
+						has_country_flag = GBR_surplus_housing
+					}
+				}
+				country_event = { id = uk.317 }
+			}
+			else = { set_country_flag = GBR_chamberlain_waiting_317 }
+		}
+	}
+
+	# 鲍德温任期：政策未落实时，由国策、议会表决或前篇事件补发。
+	country_event = { # 威尔登的铁厂：到期检查
+		id = uk.10322
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_baldwin_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_Industrial_Peace
+				}
+				country_event = { id = uk.322 }
+			}
+			else = { set_country_flag = GBR_baldwin_waiting_322 }
+		}
+	}
+
+	country_event = { # 自愿捐纳：到期检查
+		id = uk.10327
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_baldwin_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_country_flag = GBR_trade_disputes_act_passed
+				}
+				country_event = { id = uk.327 }
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = GBR_trade_disputes_act_failed } }
+				set_country_flag = GBR_baldwin_waiting_327
+			}
+		}
+	}
+
+	country_event = { # 停工待料：到期检查
+		id = uk.10326
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_baldwin_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_country_flag = GBR_trade_disputes_act_passed
+					has_country_flag = GBR_baldwin_union_fund_seen
+					has_completed_focus = GBR_Nothing_is_off_limits_to_discussion
+				}
+				country_event = { id = uk.326 }
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = GBR_trade_disputes_act_failed } }
+				set_country_flag = GBR_baldwin_waiting_326
+			}
+		}
+	}
+
+	country_event = { # 英格兰的良知：到期检查
+		id = uk.10330
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_baldwin_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_The_conscience_of_England
+				}
+				country_event = { id = uk.330 }
+			}
+			else = { set_country_flag = GBR_baldwin_waiting_330 }
+		}
+	}
+
+	# 艾登任期：只在到期时检查一次，尚缺的条件由对应国策、法案或事件选项补齐。
+	country_event = { # 电话簿：到期检查
+		id = uk.10338
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_eden_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					GBR_eden_security_choice = yes
+				}
+				country_event = { id = uk.338 }
+			}
+			else = { set_country_flag = GBR_eden_waiting_338 }
+		}
+	}
+
+	country_event = { # 本厂雇员：到期检查
+		id = uk.10336
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_eden_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					GBR_eden_industrial_choice = yes
+					has_country_flag = GBR_copartnership_act_passed
+					has_completed_focus = GBR_Sharing_the_corporate_pie
+				}
+				country_event = { id = uk.336 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = GBR_copartnership_act_failed }
+				}
+				set_country_flag = GBR_eden_waiting_336
+			}
+		}
+	}
+
+	country_event = { # 一棵苹果树：到期检查
+		id = uk.10337
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_eden_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					has_completed_focus = GBR_Build_a_broad_middle_class
+					has_completed_focus = GBR_Establishing_producer_democracy
+				}
+				country_event = { id = uk.337 }
+			}
+			else = { set_country_flag = GBR_eden_waiting_337 }
+		}
+	}
+
+	country_event = { # 工会大会的重生：到期检查
+		id = uk.10340
+		hidden = yes
+		is_triggered_only = yes
+		fire_only_once = yes
+		trigger = { GBR_eden_term = yes }
+
+		immediate = {
+			if = {
+				limit = {
+					GBR_eden_industrial_choice = yes
+					has_completed_focus = GBR_Necessary_union_solidarity
+				}
+				country_event = { id = uk.340 }
+			}
+			else = { set_country_flag = GBR_eden_waiting_340 }
+		}
+	}
+
 	country_event = { # 世纪审判判决结算
 		id = uk.10000
 		hidden = yes

@@ -6,34 +6,7 @@ characters = {
 		portraits = {
 			civilian = { large = "gfx/leaders/CAN/Portrait_Canada_King_George.png" }
 		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = social_democrat_subtype
-		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = classical_liberalism_subtype
-		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = marlib_classical_liberalism_subtype
-		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = toryism_subtype
-		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = authdem_toryism_subtype
-		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = absolute_monarchy_subtype
-		}
-		country_leader = {
-			desc = POLITICS_GEORGE_GBR_DESC
-			ideology = legionarism_subtype
-		}
+		# 仅在 uk.1 确认乔治五世在位后授予七种领袖身份。
 	}
 
 	# 三大党党魁
@@ -77,7 +50,7 @@ characters = {
 		}
 		country_leader = {
 			desc = GBR_Neville_Chamberlain_desc
-			ideology = soccon_liberal_conservative_subtype
+			ideology = national_conservative_subtype
 		}
 	}
 
@@ -143,7 +116,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_ARCHIBALD_SINCLAIR_DESC
-			ideology = marlib_whiggism_subtype
+			ideology = marlib_classical_liberalism_subtype
 		}
 	}
 
@@ -177,7 +150,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_HERBERT_SAMUEL_DESC
-			ideology = organic_liberalism_subtype
+			ideology = gbr_new_liberalism_subtype
 		}
 	}
 

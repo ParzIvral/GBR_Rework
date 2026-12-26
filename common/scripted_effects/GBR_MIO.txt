@@ -1,0 +1,57 @@
+# Country scope. Keep trial counts for the corresponding permanent MIO traits.
+GBR_sm_award_spitfire_contract = {
+	if = {
+		limit = { check_variable = { GBR_sm_spitfire_trials = 0 } }
+		mio:GBR_hawker_organisation = { add_mio_funds = 600 }
+	}
+	else_if = {
+		limit = { check_variable = { GBR_sm_spitfire_trials = 1 } }
+		mio:GBR_supermarine_organisation = { add_mio_funds = 300 }
+		mio:GBR_hawker_organisation = { add_mio_funds = 300 }
+	}
+	else_if = {
+		limit = { check_variable = { GBR_sm_spitfire_trials = 2 } }
+		mio:GBR_supermarine_organisation = { add_mio_funds = 600 }
+	}
+	else = {
+		mio:GBR_supermarine_organisation = { add_mio_funds = 900 }
+	}
+}
+
+GBR_sm_award_seafire_contract = {
+	if = {
+		limit = { check_variable = { GBR_sm_seafire_trials = 0 } }
+		mio:GBR_blackburn_organisation = { add_mio_funds = 600 }
+	}
+	else_if = {
+		limit = { check_variable = { GBR_sm_seafire_trials = 1 } }
+		mio:GBR_supermarine_organisation = { add_mio_funds = 300 }
+		mio:GBR_blackburn_organisation = { add_mio_funds = 300 }
+	}
+	else_if = {
+		limit = { check_variable = { GBR_sm_seafire_trials = 2 } }
+		mio:GBR_supermarine_organisation = { add_mio_funds = 600 }
+	}
+	else = {
+		mio:GBR_supermarine_organisation = { add_mio_funds = 900 }
+	}
+}
+
+GBR_sm_award_walrus_contract = {
+	if = {
+		limit = { check_variable = { GBR_sm_walrus_trials = 0 } }
+		mio:GBR_short_organisation = { add_mio_funds = 600 }
+	}
+	else_if = {
+		limit = { check_variable = { GBR_sm_walrus_trials = 1 } }
+		mio:GBR_supermarine_organisation = { add_mio_funds = 300 }
+		mio:GBR_short_organisation = { add_mio_funds = 300 }
+	}
+	else_if = {
+		limit = { check_variable = { GBR_sm_walrus_trials = 2 } }
+		mio:GBR_supermarine_organisation = { add_mio_funds = 600 }
+	}
+	else = {
+		mio:GBR_supermarine_organisation = { add_mio_funds = 900 }
+	}
+}

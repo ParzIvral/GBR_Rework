@@ -32,6 +32,106 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_GBR_Expanded_National_Insurance"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Expanded_National_Insurance.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Social_Responsibility_of_Property"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Social_Responsibility_of_Property.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Westminster_Public_Order"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Westminster_Public_Order.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Rural_and_Town_Revival"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Rural_and_Town_Revival.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Economic_Planning_Committee"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Economic_Planning_Committee.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Municipal_Socialism"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Municipal_Socialism.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Full_Employment_Guarantee"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Full_Employment_Guarantee.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Industrial_Union_Federation"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Industrial_Union_Federation.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Million_Jobs_Plan"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Million_Jobs_Plan.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Living_Wage"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Living_Wage.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Allowance_Scheme"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Allowance_Scheme.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Imperial_Development_Fund"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Imperial_Development_Fund.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Industrial_Innovation_Fund"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Industrial_Innovation_Fund.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Statutory_Industrial_Order"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Statutory_Industrial_Order.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Industrial_Copartnership"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Industrial_Copartnership.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Active_Fiscal_Policy"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Active_Fiscal_Policy.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Minimum_Welfare_Scheme"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Minimum_Welfare_Scheme.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_National_Employment_and_Apprenticeship_Plan"
+		texturefile = "gfx/interface/ideas/GFX_GBR_National_Employment_and_Apprenticeship_Plan.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Imperial_Preferential_Trade_Agreement"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Imperial_Preferential_Trade_Agreement.png"
+	}
+
+	spriteType = {
+		name = "GFX_GBR_Municipal_Public_Works_Plan"
+		texturefile = "gfx/interface/ideas/GFX_GBR_Municipal_Public_Works_Plan.png"
+	}
+
+	spriteType = {
 		name = "GFX_GBR_Industrial_Reorganisation_Alliance"
 		texturefile = "gfx/interface/ideas/GFX_GBR_Industrial_Reorganisation_Alliance.png"
 	}
@@ -49,5 +149,201 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_GBR_Veterans_allowance_act"
 		texturefile = "gfx/interface/ideas/GFX_GBR_Veterans_allowance_act.png"
+	}
+
+	# 民族精神图标，按各自的 GFX 键名预留 PNG 路径。
+	spriteType = {
+		name = "GFX_idea_GBR_national_reconstruction_corps"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_national_reconstruction_corps.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Relief_Council"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Relief_Council.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_land_settlement_act_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_land_settlement_act_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_British_Reconstruction_Bureau"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_British_Reconstruction_Bureau.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Unrestricted_MI5"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Unrestricted_MI5.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Yesterday_England_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Yesterday_England_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Tomorrow_Britain_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Tomorrow_Britain_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_United_Party"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_United_Party.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Loyal_local_government"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Loyal_local_government.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_sedition_act"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_sedition_act.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_A_glorious_tradition_of_freedom"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_A_glorious_tradition_of_freedom.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_The_legacy_of_The_Rainbow_Circle_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_The_legacy_of_The_Rainbow_Circle_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Samuel_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Samuel_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Liberal_values"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Liberal_values.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Social_consensus"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Social_consensus.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Rational_Higher_Education"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Rational_Higher_Education.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Emphasize_the_constitutional_framework"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Emphasize_the_constitutional_framework.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Megan_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Megan_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_The_Inspiration_of_Equal_Rights"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_The_Inspiration_of_Equal_Rights.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Simon_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Simon_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Expansionary_Fiscal_Policy"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Expansionary_Fiscal_Policy.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Police_Modernisation"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Police_Modernisation.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Industrial_Rationalisation"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Industrial_Rationalisation.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Sinclair_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Sinclair_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Night_Watchman_State"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Night_Watchman_State.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_The_Practice_of_the_Free_Market"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_The_Practice_of_the_Free_Market.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Chamberlain_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Chamberlain_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Chamberlain_idea_4"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Chamberlain_idea_4.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Macmillan_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Macmillan_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Macmillan_idea_4"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Macmillan_idea_4.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Conservative_reform"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Conservative_reform.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Budget_balance_criterion"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Budget_balance_criterion.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Consumer_spending"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Consumer_spending.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Baldwin_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Baldwin_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Restart_the_gold_standard"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Restart_the_gold_standard.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_PM_Eden_idea"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_PM_Eden_idea.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Eliminate_Red_Thought"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Eliminate_Red_Thought.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_Defend_the_Righteous_World"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_Defend_the_Righteous_World.png"
+	}
+
+	spriteType = {
+		name = "GFX_idea_GBR_The_Era_of_Progressive_Conservatism"
+		texturefile = "gfx/interface/ideas/GFX_idea_GBR_The_Era_of_Progressive_Conservatism.png"
 	}
 }

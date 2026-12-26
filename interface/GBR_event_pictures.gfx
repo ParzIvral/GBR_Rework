@@ -399,4 +399,404 @@ spriteTypes = {
 		name = "GFX_GBR_100"
 		texturefile = "gfx/event_pictures/GFX_GBR_100.png"
 	}
+	spriteType  = {
+		name = "GFX_GBR_101"
+		texturefile = "gfx/event_pictures/GFX_GBR_101.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_102"
+		texturefile = "gfx/event_pictures/GFX_GBR_102.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_103"
+		texturefile = "gfx/event_pictures/GFX_GBR_103.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_104"
+		texturefile = "gfx/event_pictures/GFX_GBR_104.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_105"
+		texturefile = "gfx/event_pictures/GFX_GBR_105.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_106"
+		texturefile = "gfx/event_pictures/GFX_GBR_106.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_107"
+		texturefile = "gfx/event_pictures/GFX_GBR_107.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_108"
+		texturefile = "gfx/event_pictures/GFX_GBR_108.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_109"
+		texturefile = "gfx/event_pictures/GFX_GBR_109.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_110"
+		texturefile = "gfx/event_pictures/GFX_GBR_110.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_111"
+		texturefile = "gfx/event_pictures/GFX_GBR_111.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_112"
+		texturefile = "gfx/event_pictures/GFX_GBR_112.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_113"
+		texturefile = "gfx/event_pictures/GFX_GBR_113.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_114"
+		texturefile = "gfx/event_pictures/GFX_GBR_114.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_115"
+		texturefile = "gfx/event_pictures/GFX_GBR_115.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_116"
+		texturefile = "gfx/event_pictures/GFX_GBR_116.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_117"
+		texturefile = "gfx/event_pictures/GFX_GBR_117.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_118"
+		texturefile = "gfx/event_pictures/GFX_GBR_118.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_119"
+		texturefile = "gfx/event_pictures/GFX_GBR_119.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_120"
+		texturefile = "gfx/event_pictures/GFX_GBR_120.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_121"
+		texturefile = "gfx/event_pictures/GFX_GBR_121.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_122"
+		texturefile = "gfx/event_pictures/GFX_GBR_122.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_123"
+		texturefile = "gfx/event_pictures/GFX_GBR_123.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_124"
+		texturefile = "gfx/event_pictures/GFX_GBR_124.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_125"
+		texturefile = "gfx/event_pictures/GFX_GBR_125.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_126"
+		texturefile = "gfx/event_pictures/GFX_GBR_126.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_127"
+		texturefile = "gfx/event_pictures/GFX_GBR_127.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_128"
+		texturefile = "gfx/event_pictures/GFX_GBR_128.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_129"
+		texturefile = "gfx/event_pictures/GFX_GBR_129.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_130"
+		texturefile = "gfx/event_pictures/GFX_GBR_130.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_131"
+		texturefile = "gfx/event_pictures/GFX_GBR_131.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_132"
+		texturefile = "gfx/event_pictures/GFX_GBR_132.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_133"
+		texturefile = "gfx/event_pictures/GFX_GBR_133.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_134"
+		texturefile = "gfx/event_pictures/GFX_GBR_134.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_135"
+		texturefile = "gfx/event_pictures/GFX_GBR_135.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_136"
+		texturefile = "gfx/event_pictures/GFX_GBR_136.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_137"
+		texturefile = "gfx/event_pictures/GFX_GBR_137.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_138"
+		texturefile = "gfx/event_pictures/GFX_GBR_138.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_139"
+		texturefile = "gfx/event_pictures/GFX_GBR_139.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_140"
+		texturefile = "gfx/event_pictures/GFX_GBR_140.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_141"
+		texturefile = "gfx/event_pictures/GFX_GBR_141.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_142"
+		texturefile = "gfx/event_pictures/GFX_GBR_142.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_143"
+		texturefile = "gfx/event_pictures/GFX_GBR_143.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_144"
+		texturefile = "gfx/event_pictures/GFX_GBR_144.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_145"
+		texturefile = "gfx/event_pictures/GFX_GBR_145.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_146"
+		texturefile = "gfx/event_pictures/GFX_GBR_146.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_147"
+		texturefile = "gfx/event_pictures/GFX_GBR_147.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_148"
+		texturefile = "gfx/event_pictures/GFX_GBR_148.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_149"
+		texturefile = "gfx/event_pictures/GFX_GBR_149.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_150"
+		texturefile = "gfx/event_pictures/GFX_GBR_150.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_151"
+		texturefile = "gfx/event_pictures/GFX_GBR_151.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_152"
+		texturefile = "gfx/event_pictures/GFX_GBR_152.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_153"
+		texturefile = "gfx/event_pictures/GFX_GBR_153.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_154"
+		texturefile = "gfx/event_pictures/GFX_GBR_154.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_155"
+		texturefile = "gfx/event_pictures/GFX_GBR_155.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_156"
+		texturefile = "gfx/event_pictures/GFX_GBR_156.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_157"
+		texturefile = "gfx/event_pictures/GFX_GBR_157.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_158"
+		texturefile = "gfx/event_pictures/GFX_GBR_158.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_159"
+		texturefile = "gfx/event_pictures/GFX_GBR_159.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_160"
+		texturefile = "gfx/event_pictures/GFX_GBR_160.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_161"
+		texturefile = "gfx/event_pictures/GFX_GBR_161.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_162"
+		texturefile = "gfx/event_pictures/GFX_GBR_162.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_163"
+		texturefile = "gfx/event_pictures/GFX_GBR_163.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_164"
+		texturefile = "gfx/event_pictures/GFX_GBR_164.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_165"
+		texturefile = "gfx/event_pictures/GFX_GBR_165.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_166"
+		texturefile = "gfx/event_pictures/GFX_GBR_166.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_167"
+		texturefile = "gfx/event_pictures/GFX_GBR_167.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_168"
+		texturefile = "gfx/event_pictures/GFX_GBR_168.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_169"
+		texturefile = "gfx/event_pictures/GFX_GBR_169.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_170"
+		texturefile = "gfx/event_pictures/GFX_GBR_170.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_171"
+		texturefile = "gfx/event_pictures/GFX_GBR_171.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_172"
+		texturefile = "gfx/event_pictures/GFX_GBR_172.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_173"
+		texturefile = "gfx/event_pictures/GFX_GBR_173.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_174"
+		texturefile = "gfx/event_pictures/GFX_GBR_174.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_175"
+		texturefile = "gfx/event_pictures/GFX_GBR_175.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_176"
+		texturefile = "gfx/event_pictures/GFX_GBR_176.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_177"
+		texturefile = "gfx/event_pictures/GFX_GBR_177.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_178"
+		texturefile = "gfx/event_pictures/GFX_GBR_178.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_179"
+		texturefile = "gfx/event_pictures/GFX_GBR_179.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_180"
+		texturefile = "gfx/event_pictures/GFX_GBR_180.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_181"
+		texturefile = "gfx/event_pictures/GFX_GBR_181.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_182"
+		texturefile = "gfx/event_pictures/GFX_GBR_182.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_183"
+		texturefile = "gfx/event_pictures/GFX_GBR_183.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_184"
+		texturefile = "gfx/event_pictures/GFX_GBR_184.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_185"
+		texturefile = "gfx/event_pictures/GFX_GBR_185.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_186"
+		texturefile = "gfx/event_pictures/GFX_GBR_186.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_187"
+		texturefile = "gfx/event_pictures/GFX_GBR_187.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_188"
+		texturefile = "gfx/event_pictures/GFX_GBR_188.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_189"
+		texturefile = "gfx/event_pictures/GFX_GBR_189.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_190"
+		texturefile = "gfx/event_pictures/GFX_GBR_190.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_191"
+		texturefile = "gfx/event_pictures/GFX_GBR_191.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_192"
+		texturefile = "gfx/event_pictures/GFX_GBR_192.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_193"
+		texturefile = "gfx/event_pictures/GFX_GBR_193.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_194"
+		texturefile = "gfx/event_pictures/GFX_GBR_194.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_195"
+		texturefile = "gfx/event_pictures/GFX_GBR_195.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_196"
+		texturefile = "gfx/event_pictures/GFX_GBR_196.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_197"
+		texturefile = "gfx/event_pictures/GFX_GBR_197.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_198"
+		texturefile = "gfx/event_pictures/GFX_GBR_198.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_199"
+		texturefile = "gfx/event_pictures/GFX_GBR_199.png"
+	}
+	spriteType  = {
+		name = "GFX_GBR_200"
+		texturefile = "gfx/event_pictures/GFX_GBR_200.png"
+	}
 }

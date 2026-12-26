@@ -1,0 +1,59 @@
+defined_text = {
+	name = GetGBR_sm_spitfire_award
+	text = {
+		trigger = { check_variable = { GBR_sm_spitfire_trials = 0 } }
+		localization_key = GBR_sm_result_0
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_spitfire_trials = 1 } }
+		localization_key = GBR_sm_result_1
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_spitfire_trials = 2 } }
+		localization_key = GBR_sm_result_2
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_spitfire_trials = 3 } }
+		localization_key = GBR_sm_result_3
+	}
+}
+
+defined_text = {
+	name = GetGBR_sm_seafire_award
+	text = {
+		trigger = { check_variable = { GBR_sm_seafire_trials = 0 } }
+		localization_key = GBR_sm_result_0
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_seafire_trials = 1 } }
+		localization_key = GBR_sm_result_1
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_seafire_trials = 2 } }
+		localization_key = GBR_sm_result_2
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_seafire_trials = 3 } }
+		localization_key = GBR_sm_result_3
+	}
+}
+
+defined_text = {
+	name = GetGBR_sm_walrus_award
+	text = {
+		trigger = { check_variable = { GBR_sm_walrus_trials = 0 } }
+		localization_key = GBR_sm_result_0
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_walrus_trials = 1 } }
+		localization_key = GBR_sm_result_1
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_walrus_trials = 2 } }
+		localization_key = GBR_sm_result_2
+	}
+	text = {
+		trigger = { check_variable = { GBR_sm_walrus_trials = 3 } }
+		localization_key = GBR_sm_result_3
+	}
+}

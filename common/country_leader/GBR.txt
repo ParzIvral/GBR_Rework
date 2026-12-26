@@ -38,10 +38,17 @@ leader_traits = {
 		war_support_factor = -0.05
 	}	
 
+	GBR_ceremonial_symbol_of_state = { # 虚有其表的国家象征
+		random = no
+		stability_factor = 0.08
+		drift_defence_factor = 0.15
+		political_power_gain = 0.05
+	}
+
 	GBR_Daring_Sceptic = {					#大胆的怀疑论者
 		stability_factor = 0.03
 		drift_defence_factor = 0.06
-		foreign_subversive_activities = -0.02
+		foreign_subversive_activites = -0.02
 	}	
 
 	GBR_Super_Mac = {						#超级麦克
@@ -59,6 +66,92 @@ leader_traits = {
 		production_factory_max_efficiency_factor = 0.05
 		industrial_capacity_factory = 0.05
 	}	
+
+	GBR_Defender_of_Imperial_Authority = { #帝国权威的捍卫者
+		war_support_factor = 0.06
+		trade_opinion_factor = 0.15
+		random = no
+	}
+
+	GBR_Imperial_Preference_Architect = { #帝国特惠制的设计师
+		local_resources_factor = 0.10
+		industrial_capacity_factory = 0.03
+		min_export = -0.05
+		random = no
+	}
+
+	GBR_Iron_Fisted_Jurist = { #铁腕法学家
+		political_power_factor = 0.05
+		drift_defence_factor = 0.15
+		stability_factor = 0.03
+		random = no
+	}
+
+	GBR_Fiscal_Orthodoxy_Defender = { #正统财政的捍卫者
+		consumer_goods_factor = -0.05
+		political_power_factor = 0.03
+		random = no
+	}
+
+	GBR_Guardian_of_the_Union = { #联合王国的守护者
+		stability_factor = 0.06
+		drift_defence_factor = 0.10
+		random = no
+	}
+
+	GBR_Active_Internationalist = { #积极的国际主义者
+		war_support_factor = 0.05
+		political_power_factor = 0.05
+		random = no
+	}
+
+	GBR_Enterprise_Partnership_Advocate = { #企业合作的促进者
+		production_speed_industrial_complex_factor = 0.06
+		production_factory_max_efficiency_factor = 0.03
+		random = no
+	}
+
+	GBR_Constructive_Conservative = { #建设性保守主义者
+		stability_factor = 0.05
+		monthly_population = 0.15
+		random = no
+	}
+
+	GBR_Cautious_Diplomat = { #谨慎的外交家
+		improve_relations_maintain_cost_factor = -0.15
+		trade_opinion_factor = 0.10
+		random = no
+	}
+
+	GBR_Fiscal_Rationaliser = { #财政合理化倡导者
+		consumer_goods_factor = -0.03
+		production_speed_industrial_complex_factor = 0.05
+		random = no
+	}
+
+	GBR_Seasoned_Administrator = { #老练的行政官
+		stability_factor = 0.05
+		political_power_factor = 0.05
+		random = no
+	}
+
+	GBR_Collective_Security_Advocate = { #集体安全倡导者
+		war_support_factor = 0.05
+		improve_relations_maintain_cost_factor = -0.10
+		random = no
+	}
+
+	GBR_Industrial_Reorganisation_Advocate = { #工业改组倡导者
+		production_factory_efficiency_gain_factor = 0.05
+		industrial_capacity_factory = 0.03
+		random = no
+	}
+
+	GBR_Social_Reformer = { #社会改良主义者
+		stability_factor = 0.04
+		monthly_population = 0.10
+		random = no
+	}
 
 	GBR_Agrarian_Traditionalist = { #田园英格兰守护者
 		stability_factor = 0.05

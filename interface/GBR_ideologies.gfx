@@ -3,4 +3,8 @@ spriteTypes = {
 		name = "GFX_ideology_gbr_imperial_revivalism_subtype"
 		texturefile = "gfx/interface/ideologies/subideologies/gbr_imperial_revivalism_group.png"
 	}
+	spriteType = {
+		name = "GFX_ideology_gbr_new_liberalism_subtype"
+		texturefile = "gfx/interface/ideologies/subideologies/gbr_new_liberalism_group.png"
+	}
 }
