@@ -1,6 +1,6 @@
 ###########################
 # United Kingdom Focus Tree
-# By Gwener  kx小团体阿米诺斯一得阁拉米
+# By Gwener  小团体我操你妈
 ###########################
 
 focus_tree = {
@@ -1309,9 +1309,19 @@ focus_tree = {
 				has_country_flag = GBR_Prime_Minister_Eden_Flag
 			}
 		}
+		bypass = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Croft_Flag
+				has_country_flag = GBR_Prime_Minister_Macmillan_Flag
+				has_country_flag = GBR_Prime_Minister_Chamberlain_Flag
+				has_country_flag = GBR_Prime_Minister_Baldwin_Flag
+				has_country_flag = GBR_Prime_Minister_Eden_Flag
+			}
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Conservative_Party_has_returned_again"
+			custom_effect_tooltip = unlock_focuses
 		}
 	}
 
@@ -1945,19 +1955,26 @@ focus_tree = {
 					country_event = { id = uk.336 days = 15 random_days = 16 }
 				}
 			}
-			every_owned_state = {
-				random_select_amount = 2
+			random_owned_state = {
 				limit = {
 					GBR_is_home_factory_state = yes
 					is_controlled_by = ROOT
 					impassable = no
 				}
 				hidden_effect = { set_state_flag = GBR_corporate_pie_site }
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			random_owned_state = {
-				limit = { has_state_flag = GBR_corporate_pie_site }
-				GBR_build_one_military_factory = yes
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_corporate_pie_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { every_owned_state = { clr_state_flag = GBR_corporate_pie_site } }
 			if = {
@@ -2076,19 +2093,26 @@ focus_tree = {
 			}
 			add_stability = 0.08
 			every_owned_state = {
-				random_select_amount = 3
+				random_select_amount = 2
 				limit = {
 					GBR_is_home_factory_state = yes
 					is_controlled_by = ROOT
 					impassable = no
 				}
 				hidden_effect = { set_state_flag = GBR_middle_class_factory_site }
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			every_owned_state = {
-				random_select_amount = 2
-				limit = { has_state_flag = GBR_middle_class_factory_site }
-				GBR_build_one_military_factory = yes
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_middle_class_factory_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { every_owned_state = { clr_state_flag = GBR_middle_class_factory_site } }
 			if = {
@@ -2200,6 +2224,7 @@ focus_tree = {
 				remove_idea = GBR_PM_Eden_idea_3
 				add_idea = GBR_PM_Eden_idea_4
 			}
+			custom_effect_tooltip = GBR_Walk_on_the_right_path_of_progressive_conservatism_tt
 		}
 	}
 
@@ -2262,17 +2287,15 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Friendly_Gathering"
 			add_political_power = 60
 			add_war_support = 0.05
-			custom_effect_tooltip = GBR_london_conference_opinion_tt
-			hidden_effect = {
-				every_other_country = {
-					limit = {
-						is_in_europe = yes
-						has_democratic_government = yes
-						NOT = { has_war_with = ROOT }
-					}
-					add_opinion_modifier = { target = ROOT modifier = GBR_london_conference_opinion }
+			every_other_country = {
+				limit = {
+					is_in_europe = yes
+					has_democratic_government = yes
+					NOT = { has_war_with = ROOT }
 				}
+				add_opinion_modifier = { target = ROOT modifier = GBR_london_conference_opinion }
 			}
+			
 			add_timed_idea = { idea = GBR_london_conference days = 365 }
 			if = {
 				limit = { has_country_flag = GBR_security_entente }
@@ -2640,7 +2663,8 @@ focus_tree = {
 					is_controlled_by = ROOT
 					impassable = no
 				}
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			# 审议期间先计入条款，法案通过后才获得修正。
 			if = {
@@ -2799,6 +2823,7 @@ focus_tree = {
 				remove_idea = GBR_PM_Baldwin_idea_3
 				add_idea = GBR_PM_Baldwin_idea_4
 			}
+			custom_effect_tooltip = GBR_The_elder_remains_steadfast_tt
 		}
 	}
 
@@ -3328,6 +3353,22 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_middle_ground_option"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macmillan_first_term = yes
+						has_country_flag = GBR_macmillan_waiting_305
+					}
+					clr_country_flag = GBR_macmillan_waiting_305
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1064 }
+						}
+						country_event = { id = uk.305 }
+					}
+					else = { country_event = { id = uk.305 days = 15 random_days = 16 } }
+				}
+			}
 			add_ideas = GBR_middle_way_economy
 		}
 	}
@@ -3355,6 +3396,22 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Birth_of_the_Industrial_Reorganization_Alliance"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macmillan_first_term = yes
+						has_country_flag = GBR_macmillan_waiting_306
+					}
+					clr_country_flag = GBR_macmillan_waiting_306
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1064 }
+						}
+						country_event = { id = uk.306 }
+					}
+					else = { country_event = { id = uk.306 days = 15 random_days = 16 } }
+				}
+			}
 			hidden_effect = {
 				set_variable = { GBR_Industrial_Reorganisation_Alliance_industrial_capacity_factory = 0.06 }
 				set_variable = { GBR_Industrial_Reorganisation_Alliance_production_factory_efficiency_gain_factor = 0.08 }
@@ -3413,20 +3470,27 @@ focus_tree = {
 				hidden_effect = { set_state_flag = GBR_thrifty_upgrade_site }
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
-			every_owned_state = {
-				random_select_amount = 2
+			random_owned_state = {
 				limit = {
 					GBR_is_home_factory_state = yes
 					impassable = no
 					NOT = { has_state_flag = GBR_thrifty_upgrade_site }
 				}
 				hidden_effect = { set_state_flag = GBR_thrifty_factory_site }
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 			random_owned_state = {
-				limit = { has_state_flag = GBR_thrifty_factory_site }
-				GBR_build_one_civilian_factory = yes
+				limit = {
+					GBR_is_home_factory_state = yes
+					impassable = no
+					NOT = { has_state_flag = GBR_thrifty_upgrade_site }
+					NOT = { has_state_flag = GBR_thrifty_factory_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 			hidden_effect = {
 				every_owned_state = {
@@ -3495,6 +3559,22 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Disraeli_style_political_practice"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macmillan_first_term = yes
+						has_country_flag = GBR_macmillan_waiting_310
+					}
+					clr_country_flag = GBR_macmillan_waiting_310
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1064 }
+						}
+						country_event = { id = uk.310 }
+					}
+					else = { country_event = { id = uk.310 days = 15 random_days = 16 } }
+				}
+			}
 			add_political_power = 50
 			swap_ideas = {
 				remove_idea = GBR_PM_Macmillan_idea_2
@@ -3526,6 +3606,92 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Both_side_of_the_same_coin"
+			add_political_power = 50
+			add_stability = 0.05
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = GBR_Consumer_spending
+			swap_ideas = {
+				remove_idea = GBR_middle_way_economy
+				add_idea = GBR_middle_way_economy_2
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_industrial_reorganisation_act_passed
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Industrial_Reorganisation_Alliance
+				}
+				add_to_variable = { GBR_Industrial_Reorganisation_Alliance_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
+				add_to_variable = { GBR_Industrial_Reorganisation_Alliance_line_change_production_efficiency_factor = 0.05 tooltip = line_change_production_efficiency_factor_tt }
+				add_to_variable = { GBR_Industrial_Reorganisation_Alliance_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_minimum_welfare_act_passed
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_National_Minimum_Welfare_Scheme
+				}
+				add_to_variable = { GBR_National_Minimum_Welfare_Scheme_monthly_population = 0.05 tooltip = monthly_population_tt }
+				add_to_variable = { GBR_National_Minimum_Welfare_Scheme_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+				add_to_variable = { GBR_National_Minimum_Welfare_Scheme_stability_factor = 0.02 tooltip = stability_factor_tt }
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
+			if = {
+				limit = {
+					has_country_flag = GBR_industrial_reorganisation_act_passed
+					has_country_flag = GBR_minimum_welfare_act_passed
+				}
+				every_owned_state = {
+					random_select_amount = 2
+					limit = {
+						OR = { GBR_is_home_factory_state = yes state = 126 }
+						is_controlled_by = ROOT
+						impassable = no
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				every_owned_state = {
+					random_select_amount = 3
+					limit = {
+						OR = { GBR_is_home_factory_state = yes state = 126 }
+						is_controlled_by = ROOT
+						impassable = no
+						NOT = { has_state_category = twelve }
+					}
+					increase_state_category_by_one_level = yes
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macmillan_first_term = yes
+						has_country_flag = GBR_macmillan_waiting_308
+						has_country_flag = GBR_minimum_welfare_act_passed
+					}
+					clr_country_flag = GBR_macmillan_waiting_308
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1064 }
+						}
+						country_event = { id = uk.308 }
+					}
+					else = { country_event = { id = uk.308 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -3576,8 +3742,9 @@ focus_tree = {
 					GBR_is_home_factory_state = yes
 					impassable = no
 				}
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_military_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -3604,6 +3771,22 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_beginning_and_the_end_of_international_cooperation"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macmillan_first_term = yes
+						has_country_flag = GBR_macmillan_waiting_309
+					}
+					clr_country_flag = GBR_macmillan_waiting_309
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1064 }
+						}
+						country_event = { id = uk.309 }
+					}
+					else = { country_event = { id = uk.309 days = 15 random_days = 16 } }
+				}
+			}
 			add_stability = 0.075
 			add_war_support = 0.075
 			every_other_country = {
@@ -3634,6 +3817,22 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Reaffirm_the_collective_security_of_the_Entente"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macmillan_first_term = yes
+						has_country_flag = GBR_macmillan_waiting_309
+					}
+					clr_country_flag = GBR_macmillan_waiting_309
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1064 }
+						}
+						country_event = { id = uk.309 }
+					}
+					else = { country_event = { id = uk.309 days = 15 random_days = 16 } }
+				}
+			}
 			every_country = {
 				limit = { has_faction_template = faction_template_entente }
 				add_stability = 0.10
@@ -3996,7 +4195,8 @@ focus_tree = {
 					GBR_is_home_factory_state = yes
 					impassable = no
 				}
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			every_owned_state = {
 				random_select_amount = 2
@@ -4042,6 +4242,18 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Washing_Westminster"
+			add_political_power = 30
+			add_stability = 0.05
+			add_popularity = { ideology = social_conservative popularity = 0.05 }
+			add_ideas = GBR_westminster_renewal
+			custom_effect_tooltip = GBR_Washing_Westminster_seats_tt
+			hidden_effect = {
+				set_temp_variable_to_random = { var = accession_count min = 15 max = 26 integer = yes }
+				GBR_draw_conservative_accessions = yes
+				set_country_flag = GBR_washing_accessions_recorded
+				clear_variable = GBR_commons_seat_total
+				GBR_refresh_commons_seats = yes
+			}
 		}
 	}
 
@@ -4078,6 +4290,7 @@ focus_tree = {
 				remove_idea = GBR_PM_Macmillan_idea_3
 				add_idea = GBR_PM_Macmillan_idea_4
 			}
+			custom_effect_tooltip = GBR_Super_Mike_Back_tt
 		}
 	}
 
@@ -4114,6 +4327,7 @@ focus_tree = {
 				remove_idea = GBR_PM_Chamberlain_idea_3
 				add_idea = GBR_PM_Chamberlain_idea_4
 			}
+			custom_effect_tooltip = GBR_Warmth_of_fireplace_family_and_British_Renaissance_tt
 		}
 	}
 
@@ -4139,6 +4353,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Baron_Croft_steers_the_ship"
+			add_ideas = GBR_PM_Croft_idea
 		}
 	}
 
@@ -4164,6 +4379,16 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_To_the_Path_of_Empire"
+			add_stability = 0.05
+			add_ideas = GBR_The_Beginning_of_the_Empire	
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+					}
+					country_event = { id = uk.345 days = 10 random_days = 11 }
+				}
+			}
 		}
 	}
 
@@ -4189,6 +4414,17 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_To_shelter_British_industry_from_the_elements"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+						has_country_flag = GBR_croft_waiting_347
+						has_completed_focus = GBR_The_title_of_Industry_Leader
+					}
+					clr_country_flag = GBR_croft_waiting_347
+					country_event = { id = uk.347 days = 15 random_days = 16 }
+				}
+			}
 			add_ideas = GBR_industrial_protectionism
 		}
 	}
@@ -4215,6 +4451,48 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_title_of_Industry_Leader"
+			add_political_power = 50
+			130 = {
+				if = {
+					limit = {
+						is_owned_by = ROOT
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			132 = {
+				if = {
+					limit = {
+						is_owned_by = ROOT
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = GBR_The_title_of_Industry_Leader
+				bonus = 0.75
+				uses = 2
+				category = industry
+			}
+			swap_ideas = {
+				remove_idea = GBR_industrial_protectionism
+				add_idea = GBR_industrial_leadership
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+						has_country_flag = GBR_croft_waiting_347
+						has_completed_focus = GBR_To_shelter_British_industry_from_the_elements
+					}
+					clr_country_flag = GBR_croft_waiting_347
+					country_event = { id = uk.347 days = 15 random_days = 16 }
+				}
+			}
 		}
 	}
 
@@ -4406,6 +4684,8 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Awaken_Great_Britain"
+			add_political_power = 80
+			add_ideas = GBR_Awaken_Great_Britain_idea
 		}
 	}
 
@@ -4431,6 +4711,13 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_For_true_Toryism"
+			add_political_power = 75
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.08
+			}
+			add_stability = 0.06
+			add_war_support = 0.04
 		}
 	}
 
@@ -4456,6 +4743,8 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Further_Discussion_on_National_Morality"
+			add_manpower = 5600
+			add_ideas = GBR_The_enthusiasm_of_the_British_nation
 		}
 	}
 
@@ -4481,6 +4770,19 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_English_Review"
+			add_political_power = 60
+			add_ideas = GBR_English_Review_idea
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+						has_country_flag = GBR_croft_waiting_351
+						GBR_croft_empire_choice = yes
+					}
+					clr_country_flag = GBR_croft_waiting_351
+					country_event = { id = uk.351 days = 15 random_days = 16 }
+				}
+			}
 		}
 	}
 
@@ -4506,6 +4808,18 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Voice_of_the_King"
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.08
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Croft_idea
+				add_idea = GBR_PM_Croft_idea_2
+			}
+			country_event = { 
+				id = uk.350 
+				days = 5 
+			}
 		}
 	}
 
@@ -4531,6 +4845,160 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_brothers_from_London_to_the_overseas_destinations"
+			swap_ideas = {
+				remove_idea = GBR_The_Beginning_of_the_Empire
+				add_idea = GBR_The_Beginning_of_the_Empire_2
+			}
+
+			if = {
+				limit = {
+					country_exists = CAN is_in_faction_with = CAN
+				}
+				add_tech_bonus = {
+					name = GBR_The_brothers_from_London_to_the_overseas_destinations
+					bonus = 0.75
+					uses = 1
+					category = industry
+				}
+				CAN = {
+					random_owned_state = {
+						limit = { is_core_of = CAN is_controlled_by = CAN impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_political_power = 50
+				}
+			}
+			if = {
+				limit = {
+					country_exists = AST is_in_faction_with = AST
+				}
+				add_manpower = 3000
+				navy_experience = 15
+				AST = {
+					random_owned_state = {
+						limit = { is_core_of = AST is_controlled_by = AST impassable = no is_coastal = yes }
+						if = {
+							limit = {
+								NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } }
+							}
+							add_extra_state_shared_building_slots = 1
+						}
+						add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					}
+					add_tech_bonus = {
+						name = GBR_The_brothers_from_London_to_the_overseas_destinations
+						bonus = 0.5
+						uses = 1
+						category = naval_equipment
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SAF is_in_faction_with = SAF
+				}
+				random_owned_state = {
+					limit = {
+						OR = { GBR_is_home_factory_state = yes state = 126 }
+						is_controlled_by = ROOT
+						impassable = no
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_political_power = 30
+				SAF = {
+					random_owned_state = {
+						limit = { is_core_of = SAF is_controlled_by = SAF impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					random_owned_state = {
+						limit = { is_core_of = SAF is_controlled_by = SAF impassable = no infrastructure < 5 }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+					random_owned_state = {
+						limit = { is_core_of = SAF is_controlled_by = SAF impassable = no infrastructure < 5 }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = DEH is_in_faction_with = DEH
+				}
+				add_manpower = 8000
+				add_war_support = 0.05
+				DEH = {
+					random_owned_state = {
+						limit = { is_core_of = DEH is_controlled_by = DEH impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+					add_tech_bonus = {
+						name = GBR_The_brothers_from_London_to_the_overseas_destinations
+						bonus = 0.5
+						uses = 1
+						category = infantry_tech
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NZL is_in_faction_with = NZL
+				}
+				add_stability = 0.03
+				add_manpower = 2000
+				NZL = {
+					random_owned_state = {
+						limit = { is_core_of = NZL is_controlled_by = NZL impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_stability = 0.05
+				}
+			}
+
+			if = {
+				limit = {
+					count_triggers = {
+						amount = 3
+						AND = { country_exists = CAN is_in_faction_with = CAN }
+						AND = { country_exists = AST is_in_faction_with = AST }
+						AND = { country_exists = SAF is_in_faction_with = SAF }
+						AND = { country_exists = DEH is_in_faction_with = DEH }
+						AND = { country_exists = NZL is_in_faction_with = NZL }
+					}
+				}
+				add_timed_idea = { idea = GBR_imperial_cooperation days = 365 }
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						OR = { tag = CAN tag = AST tag = SAF tag = DEH tag = NZL }
+					}
+					add_timed_idea = { idea = GBR_imperial_cooperation days = 365 }
+				}
+			}
+			if = {
+				limit = {
+					AND = { country_exists = CAN is_in_faction_with = CAN }
+					AND = { country_exists = AST is_in_faction_with = AST }
+					AND = { country_exists = SAF is_in_faction_with = SAF }
+					AND = { country_exists = DEH is_in_faction_with = DEH }
+					AND = { country_exists = NZL is_in_faction_with = NZL }
+				}
+				add_political_power = 25
+				add_stability = 0.03
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						OR = { tag = CAN tag = AST tag = SAF tag = DEH tag = NZL }
+					}
+					add_political_power = 25
+					add_stability = 0.03
+				}
+			}
 		}
 	}
 
@@ -4556,19 +5024,36 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Promote_the_Empire_Industries_Association"
-			every_owned_state = {
-				random_select_amount = 2
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+						has_country_flag = GBR_croft_waiting_349
+						GBR_croft_empire_choice = yes
+					}
+					clr_country_flag = GBR_croft_waiting_349
+					country_event = { id = uk.349 days = 15 random_days = 16 }
+				}
+			}
+			random_owned_state = {
 				limit = {
 					GBR_is_home_factory_state = yes
 					impassable = no
 				}
 				hidden_effect = { set_state_flag = GBR_association_factory_site }
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_military_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			random_owned_state = {
-				limit = { has_state_flag = GBR_association_factory_site }
-				GBR_build_one_civilian_factory = yes
+				limit = {
+					GBR_is_home_factory_state = yes
+					impassable = no
+					NOT = { has_state_flag = GBR_association_factory_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			hidden_effect = {
 				every_owned_state = {
@@ -4583,9 +5068,9 @@ focus_tree = {
 				CAN = {
 					random_owned_state = {
 						limit = { is_core_of = CAN impassable = no }
-						GBR_build_one_civilian_factory = yes
-						GBR_build_one_civilian_factory = yes
-						GBR_build_one_military_factory = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 					}
 				}
 			}
@@ -4597,9 +5082,9 @@ focus_tree = {
 				AST = {
 					random_owned_state = {
 						limit = { is_core_of = AST impassable = no }
-						GBR_build_one_civilian_factory = yes
-						GBR_build_one_civilian_factory = yes
-						GBR_build_one_military_factory = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 					}
 				}
 			}
@@ -4611,8 +5096,8 @@ focus_tree = {
 				DEH = {
 					random_owned_state = {
 						limit = { is_core_of = DEH impassable = no }
-						GBR_build_one_military_factory = yes
-						GBR_build_one_military_factory = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 					}
 				}
 			}
@@ -4694,6 +5179,18 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Global_Communication"
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+						has_country_flag = GBR_croft_waiting_350
+						GBR_croft_empire_choice = yes
+						has_completed_focus = GBR_Voice_of_the_King
+					}
+					clr_country_flag = GBR_croft_waiting_350
+					country_event = { id = uk.350 days = 15 random_days = 16 }
+				}
+			}
 			add_tech_bonus = {
 				name = GBR_Global_Communication
 				bonus = 0.75
@@ -4741,6 +5238,13 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_tightly_held_reins_of_imperial_autonomy"
+			add_political_power = 75
+			add_stability = 0.05
+			every_subject_country = {
+				add_autonomy_score = { value = -75 localization = GBR_The_tightly_held_reins_of_imperial_autonomy }
+			}
+			custom_effect_tooltip = GBR_croft_imperial_governance_tt
+			GBR_croft_upgrade_empire = yes
 		}
 	}
 
@@ -4766,6 +5270,59 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Chamberlain_unfinished_business"
+			add_political_power = 75
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = GBR }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					is_coastal = yes
+				}
+				if = {
+					limit = {
+						NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } }
+					}
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = GBR_Chamberlain_unfinished_business
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = GBR_imperial_trade_act_passed
+						has_country_flag = GBR_imperial_trade_act_debating
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_Imperial_Preferential_Trade_Agreement
+				}
+				add_to_variable = { GBR_Imperial_Preferential_Trade_Agreement_trade_opinion_factor = 0.15 tooltip = trade_opinion_factor_tt }
+				add_to_variable = { GBR_Imperial_Preferential_Trade_Agreement_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
+				add_to_variable = { GBR_Imperial_Preferential_Trade_Agreement_industrial_capacity_dockyard = 0.03 tooltip = industrial_capacity_dockyard_tt }
+				add_to_variable = { GBR_Imperial_Preferential_Trade_Agreement_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+				add_to_variable = { GBR_Imperial_Preferential_Trade_Agreement_convoy_escort_efficiency = 0.05 tooltip = convoy_escort_efficiency_tt }
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
+
+			if = {
+				limit = {
+					GBR_croft_empire_choice = yes
+				}
+				GBR_croft_chamberlain_route_reward = yes
+			}
+			else = {
+				hidden_effect = { set_country_flag = GBR_croft_chamberlain_route_reward_pending }
+			}
 		}
 	}
 
@@ -4794,6 +5351,11 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Britain_suffering_is_no_more"
+			add_stability = 0.06
+			swap_ideas = {
+				remove_idea = GBR_industrial_leadership
+				add_idea = GBR_industrial_leadership_2
+			}
 		}
 	}
 
@@ -4822,6 +5384,53 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Every_citizen_rises_up"
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_manpower = 6000
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					infrastructure < 5
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_ideas = GBR_civic_service_corps
+			if = {
+				limit = {
+					has_country_flag = GBR_employment_apprenticeship_act_passed
+				}
+				add_manpower = 3000
+				every_owned_state = {
+					random_select_amount = 2
+					limit = {
+						OR = { GBR_is_home_factory_state = yes state = 126 }
+						is_controlled_by = ROOT
+						impassable = no
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = GBR_employment_apprenticeship_act_failed }
+				}
+				custom_effect_tooltip = GBR_civic_service_training_tt
+				hidden_effect = { set_country_flag = GBR_civic_service_awaiting_apprentices }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_croft_term = yes
+						has_country_flag = GBR_croft_waiting_348
+					}
+					clr_country_flag = GBR_croft_waiting_348
+					country_event = { id = uk.348 days = 15 random_days = 16 }
+				}
+			}
 		}
 	}
 
@@ -4853,6 +5462,16 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Rebuilding_the_Empire"
+			add_political_power = 75
+			swap_ideas = {
+				remove_idea = GBR_The_Beginning_of_the_Empire_2
+				add_idea = GBR_The_Beginning_of_the_Empire_3
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Croft_idea_2
+				add_idea = GBR_PM_Croft_idea_3
+			}
+			custom_effect_tooltip = GBR_Rebuilding_the_Empire_tt
 		}
 	}
 
@@ -4888,6 +5507,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Liberals_made_a_comeback"
+			custom_effect_tooltip = unlock_focuses
 		}
 	}
 
@@ -4983,6 +5603,7 @@ focus_tree = {
 				add_to_variable = { GBR_Land_Reform_Committee_monthly_population = 0.20 }
 				set_variable = { GBR_land_reform_act_delays_used = 0 }
 				set_country_flag = GBR_land_reform_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_land_reform_act_support = yes
 			}
@@ -5017,8 +5638,8 @@ focus_tree = {
 			random_owned_state = {
 				limit = { is_core_of = ROOT impassable = no }
 				hidden_effect = { set_state_flag = GBR_enterprise_paradise_site }
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 			every_owned_state = {
 				random_select_amount = 2
@@ -5027,8 +5648,9 @@ focus_tree = {
 					impassable = no
 					NOT = { has_state_flag = GBR_enterprise_paradise_site }
 				}
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_military_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			hidden_effect = { 
 				every_owned_state = { clr_state_flag = GBR_enterprise_paradise_site } 
@@ -5069,6 +5691,7 @@ focus_tree = {
 				add_to_variable = { GBR_National_Insurance_Scheme_consumer_goods_factor = 0.03 }
 				set_variable = { GBR_national_insurance_act_delays_used = 0 }
 				set_country_flag = GBR_national_insurance_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_national_insurance_act_support = yes
 			}
@@ -5355,15 +5978,15 @@ focus_tree = {
 			125 = { # 东盎格利亚
 				if = {
 					limit = { is_owned_by = ROOT }
-					GBR_build_one_civilian_factory = yes
-					GBR_build_one_civilian_factory = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
 			129 = { # 东米德兰兹
 				if = {
 					limit = { is_owned_by = ROOT }
-					GBR_build_one_civilian_factory = yes
-					GBR_build_one_civilian_factory = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
 			if = {
@@ -5488,6 +6111,7 @@ focus_tree = {
 				add_to_variable = { GBR_National_Defence_Contribution_consumer_goods_factor = 0.03 }
 				set_variable = { GBR_national_defence_contribution_act_delays_used = 0 }
 				set_country_flag = GBR_national_defence_contribution_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_national_defence_contribution_act_support = yes
 			}
@@ -5589,9 +6213,9 @@ focus_tree = {
 			random_owned_state = {
 				limit = { is_core_of = ROOT impassable = no }
 				hidden_effect = { set_state_flag = GBR_industrial_artery_site }
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_military_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			random_owned_state = {
 				limit = {
@@ -5599,8 +6223,9 @@ focus_tree = {
 					impassable = no
 					NOT = { has_state_flag = GBR_industrial_artery_site }
 				}
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_military_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			hidden_effect = { every_owned_state = { clr_state_flag = GBR_industrial_artery_site } }
 		}
@@ -5683,6 +6308,7 @@ focus_tree = {
 				add_to_variable = { GBR_National_Savings_Scheme_production_speed_industrial_complex_factor = 0.06 }
 				set_variable = { GBR_national_savings_act_delays_used = 0 }
 				set_country_flag = GBR_national_savings_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_national_savings_act_support = yes
 			}
@@ -5717,7 +6343,8 @@ focus_tree = {
 			every_owned_state = {
 				random_select_amount = 2
 				limit = { impassable = no }
-				GBR_build_one_military_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			add_ideas = GBR_Industrial_Rationalisation
 		}
@@ -5963,6 +6590,7 @@ focus_tree = {
 				add_to_variable = { GBR_Industrial_Development_Act_production_factory_max_efficiency_factor = 0.06 }
 				set_variable = { GBR_industrial_development_act_delays_used = 0 }
 				set_country_flag = GBR_industrial_development_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_industrial_development_act_support = yes
 			}
@@ -6101,7 +6729,8 @@ focus_tree = {
 					impassable = no
 					NOT = { has_state_flag = GBR_peace_and_security_site }
 				}
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { every_owned_state = { clr_state_flag = GBR_peace_and_security_site } }
 		}
@@ -6442,10 +7071,7 @@ focus_tree = {
 			122 = { # 南威尔士
 				if = {
 					limit = { is_owned_by = ROOT }
-					if = {
-						limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
-						add_extra_state_shared_building_slots = 1
-					}
+					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 					if = {
 						limit = { NOT = { free_building_slots = { building = energy_infrastructure size > 0 include_constructions = yes } } }
@@ -6458,10 +7084,7 @@ focus_tree = {
 			1225 = { # 北威尔士
 				if = {
 					limit = { is_owned_by = ROOT }
-					if = {
-						limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
-						add_extra_state_shared_building_slots = 1
-					}
+					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 					add_building_construction = { type = radar_station level = 1 instant_build = yes }
 					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
@@ -6664,6 +7287,7 @@ focus_tree = {
 				add_to_variable = { GBR_Public_Utilities_Nationalisation_Act_stability_factor = 0.05 }
 				set_variable = { GBR_public_utilities_act_delays_used = 0 }
 				set_country_flag = GBR_public_utilities_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_public_utilities_act_support = yes
 			}
@@ -6700,6 +7324,7 @@ focus_tree = {
 				add_to_variable = { GBR_Family_Allowances_Scheme_consumer_goods_factor = 0.03 }
 				set_variable = { GBR_family_allowances_act_delays_used = 0 }
 				set_country_flag = GBR_family_allowances_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_family_allowances_act_support = yes
 			}
@@ -6880,6 +7505,7 @@ focus_tree = {
 		relative_position_id = GBR_The_eternal_tradition_of_Liberal_Party
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Revising_the_British_Constitution"
+			country_event = { id = uk.241 }
 		}
 	}
 
@@ -7005,6 +7631,7 @@ focus_tree = {
 				add_to_variable = { GBR_Veterans_allowance_act_experience_gain_army_factor = 0.04 }
 				set_variable = { GBR_veterans_act_delays_used = 0 }
 				set_country_flag = GBR_veterans_act_debating
+				GBR_claim_constitution_votes = yes
 				GBR_refresh_commons_seats = yes
 				GBR_count_veterans_act_support = yes
 			}
@@ -7166,6 +7793,7 @@ focus_tree = {
 		relative_position_id = GBR_Jointly_defend_with_blood
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_For_Free_Britain"
+			add_political_power = 75
 			if = {
 				limit = {
 					has_idea = GBR_A_glorious_tradition_of_freedom_5
@@ -7199,12 +7827,22 @@ focus_tree = {
 
 		available = {
 			OR = {
-
+				has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+				has_country_flag = GBR_Prime_Minister_Bevin_Flag
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+			}
+		}
+		bypass = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+				has_country_flag = GBR_Prime_Minister_Bevin_Flag
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
 			}
 		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Labour_Party_second_chance"
+			custom_effect_tooltip = unlock_focuses
 		}
 	}
 	focus = { #马尔科姆·麦克唐纳首相
@@ -7220,9 +7858,7 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-
-			}
+			has_country_flag = GBR_Prime_Minister_MacDonald_Flag
 		}
 
 		prerequisite = {
@@ -7232,6 +7868,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Malcolm_MacDonald"
+			add_ideas = GBR_PM_MacDonald_idea
 		}
 	}
 
@@ -7258,6 +7895,19 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Cultivating_the_social_organism"
+			add_political_power = 35
+			add_manpower = 5000
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -7284,6 +7934,55 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Rekindle_the_spirit_of_exile"
+			add_political_power = 60
+			add_war_support = 0.08
+			add_manpower = 10000
+			army_experience = 15
+			navy_experience = 15
+			air_experience = 15
+			add_ideas = GBR_exile_legacy
+			if = {
+				limit = { country_exists = CAN is_in_faction_with = CAN }
+				random_owned_state = {
+					limit = { GBR_is_home_factory_state = yes is_controlled_by = ROOT impassable = no }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				add_tech_bonus = {
+					name = GBR_Rekindle_the_spirit_of_exile
+					bonus = 0.75
+					uses = 1
+					category = industry
+				}
+				add_opinion_modifier = { target = CAN modifier = GBR_exile_bonds }
+				CAN = {
+					add_political_power = 50
+					add_stability = 0.05
+					add_opinion_modifier = { target = ROOT modifier = GBR_exile_bonds }
+					random_owned_state = {
+						limit = { is_core_of = CAN is_controlled_by = CAN impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macdonald_first_term = yes
+						has_country_flag = GBR_macdonald_waiting_425
+					}
+					clr_country_flag = GBR_macdonald_waiting_425
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days > 1064 }
+						}
+						country_event = { id = uk.425 }
+					}
+					else = { country_event = { id = uk.425 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7310,6 +8009,27 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Protect_the_health_of_Britain"
+			add_political_power = 40
+			add_stability = 0.06
+			add_manpower = 12000
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+				}
+				increase_state_category_by_one_level = yes
+				add_extra_state_shared_building_slots = 1
+			}
+			add_tech_bonus = {
+				name = GBR_Protect_the_health_of_Britain
+				bonus = 1.0
+				uses = 1
+				category = hospital_tech
+			}
+			add_ideas = GBR_national_health_committee
 		}
 	}
 
@@ -7336,6 +8056,28 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Recalling_Old_MacDonald"
+			add_political_power = 20
+			add_stability = 0.05
+			add_war_support = 0.03
+			add_popularity = { ideology = social_democrat popularity = 0.06 }
+			add_popularity = { ideology = radical_socialist popularity = -0.03 }
+			add_popularity = { ideology = syndicalist popularity = -0.03 }
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macdonald_first_term = yes
+						has_country_flag = GBR_macdonald_waiting_422
+					}
+					clr_country_flag = GBR_macdonald_waiting_422
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days > 1064 }
+						}
+						country_event = { id = uk.422 }
+					}
+					else = { country_event = { id = uk.422 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7364,6 +8106,16 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Beyond_Class_Boundaries"
+			add_political_power = 80
+			add_stability = 0.05
+			add_popularity = { ideology = social_democrat popularity = 0.06 }
+			swap_ideas = {
+				remove_idea = GBR_PM_MacDonald_idea
+				add_idea = GBR_PM_MacDonald_idea_2
+			}
+			custom_effect_tooltip = GBR_Beyond_Class_Boundaries_seats_tt
+			hidden_effect = { GBR_record_cross_class_seats = yes }
+			custom_effect_tooltip = GBR_Beyond_Class_Boundaries_votes_tt
 		}
 	}
 
@@ -7389,6 +8141,17 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Gradual_improvement"
+			add_political_power = 70
+			add_stability = 0.05
+			add_popularity = { ideology = social_democrat popularity = 0.04 }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = { GBR_is_home_factory_state = yes is_controlled_by = ROOT impassable = no }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = GBR_reform_not_revolution
+			custom_effect_tooltip = GBR_Gradual_improvement_tt
 		}
 	}
 
@@ -7422,6 +8185,14 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Breaking_off_relations_with_past_sins"
+			add_political_power = 75
+			add_stability = 0.05
+			add_popularity = { ideology = social_democrat popularity = 0.05 }
+			add_popularity = { ideology = totalist popularity = -0.03 }
+			add_popularity = { ideology = syndicalist popularity = -0.03 }
+			custom_effect_tooltip = GBR_Breaking_off_relations_with_past_sins_seats_tt
+			custom_effect_tooltip = GBR_Breaking_off_relations_with_past_sins_votes_tt
+			hidden_effect = { GBR_record_labour_accessions = yes }
 		}
 	}
 
@@ -7451,6 +8222,62 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Highlight_regional_developmentism"
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					energy_infrastructure < 1
+					industrial_infrastructure < 1
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = energy_infrastructure size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				hidden_effect = { set_state_flag = GBR_regional_site }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_regional_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				hidden_effect = { set_state_flag = GBR_regional_site }
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_regional_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_regional_site } }
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macdonald_first_term = yes
+						has_country_flag = GBR_macdonald_waiting_424
+					}
+					clr_country_flag = GBR_macdonald_waiting_424
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days > 1064 }
+						}
+						country_event = { id = uk.424 }
+					}
+					else = { country_event = { id = uk.424 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7491,6 +8318,7 @@ focus_tree = {
 				set_variable = { GBR_National_Allowance_Scheme_offensive_war_stability_factor = 0 }
 				set_variable = { GBR_National_Allowance_Scheme_industrial_capacity_factory = 0 }
 				set_variable = { GBR_universal_allowance_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_universal_allowance_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_universal_allowance_act_support = yes
@@ -7537,6 +8365,7 @@ focus_tree = {
 				set_variable = { GBR_Industrial_Innovation_Fund_production_speed_arms_factory_factor = 0 }
 				set_variable = { GBR_Industrial_Innovation_Fund_production_speed_industrial_complex_factor = 0 }
 				set_variable = { GBR_innovation_fund_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_innovation_fund_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_innovation_fund_act_support = yes
@@ -7570,6 +8399,61 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Attempts_at_limited_nationalization"
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					is_coastal = yes
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					energy_infrastructure < 1
+					industrial_infrastructure < 1
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = industrial_infrastructure size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macdonald_first_term = yes
+						has_country_flag = GBR_macdonald_waiting_427
+					}
+					clr_country_flag = GBR_macdonald_waiting_427
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days > 1064 }
+						}
+						country_event = { id = uk.427 }
+					}
+					else = { country_event = { id = uk.427 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7595,6 +8479,69 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Imperial_Trusteeship"
+			add_political_power = 75
+			add_stability = 0.04
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = GBR }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = { GBR_is_home_factory_state = yes is_controlled_by = ROOT impassable = no }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 5
+				limit = {
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { is_on_continent = europe }
+					NOT = { is_core_of = ROOT }
+					NOT = { has_state_category = twelve }
+				}
+				hidden_effect = { set_state_flag = GBR_trusteeship_site }
+				increase_state_category_by_one_level = yes
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+			}
+			every_owned_state = {
+				random_select_amount = 3
+				limit = { has_state_flag = GBR_trusteeship_site }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_trusteeship_site } }
+			if = {
+				limit = { country_exists = DEH is_in_faction_with = DEH }
+				DEH = {
+					random_owned_state = {
+						limit = { is_core_of = DEH is_controlled_by = DEH impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = SAF is_in_faction_with = SAF }
+				SAF = {
+					random_owned_state = {
+						limit = { is_core_of = SAF is_controlled_by = SAF impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = CAN is_in_faction_with = CAN }
+				CAN = {
+					random_owned_state = {
+						limit = { is_core_of = CAN is_controlled_by = CAN impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+			}
 		}
 	}
 
@@ -7638,6 +8585,7 @@ focus_tree = {
 				set_variable = { GBR_Imperial_Development_Fund_war_support_factor = 0 }
 				set_variable = { GBR_Imperial_Development_Fund_production_speed_industrial_complex_factor = 0 }
 				set_variable = { GBR_colonial_development_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_colonial_development_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_colonial_development_act_support = yes
@@ -7668,6 +8616,89 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Commonwealth_Transformation"
+			swap_ideas = {
+				remove_idea = GBR_PM_MacDonald_idea_2
+				add_idea = GBR_PM_MacDonald_idea_3
+			}
+			add_stability = 0.05
+			add_equipment_to_stockpile = { type = convoy_1 amount = 100 producer = GBR }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					is_coastal = yes
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { has_dlc_aat = yes country_exists = CAN is_in_faction_with = CAN }
+				random_military_industrial_organization = {
+					limit = { is_mio_available = yes }
+					add_mio_size = 1
+					add_mio_funds = 750
+				}
+			}
+			if = {
+				limit = { country_exists = AST is_in_faction_with = AST }
+				AST = {
+					random_owned_state = {
+						limit = { is_core_of = AST is_controlled_by = AST impassable = no is_coastal = yes }
+						if = {
+							limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+							add_extra_state_shared_building_slots = 1
+						}
+						add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = DEH is_in_faction_with = DEH }
+				add_manpower = 10000
+				DEH = {
+					random_owned_state = {
+						limit = { is_core_of = DEH is_controlled_by = DEH impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = SAF is_in_faction_with = SAF }
+				SAF = {
+					random_owned_state = {
+						limit = { is_core_of = SAF is_controlled_by = SAF impassable = no }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = NZL is_in_faction_with = NZL }
+				add_manpower = 2500
+				NZL = { add_stability = 0.025 }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macdonald_first_term = yes
+						has_country_flag = GBR_macdonald_waiting_429
+					}
+					clr_country_flag = GBR_macdonald_waiting_429
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days > 1064 }
+						}
+						country_event = { id = uk.429 }
+					}
+					else = { country_event = { id = uk.429 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7696,6 +8727,63 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_On_Development_and_Relief"
+			add_political_power = 40
+			add_ideas = GBR_development_economics
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				hidden_effect = { set_state_flag = GBR_development_relief_site }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_development_relief_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_development_relief_site } }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+				}
+				increase_state_category_by_one_level = yes
+			}
+			add_tech_bonus = {
+				name = GBR_On_Development_and_Relief
+				bonus = 0.75
+				uses = 1
+				category = industry
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_macdonald_first_term = yes
+						has_country_flag = GBR_macdonald_waiting_430
+					}
+					clr_country_flag = GBR_macdonald_waiting_430
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days > 1064 }
+						}
+						country_event = { id = uk.430 }
+					}
+					else = { country_event = { id = uk.430 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7727,6 +8815,34 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_A_Commonwealth_of_Free_Nations"
+			add_political_power = 75
+			if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_429_free_commonwealth } }
+				swap_ideas = {
+					remove_idea = GBR_PM_MacDonald_idea_3
+					add_idea = GBR_PM_MacDonald_idea_4_equal
+				}
+			}
+			else_if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_429_path_to_self_government } }
+				swap_ideas = {
+					remove_idea = GBR_PM_MacDonald_idea_3
+					add_idea = GBR_PM_MacDonald_idea_4_autonomy
+				}
+			}
+			else_if = {
+				limit = { hidden_trigger = { has_country_flag = GBR_429_gradual_imperial_reform } }
+				swap_ideas = {
+					remove_idea = GBR_PM_MacDonald_idea_3
+					add_idea = GBR_PM_MacDonald_idea_4_reform
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = GBR_PM_MacDonald_idea_3
+					add_idea = GBR_PM_MacDonald_idea_4
+				}
+			}
 		}
 	}
 
@@ -7754,6 +8870,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Ernest_Bevin"
+			add_ideas = GBR_PM_Bevin_idea
 		}
 	}
 
@@ -7780,6 +8897,39 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_New_Unionism"
+			add_political_power = 50
+			add_stability = 0.04
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { hidden_trigger = { has_completed_focus = GBR_Revisiting_Labor_Syndicalism } }
+				add_ideas = GBR_national_industrial_coordination_council
+			}
+			else = { add_ideas = GBR_New_Unionism_idea }
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_412
+					}
+					clr_country_flag = GBR_bevin_waiting_412
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.412 }
+					}
+					else = { country_event = { id = uk.412 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7806,6 +8956,29 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_A_disciplined_and_united_trade_union_struggle"
+			add_political_power = 65
+			add_manpower = 6000
+			add_popularity = { ideology = social_democrat popularity = 0.05 }
+			add_ideas = GBR_workers_mutual_aid_fund
+			custom_effect_tooltip = GBR_union_solidarity_seats_tt
+			hidden_effect = { GBR_record_union_solidarity_seats = yes }
+			custom_effect_tooltip = GBR_union_solidarity_delay_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_417
+					}
+					clr_country_flag = GBR_bevin_waiting_417
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.417 }
+					}
+					else = { country_event = { id = uk.417 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7832,6 +9005,54 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_We_shout_for_industrial_democracy"
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+				}
+				increase_state_category_by_one_level = yes
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				hidden_effect = { set_state_flag = GBR_industrial_democracy_site }
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+					NOT = { has_state_flag = GBR_industrial_democracy_site }
+				}
+				increase_state_category_by_one_level = yes
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_industrial_democracy_site } }
+			swap_ideas = {
+				remove_idea = GBR_PM_Bevin_idea
+				add_idea = GBR_PM_Bevin_idea_2
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_415
+					}
+					clr_country_flag = GBR_bevin_waiting_415
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.415 }
+					}
+					else = { country_event = { id = uk.415 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7860,6 +9081,37 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Non_synlicalism_no_revolution"
+			add_stability = 0.15
+			add_political_power = 35
+			add_popularity = {
+				ideology = syndicalist
+				popularity = -0.15
+			}
+			add_popularity = {
+				ideology = radical_socialist
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.04
+			}			
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_418
+						has_completed_focus = GBR_The_event_that_attracts_the_attention_of_all
+					}
+					clr_country_flag = GBR_bevin_waiting_418
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.418 }
+					}
+					else = { country_event = { id = uk.418 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7885,6 +9137,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_event_that_attracts_the_attention_of_all"
+			country_event = { id = uk.431 }
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_418
+						has_completed_focus = GBR_Non_synlicalism_no_revolution
+					}
+					clr_country_flag = GBR_bevin_waiting_418
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.418 }
+					}
+					else = { country_event = { id = uk.418 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -7913,6 +9183,22 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Merge_Several_unions_into_one"
 			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_414
+					}
+					clr_country_flag = GBR_bevin_waiting_414
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.414 }
+					}
+					else = { country_event = { id = uk.414 days = 15 random_days = 16 } }
+				}
+			}
+			hidden_effect = {
 				set_variable = { GBR_Industrial_Union_Federation_industrial_capacity_factory = 0.05 }
 				set_variable = { GBR_Industrial_Union_Federation_production_factory_efficiency_gain_factor = 0.1 }
 				set_variable = { GBR_Industrial_Union_Federation_line_change_production_efficiency_factor = 0.15 }
@@ -7927,6 +9213,7 @@ focus_tree = {
 				set_variable = { GBR_Industrial_Union_Federation_stability_factor = 0 }
 				set_variable = { GBR_Industrial_Union_Federation_production_factory_start_efficiency_factor = 0 }
 				set_variable = { GBR_collective_bargaining_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_collective_bargaining_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_collective_bargaining_act_support = yes
@@ -7961,6 +9248,16 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Million_Jobs_Program"
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			hidden_effect = {
 				set_variable = { GBR_Million_Jobs_Plan_production_speed_buildings_factor = 0.08 }
 				set_variable = { GBR_Million_Jobs_Plan_production_speed_industrial_complex_factor = 0.05 }
@@ -7973,6 +9270,7 @@ focus_tree = {
 				set_variable = { GBR_Million_Jobs_Plan_production_speed_rail_way_factor = 0 }
 				set_variable = { GBR_Million_Jobs_Plan_industrial_capacity_factory = 0 }
 				set_variable = { GBR_million_jobs_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_million_jobs_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_million_jobs_act_support = yes
@@ -8011,6 +9309,27 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Settle_old_grudges_from_the_past"
+			add_political_power = 40
+			add_stability = 0.08
+			add_popularity = { ideology = social_democrat popularity = 0.04 }
+			add_manpower = 8000
+			add_timed_idea = { idea = GBR_labour_reunion days = 730 }
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_attlee_first_term = yes
+						has_country_flag = GBR_attlee_waiting_402
+					}
+					clr_country_flag = GBR_attlee_waiting_402
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days > 1064 }
+						}
+						country_event = { id = uk.402 }
+					}
+					else = { country_event = { id = uk.402 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -8040,6 +9359,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Eliminating_the_temporary_employment_system"
+			add_manpower = 2000
+			add_ideas = GBR_Eliminating_the_temporary_employment_system_idea
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_attlee_first_term = yes
+						has_country_flag = GBR_attlee_waiting_406
+					}
+					clr_country_flag = GBR_attlee_waiting_406
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days > 1064 }
+						}
+						country_event = { id = uk.406 }
+					}
+					else = { country_event = { id = uk.406 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -8068,6 +9405,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_industrious_hands_of_Britain"
+			add_political_power = 35
+			add_manpower = 10000
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = GBR_The_industrious_hands_of_Britain
+				bonus = 0.75
+				uses = 1
+				category = industry
+			}
 			# 提前完成时先记录强化，表决通过才应用全国产业工会联合会。
 			if = {
 				limit = {
@@ -8121,6 +9476,43 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Revisiting_Labor_Syndicalism"
+			add_political_power = 45
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				hidden_effect = { set_state_flag = GBR_labour_corporatism_site }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_labour_corporatism_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_labour_corporatism_site } }
+			add_tech_bonus = {
+				name = GBR_Revisiting_Labor_Syndicalism
+				bonus = 0.75
+				uses = 1
+				category = industry
+			}
+			if = {
+				limit = { hidden_trigger = { has_completed_focus = GBR_New_Unionism } }
+				swap_ideas = {
+					remove_idea = GBR_New_Unionism_idea
+					add_idea = GBR_national_industrial_coordination_council
+				}
+			}
 			# 提前完成时先记录强化，表决通过才应用百万就业计划。
 			if = {
 				limit = {
@@ -8171,6 +9563,88 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Peace_Charter_for_Workers"
+			add_political_power = 60
+			add_stability = 0.05
+			add_war_support = 0.03
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { hidden_trigger = { has_idea = GBR_labour_parliamentary_pact } }
+				swap_ideas = {
+					remove_idea = GBR_labour_parliamentary_pact
+					add_idea = GBR_labour_parliamentary_pact_2
+				}
+				custom_effect_tooltip = GBR_The_Peace_Charter_for_Workers_seats_tt
+				hidden_effect = {
+					GBR_refresh_commons_seats = yes
+					set_temp_variable = { labour_count = 15 }
+					GBR_draw_labour_accessions = yes
+					set_country_flag = GBR_peace_charter_seats_recorded
+					clear_variable = GBR_commons_seat_total
+					GBR_refresh_commons_seats = yes
+				}
+			}
+			else_if = {
+				limit = { hidden_trigger = { has_idea = GBR_elected_works_councils } }
+				swap_ideas = {
+					remove_idea = GBR_elected_works_councils
+					add_idea = GBR_elected_works_councils_2
+				}
+				every_owned_state = {
+					random_select_amount = 2
+					limit = {
+						GBR_is_home_factory_state = yes
+						is_controlled_by = ROOT
+						impassable = no
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { hidden_trigger = { has_idea = GBR_independent_trade_unions } }
+				swap_ideas = {
+					remove_idea = GBR_independent_trade_unions
+					add_idea = GBR_independent_trade_unions_2
+				}
+				every_owned_state = {
+					random_select_amount = 3
+					limit = {
+						GBR_is_home_factory_state = yes
+						is_controlled_by = ROOT
+						impassable = no
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+			}
+			else_if = {
+				limit = { hidden_trigger = { NOT = { has_completed_focus = GBR_The_event_that_attracts_the_attention_of_all } } }
+				custom_effect_tooltip = GBR_The_Peace_Charter_for_Workers_tt
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_419
+					}
+					clr_country_flag = GBR_bevin_waiting_419
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.419 }
+					}
+					else = { country_event = { id = uk.419 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -8200,21 +9674,34 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Listen_to_industrial_rationalization"
 			every_owned_state = {
-				random_select_amount = 3
+				random_select_amount = 2
 				limit = {
 					GBR_is_home_factory_state = yes
 					impassable = no
 				}
 				hidden_effect = { set_state_flag = GBR_industrial_rationalization_site }
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			every_owned_state = {
-				random_select_amount = 2
-				limit = { has_state_flag = GBR_industrial_rationalization_site }
-				GBR_build_one_civilian_factory = yes
-				GBR_build_one_military_factory = yes
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					impassable = no
+					NOT = { has_state_flag = GBR_industrial_rationalization_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { every_owned_state = { clr_state_flag = GBR_industrial_rationalization_site } }
+			if = {
+				limit = { has_dlc_aat = yes }
+				every_military_industrial_organization = {
+					random_select_amount = 2
+					limit = { is_mio_available = yes }
+					add_mio_size = 1
+				}
+			}
 		}
 	}
 
@@ -8246,6 +9733,22 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Protection_of_workers_purchasing_power"
 			hidden_effect = {
+				if = {
+					limit = {
+						GBR_bevin_first_term = yes
+						has_country_flag = GBR_bevin_waiting_420
+					}
+					clr_country_flag = GBR_bevin_waiting_420
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days > 1064 }
+						}
+						country_event = { id = uk.420 }
+					}
+					else = { country_event = { id = uk.420 days = 15 random_days = 16 } }
+				}
+			}
+			hidden_effect = {
 				set_variable = { GBR_National_Living_Wage_stability_factor = 0.1 }
 				set_variable = { GBR_National_Living_Wage_monthly_population = 0.2 }
 				set_variable = { GBR_National_Living_Wage_consumer_goods_factor = -0.08 }
@@ -8256,6 +9759,7 @@ focus_tree = {
 				set_variable = { GBR_National_Living_Wage_political_power_gain = 0 }
 				set_variable = { GBR_National_Living_Wage_war_support_factor = 0 }
 				set_variable = { GBR_living_wage_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_living_wage_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_living_wage_act_support = yes
@@ -8286,6 +9790,12 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Patriotic_stance_takes_precedence"
+			add_stability = 0.05
+			add_war_support = 0.15
+			swap_ideas = {
+				remove_idea = GBR_PM_Bevin_idea_2
+				add_idea = GBR_PM_Bevin_idea_3
+			}
 		}
 	}
 
@@ -8317,6 +9827,11 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Worker_Britain_of_the_world"
+			add_political_power = 75
+			swap_ideas = {
+				remove_idea = GBR_PM_Bevin_idea_3
+				add_idea = GBR_PM_Bevin_idea_4
+			}
 		}
 	}
 
@@ -8343,6 +9858,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_PM_Clement_Attlee"
+			add_ideas = GBR_PM_Attlee_idea
 		}
 	}
 
@@ -8369,6 +9885,30 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Labour_Party_in_Perspective"
+			swap_ideas = {
+				remove_idea = GBR_PM_Attlee_idea
+				add_idea = GBR_PM_Attlee_idea_2
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.06
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_attlee_first_term = yes
+						has_country_flag = GBR_attlee_waiting_405
+					}
+					clr_country_flag = GBR_attlee_waiting_405
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days > 1064 }
+						}
+						country_event = { id = uk.405 }
+					}
+					else = { country_event = { id = uk.405 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -8395,6 +9935,16 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_End_of_Hereditary_Wealth"
+			add_stability = -0.04
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = national_populist
+				popularity = -0.04
+			}
+			add_ideas = GBR_The_End_of_Hereditary_Wealth_idea
 		}
 
 	}
@@ -8422,6 +9972,12 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Wipe_away_Fabianism"
+			add_political_power = 45
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.1
+			}
+			add_stability = 0.03
 		}
 	}
 
@@ -8462,6 +10018,7 @@ focus_tree = {
 				set_variable = { GBR_National_Economic_Planning_Committee_production_speed_industrial_complex_factor = 0 }
 				set_variable = { GBR_National_Economic_Planning_Committee_production_factory_efficiency_gain_factor = 0 }
 				set_variable = { GBR_national_planning_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_national_planning_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_national_planning_act_support = yes
@@ -8510,6 +10067,7 @@ focus_tree = {
 				set_variable = { GBR_Municipal_Socialism_war_support_factor = 0 }
 				set_variable = { GBR_Municipal_Socialism_conscription_factor = 0 }
 				set_variable = { GBR_municipal_housing_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_municipal_housing_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_municipal_housing_act_support = yes
@@ -8550,7 +10108,8 @@ focus_tree = {
 			add_popularity = { ideology = radical_socialist popularity = 0.02 }
 			random_owned_state = {
 				limit = { is_controlled_by = ROOT impassable = no }
-				GBR_build_one_civilian_factory = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			# 审议期间先写入强化数值，只有表决通过才挂载委员会修正。
 			if = {
@@ -8605,6 +10164,51 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Empty_relief_is_useless"
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				hidden_effect = { set_state_flag = GBR_relief_factory_site }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_relief_factory_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_relief_factory_site } }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					is_coastal = yes
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -8633,6 +10237,25 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Social_citizenship_responsibilities"
+			add_political_power = 50
+			add_stability = 0.04
+			add_manpower = 5000
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_attlee_first_term = yes
+						has_country_flag = GBR_attlee_waiting_408
+					}
+					clr_country_flag = GBR_attlee_waiting_408
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days > 1064 }
+						}
+						country_event = { id = uk.408 }
+					}
+					else = { country_event = { id = uk.408 days = 15 random_days = 16 } }
+				}
+			}
 			# 提前完成时先记录强化，表决通过才应用市政社会主义。
 			if = {
 				limit = {
@@ -8701,6 +10324,7 @@ focus_tree = {
 				set_variable = { GBR_Full_Employment_Guarantee_political_power_gain = 0 }
 				set_variable = { GBR_Full_Employment_Guarantee_production_speed_arms_factory_factor = 0 }
 				set_variable = { GBR_full_employment_act_delays_used = 0 }
+				GBR_begin_labour_delay_bonus = yes
 				set_country_flag = GBR_full_employment_act_debating
 				GBR_refresh_commons_seats = yes
 				GBR_count_full_employment_act_support = yes
@@ -8734,6 +10358,29 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Socialism_also_Britain"
+			add_political_power = 75
+			add_stability = 0.05
+			add_popularity = { ideology = social_democrat popularity = 0.05 }
+			add_ideas = GBR_british_socialism
+			custom_effect_tooltip = GBR_Socialism_also_Britain_seats_tt
+			hidden_effect = { GBR_record_british_socialism_seats = yes }
+			custom_effect_tooltip = GBR_Socialism_also_Britain_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_attlee_first_term = yes
+						has_country_flag = GBR_attlee_waiting_409
+					}
+					clr_country_flag = GBR_attlee_waiting_409
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days > 1064 }
+						}
+						country_event = { id = uk.409 }
+					}
+					else = { country_event = { id = uk.409 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -8762,6 +10409,18 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Cooperation_rather_than_subordination"
+			add_political_power = 30
+			add_popularity = { ideology = social_democrat popularity = 0.03 }
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			# 提前完成时先记录强化，表决通过才应用充分就业保障体系。
 			if = {
 				limit = {
@@ -8815,6 +10474,30 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Build_a_strong_alliance_barrier"
+			add_political_power = 50
+			add_war_support = 0.08
+			army_experience = 25
+			navy_experience = 25
+			air_experience = 25
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_ideas = GBR_entente_common_defence
+			every_other_country = {
+				limit = { has_faction_template = faction_template_entente }
+				add_stability = 0.05
+				add_war_support = 0.05
+				add_manpower = 5000
+				add_political_power = 35
+				add_opinion_modifier = { target = ROOT modifier = GBR_entente_defence_cooperation }
+			}
 		}
 	}
 
@@ -8842,7 +10525,26 @@ focus_tree = {
 		relative_position_id = GBR_Cooperation_rather_than_subordination
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus GBR_Cooperation_rather_than_subordination"
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_New_British_Urban_and_Rural_Areas"
+			every_owned_state = {
+				random_select_amount = 4
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+				}
+				increase_state_category_by_one_level = yes
+				add_extra_state_shared_building_slots = 2
+			}
+			every_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -8871,6 +10573,27 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_concept_of_outputting_freedom"
+			add_stability = 0.08
+			swap_ideas = {
+				remove_idea = GBR_PM_Attlee_idea_2
+				add_idea = GBR_PM_Attlee_idea_3
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						GBR_attlee_first_term = yes
+						has_country_flag = GBR_attlee_waiting_410
+					}
+					clr_country_flag = GBR_attlee_waiting_410
+					if = {
+						limit = {
+							has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days > 1064 }
+						}
+						country_event = { id = uk.410 }
+					}
+					else = { country_event = { id = uk.410 days = 15 random_days = 16 } }
+				}
+			}
 		}
 	}
 
@@ -8902,6 +10625,11 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Liberty_and_Socialism_Jerusalem"
+			add_political_power = 75
+			swap_ideas = {
+				remove_idea = GBR_PM_Attlee_idea_3
+				add_idea = GBR_PM_Attlee_idea_4
+			}
 			custom_effect_tooltip = GBR_Liberty_and_Socialism_Jerusalem_tt
 		}
 	}
@@ -8921,12 +10649,22 @@ focus_tree = {
 
 		available = {
 			OR = {
-
+				has_country_flag = GBR_Prime_Minister_Hargrave_Flag
+				has_country_flag = GBR_Prime_Minister_Pound_Flag
+				has_country_flag = GBR_Prime_Minister_Douglas_Flag
+			}
+		}
+		bypass = {
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Hargrave_Flag
+				has_country_flag = GBR_Prime_Minister_Pound_Flag
+				has_country_flag = GBR_Prime_Minister_Douglas_Flag
 			}
 		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Social_Credit_Party_Victory"
+			custom_effect_tooltip = unlock_focuses
 		}
 	}
 
@@ -8952,6 +10690,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_white_fox_swept_up_the_green_robe_tide"
+			add_ideas = GBR_PM_Hargrave_idea
 		}
 	}
 
@@ -8977,6 +10716,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Pound_brought_about_social_reconstruction"
+			add_ideas = GBR_PM_Pound_idea
 		}
 	}
 
@@ -9002,6 +10742,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Orthodox_social_credit_leads_the_way"
+			add_ideas = GBR_PM_Douglas_idea
 		}
 	}
 
@@ -9031,6 +10772,10 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Declare_war_on_poverty_within_affluence"
+			add_political_power = -25
+			add_stability = 0.06
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_ideas = GBR_Fair_Price_Plan
 		}
 	}
 
@@ -9060,6 +10805,9 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Towards_economic_democracy"
+			add_political_power = 50
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.04 }
+			add_ideas = GBR_Consumer_Sovereignty
 		}
 	}
 
@@ -9075,7 +10823,8 @@ focus_tree = {
 			factor = 10
 		}
 
-		available = {
+		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Douglas_Flag
 		}
 		prerequisite = {
@@ -9084,7 +10833,25 @@ focus_tree = {
 		relative_position_id = GBR_Orthodox_social_credit_leads_the_way
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus GBR_Philosophy_of_Technological_Progress"
+			log = "[GetDateText]: [Root.GetName]: Focus GBR_Philosophy_of_Technological_Progress"
+			hidden_effect = {
+				set_variable = { GBR_Mechanisation_Dividend_production_factory_max_efficiency_factor = 0.05 }
+				set_variable = { GBR_Mechanisation_Dividend_production_factory_efficiency_gain_factor = 0.1 }
+				set_variable = { GBR_Mechanisation_Dividend_line_change_production_efficiency_factor = 0.08 }
+				set_variable = { GBR_Mechanisation_Dividend_monthly_population = 0.15 }
+				set_variable = { GBR_Mechanisation_Dividend_industrial_capacity_factory = -0.03 }
+				set_variable = { GBR_Mechanisation_Dividend_stability_factor = 0 }
+				set_variable = { GBR_Mechanisation_Dividend_consumer_goods_factor = 0 }
+				set_variable = { GBR_Mechanisation_Dividend_political_power_factor = 0 }
+				set_variable = { GBR_Mechanisation_Dividend_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_Mechanisation_Dividend_production_speed_industrial_complex_factor = 0 }
+				set_variable = { GBR_mechanisation_act_delays_used = 0 }
+				set_country_flag = GBR_mechanisation_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_mechanisation_act_support = yes
+			}
+			activate_mission = GBR_mechanisation_act_debate
 		}
 	}
 
@@ -9110,6 +10877,12 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Implement_and_practice_the_principles_of_Christianity"
+			add_political_power = 40
+			add_stability = 0.06
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.03 }
+			add_ideas = GBR_Practical_Christianity
+			custom_effect_tooltip = GBR_douglas_christian_accessions_tt
+			hidden_effect = { GBR_record_douglas_christian_accessions = yes }
 		}
 	}
 
@@ -9135,6 +10908,27 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Based_on_the_unique_aristocratic_system_of_producers"
+			add_ideas = GBR_Aristocracy_of_Producers
+			add_tech_bonus = {
+				name = GBR_Based_on_the_unique_aristocratic_system_of_producers
+				bonus = 0.75
+				uses = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				name = GBR_Based_on_the_unique_aristocratic_system_of_producers
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+			if = {
+				limit = { has_dlc_aat = yes }
+				every_military_industrial_organization = {
+					random_select_amount = 2
+					limit = { is_mio_available = yes }
+					add_mio_size = 1
+				}
+			}
 		}
 	}
 
@@ -9166,6 +10960,17 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Unquestionable_common_law"
+			add_stability = 0.05
+			add_political_power = 35
+			custom_effect_tooltip = GBR_douglas_common_law_votes_tt
+			hidden_effect = {
+				set_country_flag = GBR_douglas_common_law_votes
+				GBR_refresh_commons_seats = yes
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Douglas_idea
+				add_idea = GBR_PM_Douglas_idea_2
+			}
 		}
 	}
 
@@ -9199,6 +11004,59 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Universal_Benefits"
+			hidden_effect = {
+				if = {
+					limit = { GBR_douglas_event_term = yes  }
+					country_event = { id = uk.505 days = 3 random_days = 5 }
+					if = {
+						limit = { has_country_flag = GBR_mechanisation_act_passed }
+						country_event = { id = uk.506 days = 35 random_days = 21 }
+					}
+				}
+			}
+			add_stability = 0.05
+			swap_ideas = {
+				remove_idea = GBR_Fair_Price_Plan
+				add_idea = GBR_National_Dividend_Scheme
+			}
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { has_country_flag = GBR_Prime_Minister_Douglas_Flag }
+				add_tech_bonus = {
+					name = GBR_Universal_Benefits
+					bonus = 0.75
+					uses = 1
+					category = industry
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = GBR_Prime_Minister_Pound_Flag }
+				add_political_power = 30
+				random_owned_state = {
+					limit = {
+						OR = { GBR_is_home_factory_state = yes state = 126 }
+						is_controlled_by = ROOT
+						impassable = no
+					}
+					if = {
+						limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_constructions = yes } } }
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
 		}
 	}
 
@@ -9232,6 +11090,19 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Encourage_social_collaboration"
+			add_political_power = 35
+			add_stability = 0.05
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = GBR_Encourage_social_collaboration_votes_tt
 		}
 	}
 
@@ -9257,6 +11128,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Reconstruction_of_the_social_economy"
+			add_political_power = 35
+			add_stability = 0.05
+			add_ideas = GBR_Cooperative_Economy_Network
+			custom_effect_tooltip = GBR_hargrave_cooperative_accessions_tt
+			hidden_effect = { GBR_record_hargrave_cooperative_accessions = yes }
+			every_owned_state = {
+				random_select_amount = 4
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -9282,6 +11171,22 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_foundation_of_credit_and_dividends"
+			add_political_power = 40
+			add_stability = 0.04
+			swap_ideas = {
+				remove_idea = GBR_Cooperative_Economy_Network
+				add_idea = GBR_Cooperative_Economy_Network_2
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -9307,6 +11212,52 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Implement_debt_free_finance"
+			add_political_power = 40
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					infrastructure < 5
+				}
+				hidden_effect = { set_state_flag = GBR_debt_free_finance_site }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					infrastructure < 5
+					NOT = { has_state_flag = GBR_debt_free_finance_site }
+				}
+				hidden_effect = { set_state_flag = GBR_debt_free_finance_site }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					infrastructure < 5
+					NOT = { has_state_flag = GBR_debt_free_finance_site }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_debt_free_finance_site } }
+			custom_effect_tooltip = GBR_bank_reform_upgrade_tt
+			custom_effect_tooltip = {
+				localization_key = tooltip_modify_dynmod
+				DYNMOD = GBR_National_Credit_Bank
+			}
+			effect_tooltip = { GBR_debt_free_finance_bonus = yes }
 		}
 	}
 
@@ -9323,6 +11274,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Hargrave_Flag
 		}
 		prerequisite = {
@@ -9335,6 +11287,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Reorganize_the_Bank_of_England"
+			hidden_effect = {
+				set_variable = { GBR_National_Credit_Bank_consumer_goods_factor = -0.15 }
+				set_variable = { GBR_National_Credit_Bank_political_power_factor = 0.1 }
+				set_variable = { GBR_National_Credit_Bank_industrial_capacity_factory = 0.05 }
+				set_variable = { GBR_National_Credit_Bank_production_factory_max_efficiency_factor = 0.04 }
+				set_variable = { GBR_National_Credit_Bank_trade_opinion_factor = -0.2 }
+				set_variable = { GBR_National_Credit_Bank_stability_factor = -0.05 }
+				set_variable = { GBR_National_Credit_Bank_production_speed_industrial_complex_factor = 0 }
+				set_variable = { GBR_National_Credit_Bank_monthly_population = 0 }
+				set_variable = { GBR_National_Credit_Bank_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_National_Credit_Bank_production_factory_start_efficiency_factor = 0 }
+				set_variable = { GBR_bank_reform_act_delays_used = 0 }
+				set_country_flag = GBR_bank_reform_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_bank_reform_act_support = yes
+			}
+			activate_mission = GBR_bank_reform_act_debate
 		}
 	}
 
@@ -9360,6 +11330,20 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Green_Shirt_Movement_rising_up"
+			hidden_effect = {
+				if = {
+					limit = { GBR_hargrave_event_term = yes }
+					country_event = { id = uk.515 days = 5 random_days = 6 }
+				}
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Hargrave_idea
+				add_idea = GBR_PM_Hargrave_idea_2
+			}
+			add_political_power = 35
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.04 }
+			add_manpower = 5000
+			army_experience = 10
 		}
 	}
 
@@ -9376,6 +11360,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Hargrave_Flag
 		}
 		prerequisite = {
@@ -9385,6 +11370,36 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_nature-loving_British_youth"
+			hidden_effect = {
+				if = {
+					limit = { GBR_hargrave_event_term = yes }
+					country_event = { id = uk.512 days = 3 random_days = 3 }
+				}
+			}
+			hidden_effect = {
+				# 若先完成青年支线，保留已写入的三项法案加成。
+				if = {
+					limit = { NOT = { has_completed_focus = GBR_The_reborn_son_of_Britain } }
+					set_variable = { GBR_National_Youth_Service_conscription = 0 }
+					set_variable = { GBR_National_Youth_Service_land_mastery_gain_factor = 0 }
+					set_variable = { GBR_National_Youth_Service_special_forces_cap = 0 }
+				}
+				set_variable = { GBR_National_Youth_Service_conscription_factor = 0.1 }
+				set_variable = { GBR_National_Youth_Service_mobilization_speed = 0.15 }
+				set_variable = { GBR_National_Youth_Service_training_time_army_factor = -0.08 }
+				set_variable = { GBR_National_Youth_Service_experience_gain_army_factor = 0.05 }
+				set_variable = { GBR_National_Youth_Service_consumer_goods_factor = 0.05 }
+				set_variable = { GBR_National_Youth_Service_stability_factor = 0 }
+				set_variable = { GBR_National_Youth_Service_industrial_capacity_factory = 0 }
+				set_variable = { GBR_National_Youth_Service_production_factory_start_efficiency_factor = 0 }
+				set_variable = { GBR_National_Youth_Service_monthly_population = 0 }
+				set_variable = { GBR_youth_service_act_delays_used = 0 }
+				set_country_flag = GBR_youth_service_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_youth_service_act_support = yes
+			}
+			activate_mission = GBR_youth_service_act_debate
 		}
 	}
 
@@ -9410,6 +11425,20 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_revival_of_Anglo-Saxon_spirit"
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.05 }
+			add_stability = 0.05
+			add_war_support = 0.06
+			add_ideas = GBR_Anglo_Saxon_Revival
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -9435,6 +11464,37 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_reborn_son_of_Britain"
+			add_manpower = 18000
+			army_experience = 20
+			add_tech_bonus = {
+				name = GBR_The_reborn_son_of_Britain
+				bonus = 0.75
+				uses = 1
+				category = infantry_weapons
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					infrastructure < 5
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { hidden_trigger = { NOT = { has_country_flag = GBR_youth_service_act_failed } } }
+				custom_effect_tooltip = GBR_kibbo_kift_upgrade_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_National_Youth_Service
+				}
+				add_to_variable = { GBR_National_Youth_Service_conscription = 0.0025 tooltip = GBR_National_Youth_Service_conscription_tt }
+				add_to_variable = { GBR_National_Youth_Service_land_mastery_gain_factor = 0.05 tooltip = GBR_National_Youth_Service_land_mastery_gain_factor_tt }
+				add_to_variable = { GBR_National_Youth_Service_special_forces_cap = 0.05 tooltip = GBR_National_Youth_Service_special_forces_cap_tt }
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
 		}
 	}
 
@@ -9461,6 +11521,35 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Kindred_of_the_Kibbo_Kift_all_over_the_country"
+			add_manpower = 8000
+			army_experience = 15
+			add_ideas = GBR_Kibbo_Kift_Brotherhood
+			add_tech_bonus = {
+				name = GBR_Kindred_of_the_Kibbo_Kift_all_over_the_country
+				bonus = 0.35
+				uses = 1
+				category = support_tech
+			}
+			# 审议中只调整待生效数值，通过后直接刷新现有修正。
+			if = {
+				limit = {
+					hidden_trigger = {
+						OR = {
+							has_country_flag = GBR_youth_service_act_debating
+							has_country_flag = GBR_youth_service_act_passed
+						}
+					}
+				}
+				custom_effect_tooltip = GBR_kibbo_kift_upgrade_tt
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = GBR_National_Youth_Service
+				}
+				add_to_variable = { GBR_National_Youth_Service_conscription_factor = 0.05 tooltip = conscription_factor_tt }
+				add_to_variable = { GBR_National_Youth_Service_training_time_army_factor = -0.03 tooltip = GBR_youth_service_training_tt }
+				add_to_variable = { GBR_National_Youth_Service_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
+				hidden_effect = { force_update_dynamic_modifier = yes }
+			}
 		}
 	}
 
@@ -9487,6 +11576,40 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Crown_Land"
+			every_owned_state = {
+				random_select_amount = 4
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+					infrastructure < 5
+				}
+				hidden_effect = { set_state_flag = GBR_crown_land_site }
+				increase_state_category_by_one_level = yes
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_crown_land_site }
+				}
+				hidden_effect = { set_state_flag = GBR_crown_land_site }
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_state = {
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_crown_land_site }
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_crown_land_site } }
 		}
 	}
 
@@ -9503,6 +11626,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Hargrave_Flag
 		}
 		prerequisite = {
@@ -9515,6 +11639,23 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Restore_the_lush_and_vibrant_soil"
+			hidden_effect = {
+				set_variable = { GBR_Rural_Communities_monthly_population = 0.25 }
+				set_variable = { GBR_Rural_Communities_local_resources_factor = 0.12 }
+				set_variable = { GBR_Rural_Communities_global_building_slots_factor = 0.1 }
+				set_variable = { GBR_Rural_Communities_stability_factor = 0.02 }
+				set_variable = { GBR_Rural_Communities_consumer_goods_factor = 0 }
+				set_variable = { GBR_Rural_Communities_production_speed_buildings_factor = 0 }
+				set_variable = { GBR_Rural_Communities_production_speed_industrial_complex_factor = 0 }
+				set_variable = { GBR_Rural_Communities_conscription_factor = 0 }
+				set_variable = { GBR_Rural_Communities_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_land_reclamation_act_delays_used = 0 }
+				set_country_flag = GBR_land_reclamation_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_land_reclamation_act_support = yes
+			}
+			activate_mission = GBR_land_reclamation_act_debate
 		}
 	}
 
@@ -9543,6 +11684,40 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Independent_economic_foundation"
+			swap_ideas = {
+				remove_idea = GBR_PM_Hargrave_idea_2
+				add_idea = GBR_PM_Hargrave_idea_3
+			}
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+					energy_infrastructure < 1
+					industrial_infrastructure < 1
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = energy_infrastructure size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					GBR_is_home_factory_state = yes
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			add_tech_bonus = {
+				name = GBR_Independent_economic_foundation
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
 		}
 	}
 
@@ -9574,6 +11749,17 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Arrive_at_the_realm_of_civilization_regeneration"
+			hidden_effect = {
+				if = {
+					limit = { GBR_hargrave_event_term = yes }
+					country_event = { id = uk.520 days = 7 random_days = 8 }
+				}
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Hargrave_idea_3
+				add_idea = GBR_PM_Hargrave_idea_4
+			}
+			add_political_power = 75
 		}
 	}
 
@@ -9599,6 +11785,30 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Lessons_of_Siena"
+			add_political_power = 35
+			add_ideas = GBR_Local_Public_Credit_Banks
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				if = {
+					limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -9627,6 +11837,35 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Set_Money_in_Motion"
+			add_political_power = 45
+			add_stability = 0.05
+			swap_ideas = {
+				remove_idea = GBR_Local_Public_Credit_Banks
+				add_idea = GBR_Local_Public_Credit_Banks_2
+			}
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				hidden_effect = { set_state_flag = GBR_pound_civilian_site }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_flag = GBR_pound_civilian_site }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_pound_civilian_site } }
 		}
 	}
 
@@ -9652,6 +11891,19 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Burial_of_usury"
+			hidden_effect = {
+				if = {
+					limit = { GBR_pound_event_term = yes }
+					country_event = { id = uk.525 days = 5 random_days = 6 }
+					country_event = { id = uk.528 days = 120 random_days = 41 }
+				}
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Pound_idea
+				add_idea = GBR_PM_Pound_idea_2
+			}
+			add_political_power = 40
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.03 }
 		}
 	}
 
@@ -9677,6 +11929,52 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Procedural_financial_sovereignty"
+			add_political_power = 35
+			add_tech_bonus = {
+				name = GBR_Procedural_financial_sovereignty
+				bonus = 0.75
+				uses = 2
+				category = industry
+			}
+			every_owned_state = {
+				random_select_amount = 2
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+					infrastructure < 5
+					energy_infrastructure < 1
+					industrial_infrastructure < 1
+				}
+				hidden_effect = { set_state_flag = GBR_pound_grid_site }
+				increase_state_category_by_one_level = yes
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				if = {
+					limit = { NOT = { free_building_slots = { building = industrial_infrastructure size > 0 include_constructions = yes } } }
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+					infrastructure < 5
+					NOT = { has_state_flag = GBR_pound_grid_site }
+				}
+				increase_state_category_by_one_level = yes
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_pound_grid_site } }
+			custom_effect_tooltip = GBR_works_credit_upgrade_tt
+			custom_effect_tooltip = {
+				localization_key = tooltip_modify_dynmod
+				DYNMOD = GBR_Public_Works_Credit
+			}
+			effect_tooltip = { GBR_production_credit_bonus = yes }
 		}
 	}
 
@@ -9693,6 +11991,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Pound_Flag
 		}
 		prerequisite = {
@@ -9702,6 +12001,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Establishment_of_engineering_credit_vouchers"
+			hidden_effect = {
+				set_variable = { GBR_Public_Works_Credit_production_speed_buildings_factor = 0.08 }
+				set_variable = { GBR_Public_Works_Credit_production_speed_infrastructure_factor = 0.2 }
+				set_variable = { GBR_Public_Works_Credit_production_speed_rail_way_factor = 0.15 }
+				set_variable = { GBR_Public_Works_Credit_industry_repair_factor = 0.15 }
+				set_variable = { GBR_Public_Works_Credit_consumer_goods_factor = 0.15 }
+				set_variable = { GBR_Public_Works_Credit_production_speed_industrial_complex_factor = 0 }
+				set_variable = { GBR_Public_Works_Credit_stability_factor = 0 }
+				set_variable = { GBR_Public_Works_Credit_monthly_population = 0 }
+				set_variable = { GBR_Public_Works_Credit_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_Public_Works_Credit_production_speed_dockyard_factor = 0 }
+				set_variable = { GBR_works_credit_act_delays_used = 0 }
+				set_country_flag = GBR_works_credit_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_works_credit_act_support = yes
+			}
+			activate_mission = GBR_works_credit_act_debate
 		}
 	}
 
@@ -9727,6 +12044,45 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Recollecting_the_thoughts_of_the_American_pioneers"
+			add_stability = 0.05
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.04 }
+			add_ideas = GBR_Jeffersonian_Economic_Democracy
+			add_tech_bonus = {
+				name = GBR_Recollecting_the_thoughts_of_the_American_pioneers
+				bonus = 0.75
+				uses = 1
+				category = industry
+			}
+			custom_effect_tooltip = GBR_pound_pioneers_votes_tt
+			hidden_effect = {
+				set_country_flag = GBR_pound_pioneers_votes
+				GBR_refresh_commons_seats = yes
+			}
+			if = {
+				limit = { country_exists = USA }
+				add_opinion_modifier = { target = USA modifier = GBR_pound_american_pioneers_opinion }
+				USA = { add_opinion_modifier = { target = ROOT modifier = GBR_pound_american_pioneers_opinion } }
+			}
+			if = {
+				limit = { country_exists = CAL }
+				add_opinion_modifier = { target = CAL modifier = GBR_pound_american_pioneers_opinion }
+				CAL = { add_opinion_modifier = { target = ROOT modifier = GBR_pound_american_pioneers_opinion } }
+			}
+			if = {
+				limit = { country_exists = COR }
+				add_opinion_modifier = { target = COR modifier = GBR_pound_american_pioneers_opinion }
+				COR = { add_opinion_modifier = { target = ROOT modifier = GBR_pound_american_pioneers_opinion } }
+			}
+			if = {
+				limit = { country_exists = NEE }
+				add_opinion_modifier = { target = NEE modifier = GBR_pound_american_pioneers_opinion }
+				NEE = { add_opinion_modifier = { target = ROOT modifier = GBR_pound_american_pioneers_opinion } }
+			}
+			if = {
+				limit = { country_exists = TEX }
+				add_opinion_modifier = { target = TEX modifier = GBR_pound_american_pioneers_opinion }
+				TEX = { add_opinion_modifier = { target = ROOT modifier = GBR_pound_american_pioneers_opinion } }
+			}
 		}
 	}
 
@@ -9743,6 +12099,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Pound_Flag
 		}
 		prerequisite = {
@@ -9752,6 +12109,24 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Waving_the_anti-oligarchic_banner"
+			hidden_effect = {
+				set_variable = { GBR_Antitrust_Commission_production_factory_max_efficiency_factor = 0.06 }
+				set_variable = { GBR_Antitrust_Commission_production_factory_start_efficiency_factor = 0.05 }
+				set_variable = { GBR_Antitrust_Commission_local_resources_factor = 0.1 }
+				set_variable = { GBR_Antitrust_Commission_global_building_slots_factor = 0.1 }
+				set_variable = { GBR_Antitrust_Commission_line_change_production_efficiency_factor = -0.1 }
+				set_variable = { GBR_Antitrust_Commission_industrial_capacity_factory = -0.03 }
+				set_variable = { GBR_Antitrust_Commission_stability_factor = 0 }
+				set_variable = { GBR_Antitrust_Commission_consumer_goods_factor = 0 }
+				set_variable = { GBR_Antitrust_Commission_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_Antitrust_Commission_production_speed_industrial_complex_factor = 0 }
+				set_variable = { GBR_antitrust_act_delays_used = 0 }
+				set_country_flag = GBR_antitrust_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_antitrust_act_support = yes
+			}
+			activate_mission = GBR_antitrust_act_debate
 		}
 	}
 
@@ -9777,6 +12152,38 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Free_land_free_currency_natural_economic_order"
+			add_stability = 0.06
+			every_owned_state = {
+				random_select_amount = 3
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+				}
+				hidden_effect = { set_state_flag = GBR_pound_free_land_site }
+				increase_state_category_by_one_level = yes
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+					NOT = { has_state_category = twelve }
+					NOT = { has_state_flag = GBR_pound_free_land_site }
+				}
+				increase_state_category_by_one_level = yes
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = { every_owned_state = { clr_state_flag = GBR_pound_free_land_site } }
+			custom_effect_tooltip = GBR_stamp_scrip_upgrade_tt
+			custom_effect_tooltip = {
+				localization_key = tooltip_modify_dynmod
+				DYNMOD = GBR_Stamp_Scrip
+			}
+			effect_tooltip = { GBR_free_land_stamp_scrip_bonus = yes }
 		}
 	}
 
@@ -9802,6 +12209,28 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Volitionist_Economics"
+			add_political_power = 50
+			add_war_support = 0.06
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { has_dlc_aat = yes }
+				every_military_industrial_organization = {
+					random_select_amount = 2
+					limit = { is_mio_available = yes }
+					add_mio_size = 1
+					add_mio_funds = 1500
+				}
+			}
+			add_timed_idea = { idea = GBR_Production_Mobilization days = 365 }
+			custom_effect_tooltip = GBR_Production_Mobilization_extension_tt
 		}
 	}
 
@@ -9818,6 +12247,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Pound_Flag
 		}
 		prerequisite = {
@@ -9827,6 +12257,23 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Stamp-Scrip_credit_currency"
+			hidden_effect = {
+				set_variable = { GBR_Stamp_Scrip_consumer_goods_factor = -0.12 }
+				set_variable = { GBR_Stamp_Scrip_industrial_capacity_factory = 0.05 }
+				set_variable = { GBR_Stamp_Scrip_production_factory_efficiency_gain_factor = 0.04 }
+				set_variable = { GBR_Stamp_Scrip_production_speed_industrial_complex_factor = 0.05 }
+				set_variable = { GBR_Stamp_Scrip_stability_factor = -0.08 }
+				set_variable = { GBR_Stamp_Scrip_political_power_factor = -0.05 }
+				set_variable = { GBR_Stamp_Scrip_production_factory_max_efficiency_factor = 0 }
+				set_variable = { GBR_Stamp_Scrip_monthly_population = 0 }
+				set_variable = { GBR_Stamp_Scrip_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_stamp_scrip_act_delays_used = 0 }
+				set_country_flag = GBR_stamp_scrip_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_stamp_scrip_act_support = yes
+			}
+			activate_mission = GBR_stamp_scrip_act_debate
 		}
 	}
 
@@ -9855,6 +12302,13 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Maximalist_national_ideology"
+			if = {
+				limit = { has_idea = GBR_Production_Mobilization }
+				modify_timed_idea = { idea = GBR_Production_Mobilization days = 180 }
+			}
+			add_political_power = 60
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.06 }
+			add_popularity = { ideology = totalist popularity = 0.02 }
 		}
 	}
 
@@ -9883,6 +12337,18 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_Legacy_of_Malatesta"
+			swap_ideas = {
+				remove_idea = GBR_PM_Pound_idea_2
+				add_idea = GBR_PM_Pound_idea_3
+			}
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_tech_bonus = {
+				name = GBR_The_Legacy_of_Malatesta
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
 		}
 	}
 
@@ -9914,6 +12380,17 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Make_It_New"
+			hidden_effect = {
+				if = {
+					limit = { GBR_pound_event_term = yes }
+					country_event = { id = uk.530 days = 5 random_days = 6 }
+				}
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Pound_idea_3
+				add_idea = GBR_PM_Pound_idea_4
+			}
+			add_political_power = 75
 		}
 	}
 
@@ -9942,6 +12419,23 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_revolution_of_individual_sovereignty"
+			hidden_effect = {
+				if = {
+					limit = { GBR_douglas_event_term = yes  }
+					country_event = { id = uk.510 days = 10 random_days = 11 }
+				}
+			}
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.05 }
+			add_political_power = 40
+			custom_effect_tooltip = GBR_douglas_individual_sovereignty_votes_tt
+			hidden_effect = {
+				set_country_flag = GBR_douglas_individual_sovereignty_votes
+				GBR_refresh_commons_seats = yes
+			}
+			swap_ideas = {
+				remove_idea = GBR_PM_Douglas_idea_2
+				add_idea = GBR_PM_Douglas_idea_3
+			}
 		}
 	}
 
@@ -9967,6 +12461,9 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Beyond_the_Whig_Constitution"
+			add_political_power = 50
+			add_stability = 0.05
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.08 }
 		}
 	}
 
@@ -9983,6 +12480,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Douglas_Flag
 		}
 		prerequisite = {
@@ -9995,6 +12493,31 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Eliminate_the_fallacy_of_balanced_budget"
+			hidden_effect = {
+				set_variable = { GBR_National_Credit_Authority_consumer_goods_factor = -0.12 }
+				set_variable = { GBR_National_Credit_Authority_production_speed_buildings_factor = 0.08 }
+				set_variable = { GBR_National_Credit_Authority_production_factory_max_efficiency_factor = 0.05 }
+				set_variable = { GBR_National_Credit_Authority_stability_factor = 0.05 }
+				set_variable = { GBR_National_Credit_Authority_political_power_gain = -0.1 }
+				set_variable = { GBR_National_Credit_Authority_trade_opinion_factor = -0.15 }
+				set_variable = { GBR_National_Credit_Authority_min_export = 0 }
+				set_variable = { GBR_National_Credit_Authority_monthly_population = 0 }
+				set_variable = { GBR_National_Credit_Authority_industrial_capacity_factory = 0 }
+				set_variable = { GBR_National_Credit_Authority_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_national_credit_act_delays_used = 0 }
+				set_country_flag = GBR_national_credit_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_national_credit_act_support = yes
+			}
+			activate_mission = GBR_national_credit_act_debate
+			hidden_effect = {
+				if = {
+					limit = { GBR_douglas_event_term = yes has_country_flag = GBR_douglas_waiting_509 }
+					clr_country_flag = GBR_douglas_waiting_509
+					country_event = { id = uk.509 days = 10 random_days = 6 }
+				}
+			}
 		}
 	}
 
@@ -10011,6 +12534,7 @@ focus_tree = {
 		}
 
 		available = {
+			GBR_can_propose_bill = yes
 			has_country_flag = GBR_Prime_Minister_Douglas_Flag
 		}
 		prerequisite = {
@@ -10020,6 +12544,23 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_No_more_financial_slavery"
+			hidden_effect = {
+				set_variable = { GBR_Private_Debt_Relief_consumer_goods_factor = -0.1 }
+				set_variable = { GBR_Private_Debt_Relief_production_speed_industrial_complex_factor = 0.1 }
+				set_variable = { GBR_Private_Debt_Relief_industrial_capacity_factory = 0.05 }
+				set_variable = { GBR_Private_Debt_Relief_trade_opinion_factor = -0.15 }
+				set_variable = { GBR_Private_Debt_Relief_production_speed_buildings_factor = 0 }
+				set_variable = { GBR_Private_Debt_Relief_stability_factor = 0 }
+				set_variable = { GBR_Private_Debt_Relief_monthly_population = 0 }
+				set_variable = { GBR_Private_Debt_Relief_production_speed_arms_factory_factor = 0 }
+				set_variable = { GBR_Private_Debt_Relief_local_resources_factor = 0 }
+				set_variable = { GBR_private_debt_act_delays_used = 0 }
+				set_country_flag = GBR_private_debt_act_debating
+				GBR_roll_social_credit_votes = yes
+				GBR_refresh_commons_seats = yes
+				GBR_count_private_debt_act_support = yes
+			}
+			activate_mission = GBR_private_debt_act_debate
 		}
 	}
 
@@ -10045,6 +12586,11 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Remove_the_shackles_of_party_politics"
+			add_political_power = 45
+			add_popularity = { ideology = authoritarian_democrat popularity = 0.05 }
+			add_stability = 0.03
+			custom_effect_tooltip = GBR_douglas_independents_tt
+			hidden_effect = { GBR_record_douglas_independents = yes }
 		}
 	}
 
@@ -10070,6 +12616,9 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_Bring_vitality_to_the_Botanical_Garden"
+			add_political_power = 50
+			custom_effect_tooltip = GBR_Bring_vitality_to_the_Botanical_Garden_tt
+			hidden_effect = { GBR_strengthen_privy_council = yes }
 		}
 	}
 
@@ -10101,6 +12650,11 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GBR_The_justice_of_social_credit"
+			add_political_power = 75
+			swap_ideas = {
+				remove_idea = GBR_PM_Douglas_idea_3
+				add_idea = GBR_PM_Douglas_idea_4
+			}
 		}
 	}
 
@@ -12526,7 +15080,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_The_Revival_of_Ancient_England
@@ -12551,7 +15105,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_A_Defence_of_Aristocracy
@@ -12576,7 +15130,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_A_Defence_of_Aristocracy
@@ -12601,7 +15155,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_A_Defence_of_Aristocracy
@@ -12626,7 +15180,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_Ignite_the_corrupt_and_fallen_Holy_See
@@ -12651,7 +15205,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_Ignite_the_corrupt_and_fallen_Holy_See
@@ -12676,7 +15230,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_The_Growth_of_a_Superme_Leader
@@ -12704,7 +15258,7 @@ focus_tree = {
 			factor = 10 
 		}
 		available = {
-			has_country_flag = GBR_Prime_Minister_Wallop_Flag
+			has_country_flag = GBR_Prime_Minister_Ludovici_Flag
 		}
 		prerequisite = {
 			focus = GBR_Reject_the_Democratic_Herd_Army

@@ -106,6 +106,701 @@ spriteTypes = {
 		noOfFrames = 6
 	}
 	spriteType = {
+		name = "GFX_GBR_whitehall_background"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Background.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_frame"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_frame.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Baldwin"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Baldwin.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Chamberlain"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Chamberlain.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Macmillan"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_MacMillan.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Eden"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Eden.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Croft"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Corft.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Mega"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Megan.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Samuel"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Samuel.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Simon"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Simon.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Sinclair"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Sinclair.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Attlee"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Attlee.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Bevin"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Bevin.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_MacDonald"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_MacDonald.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Douglas"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Douglas.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Pound"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Pound.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Chesterton"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Chesterton.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Domvile"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Domvile.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Jerrold"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Jernold.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Oliver_Stanley"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Oliver_Stanley.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Walter_Elliot"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Walter_Elliot.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Neville_Chamberlain"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Neville_Chamberlain.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Kingsley_Wood"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Kingsley_Wood.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Robert_Boothby"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Robert_Boothby.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_John_Colville"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Colville.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Leo_Amery_eco"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Leo_Amery_eco.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Anthony_Eden"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Anthony_Eden.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Edward_Wood"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Edward_Wood.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Duff_Cooper_for"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Duff_Cooper_for.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_George_Lloyd"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_George_Lloyd.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_John_Gilmour"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Gilmour.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Samuel_Hoare"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Samuel_Hoare.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Oliver_Stanley_sec"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Oliver_Stanley_sec.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Walter_Elliot_sec"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Walter_Elliot_sec.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Douglas_Hogg"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Douglas_Hogg.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Duff_Cooper"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Duff_Cooper.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Philip_Cunliffe_Lister"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Philip_Cunliffe_Lister.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Adrian_Carton_de_Wiart"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Adrian_Carton_de_Wiart.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Leo_Amery"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Leo_Amery.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Edward_Cavendish"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Edward_Cavendish.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Vere_Ponsonby"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Vere_Ponsonby.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_R_H_Tawney"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_R_H_Tawney.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_William_Beveridge_lab"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_William_Beveridge_lab.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Ernest_Simon_lab"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Ernest_Simon_lab.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_William_Beveridge"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_William_Beveridge.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Ernest_Simon"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Ernest_Simon.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Walter_Layton"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Walter_Layton.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Walter_Runciman"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Walter_Runciman.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_David_Davies"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_David_Davies.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Geoffrey_Mander"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Geoffrey_Mander.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Philip_Kerr_for"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Philip_Kerr_for.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Goronwy_Owen"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Goronwy_Owen.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Isaac_Foot"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Isaac_Foot.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Percy_Harris"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Percy_Harris.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_John_Anderson"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Anderson.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Joseph_Kenworthy"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Joseph_Kenworthy.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Archibald_Sinclair"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Archibald_Sinclair.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Violet_Bonham_Carter"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Violet_Bonham_Carter.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Philip_Kerr"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Philip_Kerr.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Walter_Layton_col"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Walter_Layton_col.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Ernest_Bevin"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Ernest_Bevin.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_James_Chuter_Ede_lab"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_James_Chuter_Ede_lab.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Hugh_Gaitskell"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Hugh_Gaitskell.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Hugh_Dalton"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Hugh_Dalton.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Philip_Noel_Baker"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Philip_Noel_Baker.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_William_Wedgwood_Benn_for"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_William_Wedgwood_Benn_for.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Herbrand_Sackville"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Herbrand_Sackville.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_James_Chuter_Ede"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_James_Chuter_Ede.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Herbert_Morrison"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Herbert_Morrison.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_William_Wedgwood_Benn"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_William_Wedgwood_Benn.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Clement_Attlee"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Clement_Attlee.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Malcolm_MacDonald"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Malcolm_MacDonald.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Philip_Noel_Baker_col"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Philip_Noel_Baker_col.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Mary_Neal"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Mary_Neal.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Rolf_Gardiner_lab"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Rolf_Gardiner_lab.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Rolf_Gardiner"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Rolf_Gardiner.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Mary_Neal_eco"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Mary Neal_eco.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Ezra_Pound"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Ezra_Pound.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Ross_Nichols"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Ross_Nichols.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Wilfred_Townend"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Wilfred_Townend.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Maxwell_Knight"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Maxwell_Knight.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Gerald_Gardner_sec"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Gerald_Gardner_sec.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_minister_Desmond_Morton"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Desmond_Morton.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_whitehall_pm_Hargrave"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Hargrave.png"
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Chancellor_Douglas_Hogg"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Douglas_Hogg_Court.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Chancellor_Thomas_Inskip"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Thomas_Inskip.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Chancellor_John_Sankey"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Sankey.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Chancellor_John_Simon"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Simon.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Chancellor_William_Jowitt"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_William_Jowitt.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Robert_Cecil"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Robert_Cecil.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Stanley_Baldwin"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Stanley_Baldwin.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Harold_Macmillan"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Harold_Macmillan.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Robert_Vansittart"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Robert_Vansittart.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Archibald_Sinclair"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Archibald_Sinclair_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Percy_Harris"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Percy_Harris_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Isaac_Foot"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Isaac_Foot_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Herbert_Samuel"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Herbert_Samuel.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Herbert_Morrison"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Herbert_Morrison_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Herbrand_Sackville"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Herbrand_Sackville_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_John_Anderson"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Anderson_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_Seal_Rolf_Gardiner"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Rolf_Gardiner_lord_privy_seal.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Edward_Wood"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Edward_Wood_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Douglas_Hogg"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Douglas_Hogg_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Robert_Cecil"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Robert_Cecil_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Robert_Vansittart"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Robert_Vansittart_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Herbert_Samuel"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Herbert_Samuel_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_John_Simon"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Simon_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Derwent_Hall_Caine"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Derwent_Hall_Caine_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_Hugh_Gaitskell"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Hugh_Gaitskell_lord_president.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_John_Gordon_Hargrave"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_John_Hargrave.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_President_C_H_Douglas"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_C_H_Douglas.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_empty"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Privy_Counsellor_2.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_lang"
+		texturefile = "gfx/interface/GBRGUI/Cosmo_Gordon_Lang.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_lang_small"
+		texturefile = "gfx/interface/GBRGUI/Cosmo_Gordon_Lang_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_temple"
+		texturefile = "gfx/interface/GBRGUI/William_Temple.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_temple_small"
+		texturefile = "gfx/interface/GBRGUI/William_Temple_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_cadogan"
+		texturefile = "gfx/interface/GBRGUI/Alexander_Cadogan.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_cadogan_small"
+		texturefile = "gfx/interface/GBRGUI/Alexander_Cadogan_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_aga_khan"
+		texturefile = "gfx/interface/GBRGUI/Aga_Khan_III.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_aga_khan_small"
+		texturefile = "gfx/interface/GBRGUI/Aga_Khan_III_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_lindemann"
+		texturefile = "gfx/interface/GBRGUI/Frederick_Lindemann.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_lindemann_small"
+		texturefile = "gfx/interface/GBRGUI/Frederick_Lindemann_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_tizard"
+		texturefile = "gfx/interface/GBRGUI/Henry_Tizard.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_tizard_small"
+		texturefile = "gfx/interface/GBRGUI/Henry_Tizard_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_wells"
+		texturefile = "gfx/interface/GBRGUI/H_G_Wells.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_wells_small"
+		texturefile = "gfx/interface/GBRGUI/H_G_Wells_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_huxley"
+		texturefile = "gfx/interface/GBRGUI/Julian_Huxley.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_right_huxley_small"
+		texturefile = "gfx/interface/GBRGUI/Julian_Huxley_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_empty"
+		texturefile = "gfx/interface/GBRGUI/WhiteHall_Privy_Counsellor_1.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_keynes_small"
+		texturefile = "gfx/interface/GBRGUI/John_Maynard_Keynes_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_keynes"
+		texturefile = "gfx/interface/GBRGUI/John_Maynard_Keynes.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_norman_small"
+		texturefile = "gfx/interface/GBRGUI/Montagu_Norman_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_norman"
+		texturefile = "gfx/interface/GBRGUI/Montagu_Norman.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_stamp_small"
+		texturefile = "gfx/interface/GBRGUI/Josiah_Stamp_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_stamp"
+		texturefile = "gfx/interface/GBRGUI/Josiah_Stamp.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_pigou_small"
+		texturefile = "gfx/interface/GBRGUI/Arthur_Cecil_Pigou_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_pigou"
+		texturefile = "gfx/interface/GBRGUI/Arthur_Cecil_Pigou.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_keyes_small"
+		texturefile = "gfx/interface/GBRGUI/Roger_Keyes_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_keyes"
+		texturefile = "gfx/interface/GBRGUI/Roger_Keyes.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_mountbatten_small"
+		texturefile = "gfx/interface/GBRGUI/Louis_Mountbatten_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_mountbatten"
+		texturefile = "gfx/interface/GBRGUI/Louis_Mountbatten.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_dowding_small"
+		texturefile = "gfx/interface/GBRGUI/Hugh_Dowding_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_dowding"
+		texturefile = "gfx/interface/GBRGUI/Hugh_Dowding.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_cunningham_small"
+		texturefile = "gfx/interface/GBRGUI/Andrew_Cunningham_small.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_pc_left_cunningham"
+		texturefile = "gfx/interface/GBRGUI/Andrew_Cunningham.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_norman"
+		texturefile = "gfx/interface/ministers/GBR/GBR_Montagu_Norman.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_keyes"
+		texturefile = "gfx/interface/ministers/GBR/GBR_Roger_Keyes.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_mountbatten"
+		texturefile = "gfx/leaders/CAN/Portrait_Canada_Louis_Mountbatten.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_dowding"
+		texturefile = "gfx/interface/ministers/ENG/ENG_Hugh_Dowding.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_cunningham"
+		texturefile = "gfx/leaders/CAN/Portrait_England_Andrew_Cunningham.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_aga_khan"
+		texturefile = "gfx/interface/ministers/DEH/DEH_Aga_Khan_III.png"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_GBR_pc_wells"
+		texturefile = "gfx/leaders/ENG/Portrait_England_H_G_Wells.png"
+		noOfFrames = 1
+	}
+	spriteType = {
 		name = "GFX_GBR_house_of_commons_background"
 		texturefile = "gfx/interface/GBRGUI/House_of_Commons_Background.png"
 		noOfFrames = 1

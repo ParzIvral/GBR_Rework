@@ -1,20 +1,3 @@
-# 地区作用域。先使用空余建筑位，只在没有空位时补一个。
-GBR_build_one_civilian_factory = {
-	if = {
-		limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } } }
-		add_extra_state_shared_building_slots = 1
-	}
-	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-}
-
-GBR_build_one_military_factory = {
-	if = {
-		limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_constructions = yes } } }
-		add_extra_state_shared_building_slots = 1
-	}
-	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-}
-
 # 在归乡内阁成立时记录合资格的临时首相。旗标用于党魁提名和威斯敏斯特悬浮提示。
 GBR_record_first_election_incumbent = {
 	if = {
@@ -123,7 +106,103 @@ GBR_begin_first_election_government = {
 }
 
 # 各党共用选举季收尾。uk.100 弹出时已开票，组阁后按开票结果刷新下议院。
+# 组阁完成后按白厅人选授予固定三席特质。
+GBR_appoint_privy_council = {
+	if = {
+		limit = { GBR_pc_pm_Baldwin = yes }
+		add_ideas = { GBR_pc_fixed_Douglas_Hogg GBR_pc_fixed_Robert_Cecil GBR_pc_fixed_Edward_Wood }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Macmillan = yes }
+		add_ideas = { GBR_pc_fixed_Douglas_Hogg GBR_pc_fixed_Stanley_Baldwin GBR_pc_fixed_Robert_Cecil }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Chamberlain = yes }
+		add_ideas = { GBR_pc_fixed_Thomas_Inskip GBR_pc_fixed_Stanley_Baldwin GBR_pc_fixed_Douglas_Hogg }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Eden = yes }
+		add_ideas = { GBR_pc_fixed_Thomas_Inskip GBR_pc_fixed_Harold_Macmillan GBR_pc_fixed_Robert_Vansittart }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Croft = yes }
+		add_ideas = { GBR_pc_fixed_Thomas_Inskip GBR_pc_fixed_Robert_Vansittart GBR_pc_fixed_Edward_Wood }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Simon = yes }
+		add_ideas = { GBR_pc_fixed_Thomas_Inskip GBR_pc_fixed_Herbert_Samuel GBR_pc_fixed_Robert_Cecil }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Pound = yes }
+		add_ideas = { GBR_pc_fixed_Thomas_Inskip GBR_pc_fixed_Rolf_Gardiner GBR_pc_fixed_C_H_Douglas }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Mega = yes }
+		add_ideas = { GBR_pc_fixed_John_Sankey GBR_pc_fixed_Archibald_Sinclair GBR_pc_fixed_Herbert_Samuel }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Samuel = yes }
+		add_ideas = { GBR_pc_fixed_John_Sankey GBR_pc_fixed_Percy_Harris GBR_pc_fixed_John_Simon }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_MacDonald = yes }
+		add_ideas = { GBR_pc_fixed_John_Sankey GBR_pc_fixed_Herbert_Morrison GBR_pc_fixed_Derwent_Hall_Caine }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Douglas = yes }
+		add_ideas = { GBR_pc_fixed_John_Sankey GBR_pc_fixed_John_Anderson GBR_pc_fixed_John_Gordon_Hargrave }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Hargrave = yes }
+		add_ideas = { GBR_pc_fixed_John_Sankey GBR_pc_fixed_John_Anderson GBR_pc_fixed_C_H_Douglas }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Sinclair = yes }
+		add_ideas = { GBR_pc_fixed_John_Simon GBR_pc_fixed_Isaac_Foot GBR_pc_fixed_Herbert_Samuel }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Attlee = yes }
+		add_ideas = { GBR_pc_fixed_William_Jowitt GBR_pc_fixed_Herbert_Morrison GBR_pc_fixed_Derwent_Hall_Caine }
+	}
+	else_if = {
+		limit = { GBR_pc_pm_Bevin = yes }
+		add_ideas = { GBR_pc_fixed_William_Jowitt GBR_pc_fixed_Herbrand_Sackville GBR_pc_fixed_Hugh_Gaitskell }
+	}
+}
+
+GBR_strengthen_privy_council = {
+	if = {
+		limit = { has_idea = GBR_pc_fixed_John_Sankey }
+		swap_ideas = { remove_idea = GBR_pc_fixed_John_Sankey add_idea = GBR_pc_fixed_John_Sankey_2 }
+	}
+	if = {
+		limit = { has_idea = GBR_pc_fixed_John_Anderson }
+		swap_ideas = { remove_idea = GBR_pc_fixed_John_Anderson add_idea = GBR_pc_fixed_John_Anderson_2 }
+	}
+	if = {
+		limit = { has_idea = GBR_pc_fixed_John_Gordon_Hargrave }
+		swap_ideas = { remove_idea = GBR_pc_fixed_John_Gordon_Hargrave add_idea = GBR_pc_fixed_John_Gordon_Hargrave_2 }
+	}
+	if = { limit = { has_idea = GBR_pc_keynes } add_ideas = GBR_pc_keynes_bonus }
+	if = { limit = { has_idea = GBR_pc_norman } add_ideas = GBR_pc_norman_bonus }
+	if = { limit = { has_idea = GBR_pc_stamp } add_ideas = GBR_pc_stamp_bonus }
+	if = { limit = { has_idea = GBR_pc_pigou } add_ideas = GBR_pc_pigou_bonus }
+	if = { limit = { has_idea = GBR_pc_keyes } add_ideas = GBR_pc_keyes_bonus }
+	if = { limit = { has_idea = GBR_pc_mountbatten } add_ideas = GBR_pc_mountbatten_bonus }
+	if = { limit = { has_idea = GBR_pc_dowding } add_ideas = GBR_pc_dowding_bonus }
+	if = { limit = { has_idea = GBR_pc_cunningham } add_ideas = GBR_pc_cunningham_bonus }
+	if = { limit = { has_idea = GBR_pc_lang } add_ideas = GBR_pc_lang_bonus }
+	if = { limit = { has_idea = GBR_pc_temple } add_ideas = GBR_pc_temple_bonus }
+	if = { limit = { has_idea = GBR_pc_cadogan } add_ideas = GBR_pc_cadogan_bonus }
+	if = { limit = { has_idea = GBR_pc_aga_khan } add_ideas = GBR_pc_aga_khan_bonus }
+	if = { limit = { has_idea = GBR_pc_lindemann } add_ideas = GBR_pc_lindemann_bonus }
+	if = { limit = { has_idea = GBR_pc_tizard } add_ideas = GBR_pc_tizard_bonus }
+	if = { limit = { has_idea = GBR_pc_wells } add_ideas = GBR_pc_wells_bonus }
+	if = { limit = { has_idea = GBR_pc_huxley } add_ideas = GBR_pc_huxley_bonus }
+}
+
 GBR_finish_first_election = {
+	GBR_appoint_privy_council = yes
 	set_country_flag = GBR_general_election_held
 	clr_country_flag = GBR_westminster_election_season
 	clear_variable = GBR_first_election_military_popularity
@@ -961,252 +1040,268 @@ GBR_refresh_commonwealth_bonus = {
 	}
 }
 
-# 麦克米伦首届任期。以 uk.100 设置的首相旗标计时，待选日期只抽一次。
-GBR_macmillan_prepare_events = {
-	# 中间道路
+# 首届任期由 uk.100 一次排定。工龄另由 uk.306 与工业重组法案分别计时。
+GBR_macmillan_schedule_events = {
+	country_event = { id = uk.301 days = 7 random_days = 9 } # 唐宁街的出版商
+	country_event = { id = uk.10305 days = 100 random_days = 46 } # 中间道路
+	country_event = { id = uk.304 days = 200 random_days = 46 } # 多萝西的丈夫
+	country_event = { id = uk.10306 days = 275 random_days = 56 } # 奇怪的同床异梦者
+	country_event = { id = uk.10310 days = 1010 } # 老迪兹的门徒
+
+	# 1 月 1 日为第 0 天，第二个任职年度的 7 月 1 日和 8 月 12 日。
+	set_temp_variable = { GBR_macmillan_start_day = global.num_days }
+	modulo_temp_variable = { GBR_macmillan_start_day = 365 }
+	set_temp_variable = { GBR_macmillan_delay_302 = 546 }
+	subtract_from_temp_variable = { GBR_macmillan_delay_302 = GBR_macmillan_start_day }
 	if = {
 		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_305 }
-			NOT = { has_variable = GBR_macmillan_due_305 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 89 }
-			has_completed_focus = GBR_The_middle_ground_option
+			check_variable = { GBR_macmillan_delay_302 < 365 }
 		}
-		randomize_variable = { var = GBR_macmillan_due_305 distribution = uniform min = 15 max = 45 }
-		round_variable = GBR_macmillan_due_305
-		add_to_variable = { GBR_macmillan_due_305 = global.num_days }
+		add_to_temp_variable = { GBR_macmillan_delay_302 = 365 }
 	}
-	# 多萝西的丈夫。最晚第 290 天到期，留足首个纪念日前的 75 天。
+	country_event = { id = uk.302 days = GBR_macmillan_delay_302 } # 弹坑里的普罗米修斯
+	set_temp_variable = { GBR_macmillan_delay_303 = 588 }
+	subtract_from_temp_variable = { GBR_macmillan_delay_303 = GBR_macmillan_start_day }
 	if = {
 		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_304 }
-			NOT = { has_variable = GBR_macmillan_due_304 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 239 }
-			controls_state = 131
+			check_variable = { GBR_macmillan_delay_303 < 365 }
 		}
-		randomize_variable = { var = GBR_macmillan_due_304 distribution = uniform min = 0 max = 44 }
-		round_variable = GBR_macmillan_due_304
-		add_to_variable = { GBR_macmillan_due_304 = global.num_days }
+		add_to_temp_variable = { GBR_macmillan_delay_303 = 365 }
 	}
-	# 奇怪的同床异梦者
+	country_event = { id = uk.303 days = GBR_macmillan_delay_303 } # 光荣的十二日
+
+	# 第 626 至 990 天间的 11 月 27 日。渥太华回礼与年末会面错开。
+	set_temp_variable = { GBR_macmillan_delay_308 = 1060 }
+	subtract_from_temp_variable = { GBR_macmillan_delay_308 = GBR_macmillan_start_day }
 	if = {
 		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_306 }
-			NOT = { has_variable = GBR_macmillan_due_306 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 329 }
-			has_completed_focus = GBR_The_Birth_of_the_Industrial_Reorganization_Alliance
+			check_variable = { GBR_macmillan_delay_308 > 990 }
 		}
-		randomize_variable = { var = GBR_macmillan_due_306 distribution = uniform min = 30 max = 75 }
-		round_variable = GBR_macmillan_due_306
-		add_to_variable = { GBR_macmillan_due_306 = global.num_days }
+		subtract_from_temp_variable = { GBR_macmillan_delay_308 = 365 }
 	}
-	# 来自渥太华的回礼
+	country_event = { id = uk.10308 days = GBR_macmillan_delay_308 } # 六把椅子
 	if = {
 		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_309 }
-			NOT = { has_variable = GBR_macmillan_due_309 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 869 }
-			country_exists = CAN
-			NOT = { has_war_with = CAN }
-			OR = {
-				has_completed_focus = GBR_The_beginning_and_the_end_of_international_cooperation
-				has_completed_focus = GBR_Reaffirm_the_collective_security_of_the_Entente
+			check_variable = { GBR_macmillan_delay_308 > 840 }
+		}
+		country_event = { id = uk.10309 days = 765 random_days = 36 }
+	}
+	else = { country_event = { id = uk.10309 days = 885 random_days = 41 } }
+}
+
+# 克罗夫特：国策与帝国方案、学徒法案可按任意顺序完成。
+GBR_croft_upgrade_empire = {
+	if = {
+		limit = {
+			has_idea = GBR_imperial_council
+		}
+		swap_ideas = {
+			remove_idea = GBR_imperial_council
+			add_idea = GBR_imperial_executive_council
+		}
+		every_other_country = {
+			limit = {
+				is_in_faction_with = ROOT
+				OR = { tag = CAN tag = AST tag = SAF tag = DEH tag = NZL }
+			}
+			add_political_power = 25
+			add_stability = 0.03
+		}
+		
+	}
+	else_if = {
+		limit = {
+			has_idea = GBR_ottawa_system
+		}
+		swap_ideas = {
+			remove_idea = GBR_ottawa_system
+			add_idea = GBR_london_ottawa_system
+		}
+		if = {
+			limit = {
+				country_exists = CAN
+				is_in_faction_with = CAN
+			}
+			random_owned_state = {
+				limit = {
+					OR = { GBR_is_home_factory_state = yes state = 126 }
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			CAN = {
+				random_owned_state = {
+					limit = { is_core_of = CAN is_controlled_by = CAN impassable = no }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
 			}
 		}
-		randomize_variable = { var = GBR_macmillan_due_309 distribution = uniform min = 30 max = 90 }
-		round_variable = GBR_macmillan_due_309
-		add_to_variable = { GBR_macmillan_due_309 = global.num_days }
+	}
+	else_if = {
+		limit = {
+			has_idea = GBR_federation_proposal
+		}
+		swap_ideas = {
+			remove_idea = GBR_federation_proposal
+			add_idea = GBR_federation_committee
+		}
+		add_manpower = 10000
+		army_experience = 25
+		navy_experience = 25
 	}
 }
 
-GBR_macmillan_check_events = {
-	# KX 从 1 月 1 日开局，全年 365 天，1 月 1 日为第 0 天。
-	set_temp_variable = { GBR_macmillan_day = global.num_days }
-	modulo_temp_variable = { GBR_macmillan_day = 365 }
-	# 首周过后抽取 0 至 8 天的延迟。
+# 张伯伦的未竟之业：国策完成后才选定帝国路线时，由 uk.345 补发。
+GBR_croft_chamberlain_route_reward = {
 	if = {
 		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_301 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 6 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days < 15 }
-			NOT = { has_variable = GBR_macmillan_due_301 }
+			has_idea = GBR_imperial_executive_council
 		}
-		randomize_variable = { var = GBR_macmillan_due_301 distribution = uniform min = 0 max = 8 }
-		round_variable = GBR_macmillan_due_301
-		add_to_variable = { GBR_macmillan_due_301 = global.num_days }
-	}
-	# 弹坑里的普罗米修斯
-	if = {
-		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_302 }
-			check_variable = { GBR_macmillan_day = 181 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 364 }
+		add_political_power = 50
+		add_stability = 0.05
+		every_owned_state = {
+			random_select_amount = 3
+			limit = {
+				OR = { GBR_is_home_factory_state = yes state = 126 }
+				is_controlled_by = ROOT
+				impassable = no
+				NOT = { has_state_category = twelve }
+			}
+			increase_state_category_by_one_level = yes
 		}
-		set_country_flag = GBR_macmillan_seen_302
-		set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-		country_event = { id = uk.302 }
-	}
-	# 光荣的十二日
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_303 }
-			check_variable = { GBR_macmillan_day = 223 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 364 }
-			controls_state = 130
-			surrender_progress < 0.10
-			has_capitulated = no
+		every_owned_state = {
+			random_select_amount = 3
+			limit = {
+				OR = { GBR_is_home_factory_state = yes state = 126 }
+				is_controlled_by = ROOT
+				impassable = no
+			}
+			add_extra_state_shared_building_slots = 1
 		}
-		set_country_flag = GBR_macmillan_seen_303
-		set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-		country_event = { id = uk.303 }
-	}
-	# 六把椅子
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_308 }
-			check_variable = { GBR_macmillan_day > 303 }
-			check_variable = { GBR_macmillan_day < 349 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 999 }
-			has_completed_focus = GBR_The_Both_side_of_the_same_coin
-			has_country_flag = GBR_minimum_welfare_act_passed
-		}
-		set_country_flag = GBR_macmillan_seen_308
-		set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-		country_event = { id = uk.308 }
-	}
-	# 老迪兹的门徒
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_310 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1259 }
-			has_completed_focus = GBR_Disraeli_style_political_practice
-			OR = {
-				has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 1379 }
-				AND = {
-					has_completed_focus = GBR_Super_Mike_Back
-					OR = {
-						has_country_flag = GBR_macmillan_seen_308
-						NOT = {
-							AND = {
-								has_completed_focus = GBR_The_Both_side_of_the_same_coin
-								has_country_flag = GBR_minimum_welfare_act_passed
-							}
-						}
-					}
-				}
+		every_other_country = {
+			limit = {
+				is_in_faction_with = ROOT
+				OR = { tag = CAN tag = AST tag = SAF tag = DEH tag = NZL }
+			}
+			add_political_power = 30
+			add_stability = 0.03
+			random_owned_state = {
+				limit = { is_core_of = PREV is_controlled_by = PREV impassable = no infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 		}
-		set_country_flag = GBR_macmillan_seen_310
-		set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-		country_event = { id = uk.310 }
 	}
-	# 唐宁街的出版商
 	else_if = {
 		limit = {
-			NOT = { has_country_flag = GBR_macmillan_seen_301 }
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days < 90 }
-			has_variable = GBR_macmillan_due_301
-			check_variable = { var = GBR_macmillan_due_301 value = global.num_days compare = less_than_or_equals }
+			has_idea = GBR_london_ottawa_system
 		}
-		set_country_flag = GBR_macmillan_seen_301
-		set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-		country_event = { id = uk.301 }
-	}
-	# 给纪念日及圣诞节前的事件预留冷却期，第 1305 天后只保留季节事件和收尾事件。
-	else_if = {
-		limit = {
-			has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days < 1305 }
-			NOT = {
-				OR = {
-					AND = {
-						NOT = { has_country_flag = GBR_macmillan_seen_302 }
-						has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 290 }
-						check_variable = { GBR_macmillan_day > 106 }
-						check_variable = { GBR_macmillan_day < 182 }
-					}
-					AND = {
-						NOT = { has_country_flag = GBR_macmillan_seen_303 }
-						has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 290 }
-						check_variable = { GBR_macmillan_day > 148 }
-						check_variable = { GBR_macmillan_day < 224 }
-						controls_state = 130
-						surrender_progress < 0.10
-						has_capitulated = no
-					}
-					AND = {
-						NOT = { has_country_flag = GBR_macmillan_seen_308 }
-						has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 925 }
-						check_variable = { GBR_macmillan_day > 229 }
-						check_variable = { GBR_macmillan_day < 349 }
-						has_completed_focus = GBR_The_Both_side_of_the_same_coin
-						has_country_flag = GBR_minimum_welfare_act_passed
-					}
-				}
+		every_owned_state = {
+			random_select_amount = 3
+			limit = {
+				OR = { GBR_is_home_factory_state = yes state = 126 }
+				is_controlled_by = ROOT
+				impassable = no
 			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 		}
-		# 中间道路
+		add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = GBR }
+		add_tech_bonus = {
+			name = GBR_Chamberlain_unfinished_business
+			bonus = 0.75
+			uses = 1
+			category = industry
+		}
 		if = {
 			limit = {
-				NOT = { has_country_flag = GBR_macmillan_seen_305 }
-				has_variable = GBR_macmillan_due_305
-				check_variable = { var = GBR_macmillan_due_305 value = global.num_days compare = less_than_or_equals }
-				has_completed_focus = GBR_The_middle_ground_option
-			}
-			set_country_flag = GBR_macmillan_seen_305
-			set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-			country_event = { id = uk.305 }
-		}
-		# 多萝西的丈夫
-		else_if = {
-			limit = {
-				NOT = { has_country_flag = GBR_macmillan_seen_304 }
-				has_variable = GBR_macmillan_due_304
-				check_variable = { var = GBR_macmillan_due_304 value = global.num_days compare = less_than_or_equals }
-				controls_state = 131
-			}
-			set_country_flag = GBR_macmillan_seen_304
-			set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-			country_event = { id = uk.304 }
-		}
-		# 奇怪的同床异梦者
-		else_if = {
-			limit = {
-				NOT = { has_country_flag = GBR_macmillan_seen_306 }
-				has_variable = GBR_macmillan_due_306
-				check_variable = { var = GBR_macmillan_due_306 value = global.num_days compare = less_than_or_equals }
-				has_completed_focus = GBR_The_Birth_of_the_Industrial_Reorganization_Alliance
-			}
-			set_country_flag = GBR_macmillan_seen_306
-			set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-			country_event = { id = uk.306 }
-		}
-		# 工龄
-		else_if = {
-			limit = {
-				NOT = { has_country_flag = GBR_macmillan_seen_307 }
-				has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days > 689 }
-				has_country_flag = { flag = GBR_macmillan_seen_306 days > 179 }
-				has_country_flag = { flag = GBR_industrial_reorganisation_act_passed days > 119 }
-			}
-			set_country_flag = GBR_macmillan_seen_307
-			set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-			country_event = { id = uk.307 }
-		}
-		# 来自渥太华的回礼
-		else_if = {
-			limit = {
-				NOT = { has_country_flag = GBR_macmillan_seen_309 }
-				has_variable = GBR_macmillan_due_309
-				check_variable = { var = GBR_macmillan_due_309 value = global.num_days compare = less_than_or_equals }
 				country_exists = CAN
-				NOT = { has_war_with = CAN }
-				OR = {
-					has_completed_focus = GBR_The_beginning_and_the_end_of_international_cooperation
-					has_completed_focus = GBR_Reaffirm_the_collective_security_of_the_Entente
+				is_in_faction_with = CAN
+			}
+			CAN = {
+				every_owned_state = {
+					random_select_amount = 3
+					limit = {
+						is_core_of = CAN
+						is_controlled_by = CAN
+						impassable = no
+					}
+					add_extra_state_shared_building_slots = 1				
+					add_building_construction = { 
+						type = industrial_complex 
+						level = 1 
+						instant_build = yes 
+					}
+				}
+				every_owned_state = {
+					random_select_amount = 2
+					limit = {
+						is_core_of = CAN
+						is_controlled_by = CAN
+						impassable = no
+						is_coastal = yes
+					}
+					if = {
+						limit = {
+							NOT = { free_building_slots = { building = dockyard size > 0 include_constructions = yes } }
+						}
+						add_extra_state_shared_building_slots = 1
+					}
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+				add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = CAN }
+				add_tech_bonus = {
+					name = GBR_Chamberlain_unfinished_business
+					bonus = 1.0
+					uses = 1
+					category = industry
 				}
 			}
-			set_country_flag = GBR_macmillan_seen_309
-			set_country_flag = { flag = GBR_macmillan_pause value = 1 days = 75 }
-			country_event = { id = uk.309 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = GBR_federation_committee
+		}
+		every_owned_state = {
+			random_select_amount = 3
+			limit = {
+				OR = { GBR_is_home_factory_state = yes state = 126 }
+				is_controlled_by = ROOT
+				impassable = no
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		add_manpower = 15000
+		army_experience = 25
+		navy_experience = 25
+		air_experience = 25
+		if = {
+			limit = {
+				has_dlc_aat = yes
+			}
+			every_military_industrial_organization = {
+				random_select_amount = 2
+				limit = { is_mio_available = yes }
+				add_mio_size = 1
+				add_mio_funds = 1500
+			}
+		}
+		every_other_country = {
+			limit = {
+				is_in_faction_with = ROOT
+				OR = { tag = CAN tag = AST tag = SAF tag = DEH tag = NZL }
+			}
+			random_owned_state = {
+				limit = { is_core_of = PREV is_controlled_by = PREV impassable = no }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_manpower = 2000
+			army_experience = 10
 		}
 	}
 }

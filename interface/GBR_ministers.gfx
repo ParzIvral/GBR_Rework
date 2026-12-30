@@ -139,4 +139,20 @@ spriteTypes = {
 		name = "GFX_idea_GBR_Goronwy_Owen_sec_sli"
 		texturefile = "gfx/interface/ministers/GBR_Goronwy_Owen_sec_sli.png"
 	}
+	spriteType = {
+		name = "GFX_idea_GBR_Philip_Noel_Baker_for_sde"
+		texturefile = "gfx/interface/ministers/GBR_Philip_Noel_Baker_for_sde.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_William_Wedgwood_Benn_for_sde"
+		texturefile = "gfx/interface/ministers/GBR_William_Wedgwood_Benn_for_sde.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Herbrand_Sackville_for_sde"
+		texturefile = "gfx/interface/ministers/GBR_Herbrand_Sackville_for_sde.png"
+	}
+	spriteType = {
+		name = "GFX_idea_GBR_Herbert_Morrison_sec_sde"
+		texturefile = "gfx/interface/ministers/GBR/GBR_Herbert_Morrison.png"
+	}
 }

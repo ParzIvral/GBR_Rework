@@ -12,10 +12,14 @@ scripted_gui = {
 
 		effects = {
 			open_lords_click = {
+				set_variable = { GBR_pc_selecting = 0 }
 				clr_country_flag = GBR_westminster_commons_open
+				if = { limit = { NOT = { has_variable = GBR_pc_slot_4 } } set_variable = { GBR_pc_slot_4 = 0 } }
+				if = { limit = { NOT = { has_variable = GBR_pc_slot_5 } } set_variable = { GBR_pc_slot_5 = 0 } }
 				set_country_flag = GBR_westminster_lords_open
 			}
 			open_commons_click = {
+				set_variable = { GBR_pc_selecting = 0 }
 				clr_country_flag = GBR_westminster_lords_open
 				GBR_refresh_commons_seats = yes
 				set_country_flag = GBR_westminster_commons_open
@@ -32,8 +36,205 @@ scripted_gui = {
 			tag = GBR
 			has_country_flag = GBR_westminster_lords_open
 		}
+		properties = {
+			pc_fixed_1 = { image = "[GetGBRPCChancellorPortrait]" }
+			pc_fixed_2 = { image = "[GetGBRPCSealPortrait]" }
+			pc_fixed_3 = { image = "[GetGBRPCPresidentPortrait]" }
+			pc_slot_4_portrait = { image = "[GetGBRPCPortrait4]" }
+			pc_slot_5_portrait = { image = "[GetGBRPCPortrait5]" }
+			whitehall_pm_portrait = {
+				image = "[GetGBRWhitehallPrimeMinisterPortrait]"
+			}
+			whitehall_labour_portrait = {
+				image = "[GetGBRWhitehallLabourPortrait]"
+			}
+			whitehall_chancellor_portrait = {
+				image = "[GetGBRWhitehallChancellorPortrait]"
+			}
+			whitehall_foreign_portrait = {
+				image = "[GetGBRWhitehallForeignPortrait]"
+			}
+			whitehall_home_portrait = {
+				image = "[GetGBRWhitehallHomePortrait]"
+			}
+			whitehall_defence_portrait = {
+				image = "[GetGBRWhitehallDefencePortrait]"
+			}
+			whitehall_dominions_portrait = {
+				image = "[GetGBRWhitehallDominionsPortrait]"
+			}
+		}
+		dynamic_lists = {
+			whitehall_acts_grid = {
+				array = GBR_whitehall_acts
+				change_scope = no
+				index = whitehall_act_index
+				value = whitehall_act_value
+				entry_container = GBR_whitehall_act_entry
+			}
+		}
+		triggers = {
+			pc_left_background_visible = { GBR_pc_left_open = yes }
+			pc_left_title_visible = { GBR_pc_left_open = yes }
+			pc_left_close_visible = { GBR_pc_left_open = yes }
+			pc_left_keynes_visible = { GBR_pc_left_open = yes }
+			pc_left_norman_visible = { GBR_pc_left_open = yes }
+			pc_left_stamp_visible = { GBR_pc_left_open = yes }
+			pc_left_pigou_visible = { GBR_pc_left_open = yes }
+			pc_left_keyes_visible = { GBR_pc_left_open = yes }
+			pc_left_mountbatten_visible = { GBR_pc_left_open = yes }
+			pc_left_dowding_visible = { GBR_pc_left_open = yes }
+			pc_left_cunningham_visible = { GBR_pc_left_open = yes }
+			pc_left_fee_visible = { GBR_pc_left_open = yes }
+			pc_left_release_visible = { GBR_pc_left_open = yes }
+			pc_left_release_label_visible = { GBR_pc_left_open = yes }
+			pc_left_release_click_enabled = { GBR_pc_left_open = yes check_variable = { GBR_pc_slot_4 > 0 } }
+			pc_left_keynes_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_keynes = yes }
+			pc_left_norman_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_norman = yes }
+			pc_left_stamp_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_stamp = yes }
+			pc_left_pigou_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_pigou = yes }
+			pc_left_keyes_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_keyes = yes }
+			pc_left_mountbatten_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_mountbatten = yes }
+			pc_left_dowding_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_dowding = yes }
+			pc_left_cunningham_click_enabled = { GBR_pc_left_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_cunningham = yes }
+			pc_right_background_visible = { GBR_pc_right_open = yes }
+			pc_right_title_visible = { GBR_pc_right_open = yes }
+			pc_right_close_visible = { GBR_pc_right_open = yes }
+			pc_right_lang_visible = { GBR_pc_right_open = yes }
+			pc_right_temple_visible = { GBR_pc_right_open = yes }
+			pc_right_cadogan_visible = { GBR_pc_right_open = yes }
+			pc_right_aga_khan_visible = { GBR_pc_right_open = yes }
+			pc_right_lindemann_visible = { GBR_pc_right_open = yes }
+			pc_right_tizard_visible = { GBR_pc_right_open = yes }
+			pc_right_wells_visible = { GBR_pc_right_open = yes }
+			pc_right_huxley_visible = { GBR_pc_right_open = yes }
+			pc_right_fee_visible = { GBR_pc_right_open = yes }
+			pc_right_release_visible = { GBR_pc_right_open = yes }
+			pc_right_release_label_visible = { GBR_pc_right_open = yes }
+			pc_right_release_click_enabled = { GBR_pc_right_open = yes check_variable = { GBR_pc_slot_5 > 0 } }
+			pc_right_lang_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_lang = yes }
+			pc_right_temple_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_temple = yes }
+			pc_right_cadogan_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_cadogan = yes }
+			pc_right_aga_khan_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_aga_khan = yes }
+			pc_right_lindemann_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_lindemann = yes }
+			pc_right_tizard_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_tizard = yes }
+			pc_right_wells_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_wells = yes }
+			pc_right_huxley_click_enabled = { GBR_pc_right_open = yes GBR_pc_cabinet_in_office = yes GBR_pc_can_pay = yes GBR_pc_available_huxley = yes }
+			whitehall_acts_title_visible = { GBR_pc_selector_open = no }
+			whitehall_acts_scroll_visible = { GBR_pc_selector_open = no }
+			whitehall_acts_empty_visible = { GBR_pc_selector_open = no check_variable = { GBR_whitehall_acts^num = 0 } }
+		}
 		effects = {
+			pc_left_close_click = { set_variable = { GBR_pc_selecting = 0 } }
+			pc_left_release_click = { GBR_pc_clear_left = yes }
+			pc_left_keynes_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 1 }
+				add_ideas = GBR_pc_keynes
+			}
+			pc_left_norman_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 2 }
+				add_ideas = GBR_pc_norman
+			}
+			pc_left_stamp_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 3 }
+				add_ideas = GBR_pc_stamp
+			}
+			pc_left_pigou_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 4 }
+				add_ideas = GBR_pc_pigou
+			}
+			pc_left_keyes_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 5 }
+				add_ideas = GBR_pc_keyes
+			}
+			pc_left_mountbatten_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 6 }
+				add_ideas = GBR_pc_mountbatten
+			}
+			pc_left_dowding_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 7 }
+				add_ideas = GBR_pc_dowding
+			}
+			pc_left_cunningham_click = {
+				GBR_pc_clear_left = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_4 = 8 }
+				add_ideas = GBR_pc_cunningham
+			}
+			pc_right_close_click = { set_variable = { GBR_pc_selecting = 0 } }
+			pc_right_release_click = { GBR_pc_clear_right = yes }
+			pc_right_lang_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 9 }
+				add_ideas = GBR_pc_lang
+			}
+			pc_right_temple_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 10 }
+				add_ideas = GBR_pc_temple
+			}
+			pc_right_cadogan_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 11 }
+				add_ideas = GBR_pc_cadogan
+			}
+			pc_right_aga_khan_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 12 }
+				add_ideas = GBR_pc_aga_khan
+			}
+			pc_right_lindemann_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 13 }
+				add_ideas = GBR_pc_lindemann
+			}
+			pc_right_tizard_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 14 }
+				add_ideas = GBR_pc_tizard
+			}
+			pc_right_wells_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 15 }
+				add_ideas = GBR_pc_wells
+			}
+			pc_right_huxley_click = {
+				GBR_pc_clear_right = yes
+				add_political_power = -50
+				set_variable = { GBR_pc_slot_5 = 16 }
+				add_ideas = GBR_pc_huxley
+			}
+			pc_slot_4_click = {
+				if = { limit = { check_variable = { GBR_pc_selecting = 4 } } set_variable = { GBR_pc_selecting = 0 } }
+				else = { set_variable = { GBR_pc_selecting = 4 } }
+			}
+			pc_slot_5_click = {
+				if = { limit = { check_variable = { GBR_pc_selecting = 5 } } set_variable = { GBR_pc_selecting = 0 } }
+				else = { set_variable = { GBR_pc_selecting = 5 } }
+			}
 			close_lords_click = {
+				set_variable = { GBR_pc_selecting = 0 }
 				clr_country_flag = GBR_westminster_lords_open
 			}
 		}

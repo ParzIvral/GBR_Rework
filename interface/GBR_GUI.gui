@@ -73,7 +73,7 @@ guiTypes = {
 			position = { x = 51 y = 298 }
 			quadTextureSprite = "GFX_GBR_commons_emblem_hitbox"
 			scale = 0.82
-			pdx_tooltip = "GBR_westminster_lords"
+			pdx_tooltip = "GBR_westminster_lords_desc"
 			clicksound = click_default
 		}
 		instantTextBoxType = {
@@ -118,37 +118,656 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "GBR_westminster_lords_window"
-		position = { x = 500 y = 95 }
-		size = { width = 460 height = 270 }
+		position = { x = -525 y = -452 }
+		size = { width = 1050 height = 904 }
+		orientation = center
 		moveable = yes
 
 		background = {
-			name = "background"
-			spriteType = "GFX_tiled_bg"
+			name = "whitehall_drag_background"
+			spriteType = "GFX_tiled_window_transparent"
+		}
+		iconType = {
+			name = "whitehall_background"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_whitehall_background"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_pm_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_labour_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_chancellor_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_foreign_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_home_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_defence_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_dominions_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "close_lords"
-			position = { x = -45 y = 14 }
+			position = { x = -42 y = 10 }
 			orientation = upper_right
 			quadTextureSprite = "GFX_closebutton"
 			clicksound = click_close
 			pdx_tooltip = "CLOSE"
 		}
 		instantTextBoxType = {
-			name = "chamber_title"
-			position = { x = 26 y = 24 }
-			font = "hoi_24header"
-			text = "GBR_westminster_lords"
-			maxWidth = 372
-			maxHeight = 36
+			name = "whitehall_title"
+			position = { x = 215 y = 24 }
+			font = "hoi_36header"
+			text = "GBR_whitehall_title"
+			maxWidth = 620
+			maxHeight = 46
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		# 内阁职位按底图各肖像框的下沿居中。
+		instantTextBoxType = {
+			name = "whitehall_labour"
+			position = { x = 28 y = 262 }
+			font = "hoi_18mbs"
+			text = "GBR_whitehall_labour"
+			maxWidth = 130
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
-			name = "chamber_description"
-			position = { x = 26 y = 85 }
+			name = "whitehall_chancellor"
+			position = { x = 159 y = 262 }
 			font = "hoi_18mbs"
-			text = "GBR_westminster_lords_desc"
-			maxWidth = 408
-			maxHeight = 125
+			text = "GBR_whitehall_chancellor"
+			maxWidth = 130
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_foreign"
+			position = { x = 289 y = 262 }
+			font = "hoi_18mbs"
+			text = "GBR_whitehall_foreign"
+			maxWidth = 130
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_home"
+			position = { x = 630 y = 262 }
+			font = "hoi_18mbs"
+			text = "GBR_whitehall_home"
+			maxWidth = 130
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_defence"
+			position = { x = 760 y = 262 }
+			font = "hoi_18mbs"
+			text = "GBR_whitehall_defence"
+			maxWidth = 130
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_dominions"
+			position = { x = 891 y = 262 }
+			font = "hoi_18mbs"
+			text = "GBR_whitehall_dominions"
+			maxWidth = 130
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_prime_minister"
+			position = { x = 434 y = 305 }
+			font = "hoi_24header"
+			text = "GBR_whitehall_prime_minister"
+			maxWidth = 180
+			maxHeight = 34
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "pc_fixed_1"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pc_name_1"
+			position = { x = 94 y = 577 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCChancellorName]"
+			maxWidth = 170
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "pc_fixed_2"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pc_name_2"
+			position = { x = 266 y = 577 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCSealName]"
+			maxWidth = 170
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "pc_fixed_3"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_westminster_portrait_blank"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pc_name_3"
+			position = { x = 440 y = 577 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCPresidentName]"
+			maxWidth = 170
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "pc_slot_4_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_pc_left_empty"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "pc_slot_5_portrait"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_pc_right_empty"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "whitehall_frame"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_GBR_whitehall_frame"
+			scale = 0.75
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "pc_fixed_hover_1"
+			position = { x = 116 y = 381 }
+			spriteType = "GFX_tiled_window_transparent"
+			size = { x = 126 y = 167 }
+			pdx_tooltip = "GBR_pc_slot_tt_1"
+		}
+		buttonType = {
+			name = "pc_fixed_hover_2"
+			position = { x = 289 y = 381 }
+			spriteType = "GFX_tiled_window_transparent"
+			size = { x = 126 y = 167 }
+			pdx_tooltip = "GBR_pc_slot_tt_2"
+		}
+		buttonType = {
+			name = "pc_fixed_hover_3"
+			position = { x = 462 y = 381 }
+			spriteType = "GFX_tiled_window_transparent"
+			size = { x = 126 y = 167 }
+			pdx_tooltip = "GBR_pc_slot_tt_3"
+		}
+		buttonType = {
+			name = "pc_slot_4"
+			position = { x = 635 y = 381 }
+			spriteType = "GFX_tiled_window_transparent"
+			size = { x = 126 y = 167 }
+			pdx_tooltip = "GBR_pc_slot_tt_4"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "pc_slot_4_name"
+			position = { x = 617 y = 577 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCMember4]"
+			maxWidth = 162
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "pc_slot_5"
+			position = { x = 807 y = 381 }
+			spriteType = "GFX_tiled_window_transparent"
+			size = { x = 126 y = 167 }
+			pdx_tooltip = "GBR_pc_slot_tt_5"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "pc_slot_5_name"
+			position = { x = 789 y = 577 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCMember5]"
+			maxWidth = 162
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		# 枢密院
+		instantTextBoxType = {
+			name = "whitehall_council"
+			position = { x = 33 y = 423 }
+			font = "hoi_24header"
+			text = "GBR_whitehall_council"
+			maxWidth = 54
+			maxHeight = 108
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_counsellor_1"
+			position = { x = 99 y = 553 }
+			font = "hoi_20bs"
+			text = "GBR_pc_chancellor"
+			maxWidth = 160
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_counsellor_2"
+			position = { x = 271 y = 553 }
+			font = "hoi_20bs"
+			text = "GBR_pc_seal"
+			maxWidth = 160
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_president"
+			position = { x = 445 y = 553 }
+			font = "hoi_20bs"
+			text = "GBR_whitehall_president"
+			maxWidth = 160
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_counsellor_4"
+			position = { x = 618 y = 553 }
+			font = "hoi_20bs"
+			text = "[GetGBRPCLabel4]"
+			maxWidth = 160
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "whitehall_counsellor_5"
+			position = { x = 790 y = 553 }
+			font = "hoi_20bs"
+			text = "[GetGBRPCLabel5]"
+			maxWidth = 160
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		# 白厅右下角。标题固定，法案列表每页显示六行。
+		instantTextBoxType = {
+			name = "whitehall_acts_title"
+			position = { x = 540 y = 615 }
+			font = "hoi_24header"
+			text = "GBR_whitehall_acts_title"
+			maxWidth = 480
+			maxHeight = 32
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "whitehall_acts_scroll"
+			position = { x = 543 y = 650 }
+			size = { width = 485 height = 234 }
+			verticalScrollbar = "right_vertical_slider"
+			background = {
+				name = "whitehall_acts_backdrop"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+			gridBoxType = {
+				name = "whitehall_acts_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 454 height = 100%% }
+				slotsize = { width = 454 height = 39 }
+				max_slots_horizontal = 1
+				add_horizontal = no
+			}
+		}
+		instantTextBoxType = {
+			name = "whitehall_acts_empty"
+			position = { x = 540 y = 747 }
+			font = "hoi_18mbs"
+			text = "GBR_whitehall_acts_empty"
+			maxWidth = 480
+			maxHeight = 28
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		# 左侧枢密顾问
+		buttonType = {
+			name = "pc_left_background"
+			position = { x = 532 y = 601 }
+			spriteType = "GFX_tiled_window_thin_border"
+			size = { x = 332 y = 221 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pc_left_title"
+			position = { x = 564 y = 612 }
+			font = "hoi_20bs"
+			text = "GBR_pc_heading_4"
+			maxWidth = 268
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "pc_left_close"
+			position = { x = 830 y = 608 }
+			quadTextureSprite = "GFX_closebutton"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+		}
+		buttonType = {
+			name = "pc_left_keynes"
+			position = { x = 552 y = 640 }
+			spriteType = "GFX_pc_left_keynes_small"
+			pdx_tooltip = "GBR_pc_keynes_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_norman"
+			position = { x = 628 y = 640 }
+			spriteType = "GFX_pc_left_norman_small"
+			pdx_tooltip = "GBR_pc_norman_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_stamp"
+			position = { x = 704 y = 640 }
+			spriteType = "GFX_pc_left_stamp_small"
+			pdx_tooltip = "GBR_pc_stamp_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_pigou"
+			position = { x = 780 y = 640 }
+			spriteType = "GFX_pc_left_pigou_small"
+			pdx_tooltip = "GBR_pc_pigou_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_keyes"
+			position = { x = 552 y = 710 }
+			spriteType = "GFX_pc_left_keyes_small"
+			pdx_tooltip = "GBR_pc_keyes_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_mountbatten"
+			position = { x = 628 y = 710 }
+			spriteType = "GFX_pc_left_mountbatten_small"
+			pdx_tooltip = "GBR_pc_mountbatten_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_dowding"
+			position = { x = 704 y = 710 }
+			spriteType = "GFX_pc_left_dowding_small"
+			pdx_tooltip = "GBR_pc_dowding_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_left_cunningham"
+			position = { x = 780 y = 710 }
+			spriteType = "GFX_pc_left_cunningham_small"
+			pdx_tooltip = "GBR_pc_cunningham_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "pc_left_fee"
+			position = { x = 541 y = 787 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCFee]"
+			maxWidth = 200
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "pc_left_release"
+			position = { x = 744 y = 781 }
+			spriteType = "GFX_tiled_decisions_bg_small"
+			size = { x = 104 y = 29 }
+			pdx_tooltip = "GBR_pc_release_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "pc_left_release_label"
+			position = { x = 744 y = 787 }
+			font = "hoi_16mbs"
+			text = "GBR_pc_release"
+			maxWidth = 104
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		# 右侧枢密顾问
+		buttonType = {
+			name = "pc_right_background"
+			position = { x = 704 y = 601 }
+			spriteType = "GFX_tiled_window_thin_border"
+			size = { x = 332 y = 221 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pc_right_title"
+			position = { x = 736 y = 612 }
+			font = "hoi_20bs"
+			text = "GBR_pc_heading_5"
+			maxWidth = 268
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "pc_right_close"
+			position = { x = 1002 y = 608 }
+			quadTextureSprite = "GFX_closebutton"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+		}
+		buttonType = {
+			name = "pc_right_lang"
+			position = { x = 724 y = 640 }
+			spriteType = "GFX_pc_right_lang_small"
+			pdx_tooltip = "GBR_pc_lang_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_temple"
+			position = { x = 800 y = 640 }
+			spriteType = "GFX_pc_right_temple_small"
+			pdx_tooltip = "GBR_pc_temple_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_cadogan"
+			position = { x = 876 y = 640 }
+			spriteType = "GFX_pc_right_cadogan_small"
+			pdx_tooltip = "GBR_pc_cadogan_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_aga_khan"
+			position = { x = 952 y = 640 }
+			spriteType = "GFX_pc_right_aga_khan_small"
+			pdx_tooltip = "GBR_pc_aga_khan_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_lindemann"
+			position = { x = 724 y = 710 }
+			spriteType = "GFX_pc_right_lindemann_small"
+			pdx_tooltip = "GBR_pc_lindemann_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_tizard"
+			position = { x = 800 y = 710 }
+			spriteType = "GFX_pc_right_tizard_small"
+			pdx_tooltip = "GBR_pc_tizard_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_wells"
+			position = { x = 876 y = 710 }
+			spriteType = "GFX_pc_right_wells_small"
+			pdx_tooltip = "GBR_pc_wells_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pc_right_huxley"
+			position = { x = 952 y = 710 }
+			spriteType = "GFX_pc_right_huxley_small"
+			pdx_tooltip = "GBR_pc_huxley_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "pc_right_fee"
+			position = { x = 713 y = 787 }
+			font = "hoi_16mbs"
+			text = "[GetGBRPCFee]"
+			maxWidth = 200
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "pc_right_release"
+			position = { x = 916 y = 781 }
+			spriteType = "GFX_tiled_decisions_bg_small"
+			size = { x = 104 y = 29 }
+			pdx_tooltip = "GBR_pc_release_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "pc_right_release_label"
+			position = { x = 916 y = 787 }
+			font = "hoi_16mbs"
+			text = "GBR_pc_release"
+			maxWidth = 104
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "GBR_whitehall_act_entry"
+		size = { width = 454 height = 35 }
+		background = {
+			name = "whitehall_act_frame"
+			quadTextureSprite = "GFX_tiled_button"
+		}
+		instantTextBoxType = {
+			name = "whitehall_act_name"
+			position = { x = 7 y = 7 }
+			font = "hoi_20bs"
+			text = "[GetGBRWhitehallActName]"
+			maxWidth = 440
+			maxHeight = 26
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
 		}
 	}
 

@@ -1380,6 +1380,42 @@ GBR_refresh_commons_seats = {
 		GBR_count_colonial_development_act_support = yes
 	}
 	if = {
+		limit = { has_active_mission = GBR_national_credit_act_debate }
+		GBR_count_national_credit_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_private_debt_act_debate }
+		GBR_count_private_debt_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_bank_reform_act_debate }
+		GBR_count_bank_reform_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_land_reclamation_act_debate }
+		GBR_count_land_reclamation_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_youth_service_act_debate }
+		GBR_count_youth_service_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_antitrust_act_debate }
+		GBR_count_antitrust_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_stamp_scrip_act_debate }
+		GBR_count_stamp_scrip_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_works_credit_act_debate }
+		GBR_count_works_credit_act_support = yes
+	}
+	if = {
+		limit = { has_active_mission = GBR_mechanisation_act_debate }
+		GBR_count_mechanisation_act_support = yes
+	}
+	if = {
 		limit = { has_active_mission = GBR_innovation_fund_act_debate }
 		GBR_count_innovation_fund_act_support = yes
 	}
@@ -1470,6 +1506,97 @@ GBR_set_commons_615_party_seats = {
 	set_variable = { GBR_commons_minor_seats = 37 }
 	GBR_set_commons_615_faction_seats = yes
 	GBR_finalize_commons_seat_layout = yes
+}
+
+# 驱除政党政治之缚：按三党现有席位等概率抽取，重建席位时沿用首次结果。
+GBR_record_douglas_independents = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_douglas_independents_recorded } }
+		GBR_refresh_commons_seats = yes
+		clear_temp_array = douglas_candidates
+		add_to_temp_array = { douglas_candidates = GBR_commons_conservative_seats }
+		add_to_temp_array = { douglas_candidates = GBR_commons_liberal_seats }
+		add_to_temp_array = { douglas_candidates = GBR_commons_labour_seats }
+		set_temp_variable = { douglas_pool = GBR_commons_conservative_seats }
+		add_to_temp_variable = { douglas_pool = GBR_commons_liberal_seats }
+		add_to_temp_variable = { douglas_pool = GBR_commons_labour_seats }
+		set_temp_variable_to_random = { var = douglas_count min = 25 max = 41 integer = yes }
+		clamp_temp_variable = { var = douglas_count max = douglas_pool }
+		resize_array = { array = GBR_douglas_departures size = 3 value = 0 }
+		for_loop_effect = {
+			end = douglas_count
+			set_temp_variable_to_random = { var = douglas_ticket max = douglas_pool integer = yes }
+			set_temp_variable = { douglas_found = 0 }
+			for_loop_effect = {
+				end = 3
+				value = douglas_party
+				break = douglas_found
+				subtract_from_temp_variable = { douglas_ticket = douglas_candidates^douglas_party }
+				if = {
+					limit = { check_variable = { douglas_ticket < 0 } }
+					subtract_from_temp_variable = { douglas_candidates^douglas_party = 1 }
+					subtract_from_temp_variable = { douglas_pool = 1 }
+					add_to_variable = { GBR_douglas_departures^douglas_party = 1 }
+					set_temp_variable = { douglas_found = 1 }
+				}
+			}
+		}
+		set_country_flag = GBR_douglas_independents_recorded
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
+}
+
+# 贯彻实践基督教原则：两派独立抽取，首次记录后只在重建席位布局时恢复转党人数。
+GBR_record_douglas_christian_accessions = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_douglas_christian_accessions_recorded } }
+		GBR_refresh_commons_seats = yes
+		random_list = {
+			1 = { set_variable = { GBR_douglas_from_diehard = 5 } }
+			1 = { set_variable = { GBR_douglas_from_diehard = 6 } }
+			1 = { set_variable = { GBR_douglas_from_diehard = 7 } }
+			1 = { set_variable = { GBR_douglas_from_diehard = 8 } }
+		}
+		clamp_variable = { var = GBR_douglas_from_diehard min = 0 max = GBR_commons_conservative_diehard_seats }
+		random_list = {
+			1 = { set_variable = { GBR_douglas_from_simon = 5 } }
+			1 = { set_variable = { GBR_douglas_from_simon = 6 } }
+			1 = { set_variable = { GBR_douglas_from_simon = 7 } }
+			1 = { set_variable = { GBR_douglas_from_simon = 8 } }
+		}
+		clamp_variable = { var = GBR_douglas_from_simon min = 0 max = GBR_commons_liberal_simon_seats }
+		set_country_flag = GBR_douglas_christian_accessions_recorded
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
+}
+
+# 社会经济的再生：两派独立抽取，首次记录后只在重建席位布局时恢复转党人数。
+GBR_record_hargrave_cooperative_accessions = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_hargrave_cooperative_accessions_recorded } }
+		GBR_refresh_commons_seats = yes
+		random_list = {
+			1 = { set_variable = { GBR_hargrave_from_reform = 5 } }
+			1 = { set_variable = { GBR_hargrave_from_reform = 6 } }
+			1 = { set_variable = { GBR_hargrave_from_reform = 7 } }
+			1 = { set_variable = { GBR_hargrave_from_reform = 8 } }
+			1 = { set_variable = { GBR_hargrave_from_reform = 9 } }
+		}
+		clamp_variable = { var = GBR_hargrave_from_reform min = 0 max = GBR_commons_conservative_reform_seats }
+		random_list = {
+			1 = { set_variable = { GBR_hargrave_from_unions = 5 } }
+			1 = { set_variable = { GBR_hargrave_from_unions = 6 } }
+			1 = { set_variable = { GBR_hargrave_from_unions = 7 } }
+			1 = { set_variable = { GBR_hargrave_from_unions = 8 } }
+			1 = { set_variable = { GBR_hargrave_from_unions = 9 } }
+		}
+		clamp_variable = { var = GBR_hargrave_from_unions min = 0 max = GBR_commons_labour_unions_seats }
+		set_country_flag = GBR_hargrave_cooperative_accessions_recorded
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
 }
 
 # 只在事件选项执行时计算转交人数和三派所得。
@@ -1710,46 +1837,174 @@ GBR_record_commons_corrupt_district_transfers = {
 	}
 }
 
+# 共用来源顺序：保守党、自由党、社会信用党、国民阵线、无党派。
+GBR_record_union_solidarity_seats = {
+	GBR_refresh_commons_seats = yes
+	clear_temp_array = union_candidates
+	add_to_temp_array = { union_candidates = GBR_commons_conservative_seats }
+	add_to_temp_array = { union_candidates = GBR_commons_liberal_seats }
+	add_to_temp_array = { union_candidates = GBR_commons_social_credit_seats }
+	add_to_temp_array = { union_candidates = GBR_commons_national_front_seats }
+	add_to_temp_array = { union_candidates = GBR_commons_minor_seats }
+	set_temp_variable_to_random = { var = union_count min = 10 max = 16 integer = yes }
+	GBR_draw_union_transfers = yes
+}
+
+GBR_record_cross_class_seats = {
+	GBR_refresh_commons_seats = yes
+	clear_temp_array = union_candidates
+	add_to_temp_array = { union_candidates = GBR_commons_conservative_seats }
+	add_to_temp_array = { union_candidates = GBR_commons_liberal_seats }
+	add_to_temp_array = { union_candidates = 0 }
+	add_to_temp_array = { union_candidates = 0 }
+	add_to_temp_array = { union_candidates = GBR_commons_minor_seats }
+	set_temp_variable_to_random = { var = union_count min = 20 max = 31 integer = yes }
+	GBR_draw_union_transfers = yes
+}
+
+GBR_draw_union_transfers = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_union_transfers_recorded } }
+		resize_array = { array = GBR_union_transfers size = 5 value = 0 }
+	}
+	set_temp_variable = { union_pool = 0 }
+	for_loop_effect = {
+		end = 5
+		value = union_source
+		add_to_temp_variable = { union_pool = union_candidates^union_source }
+	}
+	clamp_temp_variable = { var = union_count max = union_pool }
+	for_loop_effect = {
+		end = union_count
+		set_temp_variable_to_random = { var = union_ticket max = union_pool integer = yes }
+		set_temp_variable = { union_found = 0 }
+		for_loop_effect = {
+			end = 5
+			value = union_party
+			break = union_found
+			subtract_from_temp_variable = { union_ticket = union_candidates^union_party }
+			if = {
+				limit = { check_variable = { union_ticket < 0 } }
+				subtract_from_temp_variable = { union_candidates^union_party = 1 }
+				subtract_from_temp_variable = { union_pool = 1 }
+				add_to_variable = { GBR_union_transfers^union_party = 1 }
+				set_temp_variable = { union_found = 1 }
+			}
+		}
+	}
+	set_country_flag = GBR_union_transfers_recorded
+	clear_variable = GBR_commons_seat_total
+	GBR_refresh_commons_seats = yes
+}
+
+# 工党转席国策分别抽签，累计记录转出人数。重建下院时只重放结果。
+GBR_draw_labour_accessions = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = GBR_labour_accessions_recorded }
+			NOT = { has_country_flag = GBR_british_socialism_seats_recorded }
+			NOT = { has_country_flag = GBR_peace_charter_seats_recorded }
+		}
+		set_variable = { GBR_labour_from_liberal = 0 }
+		set_variable = { GBR_labour_from_minor = 0 }
+	}
+	set_temp_variable = { labour_pool = GBR_commons_liberal_seats }
+	add_to_temp_variable = { labour_pool = GBR_commons_minor_seats }
+	set_temp_variable = { labour_liberals = GBR_commons_liberal_seats }
+	clamp_temp_variable = { var = labour_count max = labour_pool }
+	for_loop_effect = {
+		end = labour_count
+		set_temp_variable_to_random = { var = labour_ticket max = labour_pool integer = yes }
+		if = {
+			limit = { check_variable = { labour_ticket < labour_liberals } }
+			subtract_from_temp_variable = { labour_liberals = 1 }
+			add_to_variable = { GBR_labour_from_liberal = 1 }
+		}
+		else = { add_to_variable = { GBR_labour_from_minor = 1 } }
+		subtract_from_temp_variable = { labour_pool = 1 }
+	}
+}
+
+GBR_record_labour_accessions = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_labour_accessions_recorded } }
+		GBR_refresh_commons_seats = yes
+		set_temp_variable_to_random = { var = labour_count min = 15 max = 26 integer = yes }
+		GBR_draw_labour_accessions = yes
+		set_country_flag = GBR_labour_accessions_recorded
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
+}
+
+GBR_record_british_socialism_seats = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_british_socialism_seats_recorded } }
+		GBR_refresh_commons_seats = yes
+		set_temp_variable_to_random = { var = labour_count min = 15 max = 21 integer = yes }
+		GBR_draw_labour_accessions = yes
+		set_country_flag = GBR_british_socialism_seats_recorded
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
+}
+
 # 自由党国策共用一份净转席记录，顺序为保守、自由、工党、社信、国阵、无党派。
 # 扩缩席时只重放净变化。resize_array 保留已有元素，第二项国策在第一项的基础上累加。
+GBR_draw_liberal_accessions = {
+	resize_array = { array = GBR_commons_liberal_focus_delta size = 6 value = 0 }
+	clear_temp_array = hymn_candidates
+	add_to_temp_array = { hymn_candidates = GBR_commons_conservative_seats }
+	add_to_temp_array = { hymn_candidates = 0 } # 排除自由党，保留相同的数组索引。
+	add_to_temp_array = { hymn_candidates = GBR_commons_labour_seats }
+	add_to_temp_array = { hymn_candidates = GBR_commons_social_credit_seats }
+	add_to_temp_array = { hymn_candidates = GBR_commons_national_front_seats }
+	add_to_temp_array = { hymn_candidates = GBR_commons_minor_seats }
+	set_temp_variable = { hymn_pool = GBR_commons_seat_total }
+	subtract_from_temp_variable = { hymn_pool = GBR_commons_liberal_seats }
+	clamp_temp_variable = { var = hymn_count max = hymn_pool }
+
+	# 每名候选议员等概率入选，抽中后立即从候选池扣除。
+	for_loop_effect = {
+		end = hymn_count
+		set_temp_variable_to_random = { var = hymn_ticket max = hymn_pool integer = yes }
+		set_temp_variable = { hymn_found = 0 }
+		for_loop_effect = {
+			end = 6
+			value = hymn_party
+			break = hymn_found
+			subtract_from_temp_variable = { hymn_ticket = hymn_candidates^hymn_party }
+			if = {
+				limit = { check_variable = { hymn_ticket < 0 } }
+				subtract_from_temp_variable = { hymn_candidates^hymn_party = 1 }
+				subtract_from_temp_variable = { hymn_pool = 1 }
+				subtract_from_variable = { GBR_commons_liberal_focus_delta^hymn_party = 1 }
+				add_to_variable = { GBR_commons_liberal_focus_delta^1 = 1 }
+				set_temp_variable = { hymn_found = 1 }
+			}
+		}
+	}
+}
+
 GBR_record_westminster_hymn_seats = {
 	if = {
 		limit = { NOT = { has_country_flag = GBR_westminster_hymn_seats_recorded } }
 		GBR_refresh_commons_seats = yes
-		resize_array = { array = GBR_commons_liberal_focus_delta size = 6 value = 0 }
-		clear_temp_array = hymn_candidates
-		add_to_temp_array = { hymn_candidates = GBR_commons_conservative_seats }
-		add_to_temp_array = { hymn_candidates = 0 } # 排除自由党，保留相同的数组索引。
-		add_to_temp_array = { hymn_candidates = GBR_commons_labour_seats }
-		add_to_temp_array = { hymn_candidates = GBR_commons_social_credit_seats }
-		add_to_temp_array = { hymn_candidates = GBR_commons_national_front_seats }
-		add_to_temp_array = { hymn_candidates = GBR_commons_minor_seats }
-		set_temp_variable = { hymn_pool = GBR_commons_seat_total }
-		subtract_from_temp_variable = { hymn_pool = GBR_commons_liberal_seats }
 		set_temp_variable_to_random = { var = hymn_count min = 15 max = 26 integer = yes }
-		clamp_temp_variable = { var = hymn_count max = hymn_pool }
-
-		# 每名候选议员等概率入选，抽中后立即从候选池扣除。
-		for_loop_effect = {
-			end = hymn_count
-			set_temp_variable_to_random = { var = hymn_ticket max = hymn_pool integer = yes }
-			set_temp_variable = { hymn_found = 0 }
-			for_loop_effect = {
-				end = 6
-				value = hymn_party
-				break = hymn_found
-				subtract_from_temp_variable = { hymn_ticket = hymn_candidates^hymn_party }
-				if = {
-					limit = { check_variable = { hymn_ticket < 0 } }
-					subtract_from_temp_variable = { hymn_candidates^hymn_party = 1 }
-					subtract_from_temp_variable = { hymn_pool = 1 }
-					subtract_from_variable = { GBR_commons_liberal_focus_delta^hymn_party = 1 }
-					add_to_variable = { GBR_commons_liberal_focus_delta^1 = 1 }
-					set_temp_variable = { hymn_found = 1 }
-				}
-			}
-		}
+		GBR_draw_liberal_accessions = yes
 		set_country_flag = GBR_westminster_hymn_seats_recorded
+		clear_variable = GBR_commons_seat_total
+		GBR_refresh_commons_seats = yes
+	}
+}
+
+GBR_record_constitution_seats = {
+	if = {
+		limit = { NOT = { has_country_flag = GBR_constitution_seats_recorded } }
+		GBR_refresh_commons_seats = yes
+		set_temp_variable = { hymn_count = 10 }
+		GBR_draw_liberal_accessions = yes
+		set_country_flag = GBR_constitution_seats_recorded
 		clear_variable = GBR_commons_seat_total
 		GBR_refresh_commons_seats = yes
 	}
@@ -1933,6 +2188,7 @@ GBR_draw_conservative_accessions = {
 	if = {
 		limit = {
 			NOT = { has_country_flag = GBR_conservative_accessions_recorded }
+			NOT = { has_country_flag = GBR_washing_accessions_recorded }
 			NOT = { has_country_flag = GBR_disraeli_accessions_recorded }
 		}
 		resize_array = { array = GBR_conservative_accessions size = 5 value = 0 }
@@ -2006,9 +2262,25 @@ GBR_apply_conservative_accessions = {
 
 GBR_apply_commons_focus_party_transfers = {
 	if = {
+		limit = { has_country_flag = GBR_douglas_independents_recorded }
+		set_temp_variable = { douglas_moved = GBR_douglas_departures^0 }
+		clamp_temp_variable = { var = douglas_moved min = 0 max = GBR_commons_conservative_seats }
+		subtract_from_variable = { GBR_commons_conservative_seats = douglas_moved }
+		add_to_variable = { GBR_commons_minor_seats = douglas_moved }
+		set_temp_variable = { douglas_moved = GBR_douglas_departures^1 }
+		clamp_temp_variable = { var = douglas_moved min = 0 max = GBR_commons_liberal_seats }
+		subtract_from_variable = { GBR_commons_liberal_seats = douglas_moved }
+		add_to_variable = { GBR_commons_minor_seats = douglas_moved }
+		set_temp_variable = { douglas_moved = GBR_douglas_departures^2 }
+		clamp_temp_variable = { var = douglas_moved min = 0 max = GBR_commons_labour_seats }
+		subtract_from_variable = { GBR_commons_labour_seats = douglas_moved }
+		add_to_variable = { GBR_commons_minor_seats = douglas_moved }
+	}
+	if = {
 		limit = {
 			OR = {
 				has_country_flag = GBR_westminster_hymn_seats_recorded
+				has_country_flag = GBR_constitution_seats_recorded
 				has_country_flag = GBR_zoo_shuffle_seats_recorded
 				has_country_flag = GBR_freedom_seats_recorded
 			}
@@ -2094,9 +2366,50 @@ GBR_apply_commons_focus_party_transfers = {
 			OR = {
 				has_country_flag = GBR_conservative_accessions_recorded
 				has_country_flag = GBR_disraeli_accessions_recorded
+				has_country_flag = GBR_washing_accessions_recorded
 			}
 		}
 		GBR_apply_conservative_accessions = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = GBR_labour_accessions_recorded
+				has_country_flag = GBR_british_socialism_seats_recorded
+				has_country_flag = GBR_peace_charter_seats_recorded
+			}
+		}
+		set_temp_variable = { labour_transfer = GBR_labour_from_liberal }
+		clamp_temp_variable = { var = labour_transfer max = GBR_commons_liberal_seats }
+		subtract_from_variable = { GBR_commons_liberal_seats = labour_transfer }
+		add_to_variable = { GBR_commons_labour_seats = labour_transfer }
+		set_temp_variable = { labour_transfer = GBR_labour_from_minor }
+		clamp_temp_variable = { var = labour_transfer max = GBR_commons_minor_seats }
+		subtract_from_variable = { GBR_commons_minor_seats = labour_transfer }
+		add_to_variable = { GBR_commons_labour_seats = labour_transfer }
+	}
+	if = {
+		limit = { has_country_flag = GBR_union_transfers_recorded }
+		set_temp_variable = { union_moved = GBR_union_transfers^0 }
+		clamp_temp_variable = { var = union_moved max = GBR_commons_conservative_seats }
+		subtract_from_variable = { GBR_commons_conservative_seats = union_moved }
+		add_to_variable = { GBR_commons_labour_seats = union_moved }
+		set_temp_variable = { union_moved = GBR_union_transfers^1 }
+		clamp_temp_variable = { var = union_moved max = GBR_commons_liberal_seats }
+		subtract_from_variable = { GBR_commons_liberal_seats = union_moved }
+		add_to_variable = { GBR_commons_labour_seats = union_moved }
+		set_temp_variable = { union_moved = GBR_union_transfers^2 }
+		clamp_temp_variable = { var = union_moved max = GBR_commons_social_credit_seats }
+		subtract_from_variable = { GBR_commons_social_credit_seats = union_moved }
+		add_to_variable = { GBR_commons_labour_seats = union_moved }
+		set_temp_variable = { union_moved = GBR_union_transfers^3 }
+		clamp_temp_variable = { var = union_moved max = GBR_commons_national_front_seats }
+		subtract_from_variable = { GBR_commons_national_front_seats = union_moved }
+		add_to_variable = { GBR_commons_labour_seats = union_moved }
+		set_temp_variable = { union_moved = GBR_union_transfers^4 }
+		clamp_temp_variable = { var = union_moved max = GBR_commons_minor_seats }
+		subtract_from_variable = { GBR_commons_minor_seats = union_moved }
+		add_to_variable = { GBR_commons_labour_seats = union_moved }
 	}
 }
 
@@ -2115,15 +2428,22 @@ GBR_finalize_commons_seat_layout = {
 	if = {
 		limit = {
 			OR = {
+				has_country_flag = GBR_douglas_independents_recorded
 				has_country_flag = GBR_westminster_defections_recorded
 				has_country_flag = GBR_disraeli_accessions_recorded
 				has_country_flag = GBR_conservative_accessions_recorded
+				has_country_flag = GBR_washing_accessions_recorded
 				has_country_flag = GBR_classlessness_seats_recorded
 				has_variable = GBR_public_order_from_social_credit
 				has_variable = GBR_public_order_from_national_front
 				has_country_flag = GBR_commons_labour_redistribution_recorded
+				has_country_flag = GBR_union_transfers_recorded
+				has_country_flag = GBR_labour_accessions_recorded
+				has_country_flag = GBR_british_socialism_seats_recorded
+				has_country_flag = GBR_peace_charter_seats_recorded
 				has_country_flag = GBR_commons_corrupt_districts_eliminated
 				has_country_flag = GBR_westminster_hymn_seats_recorded
+				has_country_flag = GBR_constitution_seats_recorded
 				has_country_flag = GBR_zoo_shuffle_seats_recorded
 				has_country_flag = GBR_freedom_seats_recorded
 			}
@@ -2265,6 +2585,40 @@ GBR_finalize_commons_seat_layout = {
 		clamp_variable = { var = GBR_commons_industrial_revival_mistery_defections_applied max = GBR_commons_national_front_english_mistery_seats }
 		subtract_from_variable = { GBR_commons_national_front_english_mistery_seats = GBR_commons_industrial_revival_mistery_defections_applied }
 		add_to_variable = { GBR_commons_national_front_imperial_loyalist_seats = GBR_commons_industrial_revival_mistery_defections_applied }
+	}
+
+	# 按原记录同步调整党派与派系总数，避免重复转党或出现负席位。
+	if = {
+		limit = { has_country_flag = GBR_douglas_christian_accessions_recorded }
+		set_temp_variable = { douglas_transfer = GBR_douglas_from_diehard }
+		clamp_temp_variable = { var = douglas_transfer min = 0 max = GBR_commons_conservative_diehard_seats }
+		subtract_from_variable = { GBR_commons_conservative_seats = douglas_transfer }
+		subtract_from_variable = { GBR_commons_conservative_diehard_seats = douglas_transfer }
+		add_to_variable = { GBR_commons_social_credit_seats = douglas_transfer }
+		add_to_variable = { GBR_commons_social_credit_orthodox_seats = douglas_transfer }
+		set_temp_variable = { douglas_transfer = GBR_douglas_from_simon }
+		clamp_temp_variable = { var = douglas_transfer min = 0 max = GBR_commons_liberal_simon_seats }
+		subtract_from_variable = { GBR_commons_liberal_seats = douglas_transfer }
+		subtract_from_variable = { GBR_commons_liberal_simon_seats = douglas_transfer }
+		add_to_variable = { GBR_commons_social_credit_seats = douglas_transfer }
+		add_to_variable = { GBR_commons_social_credit_orthodox_seats = douglas_transfer }
+	}
+
+	# 按原记录同步调整党派与派系总数，避免重复转党或出现负席位。
+	if = {
+		limit = { has_country_flag = GBR_hargrave_cooperative_accessions_recorded }
+		set_temp_variable = { hargrave_transfer = GBR_hargrave_from_reform }
+		clamp_temp_variable = { var = hargrave_transfer min = 0 max = GBR_commons_conservative_reform_seats }
+		subtract_from_variable = { GBR_commons_conservative_seats = hargrave_transfer }
+		subtract_from_variable = { GBR_commons_conservative_reform_seats = hargrave_transfer }
+		add_to_variable = { GBR_commons_social_credit_seats = hargrave_transfer }
+		add_to_variable = { GBR_commons_social_credit_radical_seats = hargrave_transfer }
+		set_temp_variable = { hargrave_transfer = GBR_hargrave_from_unions }
+		clamp_temp_variable = { var = hargrave_transfer min = 0 max = GBR_commons_labour_unions_seats }
+		subtract_from_variable = { GBR_commons_labour_seats = hargrave_transfer }
+		subtract_from_variable = { GBR_commons_labour_unions_seats = hargrave_transfer }
+		add_to_variable = { GBR_commons_social_credit_seats = hargrave_transfer }
+		add_to_variable = { GBR_commons_social_credit_radical_seats = hargrave_transfer }
 	}
 
 	# 各颜色帧的区间由最终各党累计席位决定，最后补上无党派席位。
@@ -2418,6 +2772,7 @@ GBR_apply_universal_ownership_bonus = {
 
 GBR_close_land_reform_debate = {
 	clr_country_flag = GBR_land_reform_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_land_reform_act_lobby_conservative
 	clr_country_flag = GBR_land_reform_act_conservative_support
 	clr_country_flag = GBR_land_reform_act_lobby_labour
@@ -2430,6 +2785,7 @@ GBR_close_land_reform_debate = {
 
 GBR_close_public_utilities_debate = {
 	clr_country_flag = GBR_public_utilities_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_public_utilities_act_lobby_conservative
 	clr_country_flag = GBR_public_utilities_act_conservative_support
 	clr_country_flag = GBR_public_utilities_act_lobby_labour
@@ -2442,6 +2798,7 @@ GBR_close_public_utilities_debate = {
 
 GBR_close_national_savings_debate = {
 	clr_country_flag = GBR_national_savings_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_national_savings_act_lobby_conservative
 	clr_country_flag = GBR_national_savings_act_conservative_support
 	clr_country_flag = GBR_national_savings_act_lobby_labour
@@ -2454,6 +2811,7 @@ GBR_close_national_savings_debate = {
 
 GBR_close_national_defence_contribution_debate = {
 	clr_country_flag = GBR_national_defence_contribution_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_national_defence_contribution_act_lobby_conservative
 	clr_country_flag = GBR_national_defence_contribution_act_conservative_support
 	clr_country_flag = GBR_national_defence_contribution_act_lobby_labour
@@ -2466,6 +2824,7 @@ GBR_close_national_defence_contribution_debate = {
 
 GBR_close_national_insurance_debate = {
 	clr_country_flag = GBR_national_insurance_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_national_insurance_act_lobby_conservative
 	clr_country_flag = GBR_national_insurance_act_conservative_support
 	clr_country_flag = GBR_national_insurance_act_lobby_labour
@@ -2667,23 +3026,27 @@ GBR_close_rural_revival_debate = {
 
 # 国家经济计划与基础产业国有化法案：谈判预览和实际结算共用条款。
 GBR_national_planning_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Economic_Planning_Committee_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_production_speed_buildings_factor = 0.02 tooltip = production_speed_buildings_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_industrial_capacity_factory = -0.03 tooltip = industrial_capacity_factory_tt }
 }
 
 GBR_national_planning_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Economic_Planning_Committee_stability_factor = 0.06 tooltip = stability_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_production_factory_max_efficiency_factor = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
 }
 
 GBR_national_planning_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Economic_Planning_Committee_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_political_power_gain = -0.05 tooltip = political_power_gain_tt }
 }
 
 GBR_national_planning_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Economic_Planning_Committee_production_speed_arms_factory_factor = 0.08 tooltip = production_speed_arms_factory_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
 	add_to_variable = { GBR_National_Economic_Planning_Committee_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
@@ -2691,6 +3054,7 @@ GBR_national_planning_terms_national_front = {
 
 GBR_close_national_planning_debate = {
 	clr_country_flag = GBR_national_planning_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_national_planning_act_lobby_liberal
 	clr_country_flag = GBR_national_planning_act_liberal_support
 	clr_country_flag = GBR_national_planning_act_lobby_conservative
@@ -2703,24 +3067,28 @@ GBR_close_national_planning_debate = {
 
 # 市政公营事业与公共住宅法案：预览与谈判结算共用条款。
 GBR_municipal_housing_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Municipal_Socialism_production_speed_buildings_factor = 0.03 tooltip = production_speed_buildings_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_monthly_population = -0.1 tooltip = monthly_population_tt }
 }
 
 GBR_municipal_housing_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Municipal_Socialism_political_power_factor = 0.05 tooltip = political_power_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_stability_factor = 0.03 tooltip = stability_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_global_building_slots_factor = -0.05 tooltip = global_building_slots_factor_tt }
 }
 
 GBR_municipal_housing_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Municipal_Socialism_consumer_goods_factor = -0.07 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_industrial_capacity_factory = 0.015 tooltip = industrial_capacity_factory_tt }
 	add_to_variable = { GBR_Municipal_Socialism_production_speed_industrial_complex_factor = -0.04 tooltip = production_speed_industrial_complex_factor_tt }
 }
 
 GBR_municipal_housing_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Municipal_Socialism_war_support_factor = 0.06 tooltip = war_support_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_conscription_factor = 0.05 tooltip = conscription_factor_tt }
 	add_to_variable = { GBR_Municipal_Socialism_monthly_population = -0.08 tooltip = monthly_population_tt }
@@ -2728,6 +3096,7 @@ GBR_municipal_housing_terms_national_front = {
 
 GBR_close_municipal_housing_debate = {
 	clr_country_flag = GBR_municipal_housing_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_municipal_housing_act_lobby_liberal
 	clr_country_flag = GBR_municipal_housing_act_liberal_support
 	clr_country_flag = GBR_municipal_housing_act_lobby_conservative
@@ -2740,24 +3109,28 @@ GBR_close_municipal_housing_debate = {
 
 # 充分就业与国家劳动力调配法案：预览与谈判结算共用条款。
 GBR_full_employment_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Full_Employment_Guarantee_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_political_power_factor = 0.04 tooltip = political_power_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_line_change_production_efficiency_factor = -0.05 tooltip = line_change_production_efficiency_factor_tt }
 }
 
 GBR_full_employment_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Full_Employment_Guarantee_production_factory_max_efficiency_factor = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_production_speed_industrial_complex_factor = 0.03 tooltip = production_speed_industrial_complex_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_industrial_capacity_factory = -0.02 tooltip = industrial_capacity_factory_tt }
 }
 
 GBR_full_employment_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Full_Employment_Guarantee_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_stability_factor = 0.04 tooltip = stability_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_political_power_gain = -0.05 tooltip = political_power_gain_tt }
 }
 
 GBR_full_employment_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Full_Employment_Guarantee_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_conscription_factor = 0.04 tooltip = conscription_factor_tt }
 	add_to_variable = { GBR_Full_Employment_Guarantee_production_factory_efficiency_gain_factor = -0.05 tooltip = production_factory_efficiency_gain_factor_tt }
@@ -2765,6 +3138,7 @@ GBR_full_employment_terms_national_front = {
 
 GBR_close_full_employment_debate = {
 	clr_country_flag = GBR_full_employment_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_full_employment_act_lobby_liberal
 	clr_country_flag = GBR_full_employment_act_liberal_support
 	clr_country_flag = GBR_full_employment_act_lobby_conservative
@@ -2777,24 +3151,28 @@ GBR_close_full_employment_debate = {
 
 # 全国产业工会与集体谈判法案：预览与谈判结算共用条款。
 GBR_collective_bargaining_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Union_Federation_political_power_factor = 0.05 tooltip = political_power_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_production_factory_efficiency_gain_factor = -0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 }
 
 GBR_collective_bargaining_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Union_Federation_production_factory_max_efficiency_factor = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_production_speed_buildings_factor = 0.03 tooltip = production_speed_buildings_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_industrial_capacity_factory = -0.02 tooltip = industrial_capacity_factory_tt }
 }
 
 GBR_collective_bargaining_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Union_Federation_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_monthly_population = 0.1 tooltip = monthly_population_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_political_power_gain = -0.05 tooltip = political_power_gain_tt }
 }
 
 GBR_collective_bargaining_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Union_Federation_production_speed_arms_factory_factor = 0.08 tooltip = production_speed_arms_factory_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_war_support_factor = 0.05 tooltip = war_support_factor_tt }
 	add_to_variable = { GBR_Industrial_Union_Federation_stability_factor = -0.05 tooltip = stability_factor_tt }
@@ -2802,6 +3180,7 @@ GBR_collective_bargaining_terms_national_front = {
 
 GBR_close_collective_bargaining_debate = {
 	clr_country_flag = GBR_collective_bargaining_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_collective_bargaining_act_lobby_liberal
 	clr_country_flag = GBR_collective_bargaining_act_liberal_support
 	clr_country_flag = GBR_collective_bargaining_act_lobby_conservative
@@ -2814,29 +3193,34 @@ GBR_close_collective_bargaining_debate = {
 
 # 最低工资与生活费用保障法案：预览与谈判结算共用条款。
 GBR_living_wage_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Living_Wage_political_power_factor = 0.02 tooltip = political_power_factor_tt }
 	add_to_variable = { GBR_National_Living_Wage_production_factory_max_efficiency_factor = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
 	add_to_variable = { GBR_National_Living_Wage_stability_factor = -0.05 tooltip = stability_factor_tt }
 }
 
 GBR_living_wage_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Living_Wage_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
 	add_to_variable = { GBR_National_Living_Wage_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
 }
 
 GBR_living_wage_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Living_Wage_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_National_Living_Wage_monthly_population = 0.05 tooltip = monthly_population_tt }
 	add_to_variable = { GBR_National_Living_Wage_political_power_gain = -0.05 tooltip = political_power_gain_tt }
 }
 
 GBR_living_wage_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Living_Wage_war_support_factor = 0.05 tooltip = war_support_factor_tt }
 	add_to_variable = { GBR_National_Living_Wage_monthly_population = -0.05 tooltip = monthly_population_tt }
 }
 
 GBR_close_living_wage_debate = {
 	clr_country_flag = GBR_living_wage_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_living_wage_act_lobby_liberal
 	clr_country_flag = GBR_living_wage_act_liberal_support
 	clr_country_flag = GBR_living_wage_act_lobby_conservative
@@ -2849,22 +3233,26 @@ GBR_close_living_wage_debate = {
 
 # 国民普遍津贴法案：谈判预览与实际结算共用条款。
 GBR_universal_allowance_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Allowance_Scheme_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_National_Allowance_Scheme_political_power_factor = 0.02 tooltip = political_power_factor_tt }
 	add_to_variable = { GBR_National_Allowance_Scheme_stability_factor = -0.05 tooltip = stability_factor_tt }
 }
 
 GBR_universal_allowance_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Allowance_Scheme_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_National_Allowance_Scheme_monthly_population = -0.1 tooltip = monthly_population_tt }
 }
 
 GBR_universal_allowance_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Allowance_Scheme_consumer_goods_factor = -0.08 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_National_Allowance_Scheme_political_power_gain = -0.05 tooltip = political_power_gain_tt }
 }
 
 GBR_universal_allowance_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_National_Allowance_Scheme_war_support_factor = 0.05 tooltip = war_support_factor_tt }
 	add_to_variable = { GBR_National_Allowance_Scheme_offensive_war_stability_factor = 0.075 tooltip = offensive_war_stability_factor_tt }
 	add_to_variable = { GBR_National_Allowance_Scheme_industrial_capacity_factory = -0.04 tooltip = industrial_capacity_factory_tt }
@@ -2872,6 +3260,7 @@ GBR_universal_allowance_terms_national_front = {
 
 GBR_close_universal_allowance_debate = {
 	clr_country_flag = GBR_universal_allowance_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_universal_allowance_act_lobby_liberal
 	clr_country_flag = GBR_universal_allowance_act_liberal_support
 	clr_country_flag = GBR_universal_allowance_act_lobby_conservative
@@ -2884,23 +3273,27 @@ GBR_close_universal_allowance_debate = {
 
 # 殖民地开发与福利法案：谈判预览与实际结算共用条款。
 GBR_colonial_development_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Imperial_Development_Fund_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_min_export = 0.1 tooltip = min_export_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_trade_opinion_factor = 0.1 tooltip = trade_opinion_factor_tt }
 }
 
 GBR_colonial_development_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Imperial_Development_Fund_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_production_speed_infrastructure_factor = -0.08 tooltip = production_speed_infrastructure_factor_tt }
 }
 
 GBR_colonial_development_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Imperial_Development_Fund_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_political_power_gain = -0.05 tooltip = political_power_gain_tt }
 }
 
 GBR_colonial_development_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Imperial_Development_Fund_industrial_capacity_dockyard = 0.05 tooltip = industrial_capacity_dockyard_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_war_support_factor = 0.05 tooltip = war_support_factor_tt }
 	add_to_variable = { GBR_Imperial_Development_Fund_production_speed_industrial_complex_factor = -0.03 tooltip = production_speed_industrial_complex_factor_tt }
@@ -2908,6 +3301,7 @@ GBR_colonial_development_terms_national_front = {
 
 GBR_close_colonial_development_debate = {
 	clr_country_flag = GBR_colonial_development_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_colonial_development_act_lobby_liberal
 	clr_country_flag = GBR_colonial_development_act_liberal_support
 	clr_country_flag = GBR_colonial_development_act_lobby_conservative
@@ -2918,23 +3312,391 @@ GBR_close_colonial_development_debate = {
 	clr_country_flag = GBR_colonial_development_act_national_front_support
 }
 
+# 国家信用与公平价格法案，妥协预览与生效共用条款。
+GBR_national_credit_terms_conservative = {
+	add_to_variable = { GBR_National_Credit_Authority_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_National_Credit_Authority_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+	add_to_variable = { GBR_National_Credit_Authority_trade_opinion_factor = 0.05 tooltip = trade_opinion_factor_tt }
+}
+
+GBR_national_credit_terms_liberal = {
+	add_to_variable = { GBR_National_Credit_Authority_consumer_goods_factor = 0.03 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_National_Credit_Authority_trade_opinion_factor = 0.2 tooltip = trade_opinion_factor_tt }
+	add_to_variable = { GBR_National_Credit_Authority_min_export = 0.05 tooltip = min_export_tt }
+}
+
+GBR_national_credit_terms_labour = {
+	add_to_variable = { GBR_National_Credit_Authority_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_National_Credit_Authority_stability_factor = 0.04 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_National_Credit_Authority_monthly_population = 0.05 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_National_Credit_Authority_industrial_capacity_factory = -0.03 tooltip = industrial_capacity_factory_tt }
+}
+
+GBR_national_credit_terms_national_front = {
+	add_to_variable = { GBR_National_Credit_Authority_production_speed_arms_factory_factor = 0.04 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_National_Credit_Authority_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+	add_to_variable = { GBR_National_Credit_Authority_consumer_goods_factor = 0.075 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_close_national_credit_debate = {
+	clr_country_flag = GBR_national_credit_act_debating
+	clr_country_flag = GBR_national_credit_act_lobby_liberal
+	clr_country_flag = GBR_national_credit_act_liberal_support
+	clr_country_flag = GBR_national_credit_act_lobby_conservative
+	clr_country_flag = GBR_national_credit_act_conservative_support
+	clr_country_flag = GBR_national_credit_act_lobby_labour
+	clr_country_flag = GBR_national_credit_act_labour_support
+	clr_country_flag = GBR_national_credit_act_lobby_national_front
+	clr_country_flag = GBR_national_credit_act_national_front_support
+}
+
+# 私人债务清偿与信贷管制法案
+GBR_private_debt_terms_conservative = {
+	add_to_variable = { GBR_Private_Debt_Relief_trade_opinion_factor = 0.1 tooltip = trade_opinion_factor_tt }
+	add_to_variable = { GBR_Private_Debt_Relief_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_private_debt_terms_liberal = {
+	add_to_variable = { GBR_Private_Debt_Relief_production_speed_buildings_factor = 0.04 tooltip = production_speed_buildings_factor_tt }
+}
+
+GBR_private_debt_terms_labour = {
+	add_to_variable = { GBR_Private_Debt_Relief_stability_factor = 0.06 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Private_Debt_Relief_monthly_population = 0.1 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_Private_Debt_Relief_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_private_debt_terms_national_front = {
+	add_to_variable = { GBR_Private_Debt_Relief_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Private_Debt_Relief_local_resources_factor = 0.01 tooltip = local_resources_factor_tt }
+	add_to_variable = { GBR_Private_Debt_Relief_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
+}
+
+GBR_close_private_debt_debate = {
+	clr_country_flag = GBR_private_debt_act_debating
+	clr_country_flag = GBR_private_debt_act_lobby_liberal
+	clr_country_flag = GBR_private_debt_act_liberal_support
+	clr_country_flag = GBR_private_debt_act_lobby_conservative
+	clr_country_flag = GBR_private_debt_act_conservative_support
+	clr_country_flag = GBR_private_debt_act_lobby_labour
+	clr_country_flag = GBR_private_debt_act_labour_support
+	clr_country_flag = GBR_private_debt_act_lobby_national_front
+	clr_country_flag = GBR_private_debt_act_national_front_support
+}
+
+# 英格兰银行改组法案
+GBR_debt_free_finance_bonus = {
+	add_to_variable = { GBR_National_Credit_Bank_stability_factor = 0.025 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_production_factory_start_efficiency_factor = 0.03 tooltip = production_factory_start_efficiency_factor_tt }
+}
+
+GBR_bank_reform_terms_conservative = {
+	add_to_variable = { GBR_National_Credit_Bank_stability_factor = 0.05 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_trade_opinion_factor = 0.1 tooltip = trade_opinion_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_political_power_factor = -0.05 tooltip = political_power_factor_tt }
+}
+
+GBR_bank_reform_terms_liberal = {
+	add_to_variable = { GBR_National_Credit_Bank_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_bank_reform_terms_labour = {
+	add_to_variable = { GBR_National_Credit_Bank_monthly_population = 0.1 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_National_Credit_Bank_stability_factor = 0.04 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_bank_reform_terms_national_front = {
+	add_to_variable = { GBR_National_Credit_Bank_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_production_factory_start_efficiency_factor = 0.03 tooltip = production_factory_start_efficiency_factor_tt }
+	add_to_variable = { GBR_National_Credit_Bank_industrial_capacity_factory = -0.03 tooltip = industrial_capacity_factory_tt }
+}
+
+GBR_close_bank_reform_debate = {
+	clr_country_flag = GBR_bank_reform_act_debating
+	clr_country_flag = GBR_bank_reform_act_lobby_liberal
+	clr_country_flag = GBR_bank_reform_act_liberal_support
+	clr_country_flag = GBR_bank_reform_act_lobby_conservative
+	clr_country_flag = GBR_bank_reform_act_conservative_support
+	clr_country_flag = GBR_bank_reform_act_lobby_labour
+	clr_country_flag = GBR_bank_reform_act_labour_support
+	clr_country_flag = GBR_bank_reform_act_lobby_national_front
+	clr_country_flag = GBR_bank_reform_act_national_front_support
+}
+
+# 土地复垦与乡村共同体建设法案
+GBR_land_reclamation_terms_conservative = {
+	add_to_variable = { GBR_Rural_Communities_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_Rural_Communities_monthly_population = -0.08 tooltip = monthly_population_tt }
+}
+
+GBR_land_reclamation_terms_liberal = {
+	add_to_variable = { GBR_Rural_Communities_production_speed_buildings_factor = 0.04 tooltip = production_speed_buildings_factor_tt }
+	add_to_variable = { GBR_Rural_Communities_local_resources_factor = -0.05 tooltip = local_resources_factor_tt }
+}
+
+GBR_land_reclamation_terms_labour = {
+	add_to_variable = { GBR_Rural_Communities_stability_factor = 0.05 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Rural_Communities_monthly_population = 0.1 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_Rural_Communities_production_speed_industrial_complex_factor = -0.04 tooltip = production_speed_industrial_complex_factor_tt }
+}
+
+GBR_land_reclamation_terms_national_front = {
+	add_to_variable = { GBR_Rural_Communities_conscription_factor = 0.05 tooltip = conscription_factor_tt }
+	add_to_variable = { GBR_Rural_Communities_production_speed_arms_factory_factor = 0.03 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Rural_Communities_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_close_land_reclamation_debate = {
+	clr_country_flag = GBR_land_reclamation_act_debating
+	clr_country_flag = GBR_land_reclamation_act_lobby_liberal
+	clr_country_flag = GBR_land_reclamation_act_liberal_support
+	clr_country_flag = GBR_land_reclamation_act_lobby_conservative
+	clr_country_flag = GBR_land_reclamation_act_conservative_support
+	clr_country_flag = GBR_land_reclamation_act_lobby_labour
+	clr_country_flag = GBR_land_reclamation_act_labour_support
+	clr_country_flag = GBR_land_reclamation_act_lobby_national_front
+	clr_country_flag = GBR_land_reclamation_act_national_front_support
+}
+
+# 国民青年服务与户外教育法案
+GBR_youth_service_terms_conservative = {
+	add_to_variable = { GBR_National_Youth_Service_stability_factor = 0.06 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_National_Youth_Service_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_National_Youth_Service_mobilization_speed = -0.05 tooltip = mobilization_speed_tt }
+}
+
+GBR_youth_service_terms_liberal = {
+	add_to_variable = { GBR_National_Youth_Service_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
+	add_to_variable = { GBR_National_Youth_Service_conscription_factor = -0.05 tooltip = conscription_factor_tt }
+}
+
+GBR_youth_service_terms_labour = {
+	add_to_variable = { GBR_National_Youth_Service_production_factory_start_efficiency_factor = 0.03 tooltip = production_factory_start_efficiency_factor_tt }
+	add_to_variable = { GBR_National_Youth_Service_monthly_population = 0.1 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_National_Youth_Service_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_youth_service_terms_national_front = {
+	add_to_variable = { GBR_National_Youth_Service_training_time_army_factor = -0.05 tooltip = GBR_youth_service_training_tt }
+	add_to_variable = { GBR_National_Youth_Service_experience_gain_army_factor = 0.05 tooltip = experience_gain_army_factor_tt }
+	add_to_variable = { GBR_National_Youth_Service_stability_factor = -0.05 tooltip = stability_factor_tt }
+}
+
+GBR_close_youth_service_debate = {
+	clr_country_flag = GBR_youth_service_act_debating
+	clr_country_flag = GBR_youth_service_act_lobby_liberal
+	clr_country_flag = GBR_youth_service_act_liberal_support
+	clr_country_flag = GBR_youth_service_act_lobby_conservative
+	clr_country_flag = GBR_youth_service_act_conservative_support
+	clr_country_flag = GBR_youth_service_act_lobby_labour
+	clr_country_flag = GBR_youth_service_act_labour_support
+	clr_country_flag = GBR_youth_service_act_lobby_national_front
+	clr_country_flag = GBR_youth_service_act_national_front_support
+}
+
+# 限制垄断与解散工业托拉斯法案
+GBR_antitrust_terms_conservative = {
+	add_to_variable = { GBR_Antitrust_Commission_line_change_production_efficiency_factor = 0.08 tooltip = line_change_production_efficiency_factor_tt }
+	add_to_variable = { GBR_Antitrust_Commission_local_resources_factor = -0.05 tooltip = local_resources_factor_tt }
+}
+
+GBR_antitrust_terms_liberal = {
+	add_to_variable = { GBR_Antitrust_Commission_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
+	add_to_variable = { GBR_Antitrust_Commission_production_factory_max_efficiency_factor = -0.02 tooltip = production_factory_max_efficiency_factor_tt }
+}
+
+GBR_antitrust_terms_labour = {
+	add_to_variable = { GBR_Antitrust_Commission_stability_factor = 0.06 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Antitrust_Commission_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_Antitrust_Commission_production_factory_start_efficiency_factor = -0.03 tooltip = production_factory_start_efficiency_factor_tt }
+}
+
+GBR_antitrust_terms_national_front = {
+	add_to_variable = { GBR_Antitrust_Commission_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Antitrust_Commission_line_change_production_efficiency_factor = 0.05 tooltip = line_change_production_efficiency_factor_tt }
+	add_to_variable = { GBR_Antitrust_Commission_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
+}
+
+GBR_close_antitrust_debate = {
+	clr_country_flag = GBR_antitrust_act_debating
+	clr_country_flag = GBR_antitrust_act_lobby_liberal
+	clr_country_flag = GBR_antitrust_act_liberal_support
+	clr_country_flag = GBR_antitrust_act_lobby_conservative
+	clr_country_flag = GBR_antitrust_act_conservative_support
+	clr_country_flag = GBR_antitrust_act_lobby_labour
+	clr_country_flag = GBR_antitrust_act_labour_support
+	clr_country_flag = GBR_antitrust_act_lobby_national_front
+	clr_country_flag = GBR_antitrust_act_national_front_support
+}
+
+# 信用货币发行与流通印花法案
+GBR_free_land_stamp_scrip_bonus = {
+	add_to_variable = { GBR_Stamp_Scrip_stability_factor = 0.04 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Stamp_Scrip_political_power_factor = 0.025 tooltip = political_power_factor_tt }
+	add_to_variable = { GBR_Stamp_Scrip_production_factory_max_efficiency_factor = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
+}
+
+GBR_stamp_scrip_terms_conservative = {
+	add_to_variable = { GBR_Stamp_Scrip_stability_factor = 0.06 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Stamp_Scrip_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_stamp_scrip_terms_liberal = {
+	add_to_variable = { GBR_Stamp_Scrip_production_factory_max_efficiency_factor = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
+	add_to_variable = { GBR_Stamp_Scrip_production_factory_efficiency_gain_factor = -0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+}
+
+GBR_stamp_scrip_terms_labour = {
+	add_to_variable = { GBR_Stamp_Scrip_stability_factor = 0.05 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Stamp_Scrip_monthly_population = 0.08 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_Stamp_Scrip_consumer_goods_factor = 0.06 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_stamp_scrip_terms_national_front = {
+	add_to_variable = { GBR_Stamp_Scrip_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Stamp_Scrip_industrial_capacity_factory = -0.02 tooltip = industrial_capacity_factory_tt }
+}
+
+GBR_close_stamp_scrip_debate = {
+	clr_country_flag = GBR_stamp_scrip_act_debating
+	clr_country_flag = GBR_stamp_scrip_act_lobby_liberal
+	clr_country_flag = GBR_stamp_scrip_act_liberal_support
+	clr_country_flag = GBR_stamp_scrip_act_lobby_conservative
+	clr_country_flag = GBR_stamp_scrip_act_conservative_support
+	clr_country_flag = GBR_stamp_scrip_act_lobby_labour
+	clr_country_flag = GBR_stamp_scrip_act_labour_support
+	clr_country_flag = GBR_stamp_scrip_act_lobby_national_front
+	clr_country_flag = GBR_stamp_scrip_act_national_front_support
+}
+
+# 公共工程信用券发行与管理法案
+GBR_production_credit_bonus = {
+	add_to_variable = { GBR_Public_Works_Credit_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_dockyard_factor = 0.05 tooltip = production_speed_dockyard_factor_tt }
+}
+
+GBR_works_credit_terms_conservative = {
+	add_to_variable = { GBR_Public_Works_Credit_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_infrastructure_factor = -0.08 tooltip = production_speed_infrastructure_factor_tt }
+}
+
+GBR_works_credit_terms_liberal = {
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_industrial_complex_factor = 0.04 tooltip = production_speed_industrial_complex_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_buildings_factor = -0.02 tooltip = production_speed_buildings_factor_tt }
+}
+
+GBR_works_credit_terms_labour = {
+	add_to_variable = { GBR_Public_Works_Credit_stability_factor = 0.05 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_monthly_population = 0.1 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_Public_Works_Credit_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_works_credit_terms_national_front = {
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_dockyard_factor = 0.02 tooltip = production_speed_dockyard_factor_tt }
+	add_to_variable = { GBR_Public_Works_Credit_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
+}
+
+GBR_close_works_credit_debate = {
+	clr_country_flag = GBR_works_credit_act_debating
+	clr_country_flag = GBR_works_credit_act_lobby_liberal
+	clr_country_flag = GBR_works_credit_act_liberal_support
+	clr_country_flag = GBR_works_credit_act_lobby_conservative
+	clr_country_flag = GBR_works_credit_act_conservative_support
+	clr_country_flag = GBR_works_credit_act_lobby_labour
+	clr_country_flag = GBR_works_credit_act_labour_support
+	clr_country_flag = GBR_works_credit_act_lobby_national_front
+	clr_country_flag = GBR_works_credit_act_national_front_support
+}
+
+# 工业机械化促进与法定工时调整法案
+GBR_mechanisation_terms_conservative = {
+	add_to_variable = { GBR_Mechanisation_Dividend_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
+	add_to_variable = { GBR_Mechanisation_Dividend_stability_factor = -0.05 tooltip = stability_factor_tt }
+}
+
+GBR_mechanisation_terms_liberal = {
+	add_to_variable = { GBR_Mechanisation_Dividend_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+	add_to_variable = { GBR_Mechanisation_Dividend_political_power_factor = -0.03 tooltip = political_power_factor_tt }
+}
+
+GBR_mechanisation_terms_labour = {
+	add_to_variable = { GBR_Mechanisation_Dividend_stability_factor = 0.05 tooltip = stability_factor_tt }
+	add_to_variable = { GBR_Mechanisation_Dividend_monthly_population = 0.08 tooltip = monthly_population_tt }
+	add_to_variable = { GBR_Mechanisation_Dividend_consumer_goods_factor = 0.08 tooltip = consumer_goods_factor_tt }
+}
+
+GBR_mechanisation_terms_national_front = {
+	add_to_variable = { GBR_Mechanisation_Dividend_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+	add_to_variable = { GBR_Mechanisation_Dividend_production_speed_industrial_complex_factor = -0.04 tooltip = production_speed_industrial_complex_factor_tt }
+}
+
+GBR_close_mechanisation_debate = {
+	clr_country_flag = GBR_mechanisation_act_debating
+	clr_country_flag = GBR_mechanisation_act_lobby_liberal
+	clr_country_flag = GBR_mechanisation_act_liberal_support
+	clr_country_flag = GBR_mechanisation_act_lobby_conservative
+	clr_country_flag = GBR_mechanisation_act_conservative_support
+	clr_country_flag = GBR_mechanisation_act_lobby_labour
+	clr_country_flag = GBR_mechanisation_act_labour_support
+	clr_country_flag = GBR_mechanisation_act_lobby_national_front
+	clr_country_flag = GBR_mechanisation_act_national_front_support
+}
+
+GBR_settle_national_credit = {
+	if = {
+		limit = { has_stability < 0.40 }
+		add_political_power = -30
+		add_stability = -0.03
+	}
+	else_if = {
+		limit = { has_stability < 0.60 }
+		add_political_power = -15
+	}
+	else_if = {
+		limit = { has_stability < 0.80 }
+		add_political_power = 20
+		add_stability = 0.01
+	}
+	else = {
+		add_political_power = 30
+		random_owned_state = {
+			limit = {
+				OR = { GBR_is_home_factory_state = yes state = 126 }
+				is_controlled_by = ROOT
+				impassable = no
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}
+
 # 国家产业革新与发展基金法案：预览与谈判结算共用条款。
 GBR_innovation_fund_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Innovation_Fund_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Industrial_Innovation_Fund_research_speed_factor = -0.02 tooltip = research_speed_factor_tt }
 }
 
 GBR_innovation_fund_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Innovation_Fund_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
 	add_to_variable = { GBR_Industrial_Innovation_Fund_production_factory_efficiency_gain_factor = -0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 }
 
 GBR_innovation_fund_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Innovation_Fund_consumer_goods_factor = -0.07 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Industrial_Innovation_Fund_political_power_factor = -0.05 tooltip = political_power_factor_tt }
 }
 
 GBR_innovation_fund_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Industrial_Innovation_Fund_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
 	add_to_variable = { GBR_Industrial_Innovation_Fund_research_speed_factor = 0.01 tooltip = research_speed_factor_tt }
 	add_to_variable = { GBR_Industrial_Innovation_Fund_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
@@ -2942,6 +3704,7 @@ GBR_innovation_fund_terms_national_front = {
 
 GBR_close_innovation_fund_debate = {
 	clr_country_flag = GBR_innovation_fund_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_innovation_fund_act_lobby_liberal
 	clr_country_flag = GBR_innovation_fund_act_liberal_support
 	clr_country_flag = GBR_innovation_fund_act_lobby_conservative
@@ -2954,23 +3717,27 @@ GBR_close_innovation_fund_debate = {
 
 # 国家就业与公共投资法案：预览与谈判结算共用条款。
 GBR_million_jobs_terms_liberal = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Million_Jobs_Plan_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_political_power_factor = -0.02 tooltip = political_power_factor_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_global_building_slots_factor = -0.05 tooltip = global_building_slots_factor_tt }
 }
 
 GBR_million_jobs_terms_conservative = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Million_Jobs_Plan_political_power_gain = 0.06 tooltip = political_power_gain_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_production_speed_buildings_factor = -0.05 tooltip = production_speed_buildings_factor_tt }
 }
 
 GBR_million_jobs_terms_social_credit = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Million_Jobs_Plan_consumer_goods_factor = -0.07 tooltip = consumer_goods_factor_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_political_power_factor = -0.05 tooltip = political_power_factor_tt }
 }
 
 GBR_million_jobs_terms_national_front = {
+	GBR_labour_compromise_refund = yes
 	add_to_variable = { GBR_Million_Jobs_Plan_production_speed_arms_factory_factor = 0.03 tooltip = production_speed_arms_factory_factor_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_production_speed_rail_way_factor = 0.1 tooltip = production_speed_rail_way_factor_tt }
 	add_to_variable = { GBR_Million_Jobs_Plan_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
@@ -2978,6 +3745,7 @@ GBR_million_jobs_terms_national_front = {
 
 GBR_close_million_jobs_debate = {
 	clr_country_flag = GBR_million_jobs_act_debating
+	GBR_end_labour_delay_bonus = yes
 	clr_country_flag = GBR_million_jobs_act_lobby_liberal
 	clr_country_flag = GBR_million_jobs_act_liberal_support
 	clr_country_flag = GBR_million_jobs_act_lobby_conservative
@@ -3317,6 +4085,7 @@ GBR_family_allowances_terms_national_front = {
 
 GBR_close_family_allowances_debate = {
 	clr_country_flag = GBR_family_allowances_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_family_allowances_act_lobby_conservative
 	clr_country_flag = GBR_family_allowances_act_conservative_support
 	clr_country_flag = GBR_family_allowances_act_lobby_labour
@@ -3329,6 +4098,7 @@ GBR_close_family_allowances_debate = {
 
 GBR_close_industrial_development_debate = {
 	clr_country_flag = GBR_industrial_development_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_industrial_development_act_lobby_conservative
 	clr_country_flag = GBR_industrial_development_act_conservative_support
 	clr_country_flag = GBR_industrial_development_act_lobby_labour
@@ -3341,6 +4111,7 @@ GBR_close_industrial_development_debate = {
 
 GBR_close_veterans_debate = {
 	clr_country_flag = GBR_veterans_act_debating
+	clr_country_flag = GBR_constitution_votes_active
 	clr_country_flag = GBR_veterans_act_lobby_conservative
 	clr_country_flag = GBR_veterans_act_conservative_support
 	clr_country_flag = GBR_veterans_act_lobby_labour
@@ -3486,6 +4257,76 @@ GBR_prepare_commons_partner_votes = {
 	}
 }
 
+# 工党提案：联合政府已争取到建制派时不重复计票。全党妥协仍按自由党总席数覆盖。
+# 下院同时只审议一项法案。提案时锁定资格，首次延期后固定票数，结案时清除。
+GBR_labour_compromise_refund = {
+	if = {
+		limit = { has_country_flag = GBR_labour_refund_eligible }
+		add_political_power = 15
+	}
+}
+
+GBR_begin_labour_delay_bonus = {
+	if = {
+		limit = { has_completed_focus = GBR_Gradual_improvement }
+		set_country_flag = GBR_labour_refund_eligible
+	}
+	set_variable = { GBR_labour_delay_votes = 0 }
+	if = {
+		limit = { has_completed_focus = GBR_A_disciplined_and_united_trade_union_struggle }
+		set_country_flag = GBR_labour_first_delay_pending
+	}
+}
+
+GBR_claim_labour_delay_bonus = {
+	if = {
+		limit = { has_country_flag = GBR_labour_first_delay_pending }
+		clr_country_flag = GBR_labour_first_delay_pending
+		set_variable_to_random = { var = GBR_labour_delay_votes min = 10 max = 21 integer = yes }
+		GBR_refresh_commons_seats = yes
+	}
+}
+
+GBR_end_labour_delay_bonus = {
+	clr_country_flag = GBR_labour_refund_eligible
+	clr_country_flag = GBR_labour_first_delay_pending
+	clear_variable = GBR_labour_delay_votes
+}
+
+GBR_prepare_labour_bill_votes = {
+	GBR_prepare_commons_partner_votes = yes
+	if = {
+		limit = {
+			has_completed_focus = GBR_Beyond_Class_Boundaries
+			NOT = {
+				AND = {
+					has_country_flag = GBR_commons_coalition_active
+					has_country_flag = GBR_commons_support_conservative_reform
+				}
+			}
+		}
+		set_temp_variable = { cross_class_votes = GBR_commons_conservative_reform_seats }
+		multiply_temp_variable = { cross_class_votes = 0.25 }
+		round_temp_variable = cross_class_votes
+		add_to_temp_variable = { partner_conservative = cross_class_votes }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_labour_accessions_recorded
+			NOT = {
+				AND = {
+					has_country_flag = GBR_commons_coalition_active
+					has_country_flag = GBR_commons_support_liberal_establishment
+				}
+			}
+		}
+		set_temp_variable = { labour_establishment_votes = GBR_commons_liberal_establishment_seats }
+		multiply_temp_variable = { labour_establishment_votes = 0.20 }
+		round_temp_variable = labour_establishment_votes
+		add_to_temp_variable = { partner_liberal = labour_establishment_votes }
+	}
+}
+
 # 自由党提案：谨慎妥协只补入联合政府尚未涵盖的派系，再应用和解或国民政府的保底票数。
 GBR_prepare_liberal_bill_votes = {
 	GBR_prepare_commons_partner_votes = yes
@@ -3589,6 +4430,15 @@ GBR_count_disaffection_act_support = {
 	add_to_variable = { GBR_commons_disaffection_act_support = partner_social_credit }
 }
 
+# 只在提案时领取宪法改革的支持票，议会刷新和延期均不消耗奖励。
+GBR_claim_constitution_votes = {
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_pending }
+		clr_country_flag = GBR_constitution_votes_pending
+		set_country_flag = GBR_constitution_votes_active
+	}
+}
+
 GBR_count_land_reform_act_support = {
 	GBR_prepare_liberal_bill_votes = yes
 	set_variable = { GBR_commons_land_reform_act_support = GBR_commons_liberal_seats }
@@ -3612,6 +4462,11 @@ GBR_count_land_reform_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_land_reform_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_land_reform_act_support = 20 }
+		clamp_variable = { var = GBR_commons_land_reform_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_land_reform_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_land_reform_act_needed = 2 }
@@ -3641,6 +4496,11 @@ GBR_count_public_utilities_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_public_utilities_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_public_utilities_act_support = 20 }
+		clamp_variable = { var = GBR_commons_public_utilities_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_public_utilities_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_public_utilities_act_needed = 2 }
@@ -3670,6 +4530,11 @@ GBR_count_national_savings_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_national_savings_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_national_savings_act_support = 20 }
+		clamp_variable = { var = GBR_commons_national_savings_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_national_savings_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_national_savings_act_needed = 2 }
@@ -3699,6 +4564,11 @@ GBR_count_national_defence_contribution_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_national_defence_contribution_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_national_defence_contribution_act_support = 20 }
+		clamp_variable = { var = GBR_commons_national_defence_contribution_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_national_defence_contribution_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_national_defence_contribution_act_needed = 2 }
@@ -3728,6 +4598,11 @@ GBR_count_national_insurance_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_national_insurance_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_national_insurance_act_support = 20 }
+		clamp_variable = { var = GBR_commons_national_insurance_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_national_insurance_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_national_insurance_act_needed = 2 }
@@ -3883,7 +4758,7 @@ GBR_count_rural_revival_act_support = {
 }
 
 GBR_count_national_planning_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_national_planning_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_national_planning_act_liberal_support }
@@ -3905,6 +4780,8 @@ GBR_count_national_planning_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_national_planning_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_national_planning_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_national_planning_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_national_planning_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_national_planning_act_needed = 2 }
@@ -3912,7 +4789,7 @@ GBR_count_national_planning_act_support = {
 }
 
 GBR_count_municipal_housing_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_municipal_housing_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_municipal_housing_act_liberal_support }
@@ -3934,6 +4811,8 @@ GBR_count_municipal_housing_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_municipal_housing_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_municipal_housing_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_municipal_housing_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_municipal_housing_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_municipal_housing_act_needed = 2 }
@@ -3941,7 +4820,7 @@ GBR_count_municipal_housing_act_support = {
 }
 
 GBR_count_full_employment_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_full_employment_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_full_employment_act_liberal_support }
@@ -3963,6 +4842,8 @@ GBR_count_full_employment_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_full_employment_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_full_employment_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_full_employment_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_full_employment_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_full_employment_act_needed = 2 }
@@ -3970,7 +4851,7 @@ GBR_count_full_employment_act_support = {
 }
 
 GBR_count_collective_bargaining_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_collective_bargaining_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_collective_bargaining_act_liberal_support }
@@ -3992,6 +4873,8 @@ GBR_count_collective_bargaining_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_collective_bargaining_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_collective_bargaining_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_collective_bargaining_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_collective_bargaining_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_collective_bargaining_act_needed = 2 }
@@ -3999,7 +4882,7 @@ GBR_count_collective_bargaining_act_support = {
 }
 
 GBR_count_million_jobs_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_million_jobs_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_million_jobs_act_liberal_support }
@@ -4021,6 +4904,8 @@ GBR_count_million_jobs_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_million_jobs_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_million_jobs_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_million_jobs_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_million_jobs_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_million_jobs_act_needed = 2 }
@@ -4028,7 +4913,7 @@ GBR_count_million_jobs_act_support = {
 }
 
 GBR_count_living_wage_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_living_wage_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_living_wage_act_liberal_support }
@@ -4050,6 +4935,8 @@ GBR_count_living_wage_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_living_wage_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_living_wage_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_living_wage_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_living_wage_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_living_wage_act_needed = 2 }
@@ -4057,7 +4944,7 @@ GBR_count_living_wage_act_support = {
 }
 
 GBR_count_universal_allowance_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_universal_allowance_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_universal_allowance_act_liberal_support }
@@ -4079,14 +4966,372 @@ GBR_count_universal_allowance_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_universal_allowance_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_universal_allowance_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_universal_allowance_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_universal_allowance_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_universal_allowance_act_needed = 2 }
 	round_variable = GBR_commons_universal_allowance_act_needed
 }
 
-GBR_count_colonial_development_act_support = {
+# 道格拉斯三项法案共用。无党派单独计票，三党按各自席位的10%保底，
+# 联合政府已有票数取较高值，谈判成功后由各法案按全党席位覆盖。
+GBR_prepare_douglas_bill_votes = {
 	GBR_prepare_commons_partner_votes = yes
+	set_temp_variable = { douglas_independent_votes = 0 }
+	if = {
+		limit = { has_country_flag = GBR_douglas_individual_sovereignty_votes }
+		set_temp_variable = { douglas_independent_votes = GBR_commons_minor_seats }
+		set_temp_variable = { douglas_vote_floor = GBR_commons_conservative_seats }
+		divide_temp_variable = { douglas_vote_floor = 10 }
+		round_temp_variable = douglas_vote_floor
+		clamp_temp_variable = { var = partner_conservative min = douglas_vote_floor max = GBR_commons_conservative_seats }
+		set_temp_variable = { douglas_vote_floor = GBR_commons_liberal_seats }
+		divide_temp_variable = { douglas_vote_floor = 10 }
+		round_temp_variable = douglas_vote_floor
+		clamp_temp_variable = { var = partner_liberal min = douglas_vote_floor max = GBR_commons_liberal_seats }
+		set_temp_variable = { douglas_vote_floor = GBR_commons_labour_seats }
+		divide_temp_variable = { douglas_vote_floor = 10 }
+		round_temp_variable = douglas_vote_floor
+		clamp_temp_variable = { var = partner_labour min = douglas_vote_floor max = GBR_commons_labour_seats }
+	}
+	else_if = {
+		limit = { has_country_flag = GBR_douglas_common_law_votes }
+		set_temp_variable = { douglas_independent_votes = GBR_commons_minor_seats }
+		divide_temp_variable = { douglas_independent_votes = 2 }
+		round_temp_variable = douglas_independent_votes
+	}
+}
+
+# 同时只能审议一项法案，提案时抽取一次，延期和重新计票沿用原值。
+GBR_roll_social_credit_votes = {
+	set_variable = { GBR_social_credit_extra_votes = 0 }
+	if = {
+		limit = { has_completed_focus = GBR_Encourage_social_collaboration }
+		set_variable_to_random = { var = GBR_social_credit_extra_votes min = 8 max = 16 integer = yes }
+	}
+}
+
+GBR_count_national_credit_act_support = {
+	GBR_prepare_douglas_bill_votes = yes
+	set_variable = { GBR_commons_national_credit_act_support = GBR_commons_social_credit_seats }
+	add_to_variable = { GBR_commons_national_credit_act_support = douglas_independent_votes }
+	if = {
+		limit = { has_country_flag = GBR_national_credit_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_national_credit_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_national_credit_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_national_credit_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_national_credit_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_national_credit_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_national_credit_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_national_credit_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_national_credit_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_national_credit_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_national_credit_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_national_credit_act_needed = 2 }
+	round_variable = GBR_commons_national_credit_act_needed
+}
+
+GBR_count_private_debt_act_support = {
+	GBR_prepare_douglas_bill_votes = yes
+	set_variable = { GBR_commons_private_debt_act_support = GBR_commons_social_credit_seats }
+	add_to_variable = { GBR_commons_private_debt_act_support = douglas_independent_votes }
+	if = {
+		limit = { has_country_flag = GBR_private_debt_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_private_debt_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_private_debt_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_private_debt_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_private_debt_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_private_debt_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_private_debt_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_private_debt_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_private_debt_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_private_debt_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_private_debt_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_private_debt_act_needed = 2 }
+	round_variable = GBR_commons_private_debt_act_needed
+}
+
+GBR_count_bank_reform_act_support = {
+	GBR_prepare_commons_partner_votes = yes
+	set_variable = { GBR_commons_bank_reform_act_support = GBR_commons_social_credit_seats }
+	if = {
+		limit = { has_country_flag = GBR_bank_reform_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_bank_reform_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_bank_reform_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_bank_reform_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_bank_reform_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_bank_reform_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_bank_reform_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_bank_reform_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_bank_reform_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_bank_reform_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_bank_reform_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_bank_reform_act_needed = 2 }
+	round_variable = GBR_commons_bank_reform_act_needed
+}
+
+GBR_count_land_reclamation_act_support = {
+	GBR_prepare_commons_partner_votes = yes
+	set_variable = { GBR_commons_land_reclamation_act_support = GBR_commons_social_credit_seats }
+	if = {
+		limit = { has_country_flag = GBR_land_reclamation_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_land_reclamation_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_land_reclamation_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_land_reclamation_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_land_reclamation_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_land_reclamation_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_land_reclamation_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_land_reclamation_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_land_reclamation_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_land_reclamation_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_land_reclamation_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_land_reclamation_act_needed = 2 }
+	round_variable = GBR_commons_land_reclamation_act_needed
+}
+
+GBR_count_youth_service_act_support = {
+	GBR_prepare_commons_partner_votes = yes
+	set_variable = { GBR_commons_youth_service_act_support = GBR_commons_social_credit_seats }
+	if = {
+		limit = { has_country_flag = GBR_youth_service_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_youth_service_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_youth_service_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_youth_service_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_youth_service_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_youth_service_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_youth_service_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_youth_service_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_youth_service_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_youth_service_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_youth_service_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_youth_service_act_needed = 2 }
+	round_variable = GBR_commons_youth_service_act_needed
+}
+
+# 庞德三项法案：两派各支持四分之一。已入阁的派系按全席计，其他派系的支持照常保留。
+GBR_prepare_pound_bill_votes = {
+	GBR_prepare_commons_partner_votes = yes
+	if = {
+		limit = { has_country_flag = GBR_pound_pioneers_votes }
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						has_country_flag = GBR_commons_coalition_active
+						has_country_flag = GBR_commons_support_liberal_lloyd_george
+					}
+				}
+			}
+			set_temp_variable = { pound_faction_votes = GBR_commons_liberal_lloyd_george_seats }
+			divide_temp_variable = { pound_faction_votes = 4 }
+			round_temp_variable = pound_faction_votes
+			add_to_temp_variable = { partner_liberal = pound_faction_votes }
+		}
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						has_country_flag = GBR_commons_coalition_active
+						has_country_flag = GBR_commons_support_labour_parliamentary
+					}
+				}
+			}
+			set_temp_variable = { pound_faction_votes = GBR_commons_labour_parliamentary_seats }
+			divide_temp_variable = { pound_faction_votes = 4 }
+			round_temp_variable = pound_faction_votes
+			add_to_temp_variable = { partner_labour = pound_faction_votes }
+		}
+	}
+}
+
+GBR_count_antitrust_act_support = {
+	GBR_prepare_pound_bill_votes = yes
+	set_variable = { GBR_commons_antitrust_act_support = GBR_commons_social_credit_seats }
+	if = {
+		limit = { has_country_flag = GBR_antitrust_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_antitrust_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_antitrust_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_antitrust_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_antitrust_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_antitrust_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_antitrust_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_antitrust_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_antitrust_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_antitrust_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_antitrust_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_antitrust_act_needed = 2 }
+	round_variable = GBR_commons_antitrust_act_needed
+}
+
+GBR_count_stamp_scrip_act_support = {
+	GBR_prepare_pound_bill_votes = yes
+	set_variable = { GBR_commons_stamp_scrip_act_support = GBR_commons_social_credit_seats }
+	if = {
+		limit = { has_country_flag = GBR_stamp_scrip_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_stamp_scrip_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_stamp_scrip_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_stamp_scrip_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_stamp_scrip_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_stamp_scrip_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_stamp_scrip_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_stamp_scrip_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_stamp_scrip_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_stamp_scrip_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_stamp_scrip_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_stamp_scrip_act_needed = 2 }
+	round_variable = GBR_commons_stamp_scrip_act_needed
+}
+
+GBR_count_works_credit_act_support = {
+	GBR_prepare_pound_bill_votes = yes
+	set_variable = { GBR_commons_works_credit_act_support = GBR_commons_social_credit_seats }
+	if = {
+		limit = { has_country_flag = GBR_works_credit_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_works_credit_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_works_credit_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_works_credit_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_works_credit_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_works_credit_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_works_credit_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_works_credit_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_works_credit_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_works_credit_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_works_credit_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_works_credit_act_needed = 2 }
+	round_variable = GBR_commons_works_credit_act_needed
+}
+
+GBR_count_mechanisation_act_support = {
+	GBR_prepare_douglas_bill_votes = yes
+	set_variable = { GBR_commons_mechanisation_act_support = GBR_commons_social_credit_seats }
+	add_to_variable = { GBR_commons_mechanisation_act_support = douglas_independent_votes }
+	if = {
+		limit = { has_country_flag = GBR_mechanisation_act_liberal_support }
+		set_temp_variable = { partner_liberal = GBR_commons_liberal_seats }
+	}
+	add_to_variable = { GBR_commons_mechanisation_act_support = partner_liberal }
+	if = {
+		limit = { has_country_flag = GBR_mechanisation_act_conservative_support }
+		set_temp_variable = { partner_conservative = GBR_commons_conservative_seats }
+	}
+	add_to_variable = { GBR_commons_mechanisation_act_support = partner_conservative }
+	if = {
+		limit = { has_country_flag = GBR_mechanisation_act_labour_support }
+		set_temp_variable = { partner_labour = GBR_commons_labour_seats }
+	}
+	add_to_variable = { GBR_commons_mechanisation_act_support = partner_labour }
+	if = {
+		limit = { has_country_flag = GBR_mechanisation_act_national_front_support }
+		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
+	}
+	add_to_variable = { GBR_commons_mechanisation_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_mechanisation_act_support = GBR_social_credit_extra_votes }
+	clamp_variable = { var = GBR_commons_mechanisation_act_support max = GBR_commons_seat_total }
+	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
+	set_variable = { GBR_commons_mechanisation_act_needed = GBR_commons_seat_total }
+	divide_variable = { GBR_commons_mechanisation_act_needed = 2 }
+	round_variable = GBR_commons_mechanisation_act_needed
+}
+
+GBR_count_colonial_development_act_support = {
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_colonial_development_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_colonial_development_act_liberal_support }
@@ -4108,6 +5353,8 @@ GBR_count_colonial_development_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_colonial_development_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_colonial_development_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_colonial_development_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_colonial_development_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_colonial_development_act_needed = 2 }
@@ -4115,7 +5362,7 @@ GBR_count_colonial_development_act_support = {
 }
 
 GBR_count_innovation_fund_act_support = {
-	GBR_prepare_commons_partner_votes = yes
+	GBR_prepare_labour_bill_votes = yes
 	set_variable = { GBR_commons_innovation_fund_act_support = GBR_commons_labour_seats }
 	if = {
 		limit = { has_country_flag = GBR_innovation_fund_act_liberal_support }
@@ -4137,6 +5384,8 @@ GBR_count_innovation_fund_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_innovation_fund_act_support = partner_national_front }
+	add_to_variable = { GBR_commons_innovation_fund_act_support = GBR_labour_delay_votes }
+	clamp_variable = { var = GBR_commons_innovation_fund_act_support max = GBR_commons_seat_total }
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_innovation_fund_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_innovation_fund_act_needed = 2 }
@@ -4462,6 +5711,11 @@ GBR_count_family_allowances_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_family_allowances_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_family_allowances_act_support = 20 }
+		clamp_variable = { var = GBR_commons_family_allowances_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_family_allowances_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_family_allowances_act_needed = 2 }
@@ -4491,6 +5745,11 @@ GBR_count_industrial_development_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_industrial_development_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_industrial_development_act_support = 20 }
+		clamp_variable = { var = GBR_commons_industrial_development_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_industrial_development_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_industrial_development_act_needed = 2 }
@@ -4520,6 +5779,11 @@ GBR_count_veterans_act_support = {
 		set_temp_variable = { partner_national_front = GBR_commons_national_front_seats }
 	}
 	add_to_variable = { GBR_commons_veterans_act_support = partner_national_front }
+	if = {
+		limit = { has_country_flag = GBR_constitution_votes_active }
+		add_to_variable = { GBR_commons_veterans_act_support = 20 }
+		clamp_variable = { var = GBR_commons_veterans_act_support max = GBR_commons_seat_total }
+	}
 	# 与工业复苏法案一致，602 席需 301 票，615 席需 308 票。
 	set_variable = { GBR_commons_veterans_act_needed = GBR_commons_seat_total }
 	divide_variable = { GBR_commons_veterans_act_needed = 2 }
@@ -5321,4 +6585,32 @@ GBR_allocate_commons_party_factions = {
 	set_variable = { GBR_commons_national_front_imperial_loyalist_seats = commons_election_seats^0 }
 	set_variable = { GBR_commons_national_front_english_mistery_seats = commons_election_seats^1 }
 	set_variable = { GBR_commons_national_front_orthodox_tory_seats = commons_election_seats^2 }
+}
+
+
+# 白厅 · 枢密院
+GBR_pc_clear_left = {
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 1 } } remove_ideas = GBR_pc_keynes }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 2 } } remove_ideas = GBR_pc_norman }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 3 } } remove_ideas = GBR_pc_stamp }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 4 } } remove_ideas = GBR_pc_pigou }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 5 } } remove_ideas = GBR_pc_keyes }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 6 } } remove_ideas = GBR_pc_mountbatten }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 7 } } remove_ideas = GBR_pc_dowding }
+	if = { limit = { check_variable = { GBR_pc_slot_4 = 8 } } remove_ideas = GBR_pc_cunningham }
+	set_variable = { GBR_pc_slot_4 = 0 }
+	set_variable = { GBR_pc_selecting = 0 }
+}
+
+GBR_pc_clear_right = {
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 9 } } remove_ideas = GBR_pc_lang }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 10 } } remove_ideas = GBR_pc_temple }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 11 } } remove_ideas = GBR_pc_cadogan }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 12 } } remove_ideas = GBR_pc_aga_khan }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 13 } } remove_ideas = GBR_pc_lindemann }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 14 } } remove_ideas = GBR_pc_tizard }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 15 } } remove_ideas = GBR_pc_wells }
+	if = { limit = { check_variable = { GBR_pc_slot_5 = 16 } } remove_ideas = GBR_pc_huxley }
+	set_variable = { GBR_pc_slot_5 = 0 }
+	set_variable = { GBR_pc_selecting = 0 }
 }

@@ -18,6 +18,15 @@ GBR_can_propose_bill = {
 		NOT = { has_active_mission = GBR_living_wage_act_debate }
 		NOT = { has_active_mission = GBR_universal_allowance_act_debate }
 		NOT = { has_active_mission = GBR_colonial_development_act_debate }
+		NOT = { has_active_mission = GBR_national_credit_act_debate }
+		NOT = { has_active_mission = GBR_private_debt_act_debate }
+		NOT = { has_active_mission = GBR_bank_reform_act_debate }
+		NOT = { has_active_mission = GBR_land_reclamation_act_debate }
+		NOT = { has_active_mission = GBR_youth_service_act_debate }
+		NOT = { has_active_mission = GBR_antitrust_act_debate }
+		NOT = { has_active_mission = GBR_stamp_scrip_act_debate }
+		NOT = { has_active_mission = GBR_works_credit_act_debate }
+		NOT = { has_active_mission = GBR_mechanisation_act_debate }
 		NOT = { has_active_mission = GBR_innovation_fund_act_debate }
 		NOT = { has_active_mission = GBR_trade_disputes_act_debate }
 		NOT = { has_active_mission = GBR_copartnership_act_debate }
@@ -500,6 +509,267 @@ GBR_can_lobby_universal_allowance_national_front = {
 	GBR_universal_allowance_debate_active = yes
 	NOT = { has_country_flag = GBR_universal_allowance_act_lobby_national_front }
 	NOT = { has_country_flag = GBR_universal_allowance_act_national_front_support }
+}
+
+GBR_national_credit_debate_active = {
+	has_country_flag = GBR_national_credit_act_debating
+	has_active_mission = GBR_national_credit_act_debate
+}
+
+GBR_can_lobby_national_credit_liberal = {
+	GBR_national_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_national_credit_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_national_credit_act_liberal_support }
+}
+
+GBR_can_lobby_national_credit_conservative = {
+	GBR_national_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_national_credit_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_national_credit_act_conservative_support }
+}
+
+GBR_can_lobby_national_credit_labour = {
+	GBR_national_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_national_credit_act_lobby_labour }
+	NOT = { has_country_flag = GBR_national_credit_act_labour_support }
+}
+
+GBR_can_lobby_national_credit_national_front = {
+	GBR_national_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_national_credit_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_national_credit_act_national_front_support }
+}
+
+GBR_private_debt_debate_active = {
+	has_country_flag = GBR_private_debt_act_debating
+	has_active_mission = GBR_private_debt_act_debate
+}
+
+GBR_can_lobby_private_debt_liberal = {
+	GBR_private_debt_debate_active = yes
+	NOT = { has_country_flag = GBR_private_debt_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_private_debt_act_liberal_support }
+}
+
+GBR_can_lobby_private_debt_conservative = {
+	GBR_private_debt_debate_active = yes
+	NOT = { has_country_flag = GBR_private_debt_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_private_debt_act_conservative_support }
+}
+
+GBR_can_lobby_private_debt_labour = {
+	GBR_private_debt_debate_active = yes
+	NOT = { has_country_flag = GBR_private_debt_act_lobby_labour }
+	NOT = { has_country_flag = GBR_private_debt_act_labour_support }
+}
+
+GBR_can_lobby_private_debt_national_front = {
+	GBR_private_debt_debate_active = yes
+	NOT = { has_country_flag = GBR_private_debt_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_private_debt_act_national_front_support }
+}
+
+GBR_bank_reform_debate_active = {
+	has_country_flag = GBR_bank_reform_act_debating
+	has_active_mission = GBR_bank_reform_act_debate
+}
+
+GBR_can_lobby_bank_reform_liberal = {
+	GBR_bank_reform_debate_active = yes
+	NOT = { has_country_flag = GBR_bank_reform_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_bank_reform_act_liberal_support }
+}
+
+GBR_can_lobby_bank_reform_conservative = {
+	GBR_bank_reform_debate_active = yes
+	NOT = { has_country_flag = GBR_bank_reform_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_bank_reform_act_conservative_support }
+}
+
+GBR_can_lobby_bank_reform_labour = {
+	GBR_bank_reform_debate_active = yes
+	NOT = { has_country_flag = GBR_bank_reform_act_lobby_labour }
+	NOT = { has_country_flag = GBR_bank_reform_act_labour_support }
+}
+
+GBR_can_lobby_bank_reform_national_front = {
+	GBR_bank_reform_debate_active = yes
+	NOT = { has_country_flag = GBR_bank_reform_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_bank_reform_act_national_front_support }
+}
+
+GBR_land_reclamation_debate_active = {
+	has_country_flag = GBR_land_reclamation_act_debating
+	has_active_mission = GBR_land_reclamation_act_debate
+}
+
+GBR_can_lobby_land_reclamation_liberal = {
+	GBR_land_reclamation_debate_active = yes
+	NOT = { has_country_flag = GBR_land_reclamation_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_land_reclamation_act_liberal_support }
+}
+
+GBR_can_lobby_land_reclamation_conservative = {
+	GBR_land_reclamation_debate_active = yes
+	NOT = { has_country_flag = GBR_land_reclamation_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_land_reclamation_act_conservative_support }
+}
+
+GBR_can_lobby_land_reclamation_labour = {
+	GBR_land_reclamation_debate_active = yes
+	NOT = { has_country_flag = GBR_land_reclamation_act_lobby_labour }
+	NOT = { has_country_flag = GBR_land_reclamation_act_labour_support }
+}
+
+GBR_can_lobby_land_reclamation_national_front = {
+	GBR_land_reclamation_debate_active = yes
+	NOT = { has_country_flag = GBR_land_reclamation_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_land_reclamation_act_national_front_support }
+}
+
+GBR_youth_service_debate_active = {
+	has_country_flag = GBR_youth_service_act_debating
+	has_active_mission = GBR_youth_service_act_debate
+}
+
+GBR_can_lobby_youth_service_liberal = {
+	GBR_youth_service_debate_active = yes
+	NOT = { has_country_flag = GBR_youth_service_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_youth_service_act_liberal_support }
+}
+
+GBR_can_lobby_youth_service_conservative = {
+	GBR_youth_service_debate_active = yes
+	NOT = { has_country_flag = GBR_youth_service_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_youth_service_act_conservative_support }
+}
+
+GBR_can_lobby_youth_service_labour = {
+	GBR_youth_service_debate_active = yes
+	NOT = { has_country_flag = GBR_youth_service_act_lobby_labour }
+	NOT = { has_country_flag = GBR_youth_service_act_labour_support }
+}
+
+GBR_can_lobby_youth_service_national_front = {
+	GBR_youth_service_debate_active = yes
+	NOT = { has_country_flag = GBR_youth_service_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_youth_service_act_national_front_support }
+}
+
+GBR_antitrust_debate_active = {
+	has_country_flag = GBR_antitrust_act_debating
+	has_active_mission = GBR_antitrust_act_debate
+}
+
+GBR_can_lobby_antitrust_liberal = {
+	GBR_antitrust_debate_active = yes
+	NOT = { has_country_flag = GBR_antitrust_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_antitrust_act_liberal_support }
+}
+
+GBR_can_lobby_antitrust_conservative = {
+	GBR_antitrust_debate_active = yes
+	NOT = { has_country_flag = GBR_antitrust_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_antitrust_act_conservative_support }
+}
+
+GBR_can_lobby_antitrust_labour = {
+	GBR_antitrust_debate_active = yes
+	NOT = { has_country_flag = GBR_antitrust_act_lobby_labour }
+	NOT = { has_country_flag = GBR_antitrust_act_labour_support }
+}
+
+GBR_can_lobby_antitrust_national_front = {
+	GBR_antitrust_debate_active = yes
+	NOT = { has_country_flag = GBR_antitrust_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_antitrust_act_national_front_support }
+}
+
+GBR_stamp_scrip_debate_active = {
+	has_country_flag = GBR_stamp_scrip_act_debating
+	has_active_mission = GBR_stamp_scrip_act_debate
+}
+
+GBR_can_lobby_stamp_scrip_liberal = {
+	GBR_stamp_scrip_debate_active = yes
+	NOT = { has_country_flag = GBR_stamp_scrip_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_stamp_scrip_act_liberal_support }
+}
+
+GBR_can_lobby_stamp_scrip_conservative = {
+	GBR_stamp_scrip_debate_active = yes
+	NOT = { has_country_flag = GBR_stamp_scrip_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_stamp_scrip_act_conservative_support }
+}
+
+GBR_can_lobby_stamp_scrip_labour = {
+	GBR_stamp_scrip_debate_active = yes
+	NOT = { has_country_flag = GBR_stamp_scrip_act_lobby_labour }
+	NOT = { has_country_flag = GBR_stamp_scrip_act_labour_support }
+}
+
+GBR_can_lobby_stamp_scrip_national_front = {
+	GBR_stamp_scrip_debate_active = yes
+	NOT = { has_country_flag = GBR_stamp_scrip_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_stamp_scrip_act_national_front_support }
+}
+
+GBR_works_credit_debate_active = {
+	has_country_flag = GBR_works_credit_act_debating
+	has_active_mission = GBR_works_credit_act_debate
+}
+
+GBR_can_lobby_works_credit_liberal = {
+	GBR_works_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_works_credit_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_works_credit_act_liberal_support }
+}
+
+GBR_can_lobby_works_credit_conservative = {
+	GBR_works_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_works_credit_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_works_credit_act_conservative_support }
+}
+
+GBR_can_lobby_works_credit_labour = {
+	GBR_works_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_works_credit_act_lobby_labour }
+	NOT = { has_country_flag = GBR_works_credit_act_labour_support }
+}
+
+GBR_can_lobby_works_credit_national_front = {
+	GBR_works_credit_debate_active = yes
+	NOT = { has_country_flag = GBR_works_credit_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_works_credit_act_national_front_support }
+}
+
+GBR_mechanisation_debate_active = {
+	has_country_flag = GBR_mechanisation_act_debating
+	has_active_mission = GBR_mechanisation_act_debate
+}
+
+GBR_can_lobby_mechanisation_liberal = {
+	GBR_mechanisation_debate_active = yes
+	NOT = { has_country_flag = GBR_mechanisation_act_lobby_liberal }
+	NOT = { has_country_flag = GBR_mechanisation_act_liberal_support }
+}
+
+GBR_can_lobby_mechanisation_conservative = {
+	GBR_mechanisation_debate_active = yes
+	NOT = { has_country_flag = GBR_mechanisation_act_lobby_conservative }
+	NOT = { has_country_flag = GBR_mechanisation_act_conservative_support }
+}
+
+GBR_can_lobby_mechanisation_labour = {
+	GBR_mechanisation_debate_active = yes
+	NOT = { has_country_flag = GBR_mechanisation_act_lobby_labour }
+	NOT = { has_country_flag = GBR_mechanisation_act_labour_support }
+}
+
+GBR_can_lobby_mechanisation_national_front = {
+	GBR_mechanisation_debate_active = yes
+	NOT = { has_country_flag = GBR_mechanisation_act_lobby_national_front }
+	NOT = { has_country_flag = GBR_mechanisation_act_national_front_support }
 }
 
 GBR_colonial_development_debate_active = {
@@ -993,10 +1263,27 @@ GBR_westminster_ruling_national_front = {
 # uk.100 的首相旗标只记录任期起点，同时核实当前执政党和政府首脑。
 GBR_macmillan_first_term = {
 	has_country_flag = GBR_Prime_Minister_Macmillan_Flag
-	has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days < 1460 }
+	has_country_flag = { flag = GBR_Prime_Minister_Macmillan_Flag days < 1095 }
 	has_government = social_conservative
 	has_idea = GBR_Harold_Macmillan_hog_sco
-	NOT = { has_country_flag = GBR_macmillan_seen_310 }
+}
+
+# 道格拉斯的三年叙事期。在任仅检查首相内阁，不限制执政意识形态。
+GBR_douglas_event_term = {
+	has_idea = GBR_C_H_Douglas_hog_ade
+	has_country_flag = GBR_douglas_event_window
+}
+
+# 庞德的三年叙事期，仅按首相内阁判断在任。
+GBR_pound_event_term = {
+	has_idea = GBR_Ezra_Pound_hog_ade
+	has_country_flag = GBR_pound_event_window
+}
+
+# 哈格雷夫的三年叙事期，仅按首相内阁判断在任。
+GBR_hargrave_event_term = {
+	has_idea = GBR_John_Gordon_Hargrave_hog_ade
+	has_country_flag = GBR_hargrave_event_window
 }
 
 # 张伯伦胜选后的前三年。旧旗标仍在时也须由本人担任政府首脑。
@@ -1038,3 +1325,193 @@ GBR_eden_security_choice = {
 		has_country_flag = GBR_security_europe
 	}
 }
+
+# 克罗夫特首次胜选后的前三年。三种帝国方案均可开启后续事件。
+GBR_croft_term = {
+	has_country_flag = GBR_Prime_Minister_Croft_Flag
+	has_country_flag = { flag = GBR_Prime_Minister_Croft_Flag days < 1095 }
+	has_government = authoritarian_democrat
+	has_idea = GBR_Henry_Page_Croft_hog_ade
+}
+
+GBR_croft_empire_choice = {
+	OR = {
+		has_idea = GBR_imperial_council
+		has_idea = GBR_imperial_executive_council
+		has_idea = GBR_ottawa_system
+		has_idea = GBR_london_ottawa_system
+		has_idea = GBR_federation_proposal
+		has_idea = GBR_federation_committee
+	}
+}
+
+# 艾德礼首次胜选后的前三年，仅在本人执政时触发。
+GBR_attlee_first_term = {
+	has_country_flag = GBR_Prime_Minister_Attlee_Flag
+	has_country_flag = { flag = GBR_Prime_Minister_Attlee_Flag days < 1095 }
+	has_government = social_democrat
+	has_idea = GBR_Clement_Attlee_hog_sde
+}
+
+# 贝文首次胜选后的前三年，仅在本人执政时触发。
+GBR_bevin_first_term = {
+	has_country_flag = GBR_Prime_Minister_Bevin_Flag
+	has_country_flag = { flag = GBR_Prime_Minister_Bevin_Flag days < 1095 }
+	has_government = social_democrat
+	has_idea = GBR_Ernest_Bevin_hog_sde
+}
+
+# 麦克唐纳首次胜选后的前三年，仅在本人执政时触发。
+GBR_macdonald_first_term = {
+	has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+	has_country_flag = { flag = GBR_Prime_Minister_MacDonald_Flag days < 1095 }
+	has_government = social_democrat
+	has_idea = GBR_Malcolm_MacDonald_hog_sde
+}
+
+# uk.428 的触发和随机施工共用同一组州条件。
+GBR_macdonald_water_site = {
+	infrastructure < 5
+	is_controlled_by = owner
+	owner = {
+		OR = {
+			tag = ROOT
+			is_subject_of = ROOT
+			is_in_faction_with = ROOT
+		}
+	}
+}
+
+
+# 白厅 · 枢密院
+GBR_pc_pm_Baldwin = {
+	has_country_flag = GBR_Prime_Minister_Baldwin_Flag
+	has_idea = GBR_Stanley_Baldwin_hog_sco
+}
+
+GBR_pc_pm_Chamberlain = {
+	has_country_flag = GBR_Prime_Minister_Chamberlain_Flag
+	has_idea = GBR_Neville_Chamberlain_hog_sco
+}
+
+GBR_pc_pm_Macmillan = {
+	has_country_flag = GBR_Prime_Minister_Macmillan_Flag
+	has_idea = GBR_Harold_Macmillan_hog_sco
+}
+
+GBR_pc_pm_Eden = {
+	has_country_flag = GBR_Prime_Minister_Eden_Flag
+	has_idea = GBR_Anthony_Eden_hog_sco
+}
+
+GBR_pc_pm_Croft = {
+	has_country_flag = GBR_Prime_Minister_Croft_Flag
+	has_idea = GBR_Henry_Page_Croft_hog_ade
+}
+
+GBR_pc_pm_Mega = {
+	has_country_flag = GBR_Prime_Minister_Mega_Flag
+	has_idea = GBR_Mega_Lloyd_George_hog_mli
+}
+
+GBR_pc_pm_Samuel = {
+	has_country_flag = GBR_Prime_Minister_Samuel_Flag
+	has_idea = GBR_Herbert_Samuel_hog_sli
+}
+
+GBR_pc_pm_Sinclair = {
+	has_country_flag = GBR_Prime_Minister_Sinclair_Flag
+	has_idea = GBR_Archibald_Sinclair_hog_mli
+}
+
+GBR_pc_pm_Simon = {
+	has_country_flag = GBR_Prime_Minister_Simon_Flag
+	has_idea = GBR_John_Simon_hog_mli
+}
+
+GBR_pc_pm_Attlee = {
+	has_country_flag = GBR_Prime_Minister_Attlee_Flag
+	has_idea = GBR_Clement_Attlee_hog_sde
+}
+
+GBR_pc_pm_Bevin = {
+	has_country_flag = GBR_Prime_Minister_Bevin_Flag
+	has_idea = GBR_Ernest_Bevin_hog_sde
+}
+
+GBR_pc_pm_MacDonald = {
+	has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+	has_idea = GBR_Malcolm_MacDonald_hog_sde
+}
+
+GBR_pc_pm_Douglas = {
+	has_country_flag = GBR_Prime_Minister_Douglas_Flag
+	has_idea = GBR_C_H_Douglas_hog_ade
+}
+
+GBR_pc_pm_Pound = {
+	has_country_flag = GBR_Prime_Minister_Pound_Flag
+	has_idea = GBR_Ezra_Pound_hog_ade
+}
+
+GBR_pc_pm_Hargrave = {
+	has_country_flag = GBR_Prime_Minister_Hargrave_Flag
+	has_idea = GBR_John_Gordon_Hargrave_hog_ade
+}
+
+GBR_pc_cabinet_in_office = {
+	OR = {
+		GBR_pc_pm_Baldwin = yes
+		GBR_pc_pm_Chamberlain = yes
+		GBR_pc_pm_Macmillan = yes
+		GBR_pc_pm_Eden = yes
+		GBR_pc_pm_Croft = yes
+		GBR_pc_pm_Mega = yes
+		GBR_pc_pm_Samuel = yes
+		GBR_pc_pm_Sinclair = yes
+		GBR_pc_pm_Simon = yes
+		GBR_pc_pm_Attlee = yes
+		GBR_pc_pm_Bevin = yes
+		GBR_pc_pm_MacDonald = yes
+		GBR_pc_pm_Douglas = yes
+		GBR_pc_pm_Pound = yes
+		GBR_pc_pm_Hargrave = yes
+	}
+}
+
+GBR_pc_left_open = { check_variable = { GBR_pc_selecting = 4 } }
+GBR_pc_right_open = { check_variable = { GBR_pc_selecting = 5 } }
+GBR_pc_selector_open = { OR = { GBR_pc_left_open = yes GBR_pc_right_open = yes } }
+GBR_pc_can_pay = { has_political_power > 49.99 }
+
+GBR_pc_available_keynes = { NOT = { has_idea = GBR_pc_keynes } }
+
+GBR_pc_available_norman = { NOT = { OR = { has_idea = GBR_pc_norman has_idea = GBR_Montagu_Norman_eco_sco } } }
+
+GBR_pc_available_stamp = { NOT = { has_idea = GBR_pc_stamp } }
+
+GBR_pc_available_pigou = { NOT = { has_idea = GBR_pc_pigou } }
+
+GBR_pc_available_keyes = { NOT = { OR = { has_idea = GBR_pc_keyes has_idea = GBR_Roger_Keyes_cnav_sco has_country_flag = Roger_Keyes_dead } } }
+
+GBR_pc_available_mountbatten = { NOT = { OR = { has_idea = GBR_pc_mountbatten has_idea = GBR_Louis_Mountbatten_hog_pau has_idea = GBR_Louis_Mountbatten_cnav_sco } } }
+
+GBR_pc_available_dowding = { NOT = { has_idea = GBR_pc_dowding } }
+
+GBR_pc_available_cunningham = { NOT = { has_idea = GBR_pc_cunningham } }
+
+GBR_pc_available_lang = { NOT = { has_idea = GBR_pc_lang } }
+
+GBR_pc_available_temple = { NOT = { has_idea = GBR_pc_temple } }
+
+GBR_pc_available_cadogan = { NOT = { has_idea = GBR_pc_cadogan } }
+
+GBR_pc_available_aga_khan = { NOT = { has_idea = GBR_pc_aga_khan } }
+
+GBR_pc_available_lindemann = { NOT = { has_idea = GBR_pc_lindemann } }
+
+GBR_pc_available_tizard = { NOT = { has_idea = GBR_pc_tizard } }
+
+GBR_pc_available_wells = { NOT = { OR = { has_idea = GBR_pc_wells has_idea = GBR_H_G_Wells_sec_sli } } }
+
+GBR_pc_available_huxley = { NOT = { has_idea = GBR_pc_huxley } }

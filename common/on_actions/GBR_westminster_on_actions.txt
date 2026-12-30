@@ -2,10 +2,6 @@ on_actions = {
 	on_weekly_GBR = {
 		effect = {
 			if = {
-				limit = { GBR_macmillan_first_term = yes }
-				GBR_macmillan_prepare_events = yes
-			}
-			if = {
 				limit = {
 					has_country_flag = GBR_Start_Reconstruction
 					NOT = { has_country_flag = GBR_reconstruction_closed }
@@ -17,13 +13,6 @@ on_actions = {
 	}
 	on_daily_GBR = {
 		effect = {
-			if = {
-				limit = {
-					GBR_macmillan_first_term = yes
-					NOT = { has_country_flag = GBR_macmillan_pause }
-				}
-				GBR_macmillan_check_events = yes
-			}
 			if = {
 				limit = { has_dynamic_modifier = { modifier = GBR_first_among_equals } }
 				GBR_refresh_commonwealth_bonus = yes
@@ -72,6 +61,15 @@ on_actions = {
 						has_active_mission = GBR_living_wage_act_debate
 						has_active_mission = GBR_universal_allowance_act_debate
 						has_active_mission = GBR_colonial_development_act_debate
+						has_active_mission = GBR_national_credit_act_debate
+						has_active_mission = GBR_private_debt_act_debate
+						has_active_mission = GBR_bank_reform_act_debate
+						has_active_mission = GBR_land_reclamation_act_debate
+						has_active_mission = GBR_youth_service_act_debate
+						has_active_mission = GBR_antitrust_act_debate
+						has_active_mission = GBR_stamp_scrip_act_debate
+						has_active_mission = GBR_works_credit_act_debate
+						has_active_mission = GBR_mechanisation_act_debate
 						has_active_mission = GBR_innovation_fund_act_debate
 						has_active_mission = GBR_trade_disputes_act_debate
 						has_active_mission = GBR_copartnership_act_debate

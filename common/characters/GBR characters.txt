@@ -39,7 +39,7 @@ characters = {
 		}
 		country_leader = {
 			desc = GBR_Henry_Page_Croft_desc
-			ideology = national_conservative_subtype
+			ideology = authdem_toryism_subtype
 		}
 	}
 

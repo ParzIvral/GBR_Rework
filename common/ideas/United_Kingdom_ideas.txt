@@ -1,5 +1,328 @@
 ideas = {
 	hidden_ideas = {
+		# 白厅固定三席，离任时撤销对应特质。
+		GBR_pc_fixed_Douglas_Hogg = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Macmillan = yes GBR_pc_pm_Chamberlain = yes } } }
+			traits = { GBR_pc_trait_Douglas_Hogg }
+		}
+		GBR_pc_fixed_Thomas_Inskip = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Eden = yes GBR_pc_pm_Croft = yes GBR_pc_pm_Simon = yes GBR_pc_pm_Pound = yes } } }
+			traits = { GBR_pc_trait_Thomas_Inskip }
+		}
+		GBR_pc_fixed_John_Sankey = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Samuel = yes GBR_pc_pm_MacDonald = yes GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } } }
+			traits = { GBR_pc_trait_John_Sankey }
+		}
+		GBR_pc_fixed_John_Simon = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Sinclair = yes GBR_pc_pm_Samuel = yes } } }
+			traits = { GBR_pc_trait_John_Simon }
+		}
+		GBR_pc_fixed_William_Jowitt = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_Bevin = yes } } }
+			traits = { GBR_pc_trait_William_Jowitt }
+		}
+		GBR_pc_fixed_Robert_Cecil = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Macmillan = yes GBR_pc_pm_Simon = yes } } }
+			traits = { GBR_pc_trait_Robert_Cecil }
+		}
+		GBR_pc_fixed_Stanley_Baldwin = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Macmillan = yes } } }
+			traits = { GBR_pc_trait_Stanley_Baldwin }
+		}
+		GBR_pc_fixed_Harold_Macmillan = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Eden = yes } }
+			traits = { GBR_pc_trait_Harold_Macmillan }
+		}
+		GBR_pc_fixed_Robert_Vansittart = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Croft = yes GBR_pc_pm_Eden = yes } } }
+			traits = { GBR_pc_trait_Robert_Vansittart }
+		}
+		GBR_pc_fixed_Archibald_Sinclair = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Mega = yes } }
+			traits = { GBR_pc_trait_Archibald_Sinclair }
+		}
+		GBR_pc_fixed_Percy_Harris = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Samuel = yes } }
+			traits = { GBR_pc_trait_Percy_Harris }
+		}
+		GBR_pc_fixed_Isaac_Foot = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Sinclair = yes } }
+			traits = { GBR_pc_trait_Isaac_Foot }
+		}
+		GBR_pc_fixed_Herbert_Samuel = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Simon = yes GBR_pc_pm_Mega = yes GBR_pc_pm_Sinclair = yes } } }
+			traits = { GBR_pc_trait_Herbert_Samuel }
+		}
+		GBR_pc_fixed_Herbert_Morrison = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } } }
+			traits = { GBR_pc_trait_Herbert_Morrison }
+		}
+		GBR_pc_fixed_Herbrand_Sackville = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Bevin = yes } }
+			traits = { GBR_pc_trait_Herbrand_Sackville }
+		}
+		GBR_pc_fixed_John_Anderson = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } } }
+			traits = { GBR_pc_trait_John_Anderson }
+		}
+		GBR_pc_fixed_Rolf_Gardiner = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Pound = yes } }
+			traits = { GBR_pc_trait_Rolf_Gardiner }
+		}
+		GBR_pc_fixed_Edward_Wood = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Croft = yes } } }
+			traits = { GBR_pc_trait_Edward_Wood }
+		}
+		GBR_pc_fixed_Derwent_Hall_Caine = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } } }
+			traits = { GBR_pc_trait_Derwent_Hall_Caine }
+		}
+		GBR_pc_fixed_Hugh_Gaitskell = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Bevin = yes } }
+			traits = { GBR_pc_trait_Hugh_Gaitskell }
+		}
+		GBR_pc_fixed_John_Gordon_Hargrave = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Douglas = yes } }
+			traits = { GBR_pc_trait_John_Gordon_Hargrave }
+		}
+		GBR_pc_fixed_C_H_Douglas = {
+			allowed = { always = no }
+			cancel = { NOT = { OR = { GBR_pc_pm_Pound = yes GBR_pc_pm_Hargrave = yes } } }
+			traits = { GBR_pc_trait_C_H_Douglas }
+		}
+
+		# 为“植物园”带来生机
+		GBR_pc_fixed_John_Sankey_2 = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Douglas = yes } }
+			traits = { GBR_pc_trait_John_Sankey_2 }
+		}
+		GBR_pc_fixed_John_Anderson_2 = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Douglas = yes } }
+			traits = { GBR_pc_trait_John_Anderson_2 }
+		}
+		GBR_pc_fixed_John_Gordon_Hargrave_2 = {
+			allowed = { always = no }
+			cancel = { NOT = { GBR_pc_pm_Douglas = yes } }
+			traits = { GBR_pc_trait_John_Gordon_Hargrave_2 }
+		}
+		GBR_pc_keynes_bonus = {
+			allowed = { always = no }
+			modifier = { production_speed_industrial_complex_factor = 0.03 }
+		}
+		GBR_pc_norman_bonus = {
+			allowed = { always = no }
+			modifier = { line_change_production_efficiency_factor = 0.04 }
+		}
+		GBR_pc_stamp_bonus = {
+			allowed = { always = no }
+			modifier = { production_speed_infrastructure_factor = 0.05 }
+		}
+		GBR_pc_pigou_bonus = {
+			allowed = { always = no }
+			modifier = { consumer_goods_factor = -0.015 }
+		}
+		GBR_pc_keyes_bonus = {
+			allowed = { always = no }
+			modifier = { amphibious_invasion = 0.04 }
+		}
+		GBR_pc_mountbatten_bonus = {
+			allowed = { always = no }
+			modifier = { special_forces_cap = 0.04 }
+		}
+		GBR_pc_dowding_bonus = {
+			allowed = { always = no }
+			modifier = { air_accidents_factor = -0.05 }
+		}
+		GBR_pc_cunningham_bonus = {
+			allowed = { always = no }
+			modifier = { industrial_capacity_dockyard = 0.025 }
+		}
+		GBR_pc_lang_bonus = {
+			allowed = { always = no }
+			modifier = { war_support_factor = 0.02 }
+		}
+		GBR_pc_temple_bonus = {
+			allowed = { always = no }
+			modifier = { monthly_population = 0.05 }
+		}
+		GBR_pc_cadogan_bonus = {
+			allowed = { always = no }
+			modifier = { improve_relations_maintain_cost_factor = -0.15 }
+		}
+		GBR_pc_aga_khan_bonus = {
+			allowed = { always = no }
+			modifier = { non_core_manpower = 0.05 }
+		}
+		GBR_pc_lindemann_bonus = {
+			allowed = { always = no }
+			modifier = { research_speed_factor = 0.01 }
+		}
+		GBR_pc_tizard_bonus = {
+			allowed = { always = no }
+			modifier = { production_speed_radar_station_factor = 0.10 }
+		}
+		GBR_pc_wells_bonus = {
+			allowed = { always = no }
+			modifier = { political_power_gain = 0.03 }
+		}
+		GBR_pc_huxley_bonus = {
+			allowed = { always = no }
+			modifier = { factory_energy_consumption = -0.02 }
+		}
+
+		# 白厅枢密顾问
+		GBR_pc_keynes = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_keynes }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_keynes_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_keynes_bonus } remove_ideas = GBR_pc_keynes_bonus } }
+		}
+		GBR_pc_norman = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_norman }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_norman_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_norman_bonus } remove_ideas = GBR_pc_norman_bonus } }
+		}
+		GBR_pc_stamp = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_stamp }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_stamp_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_stamp_bonus } remove_ideas = GBR_pc_stamp_bonus } }
+		}
+		GBR_pc_pigou = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_pigou }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_pigou_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_pigou_bonus } remove_ideas = GBR_pc_pigou_bonus } }
+		}
+		GBR_pc_keyes = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_keyes }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_keyes_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_keyes_bonus } remove_ideas = GBR_pc_keyes_bonus } }
+		}
+		GBR_pc_mountbatten = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_mountbatten }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_mountbatten_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_mountbatten_bonus } remove_ideas = GBR_pc_mountbatten_bonus } }
+		}
+		GBR_pc_dowding = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_dowding }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_dowding_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_dowding_bonus } remove_ideas = GBR_pc_dowding_bonus } }
+		}
+		GBR_pc_cunningham = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_cunningham }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_cunningham_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_cunningham_bonus } remove_ideas = GBR_pc_cunningham_bonus } }
+		}
+		GBR_pc_lang = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_lang }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_lang_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_lang_bonus } remove_ideas = GBR_pc_lang_bonus } }
+		}
+		GBR_pc_temple = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_temple }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_temple_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_temple_bonus } remove_ideas = GBR_pc_temple_bonus } }
+		}
+		GBR_pc_cadogan = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_cadogan }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_cadogan_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_cadogan_bonus } remove_ideas = GBR_pc_cadogan_bonus } }
+		}
+		GBR_pc_aga_khan = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_aga_khan }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_aga_khan_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_aga_khan_bonus } remove_ideas = GBR_pc_aga_khan_bonus } }
+		}
+		GBR_pc_lindemann = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_lindemann }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_lindemann_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_lindemann_bonus } remove_ideas = GBR_pc_lindemann_bonus } }
+		}
+		GBR_pc_tizard = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_tizard }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_tizard_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_tizard_bonus } remove_ideas = GBR_pc_tizard_bonus } }
+		}
+		GBR_pc_wells = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_wells }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_wells_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_wells_bonus } remove_ideas = GBR_pc_wells_bonus } }
+		}
+		GBR_pc_huxley = {
+			allowed = { always = no }
+			traits = { GBR_pc_trait_huxley }
+			on_add = {
+				if = { limit = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden } add_ideas = GBR_pc_huxley_bonus }
+			}
+			on_remove = { if = { limit = { has_idea = GBR_pc_huxley_bonus } remove_ideas = GBR_pc_huxley_bonus } }
+		}
+
 		GBR_conference_entente = {
 			allowed = { always = no }
 			modifier = {
@@ -728,6 +1051,7 @@ ideas = {
 			}			
 		}
 
+#保守党
 		GBR_PM_Chamberlain_idea = { #张伯伦首相任期
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Chamberlain_idea"}
 			picture = GBR_PM_Chamberlain_idea
@@ -886,7 +1210,7 @@ ideas = {
 
 		GBR_local_autonomy_tradition = { # 地方自治传统
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_local_autonomy_tradition" }
-			picture = decentralized_planning
+			picture = GBR_local_autonomy_tradition
 			allowed = { always = no }
 			modifier = {
 				political_power_factor = -0.05
@@ -899,7 +1223,7 @@ ideas = {
 
 		GBR_middle_way_economy = { # 公私协作的混合经济
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_middle_way_economy" }
-			picture = mixed_economy_1
+			picture = GER_Occupied_Bureaucracy
 			allowed = { always = no }
 			modifier = {
 				stability_factor = 0.05
@@ -909,9 +1233,34 @@ ideas = {
 			}
 		}
 
+		GBR_middle_way_economy_2 = {
+			name = GBR_middle_way_economy
+			picture = GER_Occupied_Bureaucracy
+			allowed = { always = no }
+			modifier = {
+				stability_factor = 0.08
+				consumer_goods_factor = -0.10
+				production_speed_industrial_complex_factor = 0.12
+				production_factory_efficiency_gain_factor = 0.08
+			}
+		}
+
+		GBR_westminster_renewal = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.10
+				drift_defence_factor = 0.15
+				mobilization_laws_cost_factor = -0.10
+				trade_laws_cost_factor = -0.10
+				economy_cost_factor = -0.10
+				stability_factor = 0.05
+			}
+		}
+
 		GBR_industrial_protectionism = { # 本土工业保护政策
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_industrial_protectionism" }
-			picture = industrial_protectionism
+			picture = GER_Protecting_Romantic_Idyll
 			allowed = { always = no }
 			modifier = {
 				local_resources_factor = 0.10
@@ -996,7 +1345,7 @@ ideas = {
 
 		GBR_PM_Baldwin_idea_4 = { #元老之治
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Baldwin_idea_4"}
-			picture = GBR_PM_Baldwin_idea
+			picture = GBR_PM_Baldwin_idea_4
 			allowed = { always = no }
 
             modifier = {
@@ -1078,6 +1427,92 @@ ideas = {
 			}
 		}
 
+		GBR_industrial_leadership = { #本土工业振兴政策
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_industrial_leadership" }
+			picture = industrial_protectionism
+			allowed = { always = no }
+
+			modifier = {
+				local_resources_factor = 0.15
+				industrial_capacity_factory = 0.1
+				line_change_production_efficiency_factor = 0.15
+				min_export = -0.05
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		GBR_industrial_leadership_2 = { #本土工业振兴政策
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_industrial_leadership_2" }
+			picture = industrial_protectionism
+			name = GBR_industrial_leadership
+			allowed = { always = no }
+
+			modifier = {
+				political_power_factor = 0.02
+				local_resources_factor = 0.15
+				industrial_capacity_factory = 0.15
+				line_change_production_efficiency_factor = 0.2
+				min_export = -0.15
+				production_factory_max_efficiency_factor = 0.05
+				consumer_goods_factor = 0.12
+			}
+		}
+
+		GBR_imperial_executive_council = { #帝国执行理事会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_imperial_executive_council" }
+			picture = generic_conference
+			allowed = { always = no }
+
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.05
+				faction_trade_opinion_factor = 0.25
+				drift_defence_factor = 0.15
+			}
+		}
+
+		GBR_london_ottawa_system = { #伦敦—渥太华双首都体系
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_london_ottawa_system" }
+			picture = AST_british_ties
+			allowed = { always = no }
+
+			modifier = {
+				stability_factor = 0.04
+				political_power_factor = 0.08
+				faction_trade_opinion_factor = 0.5
+				consumer_goods_factor = -0.06
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		GBR_federation_committee = { #帝国联邦筹备委员会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_federation_committee" }
+			picture = generic_army_war_college
+			allowed = { always = no }
+
+			modifier = {
+				war_support_factor = 0.08
+				conscription_factor = 0.1
+				industrial_capacity_factory = 0.08
+				industrial_capacity_dockyard = 0.08
+				mobilization_speed = 0.15
+			}
+		}
+
+		GBR_civic_service_corps = { #公民服务团
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_civic_service_corps" }
+			picture = ast_volunteer_defence_corps
+			allowed = { always = no }
+
+			modifier = {
+				conscription = 0.005
+				mobilization_speed = 0.15
+				production_speed_infrastructure_factor = 0.05
+				industry_repair_factor = 0.15
+				army_core_defence_factor = 0.05
+			}
+		}
+
 		GBR_london_conference = { #伦敦会议
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_london_conference" }
 			on_remove = {
@@ -1110,6 +1545,169 @@ ideas = {
 				national_populist_acceptance = 20
 				improve_relations_maintain_cost_factor = -0.5
 				trade_opinion_factor = 0.25
+			}
+		}
+
+		GBR_labour_state_ownership = { #国家所有制
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_labour_state_ownership" }
+			picture = bul_nationalized_industry
+			allowed = { always = no }
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_max_efficiency_factor = 0.03
+			}
+		}
+
+		GBR_imperial_credit_clearing = { #帝国信用清算体系
+			picture = GBR_imperial_credit_clearing
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				political_power_factor = 0.05
+				trade_opinion_factor = 0.2
+			}
+		}
+
+		GBR_atlantic_barter = { #大西洋易货贸易
+			picture = GBR_atlantic_barter
+			allowed = { always = no }
+			modifier = {
+				local_resources_factor = 0.1
+				industrial_capacity_factory = 0.04
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		GBR_european_trade_initiative = { #欧洲贸易自由化倡议
+			picture = GBR_european_trade_initiative
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.03
+				production_factory_max_efficiency_factor = 0.04
+				trade_opinion_factor = 0.15
+				min_export = 0.05
+			}
+		}
+
+		GBR_return_to_italy = { #重返意大利
+			picture = GBR_return_to_italy
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.03
+				industrial_capacity_factory = 0.03
+				stability_factor = 0.05
+			}
+		}
+
+		GBR_eastern_wisdom = { #东方智慧
+			picture = GBR_eastern_wisdom
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.1
+				drift_defence_factor = 0.2
+				party_popularity_stability_factor = 0.1
+				monthly_population = 0.1
+			}
+		}
+
+		GBR_transatlantic_literary_community = { #跨大西洋文学共同体
+			picture = GBR_transatlantic_literary_community
+			allowed = { always = no }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.06
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		GBR_empire_youth_congress = { #帝国青年大会
+			picture = GBR_empire_youth_congress
+			allowed = { always = no }
+			modifier = {
+				conscription_factor = 0.05
+				mobilization_speed = 0.1
+				experience_gain_army_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		GBR_european_campfire = { #欧罗巴的篝火
+			picture = GBR_european_campfire
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.03
+				improve_relations_maintain_cost_factor = -0.2
+				stability_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		GBR_universal_brotherhood = { #天下皆兄弟
+			picture = GBR_universal_brotherhood
+			allowed = { always = no }
+			modifier = {
+				monthly_population = 0.15
+				consumer_goods_factor = -0.05
+				offensive_war_stability_factor = -0.05
+			}
+		}
+
+		GBR_municipal_socialism = { #市政社会主义
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_municipal_socialism" }
+			picture = ARG_public_works_investment
+			allowed = { always = no }
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		GBR_rochdale_principles = { #罗奇代尔原则
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_rochdale_principles" }
+			picture = FIN_finnish_federation_of_trade_unions
+			allowed = { always = no }
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.03
+			}
+		}
+
+		GBR_free_commonwealth = { #自由联合的英联邦
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_free_commonwealth" }
+			picture = BRA_lusaphon_commonwealth
+			allowed = { always = no }
+
+			modifier = {
+				political_power_factor = 0.10
+				trade_opinion_factor = 0.20
+				improve_relations_maintain_cost_factor = -0.25
+			}
+		}
+
+		GBR_path_to_self_government = { #通往自治之路
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_path_to_self_government" }
+			picture = RAJ_tenancy_reforms
+			allowed = { always = no }
+
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.05
+				compliance_gain = 0.03
+			}
+		}
+
+		GBR_gradual_imperial_reform = { #帝国的渐进改革
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_gradual_imperial_reform" }
+			picture = por_empire
+			allowed = { always = no }
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.04
 			}
 		}
 
@@ -1244,6 +1842,979 @@ ideas = {
 				industrial_capacity_factory = 0.04
 				justify_war_goal_time = -0.15
 			}			
+		}
+
+		GBR_PM_Croft_idea = { #克罗夫特首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Croft_idea"}
+			picture = GBR_PM_Croft_idea
+			allowed = { always = no }
+
+            modifier = {
+				war_support_factor = 0.05
+				war_support_weekly = 0.001
+			}			
+		}
+
+		GBR_PM_Croft_idea_2 = { #克罗夫特首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Croft_idea_2"}
+			name = GBR_PM_Croft_idea
+			picture = GBR_PM_Croft_idea
+			allowed = { always = no }
+
+            modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.1
+				war_support_weekly = 0.001
+				army_morale_factor = 0.04
+				drift_defence_factor = 0.13
+			}			
+		}
+
+		GBR_PM_Croft_idea_3 = { #克罗夫特首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Croft_idea_3"}
+			name = GBR_PM_Croft_idea
+			picture = GBR_PM_Croft_idea
+			allowed = { always = no }
+
+            modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.1
+				stability_weekly = 0.002
+				war_support_weekly = 0.002
+				army_morale_factor = 0.05
+				drift_defence_factor = 0.13
+				production_factory_efficiency_gain_factor = 0.04
+				non_core_manpower = 0.12
+				planning_speed = 0.04
+			}			
+		}
+
+
+		GBR_Awaken_Great_Britain_idea = { # 全民动员的号召
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Awaken_Great_Britain_idea" }
+			picture = GBR_Awaken_Great_Britain_idea
+			allowed = { always = no }
+
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.03
+				mobilization_speed = 0.10
+			}
+		}
+
+		GBR_English_Review_idea = { #英国评论
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_English_Review_idea"}
+			picture = GBR_English_Review_idea
+			allowed = { always = no }
+
+            modifier = {
+				political_power_factor = 0.12
+				stability_factor = 0.08
+			}			
+		}
+
+		GBR_The_enthusiasm_of_the_British_nation = { #不列颠民族热情
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_The_enthusiasm_of_the_British_nation"}
+			picture = GBR_The_enthusiasm_of_the_British_nation
+			allowed = { always = no }
+
+            modifier = {
+				offensive_war_stability_factor = 0.1
+				defensive_war_stability_factor = 0.1
+				surrender_limit = 0.075
+				resistance_target_on_our_occupied_states = 0.1
+				resistance_growth_on_our_occupied_states = 0.08
+			}			
+		}
+
+		GBR_The_Beginning_of_the_Empire = { #帝国之始
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_The_Beginning_of_the_Empire"}
+			picture = eng_imperial_conscription
+			allowed = { always = no }
+
+            modifier = {
+				industrial_capacity_factory = 0.03
+				consumer_goods_factor = 0.06
+				conscription = 0.003
+			}			
+		}
+
+		GBR_imperial_cooperation = {
+			picture = AST_british_ties
+			allowed = { always = no }
+
+			modifier = {
+				faction_trade_opinion_factor = 0.20
+				production_speed_buildings_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		GBR_The_Beginning_of_the_Empire_2 = { # 从伦敦到海外的诸兄弟
+			name = GBR_The_Beginning_of_the_Empire
+			picture = eng_imperial_conscription
+			allowed = { always = no }
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.04
+				conscription = 0.003
+			}
+		}
+
+		GBR_The_Beginning_of_the_Empire_3 = { # 重铸帝国
+			name = GBR_The_Beginning_of_the_Empire
+			picture = eng_imperial_conscription
+			allowed = { always = no }
+
+			modifier = {
+				industrial_capacity_factory = 0.08
+				conscription = 0.005
+			}
+		}
+#工党
+		GBR_british_socialism = { #不列颠社会主义
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_british_socialism" }
+			picture = GBR_british_socialism
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.03
+				stability_factor = 0.02
+				industrial_capacity_factory = 0.02
+			}
+		}
+
+		GBR_labour_reunion = { #重归一堂
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_labour_reunion" }
+			picture = GBR_labour_reunion
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.08
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		GBR_entente_common_defence = { #协约共同防线
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_entente_common_defence" }
+			picture = GBR_entente_common_defence
+			allowed = { always = no }
+			modifier = {
+				army_defence_factor = 0.05
+				air_intercept_efficiency = 0.10
+				convoy_escort_efficiency = 0.10
+				army_org_regain = 0.05
+			}
+		}
+
+		GBR_The_End_of_Hereditary_Wealth_idea = { #贵族财富之终
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_The_End_of_Hereditary_Wealth_idea" }
+			picture = GBR_The_End_of_Hereditary_Wealth_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.03
+				consumer_goods_factor = -0.15
+				production_speed_buildings_factor = 0.03
+				research_speed_factor = 0.01
+			}
+		}
+
+		GBR_Eliminating_the_temporary_employment_system_idea = { #属于劳工的稳定就业
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Eliminating_the_temporary_employment_system_idea" }
+			picture = GBR_Eliminating_the_temporary_employment_system_idea
+			allowed = { always = no }
+			modifier = {
+				monthly_population = 0.11
+				production_factory_efficiency_gain_factor = 0.07
+				production_factory_max_efficiency_factor = 0.02
+			}
+		}
+		GBR_New_Unionism_idea = { #新工会主义
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_New_Unionism_idea" }
+			picture = GBR_New_Unionism_idea
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_max_efficiency_factor = 0.03
+				industry_repair_factor = 0.03
+				production_speed_rail_way_factor = 0.05
+				production_speed_supply_node_factor = 0.05
+				production_speed_naval_base_factor = 0.05
+			}
+		}
+
+		GBR_workers_mutual_aid_fund = { #工人互助与团结基金
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_workers_mutual_aid_fund" }
+			picture = GBR_workers_mutual_aid_fund
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.04
+				line_change_production_efficiency_factor = 0.08
+				industry_free_repair_factor = 0.05
+				stability_weekly = 0.001
+				political_power_gain = -0.03
+			}
+		}
+
+		GBR_national_industrial_coordination_council = { #全国产业协调委员会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_national_industrial_coordination_council" }
+			picture = GBR_national_industrial_coordination_council
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_factory_max_efficiency_factor = 0.05
+				industry_repair_factor = 0.03
+				production_speed_rail_way_factor = 0.10
+				production_speed_supply_node_factor = 0.05
+				production_speed_naval_base_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		GBR_labour_parliamentary_pact = { #工党与工会的议会盟约
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_labour_parliamentary_pact" }
+			picture = GBR_labour_parliamentary_pact
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				consumer_goods_factor = -0.05
+				social_democrat_drift = 0.01
+				production_speed_buildings_factor = -0.03
+			}
+		}
+
+		GBR_labour_parliamentary_pact_2 = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_labour_parliamentary_pact_2" }
+			name = GBR_labour_parliamentary_pact
+			picture = GBR_labour_parliamentary_pact
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.08
+				consumer_goods_factor = -0.05
+				social_democrat_drift = 0.01
+				party_popularity_stability_factor = 0.10
+			}
+		}
+
+		GBR_elected_works_councils = { #民选工人委员会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_elected_works_councils" }
+			picture = GBR_elected_works_councils
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.06
+				production_factory_max_efficiency_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.08
+				industry_repair_factor = 0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		GBR_elected_works_councils_2 = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_elected_works_councils_2" }
+			name = GBR_elected_works_councils
+			picture = GBR_elected_works_councils
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.09
+				production_factory_max_efficiency_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.12
+				industry_repair_factor = 0.05
+				line_change_production_efficiency_factor = 0.08
+			}
+		}
+
+		GBR_independent_trade_unions = { #独立工会运动
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_independent_trade_unions" }
+			picture = GBR_independent_trade_unions
+			allowed = { always = no }
+			modifier = {
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				production_speed_industrial_complex_factor = 0.08
+				production_speed_infrastructure_factor = 0.05
+				political_power_factor = -0.08
+			}
+		}
+
+		GBR_independent_trade_unions_2 = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_independent_trade_unions_2" }
+			name = GBR_independent_trade_unions
+			picture = GBR_independent_trade_unions
+			allowed = { always = no }
+			modifier = {
+				stability_factor = 0.08
+				production_speed_buildings_factor = 0.08
+				production_speed_industrial_complex_factor = 0.12
+				production_speed_infrastructure_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		GBR_PM_Bevin_idea = { #贝文首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Bevin_idea"}
+			picture = GBR_PM_Bevin_idea
+			allowed = { always = no }
+
+            modifier = {
+				production_factory_efficiency_gain_factor = 0.04
+				production_factory_start_efficiency_factor = 0.02
+			}			
+		}
+
+		GBR_PM_Bevin_idea_2 = { #贝文首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Bevin_idea_2"}
+			name = GBR_PM_Bevin_idea
+			picture = GBR_PM_Bevin_idea
+			allowed = { always = no }
+
+            modifier = {
+				consumer_goods_expected_value = 0.04
+				industry_free_repair_factor = 0.03
+				political_power_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.09
+				production_factory_start_efficiency_factor = 0.08
+			}			
+		}
+
+		GBR_PM_Bevin_idea_3 = { #贝文首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Bevin_idea_3"}
+			name = GBR_PM_Bevin_idea
+			picture = GBR_PM_Bevin_idea
+			allowed = { always = no }
+
+            modifier = {
+				weekly_casualties_war_support = 0.15
+				consumer_goods_expected_value = 0.07
+				industry_free_repair_factor = 0.03
+				political_power_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.09
+				production_factory_start_efficiency_factor = 0.08
+				global_building_slots = 1
+				offensive_war_stability_factor = 0.15
+			}			
+		}
+
+		GBR_PM_Bevin_idea_4 = { #世界工人欢聚一堂
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Bevin_idea_4"}
+			picture = GBR_PM_Bevin_idea_4
+			allowed = { always = no }
+
+            modifier = {
+				weekly_casualties_war_support = 0.15
+				consumer_goods_expected_value = 0.07
+				industry_free_repair_factor = 0.09
+				political_power_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_start_efficiency_factor = 0.13
+				global_building_slots = 2
+				offensive_war_stability_factor = 0.15
+				improve_relations_maintain_cost_factor = -0.08
+				trade_opinion_factor = 0.12
+			}			
+		}
+
+		GBR_PM_Attlee_idea = { #艾德礼首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Attlee_idea"}
+			picture = GBR_PM_Attlee_idea
+			allowed = { always = no }
+
+            modifier = {
+				stability_factor = 0.05
+				global_building_slots_factor = 0.04
+			}			
+		}
+
+		GBR_PM_Attlee_idea_2 = { #艾德礼首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Attlee_idea_2"}
+			name = GBR_PM_Attlee_idea
+			picture = GBR_PM_Attlee_idea
+			allowed = { always = no }
+
+            modifier = {
+				political_power_gain = 0.01
+				stability_factor = 0.05
+				global_building_slots_factor = 0.04
+				production_factory_max_efficiency_factor = 0.03
+				party_popularity_stability_factor = 0.03
+				social_democrat_drift = 0.01
+			}			
+		}
+
+		GBR_PM_Attlee_idea_3 = { #艾德礼首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Attlee_idea_3"}
+			name = GBR_PM_Attlee_idea
+			picture = GBR_PM_Attlee_idea
+			allowed = { always = no }
+
+            modifier = {
+				political_power_gain = 0.04
+				industrial_capacity_factory = 0.03
+				stability_factor = 0.05
+				global_building_slots_factor = 0.08
+				production_factory_max_efficiency_factor = 0.06
+				party_popularity_stability_factor = 0.09
+				opinion_gain_monthly_factor = 0.2
+				social_liberal_drift = 0.01
+				social_democrat_drift = 0.02
+			}			
+		}
+
+		GBR_PM_Attlee_idea_4 = { #社会主义的耶路撒冷
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Attlee_idea_4"}
+			picture = GBR_PM_Attlee_idea_4
+			allowed = { always = no }
+
+            modifier = {
+				political_power_gain = 0.1
+				industrial_capacity_factory = 0.05
+				stability_factor = 0.1
+				global_building_slots_factor = 0.1
+				production_factory_max_efficiency_factor = 0.08
+				party_popularity_stability_factor = 0.09
+				opinion_gain_monthly_factor = 0.25
+				social_liberal_drift = 0.01
+				social_democrat_drift = 0.04
+			}			
+		}
+
+		GBR_PM_Douglas_idea = { #道格拉斯首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Douglas_idea" }
+			picture = GBR_PM_Douglas_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		GBR_PM_Douglas_idea_2 = { #道格拉斯首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Douglas_idea_2" }
+			name = GBR_PM_Douglas_idea
+			picture = GBR_PM_Douglas_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.08
+				production_factory_efficiency_gain_factor = 0.05
+				stability_factor = 0.04
+				party_popularity_stability_factor = 0.05
+				research_speed_factor = 0.02
+			}
+		}
+
+		GBR_PM_Douglas_idea_3 = { #道格拉斯首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Douglas_idea_3" }
+			name = GBR_PM_Douglas_idea
+			picture = GBR_PM_Douglas_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.12
+				production_factory_efficiency_gain_factor = 0.08
+				stability_factor = 0.06
+				party_popularity_stability_factor = 0.08
+				research_speed_factor = 0.03
+				consumer_goods_factor = -0.04
+				production_factory_start_efficiency_factor = 0.04
+				monthly_population = 0.08
+			}
+		}
+
+		GBR_PM_Douglas_idea_4 = { #丰裕时代的经济民主
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Douglas_idea_4" }
+			picture = GBR_PM_Douglas_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.12
+				stability_factor = 0.08
+				party_popularity_stability_factor = 0.1
+				research_speed_factor = 0.05
+				consumer_goods_factor = -0.08
+				production_factory_start_efficiency_factor = 0.06
+				monthly_population = 0.15
+				industrial_capacity_factory = 0.05
+				global_building_slots = 1
+			}
+		}
+
+		GBR_PM_Pound_idea = { #庞德首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Pound_idea" }
+			picture = GBR_PM_Pound_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.04
+				industrial_capacity_factory = 0.02
+			}
+		}
+
+		GBR_PM_Pound_idea_2 = { #庞德首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Pound_idea_2" }
+			name = GBR_PM_Pound_idea
+			picture = GBR_PM_Pound_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.06
+				industrial_capacity_factory = 0.03
+				consumer_goods_factor = -0.04
+				production_factory_start_efficiency_factor = 0.03
+				trade_opinion_factor = -0.1
+			}
+		}
+
+		GBR_PM_Pound_idea_3 = { #庞德首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Pound_idea_3" }
+			name = GBR_PM_Pound_idea
+			picture = GBR_PM_Pound_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.08
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.06
+				production_factory_start_efficiency_factor = 0.05
+				trade_opinion_factor = -0.1
+				production_speed_buildings_factor = 0.04
+				war_support_factor = 0.05
+				research_speed_factor = 0.02
+			}
+		}
+
+		GBR_PM_Pound_idea_4 = { #新文艺复兴时代
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Pound_idea_4" }
+			picture = GBR_PM_Pound_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.1
+				industrial_capacity_factory = 0.08
+				consumer_goods_factor = -0.1
+				production_factory_start_efficiency_factor = 0.08
+				trade_opinion_factor = -0.1
+				production_speed_buildings_factor = 0.07
+				war_support_factor = 0.08
+				research_speed_factor = 0.03
+				industrial_capacity_dockyard = 0.08
+				global_building_slots_factor = 0.1
+				authoritarian_democrat_drift = 0.03
+			}
+		}
+
+		GBR_PM_Hargrave_idea = { #哈格雷夫首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Hargrave_idea" }
+			picture = GBR_PM_Hargrave_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.05
+				war_support_weekly_factor = 0.0005
+			}
+		}
+
+		GBR_PM_Hargrave_idea_2 = { #哈格雷夫首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Hargrave_idea_2" }
+			name = GBR_PM_Hargrave_idea
+			picture = GBR_PM_Hargrave_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.06
+				war_support_weekly_factor = 0.001
+				mobilization_speed = 0.08
+				experience_gain_army_factor = 0.05
+				authoritarian_democrat_drift = 0.02
+			}
+		}
+
+		GBR_PM_Hargrave_idea_3 = { #哈格雷夫首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Hargrave_idea_3" }
+			name = GBR_PM_Hargrave_idea
+			picture = GBR_PM_Hargrave_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.08
+				war_support_weekly_factor = 0.001
+				mobilization_speed = 0.08
+				experience_gain_army_factor = 0.05
+				authoritarian_democrat_drift = 0.02
+				factory_energy_consumption = -0.08
+				industrial_capacity_factory_powered = 0.05
+				industrial_capacity_dockyard_powered = 0.05
+				country_resource_cost_steel = 4
+			}
+		}
+
+		GBR_PM_Hargrave_idea_4 = { #绿色不列颠的黎明
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_Hargrave_idea_4" }
+			picture = GBR_PM_Hargrave_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.12
+				war_support_weekly_factor = 0.0015
+				mobilization_speed = 0.12
+				experience_gain_army_factor = 0.08
+				authoritarian_democrat_drift = 0.04
+				factory_energy_consumption = -0.15
+				industrial_capacity_factory_powered = 0.1
+				industrial_capacity_dockyard_powered = 0.1
+				country_resource_cost_steel = 4
+				local_resources_factor = 0.1
+				industry_free_repair_factor = 0.15
+				monthly_population = 0.15
+			}
+		}
+
+		GBR_Practical_Christianity = { #实践中的基督教
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Practical_Christianity" }
+			picture = GBR_Practical_Christianity
+			allowed = { always = no }
+			modifier = {
+				monthly_population = 0.12
+				party_popularity_stability_factor = 0.08
+				weekly_casualties_war_support = 0.15
+				drift_defence_factor = 0.15
+				consumer_goods_factor = 0.04
+			}
+		}
+
+		GBR_Aristocracy_of_Producers = { #生产者贵族
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Aristocracy_of_Producers" }
+			picture = GBR_Aristocracy_of_Producers
+			allowed = { always = no }
+			modifier = {
+				military_industrial_organization_research_bonus = 0.1
+				line_change_production_efficiency_factor = 0.08
+				industry_repair_factor = 0.05
+				industrial_concern_cost_factor = -0.15
+				industrial_capacity_factory_powered = 0.04
+				political_power_gain = -0.04
+			}
+		}
+
+		GBR_Local_Public_Credit_Banks = { #地方公共信用银行
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Local_Public_Credit_Banks" }
+			picture = GBR_Local_Public_Credit_Banks
+			allowed = { always = no }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.06
+				global_building_slots_factor = 0.05
+				factory_energy_consumption = -0.05
+				monthly_population = 0.1
+				consumer_goods_factor = -0.08
+				political_power_gain = -0.05
+			}
+		}
+
+		GBR_Local_Public_Credit_Banks_2 = {
+			name = GBR_Local_Public_Credit_Banks
+			picture = GBR_Local_Public_Credit_Banks
+			allowed = { always = no }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				global_building_slots_factor = 0.08
+				factory_energy_consumption = -0.05
+				monthly_population = 0.10
+				consumer_goods_factor = -0.10
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		GBR_Jeffersonian_Economic_Democracy = { #杰斐逊式经济民主
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Jeffersonian_Economic_Democracy" }
+			picture = GBR_Jeffersonian_Economic_Democracy
+			allowed = { always = no }
+			modifier = {
+				line_change_production_efficiency_factor = 0.1
+				production_factory_start_efficiency_factor = 0.04
+				local_resources_factor = 0.08
+				economy_cost_factor = -0.2
+				trade_laws_cost_factor = -0.2
+				trade_opinion_factor = -0.1
+			}
+		}
+
+		GBR_Cooperative_Economy_Network = { #合作社经济网络
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Cooperative_Economy_Network" }
+			picture = GBR_Cooperative_Economy_Network
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.04
+				production_factory_start_efficiency_factor = 0.02
+				line_change_production_efficiency_factor = 0.04
+				factory_energy_consumption = -0.05
+				monthly_population = 0.05
+				industrial_capacity_factory = -0.02
+			}
+		}
+
+		GBR_Cooperative_Economy_Network_2 = {
+			name = GBR_Cooperative_Economy_Network
+			picture = GBR_Cooperative_Economy_Network
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.075
+				production_factory_start_efficiency_factor = 0.04
+				line_change_production_efficiency_factor = 0.06
+				factory_energy_consumption = -0.05
+				monthly_population = 0.10
+			}
+		}
+
+		GBR_Production_Mobilization = {
+			picture = GBR_Production_Mobilization
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.06
+				industrial_capacity_dockyard = 0.06
+				line_change_production_efficiency_factor = 0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		GBR_Anglo_Saxon_Revival = {
+			picture = GBR_Anglo_Saxon_Revival
+			allowed = { always = no }
+			modifier = {
+				stability_weekly = 0.0008
+				drift_defence_factor = 0.10
+				mobilization_speed = 0.10
+				surrender_limit = 0.05
+			}
+		}
+
+		GBR_Kibbo_Kift_Brotherhood = { #基博基夫特兄弟会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Kibbo_Kift_Brotherhood" }
+			picture = GBR_Kibbo_Kift_Brotherhood
+			allowed = { always = no }
+			modifier = {
+				army_morale_factor = 0.09
+				attrition = -0.08
+				supply_consumption_factor = -0.05
+				experience_loss_factor = -0.05
+				political_power_gain = -0.05
+			}
+		}
+
+		GBR_Consumer_Sovereignty = { #消费者主权
+			picture = GBR_Consumer_Sovereignty
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.05
+				party_popularity_stability_factor = 0.10
+				factory_energy_consumption = 0.05
+			}
+		}
+
+		GBR_Fair_Price_Plan = { #公平价格计划
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_Fair_Price_Plan" }
+			picture = GBR_Fair_Price_Plan
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				monthly_population = 0.1
+				party_popularity_stability_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.04
+				political_power_factor = -0.05
+			}
+		}
+
+		GBR_National_Dividend_Scheme = { #国家红利制度
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_National_Dividend_Scheme" }
+			picture = GBR_National_Dividend_Scheme
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.1
+				monthly_population = 0.2
+				party_popularity_stability_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.08
+				industrial_capacity_factory = 0.03
+				conscription_factor = 0.05
+				political_power_factor = -0.05
+				factory_energy_consumption = 0.05
+			}
+		}
+
+		GBR_reform_not_revolution = { #改革而非革命
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_reform_not_revolution" }
+			picture = GBR_reform_not_revolution
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				line_change_production_efficiency_factor = 0.08
+				war_support_factor = -0.03
+			}
+		}
+
+		GBR_national_health_committee = { #国民健康委员会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_national_health_committee" }
+			picture = GBR_national_health_committee
+			allowed = { always = no }
+			modifier = {
+				monthly_population = 0.15
+				conscription_factor = 0.05
+				casualty_trickleback = 0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		GBR_national_health_committee_2 = { #国民健康委员会
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_national_health_committee_2" }
+			name = GBR_national_health_committee
+			picture = GBR_national_health_committee
+			allowed = { always = no }
+			modifier = {
+				monthly_population = 0.20
+				conscription_factor = 0.05
+				casualty_trickleback = 0.08
+			}
+		}
+
+		GBR_exile_legacy = { #流亡岁月的遗产
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_exile_legacy" }
+			picture = GBR_exile_legacy
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.05
+				industrial_capacity_factory = 0.04
+				army_core_defence_factor = 0.05
+				mobilization_speed = 0.10
+				improve_relations_maintain_cost_factor = -0.15
+				war_support_weekly = 0.001
+			}
+		}
+
+		GBR_development_economics = { #发展经济学的实践
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_development_economics" }
+			picture = GBR_development_economics
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = 0.08
+				production_speed_industrial_complex_factor = 0.08
+				production_speed_infrastructure_factor = 0.05
+				political_power_gain = -0.03
+			}
+		}
+
+		GBR_PM_MacDonald_idea = { #麦克唐纳首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea"}
+			picture = GBR_PM_MacDonald_idea
+			allowed = { always = no }
+
+            modifier = {
+				political_power_gain = 0.04
+				production_speed_buildings_factor = 0.025
+			}			
+		}
+
+		GBR_PM_MacDonald_idea_2 = { #麦克唐纳首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea_2" }
+			name = GBR_PM_MacDonald_idea
+			picture = GBR_PM_MacDonald_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.08
+				production_speed_buildings_factor = 0.05
+				party_popularity_stability_factor = 0.10
+				drift_defence_factor = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		GBR_PM_MacDonald_idea_3 = { #麦克唐纳首相任期
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea_3" }
+			name = GBR_PM_MacDonald_idea
+			picture = GBR_PM_MacDonald_idea
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.10
+				production_speed_buildings_factor = 0.075
+				party_popularity_stability_factor = 0.15
+				drift_defence_factor = 0.05
+				industrial_capacity_factory = 0.05
+				trade_opinion_factor = 0.15
+				faction_trade_opinion_factor = 0.20
+				improve_relations_maintain_cost_factor = -0.25
+			}
+		}
+
+		GBR_PM_MacDonald_idea_4 = { #自由民族的共同体
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea_4" }
+			picture = GBR_PM_MacDonald_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.12
+				production_speed_buildings_factor = 0.10
+				party_popularity_stability_factor = 0.15
+				drift_defence_factor = 0.05
+				industrial_capacity_factory = 0.08
+				trade_opinion_factor = 0.20
+				faction_trade_opinion_factor = 0.25
+				improve_relations_maintain_cost_factor = -0.25
+				global_building_slots_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		GBR_PM_MacDonald_idea_4_equal = { #自由联合的英联邦
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea_4_equal" }
+			name = GBR_PM_MacDonald_idea_4
+			picture = GBR_PM_MacDonald_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.12
+				production_speed_buildings_factor = 0.10
+				party_popularity_stability_factor = 0.15
+				drift_defence_factor = 0.05
+				industrial_capacity_factory = 0.08
+				trade_opinion_factor = 0.20
+				faction_trade_opinion_factor = 0.25
+				improve_relations_maintain_cost_factor = -0.25
+				global_building_slots_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		GBR_PM_MacDonald_idea_4_autonomy = { #通往自治之路
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea_4_autonomy" }
+			name = GBR_PM_MacDonald_idea_4
+			picture = GBR_PM_MacDonald_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.12
+				production_speed_buildings_factor = 0.10
+				party_popularity_stability_factor = 0.15
+				drift_defence_factor = 0.05
+				industrial_capacity_factory = 0.08
+				trade_opinion_factor = 0.20
+				faction_trade_opinion_factor = 0.25
+				improve_relations_maintain_cost_factor = -0.25
+				global_building_slots_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				compliance_gain = 0.03
+				stability_factor = 0.05
+			}
+		}
+
+		GBR_PM_MacDonald_idea_4_reform = { #帝国的渐进改革
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea GBR_PM_MacDonald_idea_4_reform" }
+			name = GBR_PM_MacDonald_idea_4
+			picture = GBR_PM_MacDonald_idea_4
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = 0.12
+				production_speed_buildings_factor = 0.10
+				party_popularity_stability_factor = 0.15
+				drift_defence_factor = 0.05
+				industrial_capacity_factory = 0.11
+				trade_opinion_factor = 0.20
+				faction_trade_opinion_factor = 0.25
+				improve_relations_maintain_cost_factor = -0.25
+				global_building_slots_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
 		}
 ###
 		GBR_military_chaos_2 = {
@@ -1712,6 +3283,20 @@ ideas = {
 				stability_weekly = -0.001
 				political_power_cost = 0.10
 				conscription_factor = -0.06
+			}
+		}
+	}
+	hidden_ideas = {
+		GBR_hw_instructor_rotation = {
+			allowed = { always = no }
+			modifier = {
+				air_mastery_gain_factor = 0.20
+			}
+		}
+		GBR_rr_gauge_standards = {
+			allowed = { always = no }
+			modifier = {
+				line_change_production_efficiency_factor = 0.10
 			}
 		}
 	}

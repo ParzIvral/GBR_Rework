@@ -575,6 +575,60 @@ ideas = {
 	}
 	person_of_influence = { ### Person of Influence ###
 		## Foreign Minister ##
+		GBR_Philip_Noel_Baker_for_sde = { #菲利普·诺埃尔-贝克
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Philip_Noel_Baker_for_sde"
+			}
+			traits = {
+				foreign_minister
+				GBR_Labour_Party
+				for_committed_internationalist
+			}
+		}
+		GBR_William_Wedgwood_Benn_for_sde = { #威廉·韦奇伍德·本
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_William_Wedgwood_Benn_for_sde"
+			}
+			traits = {
+				foreign_minister
+				GBR_Labour_Party
+				for_leading_diplomat
+			}
+		}
+		GBR_Herbrand_Sackville_for_sde = { #赫布兰德·萨克维尔
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Herbrand_Sackville_for_sde"
+			}
+			traits = {
+				foreign_minister
+				GBR_Labour_Party
+				for_great_compromiser
+			}
+		}
 		GBR_Herbert_Morrison_for_sde = { #赫伯特·莫里森
 			allowed = { original_tag = GBR }
 			available = {
@@ -1428,6 +1482,24 @@ ideas = {
 			}
 		}
 		## Security Minister ##
+		GBR_Herbert_Morrison_sec_sde = { #赫伯特·莫里森
+			allowed = { original_tag = GBR }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = minister_available
+					always = no
+				}
+			}
+			cancel_if_invalid = no
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea GBR_Herbert_Morrison_sec_sde"
+			}
+			traits = {
+				security_minister
+				GBR_Labour_Party
+				sec_man_of_the_people
+			}
+		}
 		GBR_James_Chuter_Ede_sec_sde = { #詹姆斯·丘特·埃德
 			allowed = { original_tag = GBR }
 			available = {

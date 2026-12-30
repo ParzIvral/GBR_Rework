@@ -946,6 +946,1954 @@ defined_text = {
 	}
 }
 
+# 白厅首相。换届后旧胜选旗标可能保留，用现任政府首脑排除前任。
+defined_text = {
+	name = GetGBRPCChancellorPortrait
+	text = {
+		trigger = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Macmillan = yes } }
+		localization_key = GFX_GBR_pc_Chancellor_Douglas_Hogg
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Eden = yes GBR_pc_pm_Croft = yes GBR_pc_pm_Simon = yes GBR_pc_pm_Pound = yes } }
+		localization_key = GFX_GBR_pc_Chancellor_Thomas_Inskip
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Samuel = yes GBR_pc_pm_MacDonald = yes GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GFX_GBR_pc_Chancellor_John_Sankey
+	}
+	text = {
+		trigger = { GBR_pc_pm_Sinclair = yes }
+		localization_key = GFX_GBR_pc_Chancellor_John_Simon
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_Bevin = yes } }
+		localization_key = GFX_GBR_pc_Chancellor_William_Jowitt
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRPCChancellorName
+	text = {
+		trigger = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Macmillan = yes } }
+		localization_key = GBR_pc_name_Douglas_Hogg
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Eden = yes GBR_pc_pm_Croft = yes GBR_pc_pm_Simon = yes GBR_pc_pm_Pound = yes } }
+		localization_key = GBR_pc_name_Thomas_Inskip
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Samuel = yes GBR_pc_pm_MacDonald = yes GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GBR_pc_name_John_Sankey
+	}
+	text = {
+		trigger = { GBR_pc_pm_Sinclair = yes }
+		localization_key = GBR_pc_name_John_Simon
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_Bevin = yes } }
+		localization_key = GBR_pc_name_William_Jowitt
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCSealPortrait
+	text = {
+		trigger = { GBR_pc_pm_Baldwin = yes }
+		localization_key = GFX_GBR_pc_Seal_Robert_Cecil
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Macmillan = yes } }
+		localization_key = GFX_GBR_pc_Seal_Stanley_Baldwin
+	}
+	text = {
+		trigger = { GBR_pc_pm_Eden = yes }
+		localization_key = GFX_GBR_pc_Seal_Harold_Macmillan
+	}
+	text = {
+		trigger = { GBR_pc_pm_Croft = yes }
+		localization_key = GFX_GBR_pc_Seal_Robert_Vansittart
+	}
+	text = {
+		trigger = { GBR_pc_pm_Mega = yes }
+		localization_key = GFX_GBR_pc_Seal_Archibald_Sinclair
+	}
+	text = {
+		trigger = { GBR_pc_pm_Samuel = yes }
+		localization_key = GFX_GBR_pc_Seal_Percy_Harris
+	}
+	text = {
+		trigger = { GBR_pc_pm_Sinclair = yes }
+		localization_key = GFX_GBR_pc_Seal_Isaac_Foot
+	}
+	text = {
+		trigger = { GBR_pc_pm_Simon = yes }
+		localization_key = GFX_GBR_pc_Seal_Herbert_Samuel
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } }
+		localization_key = GFX_GBR_pc_Seal_Herbert_Morrison
+	}
+	text = {
+		trigger = { GBR_pc_pm_Bevin = yes }
+		localization_key = GFX_GBR_pc_Seal_Herbrand_Sackville
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GFX_GBR_pc_Seal_John_Anderson
+	}
+	text = {
+		trigger = { GBR_pc_pm_Pound = yes }
+		localization_key = GFX_GBR_pc_Seal_Rolf_Gardiner
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRPCSealName
+	text = {
+		trigger = { GBR_pc_pm_Baldwin = yes }
+		localization_key = GBR_pc_name_Robert_Cecil
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Macmillan = yes } }
+		localization_key = GBR_pc_name_Stanley_Baldwin
+	}
+	text = {
+		trigger = { GBR_pc_pm_Eden = yes }
+		localization_key = GBR_pc_name_Harold_Macmillan
+	}
+	text = {
+		trigger = { GBR_pc_pm_Croft = yes }
+		localization_key = GBR_pc_name_Robert_Vansittart
+	}
+	text = {
+		trigger = { GBR_pc_pm_Mega = yes }
+		localization_key = GBR_pc_name_Archibald_Sinclair
+	}
+	text = {
+		trigger = { GBR_pc_pm_Samuel = yes }
+		localization_key = GBR_pc_name_Percy_Harris
+	}
+	text = {
+		trigger = { GBR_pc_pm_Sinclair = yes }
+		localization_key = GBR_pc_name_Isaac_Foot
+	}
+	text = {
+		trigger = { GBR_pc_pm_Simon = yes }
+		localization_key = GBR_pc_name_Herbert_Samuel
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } }
+		localization_key = GBR_pc_name_Herbert_Morrison
+	}
+	text = {
+		trigger = { GBR_pc_pm_Bevin = yes }
+		localization_key = GBR_pc_name_Herbrand_Sackville
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GBR_pc_name_John_Anderson
+	}
+	text = {
+		trigger = { GBR_pc_pm_Pound = yes }
+		localization_key = GBR_pc_name_Rolf_Gardiner
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCPresidentPortrait
+	text = {
+		trigger = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Croft = yes } }
+		localization_key = GFX_GBR_pc_President_Edward_Wood
+	}
+	text = {
+		trigger = { GBR_pc_pm_Chamberlain = yes }
+		localization_key = GFX_GBR_pc_President_Douglas_Hogg
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Macmillan = yes GBR_pc_pm_Simon = yes } }
+		localization_key = GFX_GBR_pc_President_Robert_Cecil
+	}
+	text = {
+		trigger = { GBR_pc_pm_Eden = yes }
+		localization_key = GFX_GBR_pc_President_Robert_Vansittart
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Sinclair = yes } }
+		localization_key = GFX_GBR_pc_President_Herbert_Samuel
+	}
+	text = {
+		trigger = { GBR_pc_pm_Samuel = yes }
+		localization_key = GFX_GBR_pc_President_John_Simon
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } }
+		localization_key = GFX_GBR_pc_President_Derwent_Hall_Caine
+	}
+	text = {
+		trigger = { GBR_pc_pm_Bevin = yes }
+		localization_key = GFX_GBR_pc_President_Hugh_Gaitskell
+	}
+	text = {
+		trigger = { GBR_pc_pm_Douglas = yes }
+		localization_key = GFX_GBR_pc_President_John_Gordon_Hargrave
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Pound = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GFX_GBR_pc_President_C_H_Douglas
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRPCPresidentName
+	text = {
+		trigger = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Croft = yes } }
+		localization_key = GBR_pc_name_Edward_Wood
+	}
+	text = {
+		trigger = { GBR_pc_pm_Chamberlain = yes }
+		localization_key = GBR_pc_name_Douglas_Hogg
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Macmillan = yes GBR_pc_pm_Simon = yes } }
+		localization_key = GBR_pc_name_Robert_Cecil
+	}
+	text = {
+		trigger = { GBR_pc_pm_Eden = yes }
+		localization_key = GBR_pc_name_Robert_Vansittart
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Sinclair = yes } }
+		localization_key = GBR_pc_name_Herbert_Samuel
+	}
+	text = {
+		trigger = { GBR_pc_pm_Samuel = yes }
+		localization_key = GBR_pc_name_John_Simon
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } }
+		localization_key = GBR_pc_name_Derwent_Hall_Caine
+	}
+	text = {
+		trigger = { GBR_pc_pm_Bevin = yes }
+		localization_key = GBR_pc_name_Hugh_Gaitskell
+	}
+	text = {
+		trigger = { GBR_pc_pm_Douglas = yes }
+		localization_key = GBR_pc_name_John_Gordon_Hargrave
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Pound = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GBR_pc_name_C_H_Douglas
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCChancellorTip
+	text = {
+		trigger = { has_idea = GBR_pc_fixed_John_Sankey_2 }
+		localization_key = GBR_pc_fixed_tip_John_Sankey_2
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Macmillan = yes } }
+		localization_key = GBR_pc_fixed_tip_Douglas_Hogg
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Eden = yes GBR_pc_pm_Croft = yes GBR_pc_pm_Simon = yes GBR_pc_pm_Pound = yes } }
+		localization_key = GBR_pc_fixed_tip_Thomas_Inskip
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Samuel = yes GBR_pc_pm_MacDonald = yes GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GBR_pc_fixed_tip_John_Sankey
+	}
+	text = {
+		trigger = { GBR_pc_pm_Sinclair = yes }
+		localization_key = GBR_pc_fixed_tip_John_Simon
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_Bevin = yes } }
+		localization_key = GBR_pc_fixed_tip_William_Jowitt
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCSealTip
+	text = {
+		trigger = { has_idea = GBR_pc_fixed_John_Anderson_2 }
+		localization_key = GBR_pc_fixed_tip_John_Anderson_2
+	}
+	text = {
+		trigger = { GBR_pc_pm_Baldwin = yes }
+		localization_key = GBR_pc_fixed_tip_Robert_Cecil
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Chamberlain = yes GBR_pc_pm_Macmillan = yes } }
+		localization_key = GBR_pc_fixed_tip_Stanley_Baldwin
+	}
+	text = {
+		trigger = { GBR_pc_pm_Eden = yes }
+		localization_key = GBR_pc_fixed_tip_Harold_Macmillan
+	}
+	text = {
+		trigger = { GBR_pc_pm_Croft = yes }
+		localization_key = GBR_pc_fixed_tip_Robert_Vansittart
+	}
+	text = {
+		trigger = { GBR_pc_pm_Mega = yes }
+		localization_key = GBR_pc_fixed_tip_Archibald_Sinclair
+	}
+	text = {
+		trigger = { GBR_pc_pm_Samuel = yes }
+		localization_key = GBR_pc_fixed_tip_Percy_Harris
+	}
+	text = {
+		trigger = { GBR_pc_pm_Sinclair = yes }
+		localization_key = GBR_pc_fixed_tip_Isaac_Foot
+	}
+	text = {
+		trigger = { GBR_pc_pm_Simon = yes }
+		localization_key = GBR_pc_fixed_tip_Herbert_Samuel
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } }
+		localization_key = GBR_pc_fixed_tip_Herbert_Morrison
+	}
+	text = {
+		trigger = { GBR_pc_pm_Bevin = yes }
+		localization_key = GBR_pc_fixed_tip_Herbrand_Sackville
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Douglas = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GBR_pc_fixed_tip_John_Anderson
+	}
+	text = {
+		trigger = { GBR_pc_pm_Pound = yes }
+		localization_key = GBR_pc_fixed_tip_Rolf_Gardiner
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCPresidentTip
+	text = {
+		trigger = { has_idea = GBR_pc_fixed_John_Gordon_Hargrave_2 }
+		localization_key = GBR_pc_fixed_tip_John_Gordon_Hargrave_2
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Baldwin = yes GBR_pc_pm_Croft = yes } }
+		localization_key = GBR_pc_fixed_tip_Edward_Wood
+	}
+	text = {
+		trigger = { GBR_pc_pm_Chamberlain = yes }
+		localization_key = GBR_pc_fixed_tip_Douglas_Hogg
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Macmillan = yes GBR_pc_pm_Simon = yes } }
+		localization_key = GBR_pc_fixed_tip_Robert_Cecil
+	}
+	text = {
+		trigger = { GBR_pc_pm_Eden = yes }
+		localization_key = GBR_pc_fixed_tip_Robert_Vansittart
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Mega = yes GBR_pc_pm_Sinclair = yes } }
+		localization_key = GBR_pc_fixed_tip_Herbert_Samuel
+	}
+	text = {
+		trigger = { GBR_pc_pm_Samuel = yes }
+		localization_key = GBR_pc_fixed_tip_John_Simon
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Attlee = yes GBR_pc_pm_MacDonald = yes } }
+		localization_key = GBR_pc_fixed_tip_Derwent_Hall_Caine
+	}
+	text = {
+		trigger = { GBR_pc_pm_Bevin = yes }
+		localization_key = GBR_pc_fixed_tip_Hugh_Gaitskell
+	}
+	text = {
+		trigger = { GBR_pc_pm_Douglas = yes }
+		localization_key = GBR_pc_fixed_tip_John_Gordon_Hargrave
+	}
+	text = {
+		trigger = { OR = { GBR_pc_pm_Pound = yes GBR_pc_pm_Hargrave = yes } }
+		localization_key = GBR_pc_fixed_tip_C_H_Douglas
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCBonusKeynes
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_keynes_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusNorman
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_norman_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusStamp
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_stamp_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusPigou
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_pigou_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusKeyes
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_keyes_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusMountbatten
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_mountbatten_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusDowding
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_dowding_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusCunningham
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_cunningham_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusLang
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_lang_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusTemple
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_temple_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusCadogan
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_cadogan_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusAgaKhan
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_aga_khan_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusLindemann
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_lindemann_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusTizard
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_tizard_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusWells
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_wells_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCBonusHuxley
+	text = {
+		trigger = { has_completed_focus = GBR_Bring_vitality_to_the_Botanical_Garden }
+		localization_key = GBR_pc_huxley_bonus_tt
+	}
+	text = { trigger = { always = yes } localization_key = GBR_pc_empty }
+}
+
+defined_text = {
+	name = GetGBRPCFee
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus1
+	text = {
+		trigger = { GBR_pc_available_keynes = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus2
+	text = {
+		trigger = { GBR_pc_available_norman = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus3
+	text = {
+		trigger = { GBR_pc_available_stamp = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus4
+	text = {
+		trigger = { GBR_pc_available_pigou = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus5
+	text = {
+		trigger = { GBR_pc_available_keyes = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus6
+	text = {
+		trigger = { GBR_pc_available_mountbatten = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus7
+	text = {
+		trigger = { GBR_pc_available_dowding = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus8
+	text = {
+		trigger = { GBR_pc_available_cunningham = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus9
+	text = {
+		trigger = { GBR_pc_available_lang = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus10
+	text = {
+		trigger = { GBR_pc_available_temple = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus11
+	text = {
+		trigger = { GBR_pc_available_cadogan = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus12
+	text = {
+		trigger = { GBR_pc_available_aga_khan = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus13
+	text = {
+		trigger = { GBR_pc_available_lindemann = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus14
+	text = {
+		trigger = { GBR_pc_available_tizard = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus15
+	text = {
+		trigger = { GBR_pc_available_wells = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCStatus16
+	text = {
+		trigger = { GBR_pc_available_huxley = no }
+		localization_key = GBR_pc_busy
+	}
+	text = {
+		trigger = { GBR_pc_can_pay = no }
+		localization_key = GBR_pc_price_red
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_price_50
+	}
+}
+
+defined_text = {
+	name = GetGBRPCLabel4
+	text = {
+		trigger = { check_variable = { GBR_pc_selecting = 4 } }
+		localization_key = GBR_pc_selected
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_counsel
+	}
+}
+
+defined_text = {
+	name = GetGBRPCMember4
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 1 } }
+		localization_key = GBR_pc_keynes_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 2 } }
+		localization_key = GBR_pc_norman_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 3 } }
+		localization_key = GBR_pc_stamp_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 4 } }
+		localization_key = GBR_pc_pigou_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 5 } }
+		localization_key = GBR_pc_keyes_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 6 } }
+		localization_key = GBR_pc_mountbatten_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 7 } }
+		localization_key = GBR_pc_dowding_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 8 } }
+		localization_key = GBR_pc_cunningham_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 9 } }
+		localization_key = GBR_pc_lang_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 10 } }
+		localization_key = GBR_pc_temple_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 11 } }
+		localization_key = GBR_pc_cadogan_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 12 } }
+		localization_key = GBR_pc_aga_khan_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 13 } }
+		localization_key = GBR_pc_lindemann_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 14 } }
+		localization_key = GBR_pc_tizard_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 15 } }
+		localization_key = GBR_pc_wells_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 16 } }
+		localization_key = GBR_pc_huxley_short
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCTip4
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 1 } }
+		localization_key = GBR_pc_keynes_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 2 } }
+		localization_key = GBR_pc_norman_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 3 } }
+		localization_key = GBR_pc_stamp_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 4 } }
+		localization_key = GBR_pc_pigou_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 5 } }
+		localization_key = GBR_pc_keyes_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 6 } }
+		localization_key = GBR_pc_mountbatten_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 7 } }
+		localization_key = GBR_pc_dowding_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 8 } }
+		localization_key = GBR_pc_cunningham_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 9 } }
+		localization_key = GBR_pc_lang_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 10 } }
+		localization_key = GBR_pc_temple_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 11 } }
+		localization_key = GBR_pc_cadogan_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 12 } }
+		localization_key = GBR_pc_aga_khan_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 13 } }
+		localization_key = GBR_pc_lindemann_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 14 } }
+		localization_key = GBR_pc_tizard_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 15 } }
+		localization_key = GBR_pc_wells_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 16 } }
+		localization_key = GBR_pc_huxley_active
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_open_tt
+	}
+}
+
+defined_text = {
+	name = GetGBRPCPortrait4
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 1 } }
+		localization_key = GFX_pc_left_keynes
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 2 } }
+		localization_key = GFX_pc_left_norman
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 3 } }
+		localization_key = GFX_pc_left_stamp
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 4 } }
+		localization_key = GFX_pc_left_pigou
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 5 } }
+		localization_key = GFX_pc_left_keyes
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 6 } }
+		localization_key = GFX_pc_left_mountbatten
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 7 } }
+		localization_key = GFX_pc_left_dowding
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_4 = 8 } }
+		localization_key = GFX_pc_left_cunningham
+	}
+	text = {
+		trigger = { NOT = { check_variable = { GBR_pc_slot_4 > 0 } } }
+		localization_key = GFX_pc_left_empty
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRPCLabel5
+	text = {
+		trigger = { check_variable = { GBR_pc_selecting = 5 } }
+		localization_key = GBR_pc_selected
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_counsel
+	}
+}
+
+defined_text = {
+	name = GetGBRPCMember5
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 1 } }
+		localization_key = GBR_pc_keynes_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 2 } }
+		localization_key = GBR_pc_norman_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 3 } }
+		localization_key = GBR_pc_stamp_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 4 } }
+		localization_key = GBR_pc_pigou_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 5 } }
+		localization_key = GBR_pc_keyes_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 6 } }
+		localization_key = GBR_pc_mountbatten_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 7 } }
+		localization_key = GBR_pc_dowding_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 8 } }
+		localization_key = GBR_pc_cunningham_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 9 } }
+		localization_key = GBR_pc_lang_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 10 } }
+		localization_key = GBR_pc_temple_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 11 } }
+		localization_key = GBR_pc_cadogan_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 12 } }
+		localization_key = GBR_pc_aga_khan_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 13 } }
+		localization_key = GBR_pc_lindemann_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 14 } }
+		localization_key = GBR_pc_tizard_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 15 } }
+		localization_key = GBR_pc_wells_short
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 16 } }
+		localization_key = GBR_pc_huxley_short
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
+	}
+}
+
+defined_text = {
+	name = GetGBRPCTip5
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 1 } }
+		localization_key = GBR_pc_keynes_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 2 } }
+		localization_key = GBR_pc_norman_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 3 } }
+		localization_key = GBR_pc_stamp_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 4 } }
+		localization_key = GBR_pc_pigou_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 5 } }
+		localization_key = GBR_pc_keyes_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 6 } }
+		localization_key = GBR_pc_mountbatten_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 7 } }
+		localization_key = GBR_pc_dowding_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 8 } }
+		localization_key = GBR_pc_cunningham_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 9 } }
+		localization_key = GBR_pc_lang_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 10 } }
+		localization_key = GBR_pc_temple_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 11 } }
+		localization_key = GBR_pc_cadogan_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 12 } }
+		localization_key = GBR_pc_aga_khan_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 13 } }
+		localization_key = GBR_pc_lindemann_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 14 } }
+		localization_key = GBR_pc_tizard_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 15 } }
+		localization_key = GBR_pc_wells_active
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 16 } }
+		localization_key = GBR_pc_huxley_active
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_open_tt
+	}
+}
+
+defined_text = {
+	name = GetGBRPCPortrait5
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 9 } }
+		localization_key = GFX_pc_right_lang
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 10 } }
+		localization_key = GFX_pc_right_temple
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 11 } }
+		localization_key = GFX_pc_right_cadogan
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 12 } }
+		localization_key = GFX_pc_right_aga_khan
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 13 } }
+		localization_key = GFX_pc_right_lindemann
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 14 } }
+		localization_key = GFX_pc_right_tizard
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 15 } }
+		localization_key = GFX_pc_right_wells
+	}
+	text = {
+		trigger = { check_variable = { GBR_pc_slot_5 = 16 } }
+		localization_key = GFX_pc_right_huxley
+	}
+	text = {
+		trigger = { NOT = { check_variable = { GBR_pc_slot_5 > 0 } } }
+		localization_key = GFX_pc_right_empty
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWhitehallPrimeMinisterPortrait
+	text = {
+		trigger = {
+			has_idea = GBR_Stanley_Baldwin_hog_sco
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Baldwin_Flag
+				has_country_flag = GBR_Baldwin_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Baldwin
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Neville_Chamberlain_hog_sco
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Chamberlain_Flag
+				has_country_flag = GBR_Chamberlain_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Chamberlain
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Harold_Macmillan_hog_sco
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Macmillan_Flag
+				has_country_flag = GBR_Macmillan_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Macmillan
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Anthony_Eden_hog_sco
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Eden_Flag
+				has_country_flag = GBR_Eden_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Eden
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Henry_Page_Croft_hog_ade
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Croft_Flag
+				has_country_flag = GBR_Croft_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Croft
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Mega_Lloyd_George_hog_mli
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Mega_Flag
+				has_country_flag = GBR_Mega_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Mega
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Herbert_Samuel_hog_sli
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Samuel_Flag
+				has_country_flag = GBR_Samuel_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Samuel
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_John_Simon_hog_mli
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Simon_Flag
+				has_country_flag = GBR_Simon_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Simon
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Archibald_Sinclair_hog_mli
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Sinclair_Flag
+				has_country_flag = GBR_Sinclair_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Sinclair
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Clement_Attlee_hog_sde
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Attlee_Flag
+				has_country_flag = GBR_Attlee_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Attlee
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Ernest_Bevin_hog_sde
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Bevin_Flag
+				has_country_flag = GBR_Bevin_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Bevin
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Malcolm_MacDonald_hog_sde
+			OR = {
+				has_country_flag = GBR_Prime_Minister_MacDonald_Flag
+				has_country_flag = GBR_MacDonald_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_MacDonald
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_C_H_Douglas_hog_ade
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Douglas_Flag
+				has_country_flag = GBR_Douglas_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Douglas
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Ezra_Pound_hog_ade
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Pound_Flag
+				has_country_flag = GBR_Pound_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Pound
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_John_Gordon_Hargrave_hog_ade
+			OR = {
+				has_country_flag = GBR_Prime_Minister_Hargrave_Flag
+				has_country_flag = GBR_Hargrave_PM
+			}
+		}
+		localization_key = GFX_GBR_whitehall_pm_Hargrave
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_A_K_Chesterton_hog_npo
+			has_country_flag = GBR_Prime_Minister_Chesterton_Flag
+		}
+		localization_key = GFX_GBR_whitehall_pm_Chesterton
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Barry_Domvile_hog_pau
+			has_country_flag = GBR_westminster_leader_Barry_Domvile
+		}
+		localization_key = GFX_GBR_whitehall_pm_Domvile
+	}
+	text = {
+		trigger = {
+			has_idea = GBR_Douglas_Francis_Jerrold_hog_pau
+			has_country_flag = GBR_westminster_leader_Douglas_Francis_Jerrold
+		}
+		localization_key = GFX_GBR_whitehall_pm_Jerrold
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+# 白厅内阁。财政、外交和内政读取现任大臣，其余职位随首届首相更换。
+defined_text = {
+	name = GetGBRWhitehallLabourPortrait
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag has_idea = GBR_Stanley_Baldwin_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag has_idea = GBR_Neville_Chamberlain_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Eden_Flag has_idea = GBR_Anthony_Eden_hog_sco }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Oliver_Stanley
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag has_idea = GBR_Harold_Macmillan_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Croft_Flag has_idea = GBR_Henry_Page_Croft_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Walter_Elliot
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Mega_Flag has_idea = GBR_Mega_Lloyd_George_hog_mli }
+		}
+		localization_key = GFX_GBR_whitehall_minister_R_H_Tawney
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Samuel_Flag has_idea = GBR_Herbert_Samuel_hog_sli }
+				AND = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag has_idea = GBR_Archibald_Sinclair_hog_mli }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_William_Beveridge_lab
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Simon_Flag has_idea = GBR_John_Simon_hog_mli }
+		}
+		localization_key = GFX_GBR_whitehall_minister_Ernest_Simon_lab
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Attlee_Flag has_idea = GBR_Clement_Attlee_hog_sde }
+				AND = { has_country_flag = GBR_Prime_Minister_MacDonald_Flag has_idea = GBR_Malcolm_MacDonald_hog_sde }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Ernest_Bevin
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Bevin_Flag has_idea = GBR_Ernest_Bevin_hog_sde }
+		}
+		localization_key = GFX_GBR_whitehall_minister_James_Chuter_Ede_lab
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Douglas_Flag has_idea = GBR_C_H_Douglas_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Pound_Flag has_idea = GBR_Ezra_Pound_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Mary_Neal
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+		}
+		localization_key = GFX_GBR_whitehall_minister_Rolf_Gardiner_lab
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWhitehallChancellorPortrait
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag has_idea = GBR_Stanley_Baldwin_hog_sco }
+			has_idea = GBR_Neville_Chamberlain_eco_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Neville_Chamberlain
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag has_idea = GBR_Neville_Chamberlain_hog_sco }
+			has_idea = GBR_Kingsley_Wood_eco_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Kingsley_Wood
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag has_idea = GBR_Harold_Macmillan_hog_sco }
+			has_idea = GBR_Robert_Boothby_eco_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Robert_Boothby
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Eden_Flag has_idea = GBR_Anthony_Eden_hog_sco }
+			has_idea = GBR_John_Colville_eco_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_John_Colville
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Croft_Flag has_idea = GBR_Henry_Page_Croft_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Pound_Flag has_idea = GBR_Ezra_Pound_hog_ade }
+			}
+			has_idea = GBR_Leo_Amery_eco_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Leo_Amery_eco
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Mega_Flag has_idea = GBR_Mega_Lloyd_George_hog_mli }
+			has_idea = GBR_William_Beveridge_eco_sli
+		}
+		localization_key = GFX_GBR_whitehall_minister_William_Beveridge
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Samuel_Flag has_idea = GBR_Herbert_Samuel_hog_sli }
+			has_idea = GBR_Ernest_Simon_eco_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Ernest_Simon
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag has_idea = GBR_Archibald_Sinclair_hog_mli }
+			has_idea = GBR_Walter_Layton_eco_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Walter_Layton
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Simon_Flag has_idea = GBR_John_Simon_hog_mli }
+			has_idea = GBR_Walter_Runciman_eco_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Walter_Runciman
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Attlee_Flag has_idea = GBR_Clement_Attlee_hog_sde }
+			has_idea = GBR_Hugh_Gaitskell_eco_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_Hugh_Gaitskell
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Bevin_Flag has_idea = GBR_Ernest_Bevin_hog_sde }
+				AND = { has_country_flag = GBR_Prime_Minister_MacDonald_Flag has_idea = GBR_Malcolm_MacDonald_hog_sde }
+			}
+			has_idea = GBR_Hugh_Dalton_eco_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_Hugh_Dalton
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Douglas_Flag has_idea = GBR_C_H_Douglas_hog_ade }
+			has_idea = GBR_Rolf_Gardiner_eco_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Rolf_Gardiner
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			has_idea = GBR_Mary_Neal_eco_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Mary_Neal_eco
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWhitehallForeignPortrait
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag has_idea = GBR_Stanley_Baldwin_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag has_idea = GBR_Harold_Macmillan_hog_sco }
+			}
+			has_idea = GBR_Anthony_Eden_for_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Anthony_Eden
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag has_idea = GBR_Neville_Chamberlain_hog_sco }
+			has_idea = GBR_Edward_Halifax_for_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Edward_Wood
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Eden_Flag has_idea = GBR_Anthony_Eden_hog_sco }
+			has_idea = GBR_Duff_Cooper_for_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Duff_Cooper_for
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Croft_Flag has_idea = GBR_Henry_Page_Croft_hog_ade }
+			has_idea = GBR_George_Lloyd_for_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_George_Lloyd
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Mega_Flag has_idea = GBR_Mega_Lloyd_George_hog_mli }
+				AND = { has_country_flag = GBR_Prime_Minister_Samuel_Flag has_idea = GBR_Herbert_Samuel_hog_sli }
+			}
+			has_idea = GBR_David_Davies_for_sli
+		}
+		localization_key = GFX_GBR_whitehall_minister_David_Davies
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag has_idea = GBR_Archibald_Sinclair_hog_mli }
+			has_idea = GBR_Geoffrey_Mander_for_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Geoffrey_Mander
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Simon_Flag has_idea = GBR_John_Simon_hog_mli }
+			has_idea = GBR_Philip_Kerr_for_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Philip_Kerr_for
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Attlee_Flag has_idea = GBR_Clement_Attlee_hog_sde }
+			has_idea = GBR_Philip_Noel_Baker_for_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_Philip_Noel_Baker
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Bevin_Flag has_idea = GBR_Ernest_Bevin_hog_sde }
+			has_idea = GBR_William_Wedgwood_Benn_for_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_William_Wedgwood_Benn_for
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_MacDonald_Flag has_idea = GBR_Malcolm_MacDonald_hog_sde }
+			has_idea = GBR_Herbrand_Sackville_for_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_Herbrand_Sackville
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Douglas_Flag has_idea = GBR_C_H_Douglas_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			}
+			has_idea = GBR_Ezra_Pound_for_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Ezra_Pound
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Pound_Flag has_idea = GBR_Ezra_Pound_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			}
+			has_idea = GBR_Ross_Nichols_for_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Ross_Nichols
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWhitehallHomePortrait
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag has_idea = GBR_Stanley_Baldwin_hog_sco }
+			has_idea = GBR_John_Gilmour_sec_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_John_Gilmour
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag has_idea = GBR_Neville_Chamberlain_hog_sco }
+			has_idea = GBR_Samuel_Hoare_sec_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Samuel_Hoare
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag has_idea = GBR_Harold_Macmillan_hog_sco }
+			has_idea = GBR_Oliver_Stanley_sec_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Oliver_Stanley_sec
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Eden_Flag has_idea = GBR_Anthony_Eden_hog_sco }
+			has_idea = GBR_Walter_Elliot_sec_sco
+		}
+		localization_key = GFX_GBR_whitehall_minister_Walter_Elliot_sec
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Croft_Flag has_idea = GBR_Henry_Page_Croft_hog_ade }
+			has_idea = GBR_Douglas_Hogg_sec_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Douglas_Hogg
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Mega_Flag has_idea = GBR_Mega_Lloyd_George_hog_mli }
+			has_idea = GBR_Goronwy_Owen_sec_sli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Goronwy_Owen
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Samuel_Flag has_idea = GBR_Herbert_Samuel_hog_sli }
+			has_idea = GBR_Isaac_Foot_sec_sli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Isaac_Foot
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag has_idea = GBR_Archibald_Sinclair_hog_mli }
+			has_idea = GBR_Percy_Harris_sec_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_Percy_Harris
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Simon_Flag has_idea = GBR_John_Simon_hog_mli }
+				AND = { has_country_flag = GBR_Prime_Minister_MacDonald_Flag has_idea = GBR_Malcolm_MacDonald_hog_sde }
+			}
+			has_idea = GBR_John_Anderson_sec_mli
+		}
+		localization_key = GFX_GBR_whitehall_minister_John_Anderson
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Attlee_Flag has_idea = GBR_Clement_Attlee_hog_sde }
+			has_idea = GBR_James_Chuter_Ede_sec_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_James_Chuter_Ede
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Bevin_Flag has_idea = GBR_Ernest_Bevin_hog_sde }
+			has_idea = GBR_Herbert_Morrison_sec_sde
+		}
+		localization_key = GFX_GBR_whitehall_minister_Herbert_Morrison
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Douglas_Flag has_idea = GBR_C_H_Douglas_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			}
+			has_idea = GBR_Wilfred_Townend_sec_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Wilfred_Townend
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Pound_Flag has_idea = GBR_Ezra_Pound_hog_ade }
+			has_idea = GBR_Maxwell_Knight_sec_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Maxwell_Knight
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			has_idea = GBR_Gerald_Gardner_sec_ade
+		}
+		localization_key = GFX_GBR_whitehall_minister_Gerald_Gardner_sec
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWhitehallDefencePortrait
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag has_idea = GBR_Stanley_Baldwin_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag has_idea = GBR_Harold_Macmillan_hog_sco }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Duff_Cooper
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag has_idea = GBR_Neville_Chamberlain_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Eden_Flag has_idea = GBR_Anthony_Eden_hog_sco }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Philip_Cunliffe_Lister
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Croft_Flag has_idea = GBR_Henry_Page_Croft_hog_ade }
+		}
+		localization_key = GFX_GBR_whitehall_minister_Adrian_Carton_de_Wiart
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Mega_Flag has_idea = GBR_Mega_Lloyd_George_hog_mli }
+				AND = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag has_idea = GBR_Archibald_Sinclair_hog_mli }
+				AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Joseph_Kenworthy
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Samuel_Flag has_idea = GBR_Herbert_Samuel_hog_sli }
+				AND = { has_country_flag = GBR_Prime_Minister_Simon_Flag has_idea = GBR_John_Simon_hog_mli }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Archibald_Sinclair
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Attlee_Flag has_idea = GBR_Clement_Attlee_hog_sde }
+		}
+		localization_key = GFX_GBR_whitehall_minister_William_Wedgwood_Benn
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Bevin_Flag has_idea = GBR_Ernest_Bevin_hog_sde }
+				AND = { has_country_flag = GBR_Prime_Minister_MacDonald_Flag has_idea = GBR_Malcolm_MacDonald_hog_sde }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Clement_Attlee
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Douglas_Flag has_idea = GBR_C_H_Douglas_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Pound_Flag has_idea = GBR_Ezra_Pound_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Desmond_Morton
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
+defined_text = {
+	name = GetGBRWhitehallDominionsPortrait
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Baldwin_Flag has_idea = GBR_Stanley_Baldwin_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Douglas_Flag has_idea = GBR_C_H_Douglas_hog_ade }
+				AND = { has_country_flag = GBR_Prime_Minister_Hargrave_Flag has_idea = GBR_John_Gordon_Hargrave_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Leo_Amery
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Chamberlain_Flag has_idea = GBR_Neville_Chamberlain_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Croft_Flag has_idea = GBR_Henry_Page_Croft_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Edward_Cavendish
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Macmillan_Flag has_idea = GBR_Harold_Macmillan_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Eden_Flag has_idea = GBR_Anthony_Eden_hog_sco }
+				AND = { has_country_flag = GBR_Prime_Minister_Pound_Flag has_idea = GBR_Ezra_Pound_hog_ade }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Vere_Ponsonby
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Mega_Flag has_idea = GBR_Mega_Lloyd_George_hog_mli }
+				AND = { has_country_flag = GBR_Prime_Minister_Samuel_Flag has_idea = GBR_Herbert_Samuel_hog_sli }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Violet_Bonham_Carter
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Sinclair_Flag has_idea = GBR_Archibald_Sinclair_hog_mli }
+		}
+		localization_key = GFX_GBR_whitehall_minister_Philip_Kerr
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_Simon_Flag has_idea = GBR_John_Simon_hog_mli }
+		}
+		localization_key = GFX_GBR_whitehall_minister_Walter_Layton_col
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { has_country_flag = GBR_Prime_Minister_Attlee_Flag has_idea = GBR_Clement_Attlee_hog_sde }
+				AND = { has_country_flag = GBR_Prime_Minister_Bevin_Flag has_idea = GBR_Ernest_Bevin_hog_sde }
+			}
+		}
+		localization_key = GFX_GBR_whitehall_minister_Malcolm_MacDonald
+	}
+	text = {
+		trigger = {
+			AND = { has_country_flag = GBR_Prime_Minister_MacDonald_Flag has_idea = GBR_Malcolm_MacDonald_hog_sde }
+		}
+		localization_key = GFX_GBR_whitehall_minister_Philip_Noel_Baker_col
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GFX_GBR_westminster_portrait_blank
+	}
+}
+
 defined_text = {
 	name = GetGBRWestminsterRoyalPortrait
 	text = {
@@ -1547,5 +3495,174 @@ defined_text = {
 	text = {
 		trigger = { always = yes }
 		localization_key = GBR_reconstruction_progress_north_ireland_red
+	}
+}
+
+# Stable IDs stored in GBR_whitehall_acts, in order of royal assent.
+defined_text = {
+	name = GetGBRWhitehallActName
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 1 } }
+		localization_key = GBR_whitehall_veterans_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 2 } }
+		localization_key = GBR_whitehall_land_reform_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 3 } }
+		localization_key = GBR_whitehall_public_utilities_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 4 } }
+		localization_key = GBR_whitehall_national_savings_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 5 } }
+		localization_key = GBR_whitehall_national_defence_contribution_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 6 } }
+		localization_key = GBR_whitehall_national_insurance_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 7 } }
+		localization_key = GBR_whitehall_insurance_expansion_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 8 } }
+		localization_key = GBR_whitehall_property_income_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 9 } }
+		localization_key = GBR_whitehall_public_order_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 10 } }
+		localization_key = GBR_whitehall_rural_revival_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 11 } }
+		localization_key = GBR_whitehall_national_planning_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 12 } }
+		localization_key = GBR_whitehall_municipal_housing_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 13 } }
+		localization_key = GBR_whitehall_full_employment_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 14 } }
+		localization_key = GBR_whitehall_collective_bargaining_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 15 } }
+		localization_key = GBR_whitehall_million_jobs_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 16 } }
+		localization_key = GBR_whitehall_living_wage_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 17 } }
+		localization_key = GBR_whitehall_universal_allowance_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 18 } }
+		localization_key = GBR_whitehall_national_credit_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 19 } }
+		localization_key = GBR_whitehall_private_debt_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 20 } }
+		localization_key = GBR_whitehall_bank_reform_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 21 } }
+		localization_key = GBR_whitehall_land_reclamation_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 22 } }
+		localization_key = GBR_whitehall_youth_service_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 23 } }
+		localization_key = GBR_whitehall_antitrust_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 24 } }
+		localization_key = GBR_whitehall_stamp_scrip_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 25 } }
+		localization_key = GBR_whitehall_works_credit_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 26 } }
+		localization_key = GBR_whitehall_mechanisation_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 27 } }
+		localization_key = GBR_whitehall_colonial_development_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 28 } }
+		localization_key = GBR_whitehall_innovation_fund_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 29 } }
+		localization_key = GBR_whitehall_trade_disputes_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 30 } }
+		localization_key = GBR_whitehall_copartnership_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 31 } }
+		localization_key = GBR_whitehall_national_investment_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 32 } }
+		localization_key = GBR_whitehall_minimum_welfare_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 33 } }
+		localization_key = GBR_whitehall_employment_apprenticeship_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 34 } }
+		localization_key = GBR_whitehall_imperial_trade_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 35 } }
+		localization_key = GBR_whitehall_municipal_public_works_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 36 } }
+		localization_key = GBR_whitehall_industrial_reorganisation_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 37 } }
+		localization_key = GBR_whitehall_family_allowances_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 38 } }
+		localization_key = GBR_whitehall_industrial_development_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 39 } }
+		localization_key = GBR_whitehall_disaffection_act
+	}
+	text = {
+		trigger = { check_variable = { whitehall_act_value = 40 } }
+		localization_key = GBR_whitehall_industrial_revival_act
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GBR_pc_empty
 	}
 }

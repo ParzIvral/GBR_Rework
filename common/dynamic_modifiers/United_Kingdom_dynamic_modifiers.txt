@@ -319,6 +319,149 @@ GBR_Million_Jobs_Plan = {
 	industrial_capacity_factory = GBR_Million_Jobs_Plan_industrial_capacity_factory
 }
 
+GBR_National_Credit_Authority = {
+	icon = GFX_idea_tur_balkan_central_bank
+	enable = { always = yes }
+
+	consumer_goods_factor = GBR_National_Credit_Authority_consumer_goods_factor
+	production_speed_buildings_factor = GBR_National_Credit_Authority_production_speed_buildings_factor
+	production_factory_max_efficiency_factor = GBR_National_Credit_Authority_production_factory_max_efficiency_factor
+	stability_factor = GBR_National_Credit_Authority_stability_factor
+	political_power_gain = GBR_National_Credit_Authority_political_power_gain
+	trade_opinion_factor = GBR_National_Credit_Authority_trade_opinion_factor
+	min_export = GBR_National_Credit_Authority_min_export
+	monthly_population = GBR_National_Credit_Authority_monthly_population
+	industrial_capacity_factory = GBR_National_Credit_Authority_industrial_capacity_factory
+	production_speed_arms_factory_factor = GBR_National_Credit_Authority_production_speed_arms_factory_factor
+}
+
+GBR_Private_Debt_Relief = {
+	icon = GFX_GBR_Private_Debt_Relief
+	enable = { always = yes }
+
+	consumer_goods_factor = GBR_Private_Debt_Relief_consumer_goods_factor
+	production_speed_industrial_complex_factor = GBR_Private_Debt_Relief_production_speed_industrial_complex_factor
+	industrial_capacity_factory = GBR_Private_Debt_Relief_industrial_capacity_factory
+	trade_opinion_factor = GBR_Private_Debt_Relief_trade_opinion_factor
+	production_speed_buildings_factor = GBR_Private_Debt_Relief_production_speed_buildings_factor
+	stability_factor = GBR_Private_Debt_Relief_stability_factor
+	monthly_population = GBR_Private_Debt_Relief_monthly_population
+	production_speed_arms_factory_factor = GBR_Private_Debt_Relief_production_speed_arms_factory_factor
+	local_resources_factor = GBR_Private_Debt_Relief_local_resources_factor
+}
+
+GBR_National_Credit_Bank = {
+	icon = GFX_GBR_National_Credit_Bank
+	enable = { always = yes }
+
+	consumer_goods_factor = GBR_National_Credit_Bank_consumer_goods_factor
+	political_power_factor = GBR_National_Credit_Bank_political_power_factor
+	industrial_capacity_factory = GBR_National_Credit_Bank_industrial_capacity_factory
+	production_factory_max_efficiency_factor = GBR_National_Credit_Bank_production_factory_max_efficiency_factor
+	trade_opinion_factor = GBR_National_Credit_Bank_trade_opinion_factor
+	stability_factor = GBR_National_Credit_Bank_stability_factor
+	production_speed_industrial_complex_factor = GBR_National_Credit_Bank_production_speed_industrial_complex_factor
+	monthly_population = GBR_National_Credit_Bank_monthly_population
+	production_speed_arms_factory_factor = GBR_National_Credit_Bank_production_speed_arms_factory_factor
+	production_factory_start_efficiency_factor = GBR_National_Credit_Bank_production_factory_start_efficiency_factor
+}
+
+GBR_Rural_Communities = {
+	icon = GFX_GBR_Rural_Communities
+	enable = { always = yes }
+
+	monthly_population = GBR_Rural_Communities_monthly_population
+	local_resources_factor = GBR_Rural_Communities_local_resources_factor
+	global_building_slots_factor = GBR_Rural_Communities_global_building_slots_factor
+	stability_factor = GBR_Rural_Communities_stability_factor
+	consumer_goods_factor = GBR_Rural_Communities_consumer_goods_factor
+	production_speed_buildings_factor = GBR_Rural_Communities_production_speed_buildings_factor
+	production_speed_industrial_complex_factor = GBR_Rural_Communities_production_speed_industrial_complex_factor
+	conscription_factor = GBR_Rural_Communities_conscription_factor
+	production_speed_arms_factory_factor = GBR_Rural_Communities_production_speed_arms_factory_factor
+}
+
+GBR_National_Youth_Service = {
+	icon = GFX_GBR_National_Youth_Service
+	enable = { always = yes }
+
+	conscription = GBR_National_Youth_Service_conscription
+	land_mastery_gain_factor = GBR_National_Youth_Service_land_mastery_gain_factor
+	special_forces_cap = GBR_National_Youth_Service_special_forces_cap
+	conscription_factor = GBR_National_Youth_Service_conscription_factor
+	mobilization_speed = GBR_National_Youth_Service_mobilization_speed
+	training_time_army_factor = GBR_National_Youth_Service_training_time_army_factor
+	experience_gain_army_factor = GBR_National_Youth_Service_experience_gain_army_factor
+	consumer_goods_factor = GBR_National_Youth_Service_consumer_goods_factor
+	stability_factor = GBR_National_Youth_Service_stability_factor
+	industrial_capacity_factory = GBR_National_Youth_Service_industrial_capacity_factory
+	production_factory_start_efficiency_factor = GBR_National_Youth_Service_production_factory_start_efficiency_factor
+	monthly_population = GBR_National_Youth_Service_monthly_population
+}
+
+GBR_Antitrust_Commission = {
+	icon = GFX_GBR_Antitrust_Commission
+	enable = { always = yes }
+
+	production_factory_max_efficiency_factor = GBR_Antitrust_Commission_production_factory_max_efficiency_factor
+	production_factory_start_efficiency_factor = GBR_Antitrust_Commission_production_factory_start_efficiency_factor
+	local_resources_factor = GBR_Antitrust_Commission_local_resources_factor
+	global_building_slots_factor = GBR_Antitrust_Commission_global_building_slots_factor
+	line_change_production_efficiency_factor = GBR_Antitrust_Commission_line_change_production_efficiency_factor
+	industrial_capacity_factory = GBR_Antitrust_Commission_industrial_capacity_factory
+	stability_factor = GBR_Antitrust_Commission_stability_factor
+	consumer_goods_factor = GBR_Antitrust_Commission_consumer_goods_factor
+	production_speed_arms_factory_factor = GBR_Antitrust_Commission_production_speed_arms_factory_factor
+	production_speed_industrial_complex_factor = GBR_Antitrust_Commission_production_speed_industrial_complex_factor
+}
+
+GBR_Stamp_Scrip = {
+	icon = GFX_GBR_Stamp_Scrip
+	enable = { always = yes }
+
+	consumer_goods_factor = GBR_Stamp_Scrip_consumer_goods_factor
+	industrial_capacity_factory = GBR_Stamp_Scrip_industrial_capacity_factory
+	production_factory_efficiency_gain_factor = GBR_Stamp_Scrip_production_factory_efficiency_gain_factor
+	production_speed_industrial_complex_factor = GBR_Stamp_Scrip_production_speed_industrial_complex_factor
+	stability_factor = GBR_Stamp_Scrip_stability_factor
+	political_power_factor = GBR_Stamp_Scrip_political_power_factor
+	production_factory_max_efficiency_factor = GBR_Stamp_Scrip_production_factory_max_efficiency_factor
+	monthly_population = GBR_Stamp_Scrip_monthly_population
+	production_speed_arms_factory_factor = GBR_Stamp_Scrip_production_speed_arms_factory_factor
+}
+
+GBR_Public_Works_Credit = {
+	icon = GFX_GBR_Public_Works_Credit
+	enable = { always = yes }
+
+	production_speed_buildings_factor = GBR_Public_Works_Credit_production_speed_buildings_factor
+	production_speed_infrastructure_factor = GBR_Public_Works_Credit_production_speed_infrastructure_factor
+	production_speed_rail_way_factor = GBR_Public_Works_Credit_production_speed_rail_way_factor
+	industry_repair_factor = GBR_Public_Works_Credit_industry_repair_factor
+	consumer_goods_factor = GBR_Public_Works_Credit_consumer_goods_factor
+	production_speed_industrial_complex_factor = GBR_Public_Works_Credit_production_speed_industrial_complex_factor
+	stability_factor = GBR_Public_Works_Credit_stability_factor
+	monthly_population = GBR_Public_Works_Credit_monthly_population
+	production_speed_arms_factory_factor = GBR_Public_Works_Credit_production_speed_arms_factory_factor
+	production_speed_dockyard_factor = GBR_Public_Works_Credit_production_speed_dockyard_factor
+}
+
+GBR_Mechanisation_Dividend = {
+	icon = GFX_GBR_Mechanisation_Dividend
+	enable = { always = yes }
+
+	production_factory_max_efficiency_factor = GBR_Mechanisation_Dividend_production_factory_max_efficiency_factor
+	production_factory_efficiency_gain_factor = GBR_Mechanisation_Dividend_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = GBR_Mechanisation_Dividend_line_change_production_efficiency_factor
+	monthly_population = GBR_Mechanisation_Dividend_monthly_population
+	industrial_capacity_factory = GBR_Mechanisation_Dividend_industrial_capacity_factory
+	stability_factor = GBR_Mechanisation_Dividend_stability_factor
+	consumer_goods_factor = GBR_Mechanisation_Dividend_consumer_goods_factor
+	political_power_factor = GBR_Mechanisation_Dividend_political_power_factor
+	production_speed_arms_factory_factor = GBR_Mechanisation_Dividend_production_speed_arms_factory_factor
+	production_speed_industrial_complex_factor = GBR_Mechanisation_Dividend_production_speed_industrial_complex_factor
+}
+
 GBR_Imperial_Development_Fund = {
 	icon = GFX_GBR_Imperial_Development_Fund
 	enable = { always = yes }

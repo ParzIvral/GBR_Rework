@@ -1,6 +1,46 @@
 opinion_modifiers = {
+	GBR_pound_american_pioneers_opinion = {
+		value = 20
+	}
+
 	GBR_london_conference_opinion = {
 		value = 35
+	}
+
+	GBR_imperial_credit_clearing_opinion = {
+		value = 20
+	}
+
+	GBR_atlantic_barter_opinion = {
+		value = 15
+	}
+
+	GBR_european_trade_initiative_opinion = {
+		value = 10
+	}
+
+	GBR_return_to_italy_opinion = {
+		value = 25
+	}
+
+	GBR_eastern_wisdom_opinion = {
+		value = 20
+	}
+
+	GBR_transatlantic_literary_community_opinion = {
+		value = 20
+	}
+
+	GBR_empire_youth_congress_opinion = {
+		value = 20
+	}
+
+	GBR_european_campfire_opinion = {
+		value = 15
+	}
+
+	GBR_universal_brotherhood_opinion = {
+		value = 10
 	}
 
 	GBR_ottawa_gift = {
@@ -25,6 +65,34 @@ opinion_modifiers = {
 
 	GBR_european_security = {
 		value = 25
+	}
+
+	GBR_labour_internationalism = {
+		value = 15
+	}
+
+	GBR_entente_defence_cooperation = {
+		value = 30
+	}
+
+	GBR_labour_entente = {
+		value = 35
+	}
+
+	GBR_labour_europe = {
+		value = 50
+	}
+
+	GBR_dominion_equality = {
+		value = 35
+	}
+
+	GBR_eastern_scholarships = {
+		value = 15
+	}
+
+	GBR_exile_bonds = {
+		value = 50
 	}
 
 	GBR_ottawa_cooperation = {
